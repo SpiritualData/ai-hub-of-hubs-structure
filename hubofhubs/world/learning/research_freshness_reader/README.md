@@ -22,7 +22,7 @@ Part of [Keep recommendations current](../README.md)
 - **Used by:** [Keep recommendations current](../README.md), [Bring in the outside world](../../../README.md)
 - **Entry call:** `hubofhubs.run("report-research-freshness", '2026-10-01')`
 - **Selected implementation:** **[Registry Date Scan](SPECS.md#report-research-freshnessregistry_scan):** Reads the last researched date of each area in the registry and reports days since, with a 90 day staleness bar and the stale areas.
-- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-report-research-freshness):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-report-research-freshness):** Cases passed over a fixed set of registry dates, including edge dates. Cannot see: Reads the recorded date, not whether the recommendation is still the best.
   - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
@@ -36,7 +36,7 @@ Part of [Keep recommendations current](../README.md)
 |---|---|---|---|---|
 | 1 | Registry Date Scan (`registry_scan`) | 100% (41 of 41 cases) | free | selected |
 
-**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-report-research-freshness)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-report-research-freshness)**. Cases passed over a fixed set of registry dates, including edge dates.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -47,7 +47,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- **[Measure implementations on real cases](SPECS.md#metric-for-report-research-freshness):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `registry_scan`, 41 of 41 cases)
+- **[Measure implementations on real cases](SPECS.md#metric-for-report-research-freshness):** Cases passed over a fixed set of registry dates, including edge dates. Cannot see: Reads the recorded date, not whether the recommendation is still the best. (leader `registry_scan`, 41 of 41 cases)
 
 ## Problems
 

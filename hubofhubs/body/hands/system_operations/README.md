@@ -21,7 +21,7 @@ Part of [Make integrations accessible to the AI](../README.md)
 - **Used by:** [Plan and respond to a request](../../../intelligence/SPECS.md#plan-and-respond-to-a-request), [Fit the hub to a system](../../../README.md)
 - **Entry call:** `hubofhubs.run("carry-out-a-systems-operations", {'request': 'add a note to my trip'})`
 - **Selected implementation:** None selected
-- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-carry-out-a-systems-operations):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-carry-out-a-systems-operations):** Whether what the AI can do in a system, and what it is told of each call, are as they are. One number: over the calls, the share whose receipt has the right state, names what is now so or the true reason, and leaves the system changed exactly as the operation declares.
   - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
@@ -38,7 +38,7 @@ Part of [Make integrations accessible to the AI](../README.md)
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
-**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-carry-out-a-systems-operations)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-carry-out-a-systems-operations)**. Whether what the AI can do in a system, and what it is told of each call, are as they are.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -51,7 +51,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- **[Measure implementations on real cases](SPECS.md#metric-for-carry-out-a-systems-operations):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **[Measure implementations on real cases](SPECS.md#metric-for-carry-out-a-systems-operations):** Whether what the AI can do in a system, and what it is told of each call, are as they are. One number: over the calls, the share whose receipt has the right state, names what is now so or the true reason, and leaves the system changed exactly as the operation declares.
 
 ## Where to go next
 

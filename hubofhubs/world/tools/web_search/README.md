@@ -24,7 +24,7 @@ Part of [The Tools](../README.md)
 - **Used by:** [Bring in public science](../../SPECS.md#bring-in-public-science), [Keep recommendations current](../../learning/README.md), [Use the best tool of each category](../../SPECS.md#use-the-best-tool-of-each-category)
 - **Entry call:** `hubofhubs.run("search-the-web", 'latest Rust version')`
 - **Selected implementation:** **[Claude Code Login Search](SPECS.md#search-the-webclaude_login):** Searches the web through the Claude Code login: one headless claude call allowed only the CLI's own web search tool, which returns titles, links, snippets and dates as JSON.
-- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-search-the-web):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-search-the-web):** Cases passed over SimpleQA questions against their named source pages. A second case set, lookup_answer (the first 20 of those questions answered end to end: the answer must contain the gold answer and cite a gold source; balance fixed in [balance.lookup_answer]), measures the arms that read pages and answer. Cannot see: A right site can still be the wrong page, and answers on sources the dataset does not list are missed.
   - **Formula:** [(measurement-harness, 0.25), (reference-set-check, 0.25), (resource-metering, 0.25), (when-metrics-are-run, 0.25)]
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
@@ -45,7 +45,7 @@ How sure: not yet. The lead of `claude_login` over `gemini`, `searxng` could be 
 
 1 more compared; the full list is in the results log.
 
-**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-search-the-web)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-search-the-web)**. Cases passed over SimpleQA questions against their named source pages.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -68,7 +68,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- **[Measure implementations on real cases](SPECS.md#metric-for-search-the-web):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `claude_login`, 35 of 40 cases)
+- **[Measure implementations on real cases](SPECS.md#metric-for-search-the-web):** Cases passed over SimpleQA questions against their named source pages. A second case set, lookup_answer (the first 20 of those questions answered end to end: the answer must contain the gold answer and cite a gold source; balance fixed in [balance.lookup_answer]), measures the arms that read pages and answer. Cannot see: A right site can still be the wrong page, and answers on sources the dataset does not list are missed. (leader `claude_login`, 35 of 40 cases)
 
 ## Where to go next
 

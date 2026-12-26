@@ -22,7 +22,7 @@ Part of [Model Plumbing](../README.md)
 - **Used by:** [Judge a claim against evidence](../../../intelligence/critical_thinking/decision_check/README.md), [Read how sure a person is from their words](../../../intelligence/critical_thinking/esoi_application/README.md), [Write search queries for a task](../../../intelligence/subconscious/context_retriever/README.md), [Write keyword queries for a task](../../../intelligence/subconscious/context_retriever/README.md), [Choose relevant candidates for a task](../../../intelligence/subconscious/context_retriever/README.md), [Describe what a task touches](../../../intelligence/subconscious/context_retriever/README.md), [Find what records say about a need](../../../intelligence/subconscious/context_retriever/README.md), [Rate a prompt solution](README.md), [Write a prompt solution spec](README.md), [Migrate a prompt to a solution](README.md), [Form a compact prompt from its solution](README.md), [Group overlapping topic cards](../../../intelligence/subconscious/local_file_context/cards_from_files/README.md), [Send model calls through one path](../../SPECS.md#send-model-calls-through-one-path)
 - **Entry call:** `hubofhubs.run("form-a-prompt-from-its-solution", ...)`
 - **Selected implementation:** **[Records Render](SPECS.md#form-a-prompt-from-its-solutionrecords_render):** Forms the prompt from the solution's row and the knowledge rows beside it, one section per chosen field, with the standard reply schema generated from the slots asked and ESOI's certainty scale for each value.
-- **Metric:** **[Check promises with scripts](SPECS.md#metric-for-form-a-prompt-from-its-solution):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+- **Metric:** **[Check promises with scripts](SPECS.md#metric-for-form-a-prompt-from-its-solution):** Written cases (evaluation/form_a_prompt) over neutral prompt solutions: the prompt starts with the application question, includes every slot with its phrase, asks the parameters or the inputs as chosen, leaves given values out of the reply schema, adds tags and limitations only as chosen, refuses a solution that neither uses nor specializes the core, and reads a reply into values and certainty or says what is missing. One number: the share of cases whose result equals what is expected. Cannot see: whether a real model answers well.
   - **Formula:** [(scripted-check, 0.5), (measurement-harness, 0.5)]
   - **Measured by:**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
@@ -35,7 +35,7 @@ Part of [Model Plumbing](../README.md)
 |---|---|---|---|---|
 | 1 | Records Render (`records_render`) | score 1.00 (13 of 13 cases) | free | selected |
 
-**How it is scored:** **[Check promises with scripts](SPECS.md#metric-for-form-a-prompt-from-its-solution)**. Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+**How it is scored:** **[Check promises with scripts](SPECS.md#metric-for-form-a-prompt-from-its-solution)**. Written cases (evaluation/form_a_prompt) over neutral prompt solutions: the prompt starts with the application question, includes every slot with its phrase, asks the parameters or the inputs as chosen, leaves given values out of the reply schema, adds tags and limitations only as chosen, refuses a solution that neither uses nor specializes the core, and reads a reply into values and certainty or says what is missing.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## [Select knowledge for a slot](README.md) ([`select-knowledge-for-a-slot`](SPECS.md#select-knowledge-for-a-slot))
@@ -54,7 +54,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - **Used by:** [Judge a claim against evidence](../../../intelligence/critical_thinking/decision_check/README.md), [Form a prompt from its solution](README.md), [Get the data for named slots](README.md), [Send model calls through one path](../../SPECS.md#send-model-calls-through-one-path)
 - **Entry call:** `hubofhubs.run("select-knowledge-for-a-slot", ...)`
 - **Selected implementation:** **[Direct Then Ranked Knowledge](SPECS.md#select-knowledge-for-a-slotdirect_then_ranked):** Includes a place's items as they are when there are a threshold number or fewer, and otherwise ranks them with the selected Context Retriever, the person's own items first and the offers of Neural Pathways and Muscle Memory next, cut to a limit.
-- **Metric:** **[Check promises with scripts](SPECS.md#metric-for-select-knowledge-for-a-slot):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+- **Metric:** **[Check promises with scripts](SPECS.md#metric-for-select-knowledge-for-a-slot):** Written cases (evaluation/select_knowledge): a place at or below the threshold includes every item and never builds or calls a retriever, a place above it is ranked and cut to the limit, a person's items come first, an offered item is kept, inactive items are left out and items of the solutions specialized are included. One number: the share of cases that pass. Cannot see: how well a real retriever ranks short claims.
   - **Formula:** [(scripted-check, 0.5), (measurement-harness, 0.5)]
   - **Measured by:**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
@@ -67,7 +67,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 |---|---|---|---|---|
 | 1 | Direct Then Ranked Knowledge (`direct_then_ranked`) | score 1.00 (8 of 8 cases) | free | selected |
 
-**How it is scored:** **[Check promises with scripts](SPECS.md#metric-for-select-knowledge-for-a-slot)**. Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+**How it is scored:** **[Check promises with scripts](SPECS.md#metric-for-select-knowledge-for-a-slot)**. Written cases (evaluation/select_knowledge): a place at or below the threshold includes every item and never builds or calls a retriever, a place above it is ranked and cut to the limit, a person's items come first, an offered item is kept, inactive items are left out and items of the solutions specialized are included.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## [Rate a prompt solution](README.md) ([`rate-a-prompt-solution`](SPECS.md#rate-a-prompt-solution))
@@ -88,7 +88,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - **Used by:** [Migrate a prompt to a solution](README.md), [Send model calls through one path](../../SPECS.md#send-model-calls-through-one-path)
 - **Entry call:** `hubofhubs.run("rate-a-prompt-solution", ...)`
 - **Selected implementation:** **[Checks Then Tier One](SPECS.md#rate-a-prompt-solutionchecks_then_tier_one):** Runs the deterministic checks on the formed prompt, blocks the rating while one fails, and then hands the agent ESOI's first-tier questions and records its answers through ESOI.
-- **Metric:** **[Check promises with scripts](SPECS.md#metric-for-rate-a-prompt-solution):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+- **Metric:** **[Check promises with scripts](SPECS.md#metric-for-rate-a-prompt-solution):** Written cases (evaluation/rate_a_prompt_solution): a well formed prompt solution passes every check, and one with an unexplained slot, no application question, a blown token budget, a reply that leaves a slot unfilled or a chain that does not reach the core fails the named check, so no rating is recorded for it. One number: the share of cases where the checks give the expected result. Cannot see: whether the Tier 1 levels an agent gives are right.
   - **Formula:** [(scripted-check, 0.5), (measurement-harness, 0.5)]
   - **Measured by:**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
@@ -101,7 +101,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 |---|---|---|---|---|
 | 1 | Checks Then Tier One (`checks_then_tier_one`) | score 1.00 (20 of 20 cases) | free | selected |
 
-**How it is scored:** **[Check promises with scripts](SPECS.md#metric-for-rate-a-prompt-solution)**. Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+**How it is scored:** **[Check promises with scripts](SPECS.md#metric-for-rate-a-prompt-solution)**. Written cases (evaluation/rate_a_prompt_solution): a well formed prompt solution passes every check, and one with an unexplained slot, no application question, a blown token budget, a reply that leaves a slot unfilled or a chain that does not reach the core fails the named check, so no rating is recorded for it.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## [Write a prompt solution spec](README.md) ([`write-a-prompt-solution-spec`](SPECS.md#write-a-prompt-solution-spec))
@@ -120,7 +120,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - **Used by:** [Send model calls through one path](../../SPECS.md#send-model-calls-through-one-path)
 - **Entry call:** `hubofhubs.run("write-a-prompt-solution-spec", ...)`
 - **Selected implementation:** **[Formed Prompt](SPECS.md#write-a-prompt-solution-specformed_prompt):** The prompt of this solution is formed from its own row by the core, with the new spec's parts as its inputs.
-- **Metric:** **[Check promises with scripts](SPECS.md#metric-for-write-a-prompt-solution-spec):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+- **Metric:** **[Check promises with scripts](SPECS.md#metric-for-write-a-prompt-solution-spec):** A prompt solution's spec drafted from a request: it uses the core and its prompt passes the checks of Rate a prompt solution, measured on the same cases as every prompt solution.
   - **Formula:** [(scripted-check, 0.5), (measurement-harness, 0.5)]
   - **Measured by:**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
@@ -133,7 +133,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 |---|---|---|---|---|
 | 1 | Formed Prompt (`formed_prompt`) | score 1.00 (4 of 4 cases) | free | selected |
 
-**How it is scored:** **[Check promises with scripts](SPECS.md#metric-for-write-a-prompt-solution-spec)**. Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+**How it is scored:** **[Check promises with scripts](SPECS.md#metric-for-write-a-prompt-solution-spec)**. A prompt solution's spec drafted from a request: it uses the core and its prompt passes the checks of Rate a prompt solution, measured on the same cases as every prompt solution.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## [specification-writing](README.md) ([`specification-writing`](SPECS.md#specification-writing))
@@ -158,7 +158,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - **Used by:** [Form a prompt from its solution](README.md), [Send model calls through one path](../../SPECS.md#send-model-calls-through-one-path)
 - **Entry call:** `hubofhubs.run("get-the-data-for-named-slots", ...)`
 - **Selected implementation:** **[Threaded Suppliers](SPECS.md#get-the-data-for-named-slotsthreaded_suppliers):** Reads each used solution's Outputs cell for the slot names, runs each supplier once on a thread pool and merges the results by name with their provenance.
-- **Metric:** **[Check promises with scripts](SPECS.md#metric-for-get-the-data-for-named-slots):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+- **Metric:** **[Check promises with scripts](SPECS.md#metric-for-get-the-data-for-named-slots):** Written cases (evaluation/form_a_prompt, kind supply): a slot a used solution declares is supplied once and marked with its provenance, one supplier serving several slots runs once, independent suppliers overlap in time, a supplier that raises or omits a slot leaves it unsupplied and said, and a list above the threshold is ranked and cut. One number: the share of cases that pass. Cannot see: a supplier's own quality.
   - **Formula:** [(scripted-check, 0.5), (measurement-harness, 0.5)]
   - **Measured by:**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
@@ -171,7 +171,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 |---|---|---|---|---|
 | 1 | Threaded Suppliers (`threaded_suppliers`) | score 1.00 (6 of 6 cases) | free | selected |
 
-**How it is scored:** **[Check promises with scripts](SPECS.md#metric-for-get-the-data-for-named-slots)**. Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+**How it is scored:** **[Check promises with scripts](SPECS.md#metric-for-get-the-data-for-named-slots)**. Written cases (evaluation/form_a_prompt, kind supply): a slot a used solution declares is supplied once and marked with its provenance, one supplier serving several slots runs once, independent suppliers overlap in time, a supplier that raises or omits a slot leaves it unsupplied and said, and a list above the threshold is ranked and cut.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## [Migrate a prompt to a solution](README.md) ([`migrate-a-prompt-to-a-solution`](SPECS.md#migrate-a-prompt-to-a-solution))
@@ -190,7 +190,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - **Used by:** [Send model calls through one path](../../SPECS.md#send-model-calls-through-one-path)
 - **Entry call:** `hubofhubs.run("migrate-a-prompt-to-a-solution", ...)`
 - **Selected implementation:** **[Accounted Gate](SPECS.md#migrate-a-prompt-to-a-solutionaccounted_gate):** Cuts the old text into numbered units, verifies a proposed home for each against the spec, the knowledge rows and the rules of the standard reply, compares old and new scores on the same cases in pairs, and keeps the accounting with a digest of the spec and its knowledge.
-- **Metric:** **[Check promises with scripts](SPECS.md#metric-for-migrate-a-prompt-to-a-solution):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+- **Metric:** **[Check promises with scripts](SPECS.md#metric-for-migrate-a-prompt-to-a-solution):** Written cases (evaluation/migrate_a_prompt): an accounting with every unit in one real home is accepted, and one with a unit missing, a unit given two homes, a spec place the spec does not hold, an unknown knowledge id, a rule not in the standard reply or a drop without a reason is refused with the unit named; the paired gate passes only when the new score is at least the old one; a changed digest is reported. One number: the share of cases that pass. Cannot see: whether the cases and scorer given stand for real use.
   - **Formula:** [(scripted-check, 0.5), (measurement-harness, 0.5)]
   - **Measured by:**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
@@ -203,7 +203,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 |---|---|---|---|---|
 | 1 | Accounted Gate (`accounted_gate`) | score 1.00 (11 of 11 cases) | free | selected |
 
-**How it is scored:** **[Check promises with scripts](SPECS.md#metric-for-migrate-a-prompt-to-a-solution)**. Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+**How it is scored:** **[Check promises with scripts](SPECS.md#metric-for-migrate-a-prompt-to-a-solution)**. Written cases (evaluation/migrate_a_prompt): an accounting with every unit in one real home is accepted, and one with a unit missing, a unit given two homes, a spec place the spec does not hold, an unknown knowledge id, a rule not in the standard reply or a drop without a reason is refused with the unit named; the paired gate passes only when the new score is at least the old one; a changed digest is reported.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## [Brief a worker session](README.md) ([`brief-a-worker-session`](SPECS.md#brief-a-worker-session))
@@ -220,10 +220,10 @@ Result is the share of the metric's cases an implementation passes (its balanced
   - **[Prompts written by hand at each call site](../SPECS.md#hprob-prompts-written-by-hand):** When each call site writes its own prompt text, the same parts (the question, what each value means, how sure the model is, the reply shape) are written again in each, in different words, and none of them can be rated or improved with the others.
 - **Ideals:**
   - **[Every prompt is a solution](../SPECS.md#hideal-every-prompt-is-a-solution):** A prompt is the application of a solution, so it has the solution's purpose, interface, risks and metric, and nothing about it is written twice.
-- **Used by:** [Plan and respond to a request](../../../intelligence/SPECS.md#plan-and-respond-to-a-request), [Send model calls through one path](../../SPECS.md#send-model-calls-through-one-path)
+- **Used by:** [Plan and respond to a request](../../../intelligence/SPECS.md#plan-and-respond-to-a-request), [Specify what work settles](../../../intelligence/critical_thinking/what_work_settles/README.md), [Send model calls through one path](../../SPECS.md#send-model-calls-through-one-path)
 - **Entry call:** `hubofhubs.run("brief-a-worker-session", {'part': 'wrap_up_message'})`
 - **Selected implementation:** **[Recorded Lines](SPECS.md#brief-a-worker-sessionrecorded_lines):** Forms a brief from the recorded lines of one part (override rows of the solution's knowledge, context part:<name>), those that fit the options given, joined in id order with the named values put in.
-- **Metric:** **[Check promises with scripts](SPECS.md#metric-for-brief-a-worker-session):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+- **Metric:** **[Check promises with scripts](SPECS.md#metric-for-brief-a-worker-session):** Written cases (evaluation/brief_a_worker_session) of every brief the hub hands a worker session: the text formed from the recorded lines equals the text of the hand-written constant it replaced, for each option and value set, and a missing, undeclared or unused value, an unknown part and an unknown option are refused. Cannot see: how a worker behaves on the text.
   - **Formula:** [(scripted-check, 0.5), (measurement-harness, 0.5)]
   - **Measured by:**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
@@ -236,7 +236,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 |---|---|---|---|---|
 | 1 | Recorded Lines (`recorded_lines`) | score 0.99 (34 of 34 cases) | free | selected |
 
-**How it is scored:** **[Check promises with scripts](SPECS.md#metric-for-brief-a-worker-session)**. Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+**How it is scored:** **[Check promises with scripts](SPECS.md#metric-for-brief-a-worker-session)**. Written cases (evaluation/brief_a_worker_session) of every brief the hub hands a worker session: the text formed from the recorded lines equals the text of the hand-written constant it replaced, for each option and value set, and a missing, undeclared or unused value, an unknown part and an unknown option are refused.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## [Form a compact prompt from its solution](README.md) ([`form-a-compact-prompt-from-its-solution`](SPECS.md#form-a-compact-prompt-from-its-solution))
@@ -259,7 +259,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - **Used by:** [Send model calls through one path](../../SPECS.md#send-model-calls-through-one-path)
 - **Entry call:** `hubofhubs.run("form-a-compact-prompt-from-its-solution", ...)`
 - **Selected implementation:** **[Compact Fields](SPECS.md#form-a-compact-prompt-from-its-solutioncompact_fields):** The core's render with the compact field set (question and slots), chosen per solution by its parameter:form row.
-- **Metric:** **[Check promises with scripts](SPECS.md#metric-for-form-a-compact-prompt-from-its-solution):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+- **Metric:** **[Compact prompts hold quality per token](SPECS.md#metric-for-form-a-compact-prompt-from-its-solution):** Whether the compact form keeps a solution's quality for fewer tokens. Both forms run on the solution's own real cases (evaluation/context_prompts/form_run.py, scores kept in form_measurements.json); a form is called better only when a paired sign-flip test says chance does not explain the difference, and with no difference compact is taken only where few tokens matter for the call and it saves at least a quarter of them. The offline stage is the written cases of the context prompts, which form each solution in its recorded form.
   - **Formula:** [(scripted-check, 0.5), (measurement-harness, 0.5)]
   - **Measured by:**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
@@ -272,9 +272,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 |---|---|---|---|---|
 | 1 | `formed_prompt` | score 1.00 (30 of 30 cases) | free |  |
 
-The one in use is chosen at the deciding stage of the cascade (see the leaderboard), which can differ from the latest run ranked here.
-
-**How it is scored:** **[Check promises with scripts](SPECS.md#metric-for-form-a-compact-prompt-from-its-solution)**. Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+**How it is scored:** **[Compact prompts hold quality per token](SPECS.md#metric-for-form-a-compact-prompt-from-its-solution)**. Whether the compact form keeps a solution's quality for fewer tokens.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Diagram
@@ -331,14 +329,14 @@ The same in words:
 
 ## Metrics
 
-- **[Check promises with scripts](SPECS.md#metric-for-form-a-prompt-from-its-solution):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it. (leader `records_render`, 13 of 13 cases)
-- **[Check promises with scripts](SPECS.md#metric-for-select-knowledge-for-a-slot):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it. (leader `direct_then_ranked`, 8 of 8 cases)
-- **[Check promises with scripts](SPECS.md#metric-for-rate-a-prompt-solution):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it. (leader `checks_then_tier_one`, 20 of 20 cases)
-- **[Check promises with scripts](SPECS.md#metric-for-write-a-prompt-solution-spec):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it. (leader `formed_prompt`, 4 of 4 cases)
-- **[Check promises with scripts](SPECS.md#metric-for-get-the-data-for-named-slots):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it. (leader `threaded_suppliers`, 6 of 6 cases)
-- **[Check promises with scripts](SPECS.md#metric-for-migrate-a-prompt-to-a-solution):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it. (leader `accounted_gate`, 11 of 11 cases)
-- **[Check promises with scripts](SPECS.md#metric-for-brief-a-worker-session):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it. (leader `recorded_lines`, 34 of 34 cases)
-- **[Check promises with scripts](SPECS.md#metric-for-form-a-compact-prompt-from-its-solution):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it. (leader `formed_prompt`, 30 of 30 cases)
+- **[Check promises with scripts](SPECS.md#metric-for-form-a-prompt-from-its-solution):** Written cases (evaluation/form_a_prompt) over neutral prompt solutions: the prompt starts with the application question, includes every slot with its phrase, asks the parameters or the inputs as chosen, leaves given values out of the reply schema, adds tags and limitations only as chosen, refuses a solution that neither uses nor specializes the core, and reads a reply into values and certainty or says what is missing. One number: the share of cases whose result equals what is expected. Cannot see: whether a real model answers well. (leader `records_render`, 13 of 13 cases)
+- **[Check promises with scripts](SPECS.md#metric-for-select-knowledge-for-a-slot):** Written cases (evaluation/select_knowledge): a place at or below the threshold includes every item and never builds or calls a retriever, a place above it is ranked and cut to the limit, a person's items come first, an offered item is kept, inactive items are left out and items of the solutions specialized are included. One number: the share of cases that pass. Cannot see: how well a real retriever ranks short claims. (leader `direct_then_ranked`, 8 of 8 cases)
+- **[Check promises with scripts](SPECS.md#metric-for-rate-a-prompt-solution):** Written cases (evaluation/rate_a_prompt_solution): a well formed prompt solution passes every check, and one with an unexplained slot, no application question, a blown token budget, a reply that leaves a slot unfilled or a chain that does not reach the core fails the named check, so no rating is recorded for it. One number: the share of cases where the checks give the expected result. Cannot see: whether the Tier 1 levels an agent gives are right. (leader `checks_then_tier_one`, 20 of 20 cases)
+- **[Check promises with scripts](SPECS.md#metric-for-write-a-prompt-solution-spec):** A prompt solution's spec drafted from a request: it uses the core and its prompt passes the checks of Rate a prompt solution, measured on the same cases as every prompt solution. (leader `formed_prompt`, 4 of 4 cases)
+- **[Check promises with scripts](SPECS.md#metric-for-get-the-data-for-named-slots):** Written cases (evaluation/form_a_prompt, kind supply): a slot a used solution declares is supplied once and marked with its provenance, one supplier serving several slots runs once, independent suppliers overlap in time, a supplier that raises or omits a slot leaves it unsupplied and said, and a list above the threshold is ranked and cut. One number: the share of cases that pass. Cannot see: a supplier's own quality. (leader `threaded_suppliers`, 6 of 6 cases)
+- **[Check promises with scripts](SPECS.md#metric-for-migrate-a-prompt-to-a-solution):** Written cases (evaluation/migrate_a_prompt): an accounting with every unit in one real home is accepted, and one with a unit missing, a unit given two homes, a spec place the spec does not hold, an unknown knowledge id, a rule not in the standard reply or a drop without a reason is refused with the unit named; the paired gate passes only when the new score is at least the old one; a changed digest is reported. One number: the share of cases that pass. Cannot see: whether the cases and scorer given stand for real use. (leader `accounted_gate`, 11 of 11 cases)
+- **[Check promises with scripts](SPECS.md#metric-for-brief-a-worker-session):** Written cases (evaluation/brief_a_worker_session) of every brief the hub hands a worker session: the text formed from the recorded lines equals the text of the hand-written constant it replaced, for each option and value set, and a missing, undeclared or unused value, an unknown part and an unknown option are refused. Cannot see: how a worker behaves on the text. (leader `recorded_lines`, 34 of 34 cases)
+- **[Compact prompts hold quality per token](SPECS.md#metric-for-form-a-compact-prompt-from-its-solution):** Whether the compact form keeps a solution's quality for fewer tokens. Both forms run on the solution's own real cases (evaluation/context_prompts/form_run.py, scores kept in form_measurements.json); a form is called better only when a paired sign-flip test says chance does not explain the difference, and with no difference compact is taken only where few tokens matter for the call and it saves at least a quarter of them. The offline stage is the written cases of the context prompts, which form each solution in its recorded form. (leader `formed_prompt`, 30 of 30 cases)
 
 ## Where to go next
 

@@ -19,7 +19,7 @@ Part of [The Body](../README.md)
 - **Used by:** [Fit the hub to a system](../../README.md)
 - **Entry call:** `hubofhubs.run("match-requests-to-labeled-examples", {'request': 'what is on my schedule tomorrow?'})`
 - **Selected implementation:** **[Vote of the Nearest Three](SPECS.md#match-requests-to-labeled-examplesvoted_examples):** A label is ranked by the mean nearness of its three nearest labeled examples, through the same search.
-- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-match-requests-to-labeled-examples):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-match-requests-to-labeled-examples):** On labelled requests that are not examples: the share whose label is among the candidates returned, five unless set otherwise (this is the number compared). Also recorded: the share ranked first, how well the best score separates requests that have a label from requests that have none, the count of test requests copied from an example (the bar is none), and the median seconds per search. Requests with no label are run only for the separation and are left out of the shares. Cannot see: It cannot say whether a request should get a label at all. Invented requests differ from a product's own, so each product records its own number on its own requests.
   - **Formula:** [(measurement-harness, 0.25), (reference-set-check, 0.25), (labelled-answer-check, 0.25), (resource-metering, 0.25)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
@@ -40,7 +40,7 @@ How sure: not yet. The lead of `voted_examples` over `fused_masked_examples`, `m
 
 2 more compared; the full list is in the results log.
 
-**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-match-requests-to-labeled-examples)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-match-requests-to-labeled-examples)**. On labelled requests that are not examples: the share whose label is among the candidates returned, five unless set otherwise (this is the number compared).
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -54,7 +54,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- **[Measure implementations on real cases](SPECS.md#metric-for-match-requests-to-labeled-examples):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `voted_examples`, 94 of 96 cases)
+- **[Measure implementations on real cases](SPECS.md#metric-for-match-requests-to-labeled-examples):** On labelled requests that are not examples: the share whose label is among the candidates returned, five unless set otherwise (this is the number compared). Also recorded: the share ranked first, how well the best score separates requests that have a label from requests that have none, the count of test requests copied from an example (the bar is none), and the median seconds per search. Requests with no label are run only for the separation and are left out of the shares. Cannot see: It cannot say whether a request should get a label at all. Invented requests differ from a product's own, so each product records its own number on its own requests. (leader `voted_examples`, 94 of 96 cases)
 
 ## Problems
 

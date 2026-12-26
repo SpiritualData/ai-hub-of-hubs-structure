@@ -20,13 +20,13 @@ Part of [AI Session Experience](../README.md)
 - **Used by:** [Align with the people served](../../../README.md), [Work with the AI during a session](../../SPECS.md#work-with-the-ai-during-a-session)
 - **Entry call:** `hubofhubs.run("choose-who-answers-a-pending-input", ...)`
 - **Selected implementation:** **[By What Only a Person Holds](SPECS.md#choose-who-answers-a-pending-inputby_what_only_a_person_holds):** Rules over what is stated of the input, with no model call, in a fixed order: an answer already on record, derivable, covered by a standing answer of the Representative, or nobody's to give is applied by the representative and not asked; money, a credential, a calibration verdict, an open reflection or a policy preference goes to the person, as buttons when the solution names two or more alternatives; a declared default or an input nobody asks an end user is applied; two or more named alternatives become buttons; an AI default is confirmed, by the representative only when reversible, free and internal. Its decision comes back in the shape of Decide when to ask a person.
-- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-choose-who-answers-a-pending-input):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-choose-who-answers-a-pending-input):** Forty real asks put to people in the work of the Quest AI, Quest AI Runner, ESOI and the hub (evaluation/who_answers/build_cases.py), each stated as what the caller knows of the pending input and settled by hand from the written record: seven only a person could answer, seven where only a confirmation of an AI default was needed, fourteen that should never have been asked and twelve that should have been offered as buttons. One number: the share settled the way the record says (the way, and who answers where the way fixes it). Cannot see: the facts of each case were read from the records by the author, so a different reading of a record would move a case, and a model that has to state the facts itself is not measured here.
   - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
-- Implemented by: [`hubofhubs/consciousness/ai_session_experience/who_answers/__init__.py`](__init__.py), [`hubofhubs/consciousness/ai_session_experience/who_answers/answer_words.py`](answer_words.py), [`hubofhubs/consciousness/ai_session_experience/who_answers/answerers.py`](answerers.py), [`hubofhubs/consciousness/ai_session_experience/who_answers/interface.py`](interface.py), [`hubofhubs/consciousness/ai_session_experience/who_answers/tests/test_who_answers.py`](tests/test_who_answers.py), [`docs/reference/work-trace-event.schema.json`](../../../../docs/reference/work-trace-event.schema.json), [`hubofhubs/consciousness/__init__.py`](../../__init__.py), [`hubofhubs/consciousness/ai_session_experience/__init__.py`](../__init__.py) and 242 more
+- Implemented by: [`hubofhubs/consciousness/ai_session_experience/who_answers/__init__.py`](__init__.py), [`hubofhubs/consciousness/ai_session_experience/who_answers/answer_words.py`](answer_words.py), [`hubofhubs/consciousness/ai_session_experience/who_answers/answerers.py`](answerers.py), [`hubofhubs/consciousness/ai_session_experience/who_answers/interface.py`](interface.py), [`hubofhubs/consciousness/ai_session_experience/who_answers/tests/test_who_answers.py`](tests/test_who_answers.py), [`docs/reference/work-trace-event.schema.json`](../../../../docs/reference/work-trace-event.schema.json), [`hubofhubs/consciousness/__init__.py`](../../__init__.py), [`hubofhubs/consciousness/ai_session_experience/__init__.py`](../__init__.py) and 246 more
 
 ### Top implementations of Choose who answers a pending input
 
@@ -37,7 +37,7 @@ Part of [AI Session Experience](../README.md)
 
 How sure: chance alone would rarely give `by_what_only_a_person_holds` a lead this large.
 
-**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-choose-who-answers-a-pending-input)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-choose-who-answers-a-pending-input)**. Forty real asks put to people in the work of the Quest AI, Quest AI Runner, ESOI and the hub (evaluation/who_answers/build_cases.py), each stated as what the caller knows of the pending input and settled by hand from the written record: seven only a person could answer, seven where only a confirmation of an AI default was needed, fourteen that should never have been asked and twelve that should have been offered as buttons.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -49,7 +49,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- **[Measure implementations on real cases](SPECS.md#metric-for-choose-who-answers-a-pending-input):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `by_what_only_a_person_holds`, 40 of 40 cases)
+- **[Measure implementations on real cases](SPECS.md#metric-for-choose-who-answers-a-pending-input):** Forty real asks put to people in the work of the Quest AI, Quest AI Runner, ESOI and the hub (evaluation/who_answers/build_cases.py), each stated as what the caller knows of the pending input and settled by hand from the written record: seven only a person could answer, seven where only a confirmation of an AI default was needed, fourteen that should never have been asked and twelve that should have been offered as buttons. One number: the share settled the way the record says (the way, and who answers where the way fixes it). Cannot see: the facts of each case were read from the records by the author, so a different reading of a record would move a case, and a model that has to state the facts itself is not measured here. (leader `by_what_only_a_person_holds`, 40 of 40 cases)
 
 ## Problems
 

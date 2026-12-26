@@ -21,13 +21,13 @@ Part of [AI Session Experience](../README.md)
 - **Used by:** [Work with the AI during a session](../../SPECS.md#work-with-the-ai-during-a-session)
 - **Entry call:** `hubofhubs.run("show-which-solutions-the-ai-works-on", ...)`
 - **Selected implementation:** **[Agents Arranged by Solution, Records Read on Request](SPECS.md#show-which-solutions-the-ai-works-onevent_tree):** Folds the events into agents, places each solution under the solution of its nearest ancestor agent, and for an opened solution reads its fields and connections from the records tables (esoi.read_tree) with the latest recorded result of its authoritative metric.
-- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-show-which-solutions-the-ai-works-on):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-show-which-solutions-the-ai-works-on):** One number: the share of scripted cases right, balanced with time by [balance.structure_in_view]; weights and budgets fixed in esoi.toml before any arm was scored. Kinds of case (evaluation/structure_in_view/build_cases.py): hierarchy (the nesting of solutions, including a sub-agent with no solution and two agents on one solution), agent (the solution each sub-agent is on, its state and latest activity), collapsed (no detail and none of the records' field text in the data), expanded (purpose, approach, metric and latest value, selected implementation and milestones; problems, ideals and delegates with their fields; only the opened node) and unknown (a solution id the records lack, with and without records). All free: events and a small invented set of records are written by hand. Cannot see: The records are a few invented rows, so it shows the rules hold, not that a real session's tree is clear; whether a person finds the right level of detail is the later stage. It cannot see a solution the AI works on with no agent reporting it.
   - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
-- Implemented by: [`hubofhubs/consciousness/ai_session_experience/structure_in_view/__init__.py`](__init__.py), [`hubofhubs/consciousness/ai_session_experience/structure_in_view/interface.py`](interface.py), [`hubofhubs/consciousness/ai_session_experience/structure_in_view/tests/test_tree.py`](tests/test_tree.py), [`hubofhubs/consciousness/ai_session_experience/structure_in_view/tree.py`](tree.py), [`docs/reference/work-trace-event.schema.json`](../../../../docs/reference/work-trace-event.schema.json), [`hubofhubs/consciousness/__init__.py`](../../__init__.py), [`hubofhubs/consciousness/ai_session_experience/__init__.py`](../__init__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/__init__.py`](../acp_agent/__init__.py) and 242 more
+- Implemented by: [`hubofhubs/consciousness/ai_session_experience/structure_in_view/__init__.py`](__init__.py), [`hubofhubs/consciousness/ai_session_experience/structure_in_view/interface.py`](interface.py), [`hubofhubs/consciousness/ai_session_experience/structure_in_view/tests/test_tree.py`](tests/test_tree.py), [`hubofhubs/consciousness/ai_session_experience/structure_in_view/tree.py`](tree.py), [`docs/reference/work-trace-event.schema.json`](../../../../docs/reference/work-trace-event.schema.json), [`hubofhubs/consciousness/__init__.py`](../../__init__.py), [`hubofhubs/consciousness/ai_session_experience/__init__.py`](../__init__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/__init__.py`](../acp_agent/__init__.py) and 246 more
 
 ### Top implementations of Show which solutions the AI works on
 
@@ -35,7 +35,7 @@ Part of [AI Session Experience](../README.md)
 |---|---|---|---|---|
 | 1 | Agents Arranged by Solution, Records Read on Request (`event_tree`) | score 1.00 (20 of 20 cases) | free | selected |
 
-**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-show-which-solutions-the-ai-works-on)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-show-which-solutions-the-ai-works-on)**. One number: the share of scripted cases right, balanced with time by [balance.structure_in_view]; weights and budgets fixed in esoi.toml before any arm was scored.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -47,7 +47,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- **[Measure implementations on real cases](SPECS.md#metric-for-show-which-solutions-the-ai-works-on):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `event_tree`, 20 of 20 cases)
+- **[Measure implementations on real cases](SPECS.md#metric-for-show-which-solutions-the-ai-works-on):** One number: the share of scripted cases right, balanced with time by [balance.structure_in_view]; weights and budgets fixed in esoi.toml before any arm was scored. Kinds of case (evaluation/structure_in_view/build_cases.py): hierarchy (the nesting of solutions, including a sub-agent with no solution and two agents on one solution), agent (the solution each sub-agent is on, its state and latest activity), collapsed (no detail and none of the records' field text in the data), expanded (purpose, approach, metric and latest value, selected implementation and milestones; problems, ideals and delegates with their fields; only the opened node) and unknown (a solution id the records lack, with and without records). All free: events and a small invented set of records are written by hand. Cannot see: The records are a few invented rows, so it shows the rules hold, not that a real session's tree is clear; whether a person finds the right level of detail is the later stage. It cannot see a solution the AI works on with no agent reporting it. (leader `event_tree`, 20 of 20 cases)
 
 ## Problems
 

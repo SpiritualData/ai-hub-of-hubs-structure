@@ -23,14 +23,14 @@ Part of [The Subconscious](../README.md)
 - **Used by:** [Prepare information for the Mind](../../SPECS.md#prepare-information-for-the-mind)
 - **Entry call:** `hubofhubs.run("surface-useful-information-unasked", {'request': 'what is the latest Rust version?'})`
 - **Selected implementation:** **[What Was Taken for Similar Requests](SPECS.md#surface-useful-information-unaskedco_taken):** Nearest items by wording, plus the items the Mind took for similar earlier requests, each take fading with a 14-day half-life.
-- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-surface-useful-information-unasked):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-surface-useful-information-unasked):** Twenty invented neutral cases (evaluation/intuition/build_cases.py, source tag invented-neutral), five domains of four kinds: wording (the useful card shares words with the request), companion (it shares none but was taken for a similar earlier request), stale (a recent take is useful and a months-old one is not), none (offer nothing). Per case the F1 of the offered ids against the useful ids, equal weight on precision and recall, fixed before any arm was scored; a none case scores 1 for offering nothing. A case passes at F1 0.5. One number: the share of cases passed; details carry the mean F1 and the share per kind. Cannot see: Invented cases: the hub holds no consumer's record of what a person kept, and a consumer's real takes would test the weights and the half-life; the number is accuracy only (no cost or time term, no balance table), which is honest while both arms are free and local.
   - **Formula:** [(measurement-harness, 0.25), (reference-set-check, 0.25), (when-metrics-are-run, 0.25), (resource-metering, 0.25)]
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[reference-set-check](../../../self/integrity/measuring_methods/SPECS.md#reference-set-check)**
     - **[when-metrics-are-run](../../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
     - **[resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
-- Implemented by: [`hubofhubs/intelligence/subconscious/intuition/__init__.py`](__init__.py), [`hubofhubs/intelligence/subconscious/intuition/anticipation_learner.py`](anticipation_learner.py), [`hubofhubs/intelligence/subconscious/intuition/co_taken.py`](co_taken.py), [`hubofhubs/intelligence/subconscious/intuition/interface.py`](interface.py), [`hubofhubs/intelligence/subconscious/intuition/nearest_cards.py`](nearest_cards.py), [`hubofhubs/intelligence/subconscious/intuition/similarity.py`](similarity.py), [`hubofhubs/intelligence/subconscious/intuition/tests/test_intuition.py`](tests/test_intuition.py), [`hubofhubs/intelligence/__init__.py`](../../__init__.py) and 409 more
+- Implemented by: [`hubofhubs/intelligence/subconscious/intuition/__init__.py`](__init__.py), [`hubofhubs/intelligence/subconscious/intuition/anticipation_learner.py`](anticipation_learner.py), [`hubofhubs/intelligence/subconscious/intuition/co_taken.py`](co_taken.py), [`hubofhubs/intelligence/subconscious/intuition/interface.py`](interface.py), [`hubofhubs/intelligence/subconscious/intuition/nearest_cards.py`](nearest_cards.py), [`hubofhubs/intelligence/subconscious/intuition/similarity.py`](similarity.py), [`hubofhubs/intelligence/subconscious/intuition/tests/test_intuition.py`](tests/test_intuition.py), [`hubofhubs/intelligence/__init__.py`](../../__init__.py) and 417 more
 
 ### Top implementations of Surface useful information unasked
 
@@ -41,7 +41,7 @@ Part of [The Subconscious](../README.md)
 
 How sure: chance alone would rarely give `co_taken` a lead this large.
 
-**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-surface-useful-information-unasked)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-surface-useful-information-unasked)**. Twenty invented neutral cases (evaluation/intuition/build_cases.py, source tag invented-neutral), five domains of four kinds: wording (the useful card shares words with the request), companion (it shares none but was taken for a similar earlier request), stale (a recent take is useful and a months-old one is not), none (offer nothing).
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -53,7 +53,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- **[Measure implementations on real cases](SPECS.md#metric-for-surface-useful-information-unasked):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `co_taken`, 20 of 20 cases)
+- **[Measure implementations on real cases](SPECS.md#metric-for-surface-useful-information-unasked):** Twenty invented neutral cases (evaluation/intuition/build_cases.py, source tag invented-neutral), five domains of four kinds: wording (the useful card shares words with the request), companion (it shares none but was taken for a similar earlier request), stale (a recent take is useful and a months-old one is not), none (offer nothing). Per case the F1 of the offered ids against the useful ids, equal weight on precision and recall, fixed before any arm was scored; a none case scores 1 for offering nothing. A case passes at F1 0.5. One number: the share of cases passed; details carry the mean F1 and the share per kind. Cannot see: Invented cases: the hub holds no consumer's record of what a person kept, and a consumer's real takes would test the weights and the half-life; the number is accuracy only (no cost or time term, no balance table), which is honest while both arms are free and local. (leader `co_taken`, 20 of 20 cases)
 
 ## Where to go next
 

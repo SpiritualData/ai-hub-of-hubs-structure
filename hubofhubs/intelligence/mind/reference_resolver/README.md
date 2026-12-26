@@ -20,14 +20,14 @@ Part of [The Mind](../README.md)
 - **Used by:** [Plan and respond to a request](../../SPECS.md#plan-and-respond-to-a-request)
 - **Entry call:** `hubofhubs.run("resolve-a-reference", ...)`
 - **Selected implementation:** **[ID and Exact Match](SPECS.md#resolve-a-referenceexact_match):** Matches by id, by the whole name or an alias, or by every word of the phrase being a whole word of one candidate's name (a caller can ask for the whole name only); two candidates that fit, or none, is an abstain.
-- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-resolve-a-reference):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-resolve-a-reference):** Thirty-two invented cases (evaluation/resolve_a_reference/build_cases.py): people named by id, name, first name and email, goals named by title, posts paired with the goal that holds them, and look-alikes that must be abstained on: two unrelated goals sharing words with the request, a first name two people have, a name that is a part of another name, words of two different people. One number: the share settled correctly; beside it, the count of wrong matches. Cannot see: Invented look-alikes show the failure kinds seen, not the frequency; some correct positives are paraphrases only a model can read, which is why the exact arm scores below 100 percent.
   - **Formula:** [(measurement-harness, 0.25), (labelled-answer-check, 0.25), (parent-confirmation, 0.25), (when-metrics-are-run, 0.25)]
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[labelled-answer-check](../../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
     - **[parent-confirmation](../../../self/integrity/measuring_methods/SPECS.md#parent-confirmation)**
     - **[when-metrics-are-run](../../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
-- Implemented by: [`hubofhubs/intelligence/mind/reference_resolver/__init__.py`](__init__.py), [`hubofhubs/intelligence/mind/reference_resolver/interface.py`](interface.py), [`hubofhubs/intelligence/mind/reference_resolver/resolving.py`](resolving.py), [`hubofhubs/intelligence/mind/reference_resolver/tests/test_reference_resolver.py`](tests/test_reference_resolver.py), [`hubofhubs/intelligence/mind/reference_resolver/words.py`](words.py), [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/__init__.py`](../../critical_thinking/approach_choice/__init__.py) and 409 more
+- Implemented by: [`hubofhubs/intelligence/mind/reference_resolver/__init__.py`](__init__.py), [`hubofhubs/intelligence/mind/reference_resolver/interface.py`](interface.py), [`hubofhubs/intelligence/mind/reference_resolver/resolving.py`](resolving.py), [`hubofhubs/intelligence/mind/reference_resolver/tests/test_reference_resolver.py`](tests/test_reference_resolver.py), [`hubofhubs/intelligence/mind/reference_resolver/words.py`](words.py), [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/__init__.py`](../../critical_thinking/approach_choice/__init__.py) and 417 more
 
 ### Top implementations of Resolve a reference
 
@@ -38,7 +38,7 @@ Part of [The Mind](../README.md)
 
 How sure: chance alone would rarely give `exact_match` a lead this large.
 
-**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-resolve-a-reference)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-resolve-a-reference)**. Thirty-two invented cases (evaluation/resolve_a_reference/build_cases.py): people named by id, name, first name and email, goals named by title, posts paired with the goal that holds them, and look-alikes that must be abstained on: two unrelated goals sharing words with the request, a first name two people have, a name that is a part of another name, words of two different people.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -51,7 +51,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- **[Measure implementations on real cases](SPECS.md#metric-for-resolve-a-reference):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `exact_match`, 28 of 32 cases)
+- **[Measure implementations on real cases](SPECS.md#metric-for-resolve-a-reference):** Thirty-two invented cases (evaluation/resolve_a_reference/build_cases.py): people named by id, name, first name and email, goals named by title, posts paired with the goal that holds them, and look-alikes that must be abstained on: two unrelated goals sharing words with the request, a first name two people have, a name that is a part of another name, words of two different people. One number: the share settled correctly; beside it, the count of wrong matches. Cannot see: Invented look-alikes show the failure kinds seen, not the frequency; some correct positives are paraphrases only a model can read, which is why the exact arm scores below 100 percent. (leader `exact_match`, 28 of 32 cases)
 
 ## Problems
 

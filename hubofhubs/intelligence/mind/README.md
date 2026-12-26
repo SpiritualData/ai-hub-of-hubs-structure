@@ -20,9 +20,9 @@ This sub-intent is an implementation of the solution `plan-and-respond-to-a-requ
 
 These hold until whoever decided changes them (`esoi override`). Don't start on what was ruled out: ask them first.
 
-- **[Plan a request into pieces](planner/README.md):** In use: Split and Route by Cues, chosen by its results
+- **[Plan a request into pieces](planner/README.md):** In use: Split and Route by Cues
   - Ruled out: Plan by a Model, because: Its code went with the older request path: nothing selected it or imported it. Last commit that holds it: c8d16086
-- **[Route a request](request_router/README.md):** In use: One Cheap Classifier Call, chosen by its results
+- **[Route a request](request_router/README.md):** In use: One Cheap Classifier Call
   - Ruled out: One call with the nearest labelled requests, because: Its code went with the older request path, the only caller; the hub selects single_classifier and the request flow routes no request. Last commit that holds it: c8d16086
   - Ruled out: Vote of the nearest labelled requests, because: The free floor of examples_classifier, whose code went with the older request path. Last commit that holds it: c8d16086
 
@@ -108,7 +108,7 @@ written_output = write_the_response(piece_results, reader, quality_profile)
 - **Entry call:** `hubofhubs.run("merge-context-into-one-view", {'request': 'what is the latest Rust version?'})`
 - **Selected implementation:** **[Merge into One Labelled View](context_intake/SPECS.md#merge-context-into-one-viewone_view):** Merges the cards, picked file pieces and offered items the Subconscious prepared with the answer and sources the World brought into one view, each line naming where it came from.
 - **Latest result:** not measured yet
-- **Metric:** **[Measure implementations on real cases](context_intake/SPECS.md#metric-for-merge-context-into-one-view):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](context_intake/SPECS.md#metric-for-merge-context-into-one-view):** Conformance cases written here (tests/test_orchestrate_parts.py): cards, picked file pieces, offered items and a search answer with its sources. Cannot see: Checks the merge and the labels, not whether the view helps the Planner.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
@@ -133,7 +133,7 @@ written_output = write_the_response(piece_results, reader, quality_profile)
 - **Entry call:** `hubofhubs.run("delegate-work-with-its-authority", {'pieces': [], 'authority': {}})`
 - **Selected implementation:** **[Route to Tools and Science](delegation/SPECS.md#delegate-work-with-its-authorityto_tools):** Hands each piece to the worker its tool names (web search, file reading or editing, connected systems, agent sessions, Science), refusing a category the authority does not allow, a piece past the budget or after a cancel, and handing a stop hook to the worker.
 - **Latest result:** not measured yet
-- **Metric:** **[Measure implementations on real cases](delegation/SPECS.md#metric-for-delegate-work-with-its-authority):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](delegation/SPECS.md#metric-for-delegate-work-with-its-authority):** Conformance cases written here (tests/test_orchestrate_parts.py) over recording workers: allowed, refused for authority, refused for the pieces budget, cancelled before a piece and a stop hook handed through Tools. Cannot see: Recording workers, not a live agent session; the dollar part of the budget needs a worker that reports its cost.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
@@ -157,7 +157,7 @@ written_output = write_the_response(piece_results, reader, quality_profile)
 - **Entry call:** `hubofhubs.run("gate-a-piece-before-it-is-handed-on", ...)`
 - **Selected implementation:** **[Risk Report Then Judgment](delegation/SPECS.md#gate-a-piece-before-it-is-handed-onrisk_then_judgment):** Reads the kind of step from the solution the piece names (its declared action; an answer when the piece names none), asks the Nervous System for one digest and the ranked risk report of that step for the person (their weights, the classes already answered, the evidence the caller has), then asks Judgment Calls to decide on the whole report with the answered classes in its context. It returns the decision, why the piece was refused when it was, and the steps it took.
 - **Latest result:** not measured yet
-- **Metric:** **[Measure implementations on real cases](delegation/SPECS.md#metric-for-gate-a-piece-before-it-is-handed-on):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](delegation/SPECS.md#metric-for-gate-a-piece-before-it-is-handed-on):** Written cases (hubofhubs/intelligence/mind/delegation/tests/test_gating.py) over recording watch and judgment seats: the kind of step read from each of the eight solutions that declare one and from one that declares none, a piece with no worker answered, a risky piece asked about with the class to remember, a safe piece let through with the steps it took, a failed check and a failed judgment each refused, and the Mind handing on only what the gate allowed. One number: the share of cases that pass. Cannot see: the seats are recordings, so how well the real Nervous System ranks and the real Judgment Calls decides is their own measure.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
@@ -182,7 +182,7 @@ written_output = write_the_response(piece_results, reader, quality_profile)
 - **Entry call:** `hubofhubs.run("change-a-projects-code", {'root': '.', 'goal': 'add a line to README.md'})`
 - **Selected implementation:** **[Rules, Then Rating](delegation/SPECS.md#change-a-projects-coderules_then_rating):** Selects from the files the goal names, or from the standards its words point to when it names none. After the work it selects again from what was written, makes the measures the project's tags call for, and asks the worker again with the reasons. Structure fit and the reading of each rule are advice on request.
 - **Latest result:** not measured yet
-- **Metric:** **[Check promises with scripts](delegation/SPECS.md#metric-for-change-a-projects-code):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+- **Metric:** **[Check promises with scripts](delegation/SPECS.md#metric-for-change-a-projects-code):** Written cases (hubofhubs/intelligence/mind/delegation/tests/test_coding.py) over a small project with records: the solution, rules and measures named before, a rule routed by the lines written, misplaced work sent back and never called done, a measure that cannot be made owed, and a model's word on a rule kept as advice. Then ten real changes, whose owner says whether each verdict is right.
   - **Formula:** [(scripted-check, 1)]
   - **Measured by:**
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
@@ -204,7 +204,7 @@ written_output = write_the_response(piece_results, reader, quality_profile)
 - **Entry call:** `hubofhubs.run("continue-a-path-from-kept-outputs", {'path': 'demo', 'steps': []})`
 - **Selected implementation:** **[Outputs Kept by What Fed Them](kept_path/SPECS.md#continue-a-path-from-kept-outputskept_by_digest):** Keeps each output under a digest of what fed it and each write under a claim, sweeps the path until only what waits is left, asks once and goes on with the answers. Digests and versions are ESOI's Reuse unchanged outputs; what it adds is the graph, the person's answers, the claims and a store that can be a database.
 - **Latest result:** Outputs Kept by What Fed Them (`kept_by_digest`), score 1.00 (30 of 30 cases), 2026-12-22
-- **Metric:** **[Measure implementations on real cases](kept_path/SPECS.md#metric-for-continue-a-path-from-kept-outputs):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](kept_path/SPECS.md#metric-for-continue-a-path-from-kept-outputs):** Thirty paths of four to eleven steps (evaluation/kept_path), each stopped for a person, continued, run again with nothing new and then given one changed answer, by a fresh arm over the same store each time. One number: the mean of the fewest model calls the path allows over the calls made, 0 for a path that makes a write twice or ends with other outputs than a fresh run with the final answers.
   - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
@@ -228,7 +228,7 @@ written_output = write_the_response(piece_results, reader, quality_profile)
 - **Entry call:** `hubofhubs.run("plan-a-request-into-pieces", {'request': 'what is the latest Rust version?'})`
 - **Selected implementation:** **[Split and Route by Cues](planner/SPECS.md#plan-a-request-into-piecescue_router):** Splits a request at numbered or bulleted steps and at "then", and routes each piece to a worker category by the words it uses (an edit verb, a literature word, a question or freshness word); on a replan it plans only the pieces that failed.
 - **Latest result:** Split and Route by Cues (`cue_router`), 64% (67 of 105 cases), 2026-11-04
-- **Metric:** **[Measure implementations on real cases](planner/SPECS.md#metric-for-plan-a-request-into-pieces):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](planner/SPECS.md#metric-for-plan-a-request-into-pieces):** Eighty-one requests taken from other seats' own case sets (evaluation/request_planning/build_cases.py): twenty search-the-web questions, twenty literature questions, twenty coding goals, twenty requests that need no context and one two-step request. One number: the share routed to the right worker. Cannot see: The labels are the seat each request came from, not a person's judgment of the best worker; a request that needs several workers is one case.
   - **Formula:** [(measurement-harness, 0.5), (labelled-answer-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
@@ -252,7 +252,7 @@ written_output = write_the_response(piece_results, reader, quality_profile)
 - **Entry call:** `hubofhubs.run("replan-the-pieces-that-did-not-deliver", ...)`
 - **Selected implementation:** **[Plan Again What Failed](planner/SPECS.md#replan-the-pieces-that-did-not-deliverplan_again_what_failed):** Collects the pieces of the last attempt that were refused, failed or said they did not meet their sub-goal, adds the pieces that fell short of their own solution's target, and calls the Planner with that list and the reason as what is unmet, so a piece that met its sub-goal is not planned again.
 - **Latest result:** not measured yet
-- **Metric:** **[Measure implementations on real cases](planner/SPECS.md#metric-for-replan-the-pieces-that-did-not-deliver):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](planner/SPECS.md#metric-for-replan-the-pieces-that-did-not-deliver):** Written cases (hubofhubs/intelligence/mind/planner/tests/test_replanning.py) over a recording Planner: a refused, a failed and an unmet result each count as not delivered and a met one and one with no answer do not, the Planner is given the failed and the short pieces with the reason and plans only those, and a plain plan call passes through. One number: the share of cases that pass. Cannot see: how well a real Planner uses the list it is given.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
@@ -275,7 +275,7 @@ written_output = write_the_response(piece_results, reader, quality_profile)
 - **Entry call:** `hubofhubs.run("resolve-a-reference", ...)`
 - **Selected implementation:** **[ID and Exact Match](reference_resolver/SPECS.md#resolve-a-referenceexact_match):** Matches by id, by the whole name or an alias, or by every word of the phrase being a whole word of one candidate's name (a caller can ask for the whole name only); two candidates that fit, or none, is an abstain.
 - **Latest result:** ID and Exact Match (`exact_match`), 88% (28 of 32 cases), 2026-11-07
-- **Metric:** **[Measure implementations on real cases](reference_resolver/SPECS.md#metric-for-resolve-a-reference):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](reference_resolver/SPECS.md#metric-for-resolve-a-reference):** Thirty-two invented cases (evaluation/resolve_a_reference/build_cases.py): people named by id, name, first name and email, goals named by title, posts paired with the goal that holds them, and look-alikes that must be abstained on: two unrelated goals sharing words with the request, a first name two people have, a name that is a part of another name, words of two different people. One number: the share settled correctly; beside it, the count of wrong matches. Cannot see: Invented look-alikes show the failure kinds seen, not the frequency; some correct positives are paraphrases only a model can read, which is why the exact arm scores below 100 percent.
   - **Formula:** [(measurement-harness, 0.25), (labelled-answer-check, 0.25), (parent-confirmation, 0.25), (when-metrics-are-run, 0.25)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
@@ -300,7 +300,7 @@ written_output = write_the_response(piece_results, reader, quality_profile)
 - **Entry call:** `hubofhubs.run("route-a-request", ...)`
 - **Selected implementation:** **[One Cheap Classifier Call](request_router/SPECS.md#route-a-requestsingle_classifier):** One model call through Model Plumbing, at the cheap tier, is asked which of information, act, draft or clarify the request is, reading the request and what the Mind can already see; a reply outside the list raises.
 - **Latest result:** Always Information (`majority_floor`), 28% (16 of 57 cases), 2026-11-25
-- **Metric:** **[Measure implementations on real cases](request_router/SPECS.md#metric-for-route-a-request):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](request_router/SPECS.md#metric-for-route-a-request):** Fifty-seven invented requests, sixteen of them held out (written after the classifier prompt was last changed and never used to change it) (evaluation/route_a_request/build_cases.py): status and count questions that must not start work, requests for something to be done, bare cues that name a tracked milestone and so ask to move it, requests for text to be written in the reply, and requests that cannot be acted on yet. One number: the share routed to the labelled route, and the share per route. Cannot see: The labels are one reader's judgment of what a request asks for; a request that asks two things is one case with one label. The model-free arms read the hub Planner, which reports no draft and no clarify, so they cannot be the measure of the classifier on those routes.
   - **Formula:** [(measurement-harness, 0.25), (labelled-answer-check, 0.25), (parent-confirmation, 0.25), (when-metrics-are-run, 0.25)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
@@ -325,7 +325,7 @@ written_output = write_the_response(piece_results, reader, quality_profile)
 - **Entry call:** `hubofhubs.run("write-the-response", {'results': [], 'profile': None})`
 - **Selected implementation:** **[Cited Results](response_writer/SPECS.md#write-the-responsecited_results):** Writes the results in order, one paragraph each, then the sources by title and link, and says plainly when a piece was refused or failed.
 - **Latest result:** Cited Results (`cited_results`), 100% (44 of 44 cases), 2026-11-04
-- **Metric:** **[Measure implementations on real cases](response_writer/SPECS.md#metric-for-write-the-response):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](response_writer/SPECS.md#metric-for-write-the-response):** Forty-four cases (evaluation/response_writing/build_cases.py): forty questions with their gold answer and gold links from the search-the-web set, and four pieces that were refused or failed. One number: the share of cases passed. The model-backed arm costs a call per case and has no run yet. Cannot see: Faithfulness and completeness of the words, not tone or concision, which the quality profile names and no case measures yet.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**

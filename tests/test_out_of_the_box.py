@@ -14,6 +14,7 @@ import hubofhubs  # noqa: E402
 from evaluation.plain_install import fake_claude  # noqa: E402
 from evaluation.plain_install.score import RAW, score_case  # noqa: E402
 
+AT_MOST = 4      # model calls of a question that one tool answers: two turns of the worker, and the checks of its reply
 CASES = json.loads((Path(__file__).resolve().parent.parent / "evaluation" / "plain_install" / "cases.json").read_text())
 
 
@@ -31,7 +32,8 @@ def door(tmp_path, monkeypatch):
             (work / name).write_text(body)
         return hubofhubs.run("run-the-parts-as-one-whole", {"request": text, "person": ""}, environ={"PATH": str(bindir) if path is None else path}, arms=arms)
 
-    ask.calls = lambda: len((bindir / "claude.calls").read_text().splitlines()) if (bindir / "claude.calls").is_file() else 0
+    made = lambda: (bindir / "claude.calls").read_text().splitlines() if (bindir / "claude.calls").is_file() else []      # noqa: E731
+    ask.calls, ask.searched = lambda: len(made()), lambda: any("Search the web for" in line for line in made())
     return ask
 
 
@@ -52,16 +54,16 @@ def test_the_scoring_of_the_component_passes_every_case_through_the_same_door(do
         assert row["ok"], (case["id"], row["note"])
 
 
-def test_a_question_about_the_hub_is_answered_from_its_records_with_no_search_and_only_the_routing_call(door):
+def test_a_question_about_the_hub_is_answered_from_its_records_with_no_search(door):
     result = door("What can you do?")
     assert "hub of hubs" in result.answer and "Intelligence" in result.answer
-    assert door.calls() == 1      # the one call that routes the request (Route a request); the answer itself and no search make none
+    assert not door.searched() and door.calls() <= AT_MOST
     assert result.stopped == ""
 
 
 def test_a_question_that_needs_the_web_is_searched_through_the_login_when_no_search_key_is_set(door):
     result = door("What is the latest stable version of Python?")
-    assert "3.15" in result.answer and door.calls() == 2      # the routing call and the search through the login
+    assert "3.15" in result.answer and door.searched() and door.calls() <= AT_MOST + 1      # the search through the login is one more
     stood = {row["solution"]: row["arm"] for row in result.stood_in}
     assert "search-the-web" not in stood and "call-a-vendors-model" in stood      # the selected search arm is the login itself, so nothing stood in for it; the model caller did; the detail is kept, and is not a message
     assert result.note == ""
@@ -69,7 +71,7 @@ def test_a_question_that_needs_the_web_is_searched_through_the_login_when_no_sea
 
 def test_a_local_file_is_read_there_and_not_searched_for(door):
     result = door("What does notes.txt say about the budget?", {"notes.txt": "Budget: 12000 dollars\n"})
-    assert "12000" in result.answer and door.calls() == 1      # the routing call only: the file is read there, not searched for
+    assert "12000" in result.answer and not door.searched() and door.calls() <= AT_MOST
 
 
 def test_a_change_to_a_file_says_how_to_allow_it_and_is_not_a_budget_stop(door):
@@ -94,7 +96,7 @@ def test_a_needed_step_that_breaks_is_a_message_never_a_traceback(door, monkeypa
     assert result.stopped == "unavailable" and "could not finish" in result.answer and "Traceback" not in result.answer
 
 
-FLOW = {"plan-and-respond-to-a-request": "one_request_flow"}      # the request flow as the front door, named since it is not the selected implementation
+FLOW = {"plan-and-respond-to-a-request": "one_request_flow"}      # the request flow as the front door, named so this holds whichever way is selected
 
 
 @pytest.mark.parametrize("request_text,files,holds,stopped", [

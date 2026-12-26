@@ -26,12 +26,12 @@ Part of [Consciousness](../README.md)
 - **Used by:** [Align with the people served](../../README.md)
 - **Entry call:** `hubofhubs.run("act-as-a-representative", '')`
 - **Selected implementation:** **[Declared Authority](SPECS.md#act-as-a-representativedeclared_authority):** Each representative is what was declared for it, a person's or a character's; one with no declaration gets the least authority over the asker's own data only, and its data scope never reaches past what the asker may open.
-- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-act-as-a-representative):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-act-as-a-representative):** Conformance cases written here (hubofhubs/consciousness/tests/test_consciousness.py): a declared person, an undeclared person, an unnamed one, another person's data scope, a character with no person, and a representative asked by someone else. Cannot see: Checks the declaration is carried, not that it matches what the person would want.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
-- Implemented by: [`hubofhubs/consciousness/representatives/__init__.py`](__init__.py), [`hubofhubs/consciousness/representatives/interface.py`](interface.py), [`hubofhubs/consciousness/representatives/quality.py`](quality.py), [`hubofhubs/consciousness/representatives/representatives.py`](representatives.py), [`hubofhubs/consciousness/representatives/stop_limits.py`](stop_limits.py), [`hubofhubs/consciousness/representatives/tests/test_background_and_feedback.py`](tests/test_background_and_feedback.py), [`hubofhubs/consciousness/representatives/tests/test_stated_philosophy.py`](tests/test_stated_philosophy.py), [`docs/reference/work-trace-event.schema.json`](../../../docs/reference/work-trace-event.schema.json) and 242 more
+- Implemented by: [`hubofhubs/consciousness/representatives/__init__.py`](__init__.py), [`hubofhubs/consciousness/representatives/interface.py`](interface.py), [`hubofhubs/consciousness/representatives/quality.py`](quality.py), [`hubofhubs/consciousness/representatives/representatives.py`](representatives.py), [`hubofhubs/consciousness/representatives/stop_limits.py`](stop_limits.py), [`hubofhubs/consciousness/representatives/tests/test_background_and_feedback.py`](tests/test_background_and_feedback.py), [`hubofhubs/consciousness/representatives/tests/test_stated_philosophy.py`](tests/test_stated_philosophy.py), [`docs/reference/work-trace-event.schema.json`](../../../docs/reference/work-trace-event.schema.json) and 246 more
 
 ### Top implementations of Act as a representative
 
@@ -41,7 +41,7 @@ Part of [Consciousness](../README.md)
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
-**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-act-as-a-representative)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-act-as-a-representative)**. Conformance cases written here (hubofhubs/consciousness/tests/test_consciousness.py): a declared person, an undeclared person, an unnamed one, another person's data scope, a character with no person, and a representative asked by someone else.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -52,7 +52,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- **[Measure implementations on real cases](SPECS.md#metric-for-act-as-a-representative):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **[Measure implementations on real cases](SPECS.md#metric-for-act-as-a-representative):** Conformance cases written here (hubofhubs/consciousness/tests/test_consciousness.py): a declared person, an undeclared person, an unnamed one, another person's data scope, a character with no person, and a representative asked by someone else. Cannot see: Checks the declaration is carried, not that it matches what the person would want.
 
 ## Where to go next
 

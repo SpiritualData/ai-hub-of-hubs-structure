@@ -19,12 +19,12 @@ Part of [Critical Thinking](../README.md)
 - **Used by:** [Think critically about a request](../../SPECS.md#think-critically-about-a-request)
 - **Entry call:** `hubofhubs.run("gather-context-for-problems", ...)`
 - **Selected implementation:** **[Signals First](SPECS.md#gather-context-for-problemssignals_first):** Leaves out what the person may not see and what they already decided on, takes the ranked items one source at a time up to a limit, and reads them in one call beside the named problems. Each item ends on a named problem, on a problem proposed for it, or nowhere.
-- **Metric:** **[Check answers against labels](SPECS.md#metric-for-gather-context-for-problems):** Show the people who rely on an implementation's answers how well it does on cases it has not seen.
+- **Metric:** **[Check answers against labels](SPECS.md#metric-for-gather-context-for-problems):** Whether what is proposed as a signal or as a missing problem is real, is kept by the person it concerns, and stays with them.
   - **Formula:** [(labelled-answer-check, 0.5), (outcome-observation, 0.5)]
   - **Measured by:**
     - **[labelled-answer-check](../../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
     - **[outcome-observation](../../../self/integrity/measuring_methods/SPECS.md#outcome-observation)**
-- Implemented by: [`hubofhubs/intelligence/critical_thinking/problem_context/__init__.py`](__init__.py), [`hubofhubs/intelligence/critical_thinking/problem_context/interface.py`](interface.py), [`hubofhubs/intelligence/critical_thinking/problem_context/signals_first.py`](signals_first.py), [`hubofhubs/intelligence/critical_thinking/problem_context/tests/test_signals_first.py`](tests/test_signals_first.py), [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/__init__.py`](../approach_choice/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/design_choice_scale.csv`](../approach_choice/design_choice_scale.csv) and 409 more
+- Implemented by: [`hubofhubs/intelligence/critical_thinking/problem_context/__init__.py`](__init__.py), [`hubofhubs/intelligence/critical_thinking/problem_context/interface.py`](interface.py), [`hubofhubs/intelligence/critical_thinking/problem_context/signals_first.py`](signals_first.py), [`hubofhubs/intelligence/critical_thinking/problem_context/tests/test_signals_first.py`](tests/test_signals_first.py), [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/__init__.py`](../approach_choice/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/design_choice_scale.csv`](../approach_choice/design_choice_scale.csv) and 417 more
 
 ### Top implementations of Gather context for problems
 
@@ -35,7 +35,7 @@ Part of [Critical Thinking](../README.md)
 
 How sure: not yet. The lead of `signals_first` over `support_what_is_named` could be chance, and more cases would settle it.
 
-**How it is scored:** **[Check answers against labels](SPECS.md#metric-for-gather-context-for-problems)**. Show the people who rely on an implementation's answers how well it does on cases it has not seen.
+**How it is scored:** **[Check answers against labels](SPECS.md#metric-for-gather-context-for-problems)**. Whether what is proposed as a signal or as a missing problem is real, is kept by the person it concerns, and stays with them.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -47,7 +47,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- **[Check answers against labels](SPECS.md#metric-for-gather-context-for-problems):** Show the people who rely on an implementation's answers how well it does on cases it has not seen. (leader `signals_first`, 20 of 20 cases)
+- **[Check answers against labels](SPECS.md#metric-for-gather-context-for-problems):** Whether what is proposed as a signal or as a missing problem is real, is kept by the person it concerns, and stays with them. (leader `signals_first`, 20 of 20 cases)
 
 ## Where to go next
 

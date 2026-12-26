@@ -98,12 +98,12 @@ days_since, freshness_reading = report_research_freshness(iso_date, registry_fac
   - **[Swappable parts](../SPECS.md#hi4):** When a better part appears or a part fails, the system keeps working with the better or the working one, and no caller changes.
   - **[The best option for each case is in use](../SPECS.md#hi1):** The implementations selected for solutions always reflect the best alternative available across all known resources and methods.
 - **Uses:** [Choose a model for each tier](model_plumbing/model_tier_chooser/README.md), [Form a prompt from its solution](model_plumbing/solution_prompts/README.md), [Select knowledge for a slot](model_plumbing/solution_prompts/README.md), [Rate a prompt solution](model_plumbing/solution_prompts/README.md), [Write a prompt solution spec](model_plumbing/solution_prompts/README.md), [specification-writing](model_plumbing/solution_prompts/README.md), [Get the data for named slots](model_plumbing/solution_prompts/README.md), [Migrate a prompt to a solution](model_plumbing/solution_prompts/README.md), [Brief a worker session](model_plumbing/solution_prompts/README.md), [Form a compact prompt from its solution](model_plumbing/solution_prompts/README.md), [Call a vendor's model](model_plumbing/vendor_model_caller/README.md)
-- **Used by:** [Plan and respond to a request](../intelligence/SPECS.md#plan-and-respond-to-a-request), [Learn from feedback](../consciousness/feedback_learning/README.md), [Simulate people for measurement](../consciousness/simulated_people/README.md), [Signal risks before risky steps](../intelligence/nervous_system/README.md), [Keep recommendations current](learning/README.md), [Bring in public science](SPECS.md#bring-in-public-science), [Check a decision with independent views](../intelligence/critical_thinking/decision_check/README.md), [Apply changes to ESOI specifications](../intelligence/critical_thinking/esoi_application/README.md), [Check goal completion](../intelligence/critical_thinking/goal_completion/README.md), [Translate success into metrics](../intelligence/critical_thinking/metric_translation/README.md), [Judge response quality](../intelligence/critical_thinking/response_quality/README.md), [Pass requests through every relevant solution](../intelligence/critical_thinking/solution_passes/README.md), [Delegate work with its authority](../intelligence/mind/delegation/README.md), [Change a project's code](../intelligence/mind/delegation/README.md), [Plan a request into pieces](../intelligence/mind/planner/README.md), [Resolve a reference](../intelligence/mind/reference_resolver/README.md), [Route a request](../intelligence/mind/request_router/README.md), [Write the response](../intelligence/mind/response_writer/README.md), [Find relevant solutions](../intelligence/subconscious/relevant_solutions/README.md), [Bring in the outside world](../README.md)
+- **Used by:** [Plan and respond to a request](../intelligence/SPECS.md#plan-and-respond-to-a-request), [Learn from feedback](../consciousness/feedback_learning/README.md), [Simulate people for measurement](../consciousness/simulated_people/README.md), [Signal risks before risky steps](../intelligence/nervous_system/README.md), [Keep recommendations current](learning/README.md), [Bring in public science](SPECS.md#bring-in-public-science), [Check a decision with independent views](../intelligence/critical_thinking/decision_check/README.md), [Apply changes to ESOI specifications](../intelligence/critical_thinking/esoi_application/README.md), [Check goal completion](../intelligence/critical_thinking/goal_completion/README.md), [Translate success into metrics](../intelligence/critical_thinking/metric_translation/README.md), [Judge response quality](../intelligence/critical_thinking/response_quality/README.md), [Pass requests through every relevant solution](../intelligence/critical_thinking/solution_passes/README.md), [Specify what work settles](../intelligence/critical_thinking/what_work_settles/README.md), [Delegate work with its authority](../intelligence/mind/delegation/README.md), [Change a project's code](../intelligence/mind/delegation/README.md), [Plan a request into pieces](../intelligence/mind/planner/README.md), [Resolve a reference](../intelligence/mind/reference_resolver/README.md), [Route a request](../intelligence/mind/request_router/README.md), [Write the response](../intelligence/mind/response_writer/README.md), [Find relevant solutions](../intelligence/subconscious/relevant_solutions/README.md), [Bring in the outside world](../README.md)
 - **Entry call:** `hubofhubs.run("send-model-calls-through-one-path", ...)`
 - **Selected implementation:** **[Model Plumbing](model_plumbing/README.md):** Asking a model through one measured path. Asks the vendor the hub assembled with the model the tier chooser measured best for the tier, a model id used as given, and spends the goal record's model calls.
 - **Latest result:** Model Plumbing (`model_plumbing`), 100% (30 of 30 cases), 2026-11-04
 - **Declared, but not returned by the entry call yet:** `answer`. The call returns a report on the parts of the solution
-- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-send-model-calls-through-one-path):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-send-model-calls-through-one-path):** Thirty written tier cases against a recording provider (evaluation/model_call) and the budget cases of hubofhubs/world/model_plumbing/tests/test_models_via_provider.py. Cannot see: Checks the call, not that the answer is any good.
   - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
@@ -129,7 +129,7 @@ days_since, freshness_reading = report_research_freshness(iso_date, registry_fac
 - **Used by:** [Keep recommendations current](learning/README.md), [Delegate work with its authority](../intelligence/mind/delegation/README.md), [Bring in the outside world](../README.md)
 - **Entry call:** `hubofhubs.run("bring-in-public-science", 'meditation and attention')`
 - **Selected implementation:** **[OpenAlex Semantic Search](science/SPECS.md#bring-in-public-scienceopenalex_semantic):** Matches the question to titles and abstracts by meaning, using OpenAlex's own embeddings.
-- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-bring-in-public-science):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-bring-in-public-science):** Cases passed over LitSearch questions, matched by exact title. Cannot see: A title printed differently is missed, and a summary that names the paper is counted as found.
   - **Formula:** [(measurement-harness, 0.25), (reference-set-check, 0.25), (when-metrics-are-run, 0.25), (resource-metering, 0.25)]
   - **Measured by:**
     - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
@@ -149,7 +149,7 @@ How sure: not yet. The lead of `openalex_semantic` over `openalex`, `openalex_ke
 
 3 more compared; the full list is in the results log.
 
-**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-bring-in-public-science)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-bring-in-public-science)**. Cases passed over LitSearch questions, matched by exact title.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ### [Use the best tool of each category](SPECS.md#use-the-best-tool-of-each-category) ([`use-the-best-tool-of-each-category`](SPECS.md#use-the-best-tool-of-each-category))
@@ -171,33 +171,33 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - **Entry call:** `hubofhubs.run("use-the-best-tool-of-each-category", ...)`
 - **Selected implementation:** **[The Tools](tools/README.md):** Using the tools of the outside world. Uses a tool by its category and calls the category's entry point.
 - **Latest result:** not measured yet
-- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-use-the-best-tool-of-each-category-the-tools):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-use-the-best-tool-of-each-category-the-tools):** The best integration of each category is chosen by measurement. Draft: no cases or runs exist yet.
   - **Formula:** [(measurement-harness, 1)]
   - **Measured by:**
     - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
-- **Metric:** **[Measure implementations on real cases](tools/SPECS.md#metric-for-use-the-best-tool-of-each-category-integration-added-with-zero-code):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Build a world for a request to act on](tools/SPECS.md#metric-for-use-the-best-tool-of-each-category-integration-added-with-zero-code):** Build the accounts, records and outside services a request acts on and run the request end to end in them.
   - **Formula:** [(measurement-harness, 0.3333), (build-a-world-for-a-request-to-act-on, 0.3333), (scripted-check, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[Build a world for a request to act on](../self/integrity/measuring_methods/SPECS.md#build-a-world-for-a-request-to-act-on):** Build the accounts, records and outside services a request acts on and run the request end to end in them.
     - **[scripted-check](../self/integrity/measuring_methods/SPECS.md#scripted-check)**
-- **Metric:** **[Measure implementations on real cases](tools/SPECS.md#metric-for-use-the-best-tool-of-each-category-integration-served-by-combined-hubs):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](tools/SPECS.md#metric-for-use-the-best-tool-of-each-category-integration-served-by-combined-hubs):** The share of an app's actions covered by the catalog entry, counting every hub it names.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../self/integrity/measuring_methods/SPECS.md#scripted-check)**
-- **Metric:** **[Measure implementations on real cases](tools/SPECS.md#metric-for-use-the-best-tool-of-each-category-integration-availability-lag):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](tools/SPECS.md#metric-for-use-the-best-tool-of-each-category-integration-availability-lag):** Per integration a hub lists: days from the hub listing date to the first successful user connect in a test account (target at most 7, the weekly refresh). Read from catalog sync timestamps, never estimated. Draft: no run exists yet. Cannot see: It measures time to a first user connection, so it does not see an integration that connects but cannot be used.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../self/integrity/measuring_methods/SPECS.md#scripted-check)**
-- **Metric:** **[Measure implementations on real cases](tools/SPECS.md#metric-for-use-the-best-tool-of-each-category-integration-credential-isolation):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Build a world for a request to act on](tools/SPECS.md#metric-for-use-the-best-tool-of-each-category-integration-credential-isolation):** Build the accounts, records and outside services a request acts on and run the request end to end in them.
   - **Formula:** [(measurement-harness, 0.3333), (build-a-world-for-a-request-to-act-on, 0.3333), (scripted-check, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[Build a world for a request to act on](../self/integrity/measuring_methods/SPECS.md#build-a-world-for-a-request-to-act-on):** Build the accounts, records and outside services a request acts on and run the request end to end in them.
     - **[scripted-check](../self/integrity/measuring_methods/SPECS.md#scripted-check)**
-- **Metric:** **[Measure implementations on real cases](tools/SPECS.md#metric-for-use-the-best-tool-of-each-category-connection-config-share):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](tools/SPECS.md#metric-for-use-the-best-tool-of-each-category-connection-config-share):** Scores, per area, whether a hub is registered and connected by configuration, given a consumer's binding. A metric of Tools and of Hands (formerly the Connection Scorer solution). Cases passed over written bindings and registry facts. Cannot see: A fake hub proves the configuration path, not that every real integration fits it.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
@@ -227,24 +227,24 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - **Entry call:** `hubofhubs.run("keep-recommendations-current", '2026-11-03')`
 - **Selected implementation:** **[Systematic Review](learning/SPECS.md#keep-recommendations-currentsystematic_review):** Does a knowledge search as a small systematic review sized to the decision, searches through Web Search and The Science, and returns the investigation record: protocol, queries with dates, counted screening, graded items, synthesis, decisions, the applied part and a revisit date. Reports what learning is due.
 - **Latest result:** Systematic Review (`systematic_review`), 15% (5 of 33 cases), 2026-11-11
-- **Metric:** **[Measure implementations on real cases](learning/SPECS.md#metric-for-keep-recommendations-current-learning):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](learning/SPECS.md#metric-for-keep-recommendations-current-learning):** Share of review cases passed over fixed fake search results (record parts, counted exclusions with reasons, grades by the rule, unknowns, a decision per candidate, the applied part, the revisit date), with the freshness of each seat. Cannot see: Scripted fake results show the arm applies the rules, not that its answers are right on the real web; the real stages read one and then three real reviews by hand.
   - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (when-metrics-are-run, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[when-metrics-are-run](../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
-- **Metric:** **[Measure implementations on real cases](learning/SPECS.md#metric-for-keep-recommendations-current-public-stage-sourced-and-triangulated):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](learning/SPECS.md#metric-for-keep-recommendations-current-public-stage-sourced-and-triangulated):** The share of public stages with a named source and a second independent confirming result.
   - **Formula:** [(measurement-harness, 0.3333), (public-evidence, 0.3333), (scripted-check, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[public-evidence](../self/integrity/measuring_methods/SPECS.md#public-evidence)**
     - **[scripted-check](../self/integrity/measuring_methods/SPECS.md#scripted-check)**
-- **Metric:** **[Measure implementations on real cases](learning/SPECS.md#metric-for-keep-recommendations-current-best-in-circumstance-with-variants):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](learning/SPECS.md#metric-for-keep-recommendations-current-best-in-circumstance-with-variants):** Winners recorded per circumstance, and variants run beside their base on the same cases.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../self/integrity/measuring_methods/SPECS.md#scripted-check)**
-- **Metric:** **[Measure implementations on real cases](learning/SPECS.md#metric-for-keep-recommendations-current-research-recorded-and-reused):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](learning/SPECS.md#metric-for-keep-recommendations-current-research-recorded-and-reused):** Share of cases passed, each case weighing the same, read from the stores after the run (investigation files, knowledge files, context items) and the counted searches; the searches made on the reuse cases are reported as the cost saved. Cannot see: Scripted fake search results and a fixed judge reply show the arm records and reuses by its rules, not that a real judge picks the right earlier investigation on real questions; the real stages are a replay on a real consumer's chat.
   - **Formula:** [(measurement-harness, 0.25), (scripted-check, 0.25), (real-use-replay, 0.25), (resource-metering, 0.25)]
   - **Measured by:**
     - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
@@ -271,7 +271,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - **Entry call:** `hubofhubs.run("report-research-freshness", '2026-10-01')`
 - **Selected implementation:** **[Registry Date Scan](learning/research_freshness_reader/SPECS.md#report-research-freshnessregistry_scan):** Reads the last researched date of each area in the registry and reports days since, with a 90 day staleness bar and the stale areas.
 - **Latest result:** Registry Date Scan (`registry_scan`), 100% (41 of 41 cases), 2026-10-31
-- **Metric:** **[Measure implementations on real cases](learning/research_freshness_reader/SPECS.md#metric-for-report-research-freshness):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](learning/research_freshness_reader/SPECS.md#metric-for-report-research-freshness):** Cases passed over a fixed set of registry dates, including edge dates. Cannot see: Reads the recorded date, not whether the recommendation is still the best.
   - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**

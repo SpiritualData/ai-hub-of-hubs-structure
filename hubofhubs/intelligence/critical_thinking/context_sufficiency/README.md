@@ -21,7 +21,7 @@ Part of [Critical Thinking](../README.md)
 - **Used by:** [Think critically about a request](../../SPECS.md#think-critically-about-a-request)
 - **Entry call:** `hubofhubs.run("judge-whether-context-is-sufficient", ...)`
 - **Selected implementation:** **[Scored Against a Line](SPECS.md#judge-whether-context-is-sufficientscored_against_a_line):** Takes the consumer's scorer for each item (a value in, a score from 0 to 100 out), calls a value sufficient at or above a line, and returns the score as a number from 0 to 1 to order what to ask first. The line is fixed from labelled cases by `line_from_cases`; a scorer that states its own verdict is believed over a line; with neither the arm raises.
-- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-judge-whether-context-is-sufficient):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-judge-whether-context-is-sufficient):** The share of labelled values whose verdict equals the label, for a scorer and a line: the hub's written cases (evaluation/context_sufficiency/build_cases.py) check the line rule and the verdict on score and label pairs, and a consumer measures its own scorers the same way on its own labelled data (Quest's results are in its esoi/quest-ai/results.csv). One number: agreements over cases, with the line it was read at. Cannot see: A scorer that is wrong the same way on the data the line was read from; the line is read and judged on the same cases unless the consumer holds some out.
   - **Formula:** [(measurement-harness, 0.5), (labelled-answer-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
@@ -36,7 +36,7 @@ Part of [Critical Thinking](../README.md)
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
-**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-judge-whether-context-is-sufficient)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-judge-whether-context-is-sufficient)**. The share of labelled values whose verdict equals the label, for a scorer and a line: the hub's written cases (evaluation/context_sufficiency/build_cases.py) check the line rule and the verdict on score and label pairs, and a consumer measures its own scorers the same way on its own labelled data (Quest's results are in its esoi/quest-ai/results.csv).
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -47,7 +47,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- **[Measure implementations on real cases](SPECS.md#metric-for-judge-whether-context-is-sufficient):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **[Measure implementations on real cases](SPECS.md#metric-for-judge-whether-context-is-sufficient):** The share of labelled values whose verdict equals the label, for a scorer and a line: the hub's written cases (evaluation/context_sufficiency/build_cases.py) check the line rule and the verdict on score and label pairs, and a consumer measures its own scorers the same way on its own labelled data (Quest's results are in its esoi/quest-ai/results.csv). One number: agreements over cases, with the line it was read at. Cannot see: A scorer that is wrong the same way on the data the line was read from; the line is read and judged on the same cases unless the consumer holds some out.
 
 ## Where to go next
 

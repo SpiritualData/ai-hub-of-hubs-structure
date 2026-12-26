@@ -430,7 +430,7 @@
 
 ### brief-a-worker-session
 
-<!-- esoi-base: name=7efd3ced approach=30bf0a97 purpose=7a90959f description=f90e7d38 out_of_scope=96ecdd27 measures_of_success=5d643dbe milestones=6c6da146 knowledge=9ca8c833 parameters=4e1872c1 inputs=447c6f01 outputs=d416ea68 effects=903ea500 usage_notes=354ba05d application_question=8e869147 problem_ids=f1d33b65 ideal_ids=d5456260 metric_ids=69b81358 implementations=1189a30a interface_name=6ba5f8c8 selected=1189a30a authoritative_metric_id=69b81358 milestones_sentence=ba147e4e -->
+<!-- esoi-base: name=7efd3ced approach=30bf0a97 purpose=7a90959f description=f90e7d38 out_of_scope=96ecdd27 measures_of_success=5d643dbe milestones=6c6da146 knowledge=9ca8c833 parameters=4e1872c1 inputs=e1a62618 outputs=d416ea68 effects=903ea500 usage_notes=354ba05d application_question=8e869147 problem_ids=f1d33b65 ideal_ids=d5456260 metric_ids=69b81358 implementations=1189a30a interface_name=6ba5f8c8 selected=1189a30a authoritative_metric_id=69b81358 milestones_sentence=ba147e4e -->
 
 > Chosen now: [Recorded Lines](#brief-a-worker-sessionrecorded_lines) (it is the one selected and the metric determines it best, 34 of 34 cases).
 
@@ -536,7 +536,14 @@
 - what (what an earlier filling changed)
 - when (what the operation is for)
 - why (why a change was refused)
+- around (what stands around the person now, as data)
+- taken (what was offered before and what they did with it, one a line, as data)
+- now (the day and hour of today)
+- language (the language to write in)
 - words (the person's words, as data)
+- specified (what is specified for this work now, one specification a line with its id, as data)
+- happened (what was said and done, as data)
+- refused (what was not written of the last reading, each with why)
 
 **Outputs:** brief (the text of the part and the ids of the recorded lines it holds)
 

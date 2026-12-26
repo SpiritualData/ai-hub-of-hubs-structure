@@ -141,6 +141,7 @@ at the repository root.
 | Match requests to labeled examples, Vote of the Nearest Three (`match-requests-to-labeled-examples:voted_examples`) | none | none | none | none | no |
 | Merge context into one view, Merge into One Labelled View (`merge-context-into-one-view:one_view`) | none | none | none | none | no |
 | Migrate a prompt to a solution, Accounted Gate (`migrate-a-prompt-to-a-solution:accounted_gate`) | none | none | none | none | no |
+| Offer one thing unasked, One Call Over Their Days (`offer-one-thing-unasked:one_call_over_their_days`) | none | none | none | none | no |
 | Offer steps that similar requests needed, Paths Matched by Meaning (`offer-steps-that-similar-requests-needed:matched_paths`) | none | none | none | none | no |
 | Offer steps that similar requests needed, No Pathway (`offer-steps-that-similar-requests-needed:no_pathway`) | none | none | none | none | no |
 | Offer steps that similar requests needed, Strengthened Paths (`offer-steps-that-similar-requests-needed:strengthened_paths`) | none | none | none | none | no |
@@ -254,6 +255,7 @@ at the repository root.
 | Signal risks before risky steps, Consent Gate (`signal-risks-before-risky-steps:consent_gate`) | none | none | none | none | no |
 | Signal risks before risky steps, Ranked Risk Report (`signal-risks-before-risky-steps:ranked_report`) | none | none | none | none | no |
 | Simulate people for measurement, Cast Spread over Stated Differences (`simulate-people-for-measurement:attribute_grid_cast`) | none | none | none | none | no |
+| Specify what work settles, One Reading, Then the Writer (`specify-what-work-settles:one_reading_then_the_writer`) | none | none | none | none | no |
 | Start from the person's focus, The Configured Focus First (`start-from-the-persons-focus:configured_focus_context`) | none | none | none | none | no |
 | Start from the person's focus, Notes Found by the Request's Words (`start-from-the-persons-focus:filesystem_search`) | none | none | none | none | no |
 | Start from the person's focus, Candidates Ranked by Words, Relevance Judged by the Fast Tier (`start-from-the-persons-focus:llm_judged_focus_context`) | none | none | none | program `claude`<br>account note: Claude Code needs a Pro, Max, Ultra, Team, Enterprise or Console account (the free claude.ai plan does not include it); a run bills that account (https://code.claude.com/docs/en/setup) | cli |

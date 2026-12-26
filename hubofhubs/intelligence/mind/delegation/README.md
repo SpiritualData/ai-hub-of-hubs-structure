@@ -22,12 +22,12 @@ Part of [The Mind](../README.md)
 - **Used by:** [Plan and respond to a request](../../SPECS.md#plan-and-respond-to-a-request)
 - **Entry call:** `hubofhubs.run("delegate-work-with-its-authority", {'pieces': [], 'authority': {}})`
 - **Selected implementation:** **[Route to Tools and Science](SPECS.md#delegate-work-with-its-authorityto_tools):** Hands each piece to the worker its tool names (web search, file reading or editing, connected systems, agent sessions, Science), refusing a category the authority does not allow, a piece past the budget or after a cancel, and handing a stop hook to the worker.
-- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-delegate-work-with-its-authority):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-delegate-work-with-its-authority):** Conformance cases written here (tests/test_orchestrate_parts.py) over recording workers: allowed, refused for authority, refused for the pieces budget, cancelled before a piece and a stop hook handed through Tools. Cannot see: Recording workers, not a live agent session; the dollar part of the budget needs a worker that reports its cost.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
-- Implemented by: [`hubofhubs/intelligence/mind/delegation/__init__.py`](__init__.py), [`hubofhubs/intelligence/mind/delegation/coding.py`](coding.py), [`hubofhubs/intelligence/mind/delegation/delegation.py`](delegation.py), [`hubofhubs/intelligence/mind/delegation/gate.py`](gate.py), [`hubofhubs/intelligence/mind/delegation/interface.py`](interface.py), [`hubofhubs/intelligence/mind/delegation/limits.py`](limits.py), [`hubofhubs/intelligence/mind/delegation/overseer/__init__.py`](overseer/__init__.py), [`hubofhubs/intelligence/mind/delegation/overseer/oversee.py`](overseer/oversee.py) and 409 more
+- Implemented by: [`hubofhubs/intelligence/mind/delegation/__init__.py`](__init__.py), [`hubofhubs/intelligence/mind/delegation/coding.py`](coding.py), [`hubofhubs/intelligence/mind/delegation/delegation.py`](delegation.py), [`hubofhubs/intelligence/mind/delegation/gate.py`](gate.py), [`hubofhubs/intelligence/mind/delegation/interface.py`](interface.py), [`hubofhubs/intelligence/mind/delegation/limits.py`](limits.py), [`hubofhubs/intelligence/mind/delegation/overseer/__init__.py`](overseer/__init__.py), [`hubofhubs/intelligence/mind/delegation/overseer/oversee.py`](overseer/oversee.py) and 417 more
 
 ### Top implementations of Delegate work with its authority
 
@@ -37,7 +37,7 @@ Part of [The Mind](../README.md)
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
-**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-delegate-work-with-its-authority)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-delegate-work-with-its-authority)**. Conformance cases written here (tests/test_orchestrate_parts.py) over recording workers: allowed, refused for authority, refused for the pieces budget, cancelled before a piece and a stop hook handed through Tools.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## [Gate a piece before it is handed on](README.md) ([`gate-a-piece-before-it-is-handed-on`](SPECS.md#gate-a-piece-before-it-is-handed-on))
@@ -57,12 +57,12 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - **Used by:** [Plan and respond to a request](../../SPECS.md#plan-and-respond-to-a-request)
 - **Entry call:** `hubofhubs.run("gate-a-piece-before-it-is-handed-on", ...)`
 - **Selected implementation:** **[Risk Report Then Judgment](SPECS.md#gate-a-piece-before-it-is-handed-onrisk_then_judgment):** Reads the kind of step from the solution the piece names (its declared action; an answer when the piece names none), asks the Nervous System for one digest and the ranked risk report of that step for the person (their weights, the classes already answered, the evidence the caller has), then asks Judgment Calls to decide on the whole report with the answered classes in its context. It returns the decision, why the piece was refused when it was, and the steps it took.
-- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-gate-a-piece-before-it-is-handed-on):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-gate-a-piece-before-it-is-handed-on):** Written cases (hubofhubs/intelligence/mind/delegation/tests/test_gating.py) over recording watch and judgment seats: the kind of step read from each of the eight solutions that declare one and from one that declares none, a piece with no worker answered, a risky piece asked about with the class to remember, a safe piece let through with the steps it took, a failed check and a failed judgment each refused, and the Mind handing on only what the gate allowed. One number: the share of cases that pass. Cannot see: the seats are recordings, so how well the real Nervous System ranks and the real Judgment Calls decides is their own measure.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
-- Implemented by: [`hubofhubs/intelligence/mind/delegation/__init__.py`](__init__.py), [`hubofhubs/intelligence/mind/delegation/coding.py`](coding.py), [`hubofhubs/intelligence/mind/delegation/delegation.py`](delegation.py), [`hubofhubs/intelligence/mind/delegation/gate.py`](gate.py), [`hubofhubs/intelligence/mind/delegation/interface.py`](interface.py), [`hubofhubs/intelligence/mind/delegation/limits.py`](limits.py), [`hubofhubs/intelligence/mind/delegation/overseer/__init__.py`](overseer/__init__.py), [`hubofhubs/intelligence/mind/delegation/overseer/oversee.py`](overseer/oversee.py) and 411 more
+- Implemented by: [`hubofhubs/intelligence/mind/delegation/__init__.py`](__init__.py), [`hubofhubs/intelligence/mind/delegation/coding.py`](coding.py), [`hubofhubs/intelligence/mind/delegation/delegation.py`](delegation.py), [`hubofhubs/intelligence/mind/delegation/gate.py`](gate.py), [`hubofhubs/intelligence/mind/delegation/interface.py`](interface.py), [`hubofhubs/intelligence/mind/delegation/limits.py`](limits.py), [`hubofhubs/intelligence/mind/delegation/overseer/__init__.py`](overseer/__init__.py), [`hubofhubs/intelligence/mind/delegation/overseer/oversee.py`](overseer/oversee.py) and 419 more
 
 ### Top implementations of Gate a piece before it is handed on
 
@@ -72,7 +72,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
-**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-gate-a-piece-before-it-is-handed-on)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-gate-a-piece-before-it-is-handed-on)**. Written cases (hubofhubs/intelligence/mind/delegation/tests/test_gating.py) over recording watch and judgment seats: the kind of step read from each of the eight solutions that declare one and from one that declares none, a piece with no worker answered, a risky piece asked about with the class to remember, a safe piece let through with the steps it took, a failed check and a failed judgment each refused, and the Mind handing on only what the gate allowed.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## [Change a project's code](README.md) ([`change-a-projects-code`](SPECS.md#change-a-projects-code))
@@ -93,11 +93,11 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - **Used by:** [Plan and respond to a request](../../SPECS.md#plan-and-respond-to-a-request)
 - **Entry call:** `hubofhubs.run("change-a-projects-code", {'root': '.', 'goal': 'add a line to README.md'})`
 - **Selected implementation:** **[Rules, Then Rating](SPECS.md#change-a-projects-coderules_then_rating):** Selects from the files the goal names, or from the standards its words point to when it names none. After the work it selects again from what was written, makes the measures the project's tags call for, and asks the worker again with the reasons. Structure fit and the reading of each rule are advice on request.
-- **Metric:** **[Check promises with scripts](SPECS.md#metric-for-change-a-projects-code):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+- **Metric:** **[Check promises with scripts](SPECS.md#metric-for-change-a-projects-code):** Written cases (hubofhubs/intelligence/mind/delegation/tests/test_coding.py) over a small project with records: the solution, rules and measures named before, a rule routed by the lines written, misplaced work sent back and never called done, a measure that cannot be made owed, and a model's word on a rule kept as advice. Then ten real changes, whose owner says whether each verdict is right.
   - **Formula:** [(scripted-check, 1)]
   - **Measured by:**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
-- Implemented by: [`hubofhubs/intelligence/mind/delegation/__init__.py`](__init__.py), [`hubofhubs/intelligence/mind/delegation/coding.py`](coding.py), [`hubofhubs/intelligence/mind/delegation/delegation.py`](delegation.py), [`hubofhubs/intelligence/mind/delegation/gate.py`](gate.py), [`hubofhubs/intelligence/mind/delegation/interface.py`](interface.py), [`hubofhubs/intelligence/mind/delegation/limits.py`](limits.py), [`hubofhubs/intelligence/mind/delegation/overseer/__init__.py`](overseer/__init__.py), [`hubofhubs/intelligence/mind/delegation/overseer/oversee.py`](overseer/oversee.py) and 409 more
+- Implemented by: [`hubofhubs/intelligence/mind/delegation/__init__.py`](__init__.py), [`hubofhubs/intelligence/mind/delegation/coding.py`](coding.py), [`hubofhubs/intelligence/mind/delegation/delegation.py`](delegation.py), [`hubofhubs/intelligence/mind/delegation/gate.py`](gate.py), [`hubofhubs/intelligence/mind/delegation/interface.py`](interface.py), [`hubofhubs/intelligence/mind/delegation/limits.py`](limits.py), [`hubofhubs/intelligence/mind/delegation/overseer/__init__.py`](overseer/__init__.py), [`hubofhubs/intelligence/mind/delegation/overseer/oversee.py`](overseer/oversee.py) and 417 more
 
 ### Top implementations of Change a project's code
 
@@ -107,7 +107,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
-**How it is scored:** **[Check promises with scripts](SPECS.md#metric-for-change-a-projects-code)**. Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+**How it is scored:** **[Check promises with scripts](SPECS.md#metric-for-change-a-projects-code)**. Written cases (hubofhubs/intelligence/mind/delegation/tests/test_coding.py) over a small project with records: the solution, rules and measures named before, a rule routed by the lines written, misplaced work sent back and never called done, a measure that cannot be made owed, and a model's word on a rule kept as advice.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -120,9 +120,9 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- **[Measure implementations on real cases](SPECS.md#metric-for-delegate-work-with-its-authority):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-- **[Measure implementations on real cases](SPECS.md#metric-for-gate-a-piece-before-it-is-handed-on):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-- **[Check promises with scripts](SPECS.md#metric-for-change-a-projects-code):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+- **[Measure implementations on real cases](SPECS.md#metric-for-delegate-work-with-its-authority):** Conformance cases written here (tests/test_orchestrate_parts.py) over recording workers: allowed, refused for authority, refused for the pieces budget, cancelled before a piece and a stop hook handed through Tools. Cannot see: Recording workers, not a live agent session; the dollar part of the budget needs a worker that reports its cost.
+- **[Measure implementations on real cases](SPECS.md#metric-for-gate-a-piece-before-it-is-handed-on):** Written cases (hubofhubs/intelligence/mind/delegation/tests/test_gating.py) over recording watch and judgment seats: the kind of step read from each of the eight solutions that declare one and from one that declares none, a piece with no worker answered, a risky piece asked about with the class to remember, a safe piece let through with the steps it took, a failed check and a failed judgment each refused, and the Mind handing on only what the gate allowed. One number: the share of cases that pass. Cannot see: the seats are recordings, so how well the real Nervous System ranks and the real Judgment Calls decides is their own measure.
+- **[Check promises with scripts](SPECS.md#metric-for-change-a-projects-code):** Written cases (hubofhubs/intelligence/mind/delegation/tests/test_coding.py) over a small project with records: the solution, rules and measures named before, a rule routed by the lines written, misplaced work sent back and never called done, a measure that cannot be made owed, and a model's word on a rule kept as advice. Then ten real changes, whose owner says whether each verdict is right.
 
 ## Problems
 

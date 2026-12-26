@@ -9,13 +9,13 @@ Part of [Critical Thinking](../README.md)
 - **Used by:** [Think critically about a request](../../SPECS.md#think-critically-about-a-request)
 - **Entry call:** `hubofhubs.run("choose-approaches-by-likelihood", ...)`
 - **Selected implementation:** **[Forecast Choice](SPECS.md#choose-approaches-by-likelihoodforecast_choice):** A candidate that breaks a settled rule is out, on its own quoted words and a second call asked only that. Each rater then reads one candidate at a time and gives three parts (effectiveness for the decision's ideals, the perspectives it answers, and whether what would carry it works here) a level with a reason. ESOI's forecast turns the levels into a likelihood, updated on recorded outcomes. Candidates are compared only on parts all of them could be rated on. The highest is chosen; when others reach the same level the best few are put head to head, an ideal counting only when every rater agrees in both orders, and otherwise the answer is a tie.
-- **Metric:** **[Check answers against labels](SPECS.md#metric-for-choose-approaches-by-likelihood):** Show the people who rely on an implementation's answers how well it does on cases it has not seen.
+- **Metric:** **[Measure likelihood calibration](SPECS.md#metric-for-choose-approaches-by-likelihood):** How often the design chosen before any candidate ran is the one that later proved best, how far two raters who did not see each other agree on each candidate, and how close the stated likelihoods come to what happened.
   - **Formula:** [(labelled-answer-check, 0.5), (second-reading, 0.25), (measure-likelihood-calibration, 0.25)]
   - **Measured by:**
     - **[labelled-answer-check](../../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
     - **[second-reading](../../../self/integrity/measuring_methods/SPECS.md#second-reading)**
     - **[Measure likelihood calibration](../../../self/integrity/measuring_methods/SPECS.md#measure-likelihood-calibration)**
-- Implemented by: [`hubofhubs/intelligence/critical_thinking/approach_choice/__init__.py`](__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/design_choice_scale.csv`](design_choice_scale.csv), [`hubofhubs/intelligence/critical_thinking/approach_choice/forecast_choice.py`](forecast_choice.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/interface.py`](interface.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/tests/test_forecast_choice.py`](tests/test_forecast_choice.py), [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../__init__.py), [`hubofhubs/intelligence/critical_thinking/context_sufficiency/__init__.py`](../context_sufficiency/__init__.py) and 409 more
+- Implemented by: [`hubofhubs/intelligence/critical_thinking/approach_choice/__init__.py`](__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/design_choice_scale.csv`](design_choice_scale.csv), [`hubofhubs/intelligence/critical_thinking/approach_choice/forecast_choice.py`](forecast_choice.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/interface.py`](interface.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/tests/test_forecast_choice.py`](tests/test_forecast_choice.py), [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../__init__.py), [`hubofhubs/intelligence/critical_thinking/context_sufficiency/__init__.py`](../context_sufficiency/__init__.py) and 417 more
 
 ### Top implementations of Choose approaches by likelihood
 
@@ -26,7 +26,7 @@ Part of [Critical Thinking](../README.md)
 
 How sure: chance alone would rarely give `forecast_choice` a lead this large.
 
-**How it is scored:** **[Check answers against labels](SPECS.md#metric-for-choose-approaches-by-likelihood)**. Show the people who rely on an implementation's answers how well it does on cases it has not seen.
+**How it is scored:** **[Measure likelihood calibration](SPECS.md#metric-for-choose-approaches-by-likelihood)**. How often the design chosen before any candidate ran is the one that later proved best, how far two raters who did not see each other agree on each candidate, and how close the stated likelihoods come to what happened.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -38,7 +38,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- **[Check answers against labels](SPECS.md#metric-for-choose-approaches-by-likelihood):** Show the people who rely on an implementation's answers how well it does on cases it has not seen. (leader `forecast_choice`, 11 of 11 cases)
+- **[Measure likelihood calibration](SPECS.md#metric-for-choose-approaches-by-likelihood):** How often the design chosen before any candidate ran is the one that later proved best, how far two raters who did not see each other agree on each candidate, and how close the stated likelihoods come to what happened. (leader `forecast_choice`, 11 of 11 cases)
 
 ## Where to go next
 

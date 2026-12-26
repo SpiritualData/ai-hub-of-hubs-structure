@@ -26,18 +26,18 @@ Part of [The Self](../README.md)
 - **Used by:** [Run the parts as one whole](../../README.md)
 - **Entry call:** `hubofhubs.run("verify-system-integrity", ['examplevendor'])`
 - **Selected implementation:** **[Audit of Vendor Wording, Staleness and Configuration](SPECS.md#verify-system-integrityprompts_as_data):** Scans the hub for vendor-name branches and reports how stale its research is and how much of it connects by configuration.
-- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-verify-system-integrity-system-integrity):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-verify-system-integrity-system-integrity):** Consumer-specific strings found by scan (target 0). Draft: no cases or runs exist yet. Cannot see: A scan finds consumer-specific strings, not consumer-specific behaviour written without those words.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](measuring_methods/SPECS.md#scripted-check)**
-- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-verify-system-integrity-solution-coherence):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Judge response quality](SPECS.md#metric-for-verify-system-integrity-solution-coherence):** Judge a piece of work against the criteria that apply to it.
   - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (judge-response-quality, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](measuring_methods/SPECS.md#scripted-check)**
     - **[Judge response quality](../../intelligence/critical_thinking/response_quality/README.md):** Judge a piece of work against the criteria that apply to it.
-- **Metric:** **[Measure measurement quality](SPECS.md#metric-for-verify-system-integrity-specification-quality):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
+- **Metric:** **[Measure measurement quality](SPECS.md#metric-for-verify-system-integrity-specification-quality):** The weighted average of the three ratings (half precision, half efficiency and clarity). Cannot see: It judges words against the owner's stated meaning, so an intent that is mistaken but clearly stated passes. Requires a blind rater to be objective, which may be costly. A rating is a judgement, so two raters can differ.
   - **Formula:** [(measure-measurement-quality, 1)]
   - **Measured by:**
     - **[measure-measurement-quality](measuring_methods/SPECS.md#measure-measurement-quality)**
@@ -52,7 +52,7 @@ Part of [The Self](../README.md)
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
-**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-verify-system-integrity-system-integrity)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-verify-system-integrity-system-integrity)**. Consumer-specific strings found by scan (target 0).
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## One level below
@@ -67,9 +67,9 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- **[Measure implementations on real cases](SPECS.md#metric-for-verify-system-integrity-system-integrity):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-- **[Measure implementations on real cases](SPECS.md#metric-for-verify-system-integrity-solution-coherence):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-- **[Measure measurement quality](SPECS.md#metric-for-verify-system-integrity-specification-quality):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
+- **[Measure implementations on real cases](SPECS.md#metric-for-verify-system-integrity-system-integrity):** Consumer-specific strings found by scan (target 0). Draft: no cases or runs exist yet. Cannot see: A scan finds consumer-specific strings, not consumer-specific behaviour written without those words.
+- **[Judge response quality](SPECS.md#metric-for-verify-system-integrity-solution-coherence):** Judge a piece of work against the criteria that apply to it.
+- **[Measure measurement quality](SPECS.md#metric-for-verify-system-integrity-specification-quality):** The weighted average of the three ratings (half precision, half efficiency and clarity). Cannot see: It judges words against the owner's stated meaning, so an intent that is mistaken but clearly stated passes. Requires a blind rater to be objective, which may be costly. A rating is a judgement, so two raters can differ.
 
 ## Problems
 

@@ -20,12 +20,12 @@ Part of [The Mind](../README.md)
 - **Used by:** [Replan the pieces that did not deliver](README.md), [Route a request](../request_router/README.md), [Plan and respond to a request](../../SPECS.md#plan-and-respond-to-a-request)
 - **Entry call:** `hubofhubs.run("plan-a-request-into-pieces", {'request': 'what is the latest Rust version?'})`
 - **Selected implementation:** **[Split and Route by Cues](SPECS.md#plan-a-request-into-piecescue_router):** Splits a request at numbered or bulleted steps and at "then", and routes each piece to a worker category by the words it uses (an edit verb, a literature word, a question or freshness word); on a replan it plans only the pieces that failed.
-- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-plan-a-request-into-pieces):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-plan-a-request-into-pieces):** Eighty-one requests taken from other seats' own case sets (evaluation/request_planning/build_cases.py): twenty search-the-web questions, twenty literature questions, twenty coding goals, twenty requests that need no context and one two-step request. One number: the share routed to the right worker. Cannot see: The labels are the seat each request came from, not a person's judgment of the best worker; a request that needs several workers is one case.
   - **Formula:** [(measurement-harness, 0.5), (labelled-answer-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[labelled-answer-check](../../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
-- Implemented by: [`hubofhubs/intelligence/mind/planner/__init__.py`](__init__.py), [`hubofhubs/intelligence/mind/planner/interface.py`](interface.py), [`hubofhubs/intelligence/mind/planner/plan.py`](plan.py), [`hubofhubs/intelligence/mind/planner/planning.py`](planning.py), [`hubofhubs/intelligence/mind/planner/replan.py`](replan.py), [`hubofhubs/intelligence/mind/planner/schema.py`](schema.py), [`hubofhubs/intelligence/mind/planner/solution_pieces.py`](solution_pieces.py), [`hubofhubs/intelligence/mind/planner/staged_plan.py`](staged_plan.py) and 409 more
+- Implemented by: [`hubofhubs/intelligence/mind/planner/__init__.py`](__init__.py), [`hubofhubs/intelligence/mind/planner/interface.py`](interface.py), [`hubofhubs/intelligence/mind/planner/plan.py`](plan.py), [`hubofhubs/intelligence/mind/planner/planning.py`](planning.py), [`hubofhubs/intelligence/mind/planner/replan.py`](replan.py), [`hubofhubs/intelligence/mind/planner/schema.py`](schema.py), [`hubofhubs/intelligence/mind/planner/solution_pieces.py`](solution_pieces.py), [`hubofhubs/intelligence/mind/planner/staged_plan.py`](staged_plan.py) and 417 more
 
 ### Top implementations of Plan a request into pieces
 
@@ -36,7 +36,7 @@ Part of [The Mind](../README.md)
 
 How sure: chance alone would rarely give `cue_router` a lead this large.
 
-**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-plan-a-request-into-pieces)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-plan-a-request-into-pieces)**. Eighty-one requests taken from other seats' own case sets (evaluation/request_planning/build_cases.py): twenty search-the-web questions, twenty literature questions, twenty coding goals, twenty requests that need no context and one two-step request.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## [Replan the pieces that did not deliver](README.md) ([`replan-the-pieces-that-did-not-deliver`](SPECS.md#replan-the-pieces-that-did-not-deliver))
@@ -56,12 +56,12 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - **Used by:** [Plan and respond to a request](../../SPECS.md#plan-and-respond-to-a-request)
 - **Entry call:** `hubofhubs.run("replan-the-pieces-that-did-not-deliver", ...)`
 - **Selected implementation:** **[Plan Again What Failed](SPECS.md#replan-the-pieces-that-did-not-deliverplan_again_what_failed):** Collects the pieces of the last attempt that were refused, failed or said they did not meet their sub-goal, adds the pieces that fell short of their own solution's target, and calls the Planner with that list and the reason as what is unmet, so a piece that met its sub-goal is not planned again.
-- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-replan-the-pieces-that-did-not-deliver):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-replan-the-pieces-that-did-not-deliver):** Written cases (hubofhubs/intelligence/mind/planner/tests/test_replanning.py) over a recording Planner: a refused, a failed and an unmet result each count as not delivered and a met one and one with no answer do not, the Planner is given the failed and the short pieces with the reason and plans only those, and a plain plan call passes through. One number: the share of cases that pass. Cannot see: how well a real Planner uses the list it is given.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
-- Implemented by: [`hubofhubs/intelligence/mind/planner/__init__.py`](__init__.py), [`hubofhubs/intelligence/mind/planner/interface.py`](interface.py), [`hubofhubs/intelligence/mind/planner/plan.py`](plan.py), [`hubofhubs/intelligence/mind/planner/planning.py`](planning.py), [`hubofhubs/intelligence/mind/planner/replan.py`](replan.py), [`hubofhubs/intelligence/mind/planner/schema.py`](schema.py), [`hubofhubs/intelligence/mind/planner/solution_pieces.py`](solution_pieces.py), [`hubofhubs/intelligence/mind/planner/staged_plan.py`](staged_plan.py) and 409 more
+- Implemented by: [`hubofhubs/intelligence/mind/planner/__init__.py`](__init__.py), [`hubofhubs/intelligence/mind/planner/interface.py`](interface.py), [`hubofhubs/intelligence/mind/planner/plan.py`](plan.py), [`hubofhubs/intelligence/mind/planner/planning.py`](planning.py), [`hubofhubs/intelligence/mind/planner/replan.py`](replan.py), [`hubofhubs/intelligence/mind/planner/schema.py`](schema.py), [`hubofhubs/intelligence/mind/planner/solution_pieces.py`](solution_pieces.py), [`hubofhubs/intelligence/mind/planner/staged_plan.py`](staged_plan.py) and 417 more
 
 ### Top implementations of Replan the pieces that did not deliver
 
@@ -71,7 +71,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
-**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-replan-the-pieces-that-did-not-deliver)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-replan-the-pieces-that-did-not-deliver)**. Written cases (hubofhubs/intelligence/mind/planner/tests/test_replanning.py) over a recording Planner: a refused, a failed and an unmet result each count as not delivered and a met one and one with no answer do not, the Planner is given the failed and the short pieces with the reason and plans only those, and a plain plan call passes through.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Diagram
@@ -102,8 +102,8 @@ The same in words:
 
 ## Metrics
 
-- **[Measure implementations on real cases](SPECS.md#metric-for-plan-a-request-into-pieces):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `cue_router`, 67 of 105 cases)
-- **[Measure implementations on real cases](SPECS.md#metric-for-replan-the-pieces-that-did-not-deliver):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **[Measure implementations on real cases](SPECS.md#metric-for-plan-a-request-into-pieces):** Eighty-one requests taken from other seats' own case sets (evaluation/request_planning/build_cases.py): twenty search-the-web questions, twenty literature questions, twenty coding goals, twenty requests that need no context and one two-step request. One number: the share routed to the right worker. Cannot see: The labels are the seat each request came from, not a person's judgment of the best worker; a request that needs several workers is one case. (leader `cue_router`, 67 of 105 cases)
+- **[Measure implementations on real cases](SPECS.md#metric-for-replan-the-pieces-that-did-not-deliver):** Written cases (hubofhubs/intelligence/mind/planner/tests/test_replanning.py) over a recording Planner: a refused, a failed and an unmet result each count as not delivered and a met one and one with no answer do not, the Planner is given the failed and the short pieces with the reason and plans only those, and a plain plan call passes through. One number: the share of cases that pass. Cannot see: how well a real Planner uses the list it is given.
 
 ## Where to go next
 

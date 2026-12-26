@@ -18,17 +18,17 @@ Part of [The Subconscious](../README.md)
 - **Ideals:**
   - **[Each solution considered on its own records](../../critical_thinking/SPECS.md#hideal-each-solution-considered-on-its-own-records):** Every relevant solution, every scope above it that the change affects and every solution relying on it gets its own consideration, reading its own records first.
 - **Uses:** [Send model calls through one path](../../../world/SPECS.md#send-model-calls-through-one-path)
-- **Used by:** [Carry an ask to a person and the answer back](../../../consciousness/asks_and_answers/README.md), [Prepare information for the Mind](../../SPECS.md#prepare-information-for-the-mind)
+- **Used by:** [Carry an ask to a person and the answer back](../../../consciousness/asks_and_answers/README.md), [Specify what work settles](../../critical_thinking/what_work_settles/README.md), [Prepare information for the Mind](../../SPECS.md#prepare-information-for-the-mind)
 - **Entry call:** `hubofhubs.run("find-relevant-solutions", ...)`
 - **Selected implementation:** **[Records Index](SPECS.md#find-relevant-solutionsrecords_index):** The esoi library's classifier over the consumer's specification index (lexical hits plus the records each hit links to), each solution with its chain of parents and its dependents from the records' own edges.
-- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-find-relevant-solutions):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-find-relevant-solutions):** Per arm, cases passed (every gold solution named and at least a quarter of the named ones gold) out of cases run, with mean recall and mean precision, on the hub's relevance cases (evaluation/relevant_solutions: mined from the hub's history and hand-labelled requests). Cannot see: A commit subject is shorter and more technical than a request; a commit that touched a file for an unrelated reason labels a solution that did not need consideration.
   - **Formula:** [(measurement-harness, 0.25), (reference-set-check, 0.25), (resource-metering, 0.25), (when-metrics-are-run, 0.25)]
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[reference-set-check](../../../self/integrity/measuring_methods/SPECS.md#reference-set-check)**
     - **[resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
     - **[when-metrics-are-run](../../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
-- Implemented by: [`hubofhubs/intelligence/subconscious/relevant_solutions/__init__.py`](__init__.py), [`hubofhubs/intelligence/subconscious/relevant_solutions/gate.py`](gate.py), [`hubofhubs/intelligence/subconscious/relevant_solutions/interface.py`](interface.py), [`hubofhubs/intelligence/subconscious/relevant_solutions/network.py`](network.py), [`hubofhubs/intelligence/subconscious/relevant_solutions/records_index.py`](records_index.py), [`hubofhubs/intelligence/subconscious/relevant_solutions/records_then_model.py`](records_then_model.py), [`hubofhubs/intelligence/subconscious/relevant_solutions/tests/test_relevant_solutions.py`](tests/test_relevant_solutions.py), [`hubofhubs/intelligence/__init__.py`](../../__init__.py) and 409 more
+- Implemented by: [`hubofhubs/intelligence/subconscious/relevant_solutions/__init__.py`](__init__.py), [`hubofhubs/intelligence/subconscious/relevant_solutions/gate.py`](gate.py), [`hubofhubs/intelligence/subconscious/relevant_solutions/interface.py`](interface.py), [`hubofhubs/intelligence/subconscious/relevant_solutions/network.py`](network.py), [`hubofhubs/intelligence/subconscious/relevant_solutions/records_index.py`](records_index.py), [`hubofhubs/intelligence/subconscious/relevant_solutions/records_then_model.py`](records_then_model.py), [`hubofhubs/intelligence/subconscious/relevant_solutions/tests/test_relevant_solutions.py`](tests/test_relevant_solutions.py), [`hubofhubs/intelligence/__init__.py`](../../__init__.py) and 417 more
 
 ### Top implementations of Find relevant solutions
 
@@ -39,7 +39,7 @@ Part of [The Subconscious](../README.md)
 
 How sure: chance alone would rarely give `records_index` a lead this large.
 
-**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-find-relevant-solutions)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-find-relevant-solutions)**. Per arm, cases passed (every gold solution named and at least a quarter of the named ones gold) out of cases run, with mean recall and mean precision, on the hub's relevance cases (evaluation/relevant_solutions: mined from the hub's history and hand-labelled requests).
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -51,7 +51,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- **[Measure implementations on real cases](SPECS.md#metric-for-find-relevant-solutions):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `records_index`, 49 of 62 cases)
+- **[Measure implementations on real cases](SPECS.md#metric-for-find-relevant-solutions):** Per arm, cases passed (every gold solution named and at least a quarter of the named ones gold) out of cases run, with mean recall and mean precision, on the hub's relevance cases (evaluation/relevant_solutions: mined from the hub's history and hand-labelled requests). Cannot see: A commit subject is shorter and more technical than a request; a commit that touched a file for an unrelated reason labels a solution that did not need consideration. (leader `records_index`, 49 of 62 cases)
 
 ## Where to go next
 

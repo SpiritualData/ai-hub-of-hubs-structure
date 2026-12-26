@@ -22,12 +22,12 @@ Part of [Critical Thinking](../README.md)
 - **Used by:** [Think critically about a request](../../SPECS.md#think-critically-about-a-request)
 - **Entry call:** `hubofhubs.run("translate-success-into-metrics", {'request': 'what is the latest Rust version?'})`
 - **Selected implementation:** **[Goal Record with Default Budget](SPECS.md#translate-success-into-metricsgoal_record):** Turns a request into a goal record: met when the response addresses the request, within the default budget or what its parent has left.
-- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-translate-success-into-metrics):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-translate-success-into-metrics):** Conformance cases written here (tests/test_orchestrate_parts.py): the default record, a child budget capped by its parent and a parent that has no limit. Cannot see: A rule-based translation; whether the target is the right one for a request needs reviewed requests with their intended targets.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
-- Implemented by: [`hubofhubs/intelligence/critical_thinking/metric_translation/__init__.py`](__init__.py), [`hubofhubs/intelligence/critical_thinking/metric_translation/interface.py`](interface.py), [`hubofhubs/intelligence/critical_thinking/metric_translation/milestone_tier.py`](milestone_tier.py), [`hubofhubs/intelligence/critical_thinking/metric_translation/tests/test_milestone_tier.py`](tests/test_milestone_tier.py), [`hubofhubs/intelligence/critical_thinking/metric_translation/translation.py`](translation.py), [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/__init__.py`](../approach_choice/__init__.py) and 409 more
+- Implemented by: [`hubofhubs/intelligence/critical_thinking/metric_translation/__init__.py`](__init__.py), [`hubofhubs/intelligence/critical_thinking/metric_translation/interface.py`](interface.py), [`hubofhubs/intelligence/critical_thinking/metric_translation/milestone_tier.py`](milestone_tier.py), [`hubofhubs/intelligence/critical_thinking/metric_translation/tests/test_milestone_tier.py`](tests/test_milestone_tier.py), [`hubofhubs/intelligence/critical_thinking/metric_translation/translation.py`](translation.py), [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/__init__.py`](../approach_choice/__init__.py) and 417 more
 
 ### Top implementations of Translate success into metrics
 
@@ -38,7 +38,7 @@ Part of [Critical Thinking](../README.md)
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
-**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-translate-success-into-metrics)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-translate-success-into-metrics)**. Conformance cases written here (tests/test_orchestrate_parts.py): the default record, a child budget capped by its parent and a parent that has no limit.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -50,7 +50,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- **[Measure implementations on real cases](SPECS.md#metric-for-translate-success-into-metrics):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **[Measure implementations on real cases](SPECS.md#metric-for-translate-success-into-metrics):** Conformance cases written here (tests/test_orchestrate_parts.py): the default record, a child budget capped by its parent and a parent that has no limit. Cannot see: A rule-based translation; whether the target is the right one for a request needs reviewed requests with their intended targets.
 
 ## Where to go next
 

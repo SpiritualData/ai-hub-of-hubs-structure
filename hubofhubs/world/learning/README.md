@@ -27,24 +27,24 @@ Part of [The World](../README.md)
 - **Used by:** [Verify system integrity](../../self/integrity/README.md), [Bring in the outside world](../../README.md)
 - **Entry call:** `hubofhubs.run("keep-recommendations-current", '2026-11-03')`
 - **Selected implementation:** **[Systematic Review](SPECS.md#keep-recommendations-currentsystematic_review):** Does a knowledge search as a small systematic review sized to the decision, searches through Web Search and The Science, and returns the investigation record: protocol, queries with dates, counted screening, graded items, synthesis, decisions, the applied part and a revisit date. Reports what learning is due.
-- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-keep-recommendations-current-learning):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-keep-recommendations-current-learning):** Share of review cases passed over fixed fake search results (record parts, counted exclusions with reasons, grades by the rule, unknowns, a decision per candidate, the applied part, the revisit date), with the freshness of each seat. Cannot see: Scripted fake results show the arm applies the rules, not that its answers are right on the real web; the real stages read one and then three real reviews by hand.
   - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (when-metrics-are-run, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[when-metrics-are-run](../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
-- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-keep-recommendations-current-public-stage-sourced-and-triangulated):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-keep-recommendations-current-public-stage-sourced-and-triangulated):** The share of public stages with a named source and a second independent confirming result.
   - **Formula:** [(measurement-harness, 0.3333), (public-evidence, 0.3333), (scripted-check, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[public-evidence](../../self/integrity/measuring_methods/SPECS.md#public-evidence)**
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
-- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-keep-recommendations-current-best-in-circumstance-with-variants):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-keep-recommendations-current-best-in-circumstance-with-variants):** Winners recorded per circumstance, and variants run beside their base on the same cases.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
-- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-keep-recommendations-current-research-recorded-and-reused):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-keep-recommendations-current-research-recorded-and-reused):** Share of cases passed, each case weighing the same, read from the stores after the run (investigation files, knowledge files, context items) and the counted searches; the searches made on the reuse cases are reported as the cost saved. Cannot see: Scripted fake search results and a fixed judge reply show the arm records and reuses by its rules, not that a real judge picks the right earlier investigation on real questions; the real stages are a replay on a real consumer's chat.
   - **Formula:** [(measurement-harness, 0.25), (scripted-check, 0.25), (real-use-replay, 0.25), (resource-metering, 0.25)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
@@ -62,7 +62,7 @@ Part of [The World](../README.md)
 
 How sure: chance alone would rarely give `systematic_review` a lead this large.
 
-**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-keep-recommendations-current-learning)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-keep-recommendations-current-learning)**. Share of review cases passed over fixed fake search results (record parts, counted exclusions with reasons, grades by the rule, unknowns, a decision per candidate, the applied part, the revisit date), with the freshness of each seat.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## One level below
@@ -96,10 +96,10 @@ The same in words:
 
 ## Metrics
 
-- **[Measure implementations on real cases](SPECS.md#metric-for-keep-recommendations-current-learning):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `systematic_review`, 30 of 30 cases)
-- **[Measure implementations on real cases](SPECS.md#metric-for-keep-recommendations-current-public-stage-sourced-and-triangulated):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-- **[Measure implementations on real cases](SPECS.md#metric-for-keep-recommendations-current-best-in-circumstance-with-variants):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-- **[Measure implementations on real cases](SPECS.md#metric-for-keep-recommendations-current-research-recorded-and-reused):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `recorded_research`, 33 of 33 cases)
+- **[Measure implementations on real cases](SPECS.md#metric-for-keep-recommendations-current-learning):** Share of review cases passed over fixed fake search results (record parts, counted exclusions with reasons, grades by the rule, unknowns, a decision per candidate, the applied part, the revisit date), with the freshness of each seat. Cannot see: Scripted fake results show the arm applies the rules, not that its answers are right on the real web; the real stages read one and then three real reviews by hand. (leader `systematic_review`, 30 of 30 cases)
+- **[Measure implementations on real cases](SPECS.md#metric-for-keep-recommendations-current-public-stage-sourced-and-triangulated):** The share of public stages with a named source and a second independent confirming result.
+- **[Measure implementations on real cases](SPECS.md#metric-for-keep-recommendations-current-best-in-circumstance-with-variants):** Winners recorded per circumstance, and variants run beside their base on the same cases.
+- **[Measure implementations on real cases](SPECS.md#metric-for-keep-recommendations-current-research-recorded-and-reused):** Share of cases passed, each case weighing the same, read from the stores after the run (investigation files, knowledge files, context items) and the counted searches; the searches made on the reuse cases are reported as the cost saved. Cannot see: Scripted fake search results and a fixed judge reply show the arm records and reuses by its rules, not that a real judge picks the right earlier investigation on real questions; the real stages are a replay on a real consumer's chat. (leader `recorded_research`, 33 of 33 cases)
 
 ## Where to go next
 

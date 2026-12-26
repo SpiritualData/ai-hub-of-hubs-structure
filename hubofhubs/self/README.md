@@ -73,7 +73,7 @@ role, contradictions = define_each_parts_role(part_id)
 - **Entry call:** `hubofhubs.run("assemble-the-whole-hub", {})`
 - **Selected implementation:** **[One-Call Assembly of the Whole Hub](assembler/SPECS.md#assemble-the-whole-hubzero_config):** Answers a question from what is remembered and from the web, holds the answer to its sources, acts on a goal only when the risk watch lets the step through, and audits the hub for consumer wording; each part comes from its selected arm.
 - **Latest result:** not measured yet
-- **Metric:** **[Measure implementations on real cases](assembler/SPECS.md#metric-for-assemble-the-whole-hub):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](assembler/SPECS.md#metric-for-assemble-the-whole-hub):** Cases passed over written assemblies, including each arm and each pending seat. Cannot see: Passing here does not show the assembly suits a particular consumer.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](integrity/measuring_methods/SPECS.md#measurement-harness)**
@@ -102,18 +102,18 @@ role, contradictions = define_each_parts_role(part_id)
 - **Entry call:** `hubofhubs.run("verify-system-integrity", ['examplevendor'])`
 - **Selected implementation:** **[Audit of Vendor Wording, Staleness and Configuration](integrity/SPECS.md#verify-system-integrityprompts_as_data):** Scans the hub for vendor-name branches and reports how stale its research is and how much of it connects by configuration.
 - **Latest result:** not measured yet
-- **Metric:** **[Measure implementations on real cases](integrity/SPECS.md#metric-for-verify-system-integrity-system-integrity):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](integrity/SPECS.md#metric-for-verify-system-integrity-system-integrity):** Consumer-specific strings found by scan (target 0). Draft: no cases or runs exist yet. Cannot see: A scan finds consumer-specific strings, not consumer-specific behaviour written without those words.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](integrity/measuring_methods/SPECS.md#scripted-check)**
-- **Metric:** **[Measure implementations on real cases](integrity/SPECS.md#metric-for-verify-system-integrity-solution-coherence):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Judge response quality](integrity/SPECS.md#metric-for-verify-system-integrity-solution-coherence):** Judge a piece of work against the criteria that apply to it.
   - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (judge-response-quality, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[Judge response quality](../intelligence/critical_thinking/response_quality/README.md):** Judge a piece of work against the criteria that apply to it.
-- **Metric:** **[Measure measurement quality](integrity/SPECS.md#metric-for-verify-system-integrity-specification-quality):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
+- **Metric:** **[Measure measurement quality](integrity/SPECS.md#metric-for-verify-system-integrity-specification-quality):** The weighted average of the three ratings (half precision, half efficiency and clarity). Cannot see: It judges words against the owner's stated meaning, so an intent that is mistaken but clearly stated passes. Requires a blind rater to be objective, which may be costly. A rating is a judgement, so two raters can differ.
   - **Formula:** [(measure-measurement-quality, 1)]
   - **Measured by:**
     - **[measure-measurement-quality](integrity/measuring_methods/SPECS.md#measure-measurement-quality)**
@@ -134,7 +134,7 @@ role, contradictions = define_each_parts_role(part_id)
 - **Entry call:** `hubofhubs.run("define-each-parts-role", 'assemble-the-whole-hub')`
 - **Selected implementation:** **[Role Checked against the Part's Calls](role_understanding/SPECS.md#define-each-parts-rolechecked_role):** States the recorded role and adds the contradictions it has with the part's records and code: an owner that names no solution, a part that names itself as owner, and a call its code makes to a solution it neither uses nor delegates to.
 - **Latest result:** Role as the Record States It (`recorded_role`), score 0.78 (9 of 13 cases), 2026-11-05
-- **Metric:** **[Measure implementations on real cases](role_understanding/SPECS.md#metric-for-define-each-parts-role):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](role_understanding/SPECS.md#metric-for-define-each-parts-role):** A written case set (evaluation/role_understanding/build_cases.py): the role of written records read back word for word (origin: written from the records format), a part no record knows, which must come back unstated, and written sets of records and code (origin: written from esoi rules S48 and S50) in which an honest checker reports exactly the expected contradictions, consistent twins included. One number: the share of cases that match, balanced with cost and time by [balance.role_understanding] (the library's default weights, fixed before any arm was scored). No model call, no network. Cannot see: The record cases are the hub's own words read back, so they show an arm does not distort or invent a role, not that the role is right; whether a stated role is the right one is for a person, and a model arm that judges the words is not built or run.
   - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](integrity/measuring_methods/SPECS.md#measurement-harness)**

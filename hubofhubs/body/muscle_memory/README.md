@@ -21,7 +21,7 @@ Part of [The Body](../README.md)
 - **Used by:** [Select knowledge for a slot](../../world/model_plumbing/solution_prompts/README.md), [Fit the hub to a system](../../README.md)
 - **Entry call:** `hubofhubs.run("answer-requests-with-practiced-operations", {'request': 'what is on my schedule tomorrow?'})`
 - **Selected implementation:** **[Declared Operations by Wording](SPECS.md#answer-requests-with-practiced-operationsdeclared_operations):** The consumer declares its operations with the requests each serves; a request is ranked against each operation's `when` and `examples` text by TF-IDF cosine, and the operations above a floor are returned, best first, within the limit. An operation also declares its documentation as named documents (some always handed, the rest ranked against the request by the same cosine and cut to a limit, never the whole set) and its variables, so what a reader needs to use the operation well travels with it instead of in a prompt.
-- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-answer-requests-with-practiced-operations):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-answer-requests-with-practiced-operations):** On the same labelled requests: how many operations were carried out that the request did not ask for (the bar is none), the share of supported requests carried out directly, and the seconds and model calls of each. From use: the share of direct actions the person then corrected or undid. Cannot see: Requests nobody labelled are not represented. Seconds depend on the system the steps run in, so they are compared on one system at a time. A wrong action the person leaves uncorrected is not counted.
   - **Formula:** [(measurement-harness, 0.25), (labelled-answer-check, 0.25), (outcome-observation, 0.25), (resource-metering, 0.25)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
@@ -36,7 +36,7 @@ Part of [The Body](../README.md)
 |---|---|---|---|---|
 | 1 | Declared Operations by Wording (`declared_operations`) | score 1.00 (20 of 20 cases) | free | selected |
 
-**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-answer-requests-with-practiced-operations)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-answer-requests-with-practiced-operations)**. On the same labelled requests: how many operations were carried out that the request did not ask for (the bar is none), the share of supported requests carried out directly, and the seconds and model calls of each.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -50,7 +50,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- **[Measure implementations on real cases](SPECS.md#metric-for-answer-requests-with-practiced-operations):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `declared_operations`, 20 of 20 cases)
+- **[Measure implementations on real cases](SPECS.md#metric-for-answer-requests-with-practiced-operations):** On the same labelled requests: how many operations were carried out that the request did not ask for (the bar is none), the share of supported requests carried out directly, and the seconds and model calls of each. From use: the share of direct actions the person then corrected or undid. Cannot see: Requests nobody labelled are not represented. Seconds depend on the system the steps run in, so they are compared on one system at a time. A wrong action the person leaves uncorrected is not counted. (leader `declared_operations`, 20 of 20 cases)
 
 ## Problems
 

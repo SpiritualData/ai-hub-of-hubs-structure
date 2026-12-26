@@ -23,7 +23,7 @@ Part of [The Tools](../README.md)
 - **Used by:** [Use the best tool of each category](../../SPECS.md#use-the-best-tool-of-each-category)
 - **Entry call:** `hubofhubs.run("edit-files-as-asked", ...)`
 - **Selected implementation:** **[Exact String Replacement (Claude Edit Tool Format)](SPECS.md#edit-files-as-askedstr_replace):** Lands a file edit in one model call in the shape of Claude Code's Edit tool: a list of old_string and new_string pairs, each old_string required to occur exactly once in the file, applied in-process with one retry that shows the failure. The same tool shape OpenHands' str_replace_editor and Anthropic's text editor tool (str_replace) use.
-- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-edit-files-as-asked):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-edit-files-as-asked):** Cases passed over single-file coding edits, with calls, tokens and cost. The authoritative score is the balanced score of [balance.file_edit_goals] in esoi.toml (pass rate with cost per case and seconds per case, stated weights and budgets). A second case set, file_edit_apply (17 real past single-file edits of this repository, each a written instruction and the file the commit produced, passed when the file equals it; balance fixed in [balance.file_edit_apply]), measures applying a stated edit correctly in each edit format, and its arms are also run on the first set. Cannot see: Does not see unrequested changes to other files, and public problems may be known to the model.
   - **Formula:** [(measurement-harness, 0.2), (scripted-check, 0.2), (resource-metering, 0.2), (public-evidence, 0.2), (when-metrics-are-run, 0.2)]
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
@@ -47,7 +47,7 @@ The one in use is chosen at the deciding stage of the cascade (see the leaderboa
 
 2 more compared; the full list is in the results log.
 
-**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-edit-files-as-asked)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-edit-files-as-asked)**. Cases passed over single-file coding edits, with calls, tokens and cost.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -62,7 +62,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- **[Measure implementations on real cases](SPECS.md#metric-for-edit-files-as-asked):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `fast_edit`, 10 of 10 cases)
+- **[Measure implementations on real cases](SPECS.md#metric-for-edit-files-as-asked):** Cases passed over single-file coding edits, with calls, tokens and cost. The authoritative score is the balanced score of [balance.file_edit_goals] in esoi.toml (pass rate with cost per case and seconds per case, stated weights and budgets). A second case set, file_edit_apply (17 real past single-file edits of this repository, each a written instruction and the file the commit produced, passed when the file equals it; balance fixed in [balance.file_edit_apply]), measures applying a stated edit correctly in each edit format, and its arms are also run on the first set. Cannot see: Does not see unrequested changes to other files, and public problems may be known to the model. (leader `fast_edit`, 10 of 10 cases)
 
 ## Problems
 

@@ -23,7 +23,7 @@ Part of [Model Plumbing](../README.md)
 - **Used by:** [Plan and respond to a request](../../../intelligence/SPECS.md#plan-and-respond-to-a-request), [Retrieve context within a token budget](../../../intelligence/subconscious/context_retriever/README.md), [Edit files as asked](../../tools/file_editing/README.md), [Propose cards from files](../../../intelligence/subconscious/local_file_context/cards_from_files/README.md), [Send model calls through one path](../../SPECS.md#send-model-calls-through-one-path)
 - **Entry call:** `hubofhubs.run("call-a-vendors-model", ...)`
 - **Selected implementation:** **[Multi-Provider Router](SPECS.md#call-a-vendors-modelmulti_provider):** Routes each call to the provider that serves its model, and steps to a fallback model on a quota, billing, timeout or outage error, and, when given a call guard (call_guard.py), counts every routed call per named job and per rolling hour, runs a request above balanced on balanced after many calls in one job, runs best on quality unless a person asked for it or the role is allowed, refuses models a consumer lists as never used, and in keyless mode refuses any call that would use an API key.
-- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-call-a-vendors-model):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-call-a-vendors-model):** Cases passed over 30 recorded provider failures (billing, quota, timeout, outage, none) against fake providers: no model, no network, no key. Cannot see: Fake providers use the vendors' published error wordings; a vendor that changes its wording is not seen until the cases are updated.
   - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
@@ -40,7 +40,7 @@ Part of [Model Plumbing](../README.md)
 
 How sure: chance alone would rarely give `multi_provider` a lead this large.
 
-**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-call-a-vendors-model)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-call-a-vendors-model)**. Cases passed over 30 recorded provider failures (billing, quota, timeout, outage, none) against fake providers: no model, no network, no key.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -56,7 +56,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- **[Measure implementations on real cases](SPECS.md#metric-for-call-a-vendors-model):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `multi_provider`, 30 of 30 cases)
+- **[Measure implementations on real cases](SPECS.md#metric-for-call-a-vendors-model):** Cases passed over 30 recorded provider failures (billing, quota, timeout, outage, none) against fake providers: no model, no network, no key. Cannot see: Fake providers use the vendors' published error wordings; a vendor that changes its wording is not seen until the cases are updated. (leader `multi_provider`, 30 of 30 cases)
 
 ## Where to go next
 

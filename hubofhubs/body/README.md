@@ -91,7 +91,7 @@ search_hits, counts, deleted_count = index_by_meaning(search_input, upsert_input
 - **Entry call:** `hubofhubs.run("match-requests-to-labeled-examples", {'request': 'what is on my schedule tomorrow?'})`
 - **Selected implementation:** **[Vote of the Nearest Three](example_matching/SPECS.md#match-requests-to-labeled-examplesvoted_examples):** A label is ranked by the mean nearness of its three nearest labeled examples, through the same search.
 - **Latest result:** Nearest Example over Masked Requests (`masked_examples`), 96% (92 of 96 cases), 2026-12-15
-- **Metric:** **[Measure implementations on real cases](example_matching/SPECS.md#metric-for-match-requests-to-labeled-examples):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](example_matching/SPECS.md#metric-for-match-requests-to-labeled-examples):** On labelled requests that are not examples: the share whose label is among the candidates returned, five unless set otherwise (this is the number compared). Also recorded: the share ranked first, how well the best score separates requests that have a label from requests that have none, the count of test requests copied from an example (the bar is none), and the median seconds per search. Requests with no label are run only for the separation and are left out of the shares. Cannot see: It cannot say whether a request should get a label at all. Invented requests differ from a product's own, so each product records its own number on its own requests.
   - **Formula:** [(measurement-harness, 0.25), (reference-set-check, 0.25), (labelled-answer-check, 0.25), (resource-metering, 0.25)]
   - **Measured by:**
     - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
@@ -120,7 +120,7 @@ search_hits, counts, deleted_count = index_by_meaning(search_input, upsert_input
 - **Entry call:** `hubofhubs.run("make-integrations-accessible-to-the-ai", '')`
 - **Selected implementation:** **[Declared and Used](hands/SPECS.md#make-integrations-accessible-to-the-aideclared_and_used):** Lists each declared integration of the system with ``reachable`` (it names a ``tool`` the AI can call and is not marked ``disabled``) and ``used`` (a recent run record lists it in ``used``), and marks the ones declared but never used so they are reported rather than forgotten.
 - **Latest result:** Declared and Used (`declared_and_used`), 100% (8 of 8 cases), 2026-11-05
-- **Metric:** **[Measure implementations on real cases](hands/SPECS.md#metric-for-make-integrations-accessible-to-the-ai):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](hands/SPECS.md#metric-for-make-integrations-accessible-to-the-ai):** Eight written cases (evaluation/hands/build_cases.py): a declaration and the run records of a period with the expected list: integrations that are used, declared but idle, cut off (no tool named or disabled), two systems in one declaration, a system that declares nothing and a run that names an integration nobody declared. One number: the share of cases whose list equals the expected list. A real system's own declaration and runs are not in this set. Cannot see: The declarations and run records are written, not a real system's.
   - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
@@ -144,7 +144,7 @@ search_hits, counts, deleted_count = index_by_meaning(search_input, upsert_input
 - **Entry call:** `hubofhubs.run("declare-and-read-request-sources", {'source': '', 'limit': 10})`
 - **Selected implementation:** **[Folder of Queued Requests](intake_sources/SPECS.md#declare-and-read-request-sourcesfolder_queue):** Requests queued as JSON files in one folder, taken oldest first and removed once taken so each is handed over once.
 - **Latest result:** not measured yet
-- **Metric:** **[Measure implementations on real cases](intake_sources/SPECS.md#metric-for-declare-and-read-request-sources):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](intake_sources/SPECS.md#metric-for-declare-and-read-request-sources):** Conformance cases written here over a folder of queued requests. A second consumer's adapter scored by that consumer's code is needed to measure how little code a new source takes. Cannot see: One adapter shape (a folder of files); a chat or a task list is a researched candidate with no arm yet.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
@@ -167,7 +167,7 @@ search_hits, counts, deleted_count = index_by_meaning(search_input, upsert_input
 - **Entry call:** `hubofhubs.run("give-the-ai-a-systems-internal-context", 'rust release')`
 - **Selected implementation:** **[Declared Sources, Cards Kept and Built from Files](internal_context/SPECS.md#give-the-ai-a-systems-internal-contextcomposition):** Reads a system's declared data through the Card Store and proposes cards through Cards From Files.
 - **Latest result:** not measured yet
-- **Metric:** **[Measure implementations on real cases](internal_context/SPECS.md#metric-for-give-the-ai-a-systems-internal-context):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](internal_context/SPECS.md#metric-for-give-the-ai-a-systems-internal-context):** An internal source is declared once and its context reaches the AI. Draft: no cases or runs exist yet.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
@@ -191,7 +191,7 @@ search_hits, counts, deleted_count = index_by_meaning(search_input, upsert_input
 - **Entry call:** `hubofhubs.run("answer-requests-with-practiced-operations", {'request': 'what is on my schedule tomorrow?'})`
 - **Selected implementation:** **[Declared Operations by Wording](muscle_memory/SPECS.md#answer-requests-with-practiced-operationsdeclared_operations):** The consumer declares its operations with the requests each serves; a request is ranked against each operation's `when` and `examples` text by TF-IDF cosine, and the operations above a floor are returned, best first, within the limit. An operation also declares its documentation as named documents (some always handed, the rest ranked against the request by the same cosine and cut to a limit, never the whole set) and its variables, so what a reader needs to use the operation well travels with it instead of in a prompt.
 - **Latest result:** Declared Operations by Wording (`declared_operations`), score 1.00 (20 of 20 cases), 2026-12-08
-- **Metric:** **[Measure implementations on real cases](muscle_memory/SPECS.md#metric-for-answer-requests-with-practiced-operations):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](muscle_memory/SPECS.md#metric-for-answer-requests-with-practiced-operations):** On the same labelled requests: how many operations were carried out that the request did not ask for (the bar is none), the share of supported requests carried out directly, and the seconds and model calls of each. From use: the share of direct actions the person then corrected or undid. Cannot see: Requests nobody labelled are not represented. Seconds depend on the system the steps run in, so they are compared on one system at a time. A wrong action the person leaves uncorrected is not counted.
   - **Formula:** [(measurement-harness, 0.25), (labelled-answer-check, 0.25), (outcome-observation, 0.25), (resource-metering, 0.25)]
   - **Measured by:**
     - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
@@ -217,7 +217,7 @@ search_hits, counts, deleted_count = index_by_meaning(search_input, upsert_input
 - **Entry call:** `hubofhubs.run("carry-out-a-systems-operations", {'request': 'add a note to my trip'})`
 - **Selected implementation:** None selected
 - **Latest result:** not measured yet
-- **Metric:** **[Measure implementations on real cases](hands/system_operations/SPECS.md#metric-for-carry-out-a-systems-operations):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](hands/system_operations/SPECS.md#metric-for-carry-out-a-systems-operations):** Whether what the AI can do in a system, and what it is told of each call, are as they are. One number: over the calls, the share whose receipt has the right state, names what is now so or the true reason, and leaves the system changed exactly as the operation declares.
   - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
@@ -244,7 +244,7 @@ search_hits, counts, deleted_count = index_by_meaning(search_input, upsert_input
 - **Entry call:** `hubofhubs.run("store-and-find-cards", 'rust release')`
 - **Selected implementation:** **[Local Card Store](internal_context/card_store/SPECS.md#store-and-find-cardslocal_card_store):** Keeps the hub's cards in SQLite, in memory or in one file; search matches every word of the query as a substring.
 - **Latest result:** Local Card Store (`local_card_store`), 100% (35 of 35 cases), 2026-10-31
-- **Metric:** **[Measure implementations on real cases](internal_context/card_store/SPECS.md#metric-for-store-and-find-cards):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](internal_context/card_store/SPECS.md#metric-for-store-and-find-cards):** Cases passed over written add and search sequences. Cannot see: Does not test scale or several writers at once.
   - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
@@ -271,7 +271,7 @@ search_hits, counts, deleted_count = index_by_meaning(search_input, upsert_input
 - **Entry call:** `hubofhubs.run("index-by-meaning", 'rust release')`
 - **Selected implementation:** **[Qdrant Vector Store](internal_context/card_store/SPECS.md#index-by-meaningqdrant):** Embeds each item and keeps it as a point of one Qdrant collection (embedded on disk or on a server) with the scope as a payload filter; sync re-embeds only the items whose fingerprint changed, and a search embeds the query and ranks by cosine closeness. Settings (collection prefix, default folder, seeded-card scope, embed batch size and length cap) come in as a VectorStoreSettings value.
 - **Latest result:** not measured yet
-- **Metric:** **[Measure implementations on real cases](internal_context/card_store/SPECS.md#metric-for-index-by-meaning):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](internal_context/card_store/SPECS.md#metric-for-index-by-meaning):** Draft: no cases or runs exist in this repository yet. Quest AI Runner measures the arm on its own labelled cards (vector_recall: the pass rate, passed cases out of cases run, with the recorded cost as the tie-break); this repository takes the measure over when the cases move here.
   - **Formula:** [(measurement-harness, 0.5), (reference-set-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**

@@ -22,13 +22,13 @@ Part of [Decide when to ask a person](../README.md)
 - **Used by:** [Align with the people served](../../../README.md)
 - **Entry call:** `hubofhubs.run("ask-the-question-that-matters-most", ...)`
 - **Selected implementation:** **[Worth Less the Interruption](SPECS.md#ask-the-question-that-matters-mostworth_less_the_interruption):** One formula of written assumptions: the doubt an answer removes times what waits on it, the person's own order and a milestone, times how likely this person answers that kind of question, less the minutes and the chance of an unwanted interruption; at most one a day and two passed over a week.
-- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-ask-the-question-that-matters-most):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-ask-the-question-that-matters-most):** Forty drawn people each live thirty days with nine to twenty-four open questions (evaluation/next_question). What each answer is really worth is drawn around its fields and hidden from the arm. A question passed over costs half a plain open question, a minute of answering a twentieth. One number: worth less cost over the best possible asking for the same person. A person who passed over as many questions in seven days as their patience allows turns the questions off, and the case fails.
   - **Formula:** [(measurement-harness, 0.3333), (labelled-answer-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[labelled-answer-check](../../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
     - **[resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
-- Implemented by: [`hubofhubs/consciousness/judgment_calls/next_question/__init__.py`](__init__.py), [`hubofhubs/consciousness/judgment_calls/next_question/choosing.py`](choosing.py), [`hubofhubs/consciousness/judgment_calls/next_question/interface.py`](interface.py), [`hubofhubs/consciousness/judgment_calls/next_question/tests/test_next_question.py`](tests/test_next_question.py), [`docs/reference/work-trace-event.schema.json`](../../../../docs/reference/work-trace-event.schema.json), [`hubofhubs/consciousness/__init__.py`](../../__init__.py), [`hubofhubs/consciousness/ai_session_experience/__init__.py`](../../ai_session_experience/__init__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/__init__.py`](../../ai_session_experience/acp_agent/__init__.py) and 242 more
+- Implemented by: [`hubofhubs/consciousness/judgment_calls/next_question/__init__.py`](__init__.py), [`hubofhubs/consciousness/judgment_calls/next_question/choosing.py`](choosing.py), [`hubofhubs/consciousness/judgment_calls/next_question/interface.py`](interface.py), [`hubofhubs/consciousness/judgment_calls/next_question/tests/test_next_question.py`](tests/test_next_question.py), [`docs/reference/work-trace-event.schema.json`](../../../../docs/reference/work-trace-event.schema.json), [`hubofhubs/consciousness/__init__.py`](../../__init__.py), [`hubofhubs/consciousness/ai_session_experience/__init__.py`](../../ai_session_experience/__init__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/__init__.py`](../../ai_session_experience/acp_agent/__init__.py) and 246 more
 
 ### Top implementations of Ask the question that matters most
 
@@ -40,7 +40,7 @@ Part of [Decide when to ask a person](../README.md)
 
 How sure: chance alone would rarely give `worth_less_the_interruption` a lead this large.
 
-**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-ask-the-question-that-matters-most)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-ask-the-question-that-matters-most)**. Forty drawn people each live thirty days with nine to twenty-four open questions (evaluation/next_question).
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -53,7 +53,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- **[Measure implementations on real cases](SPECS.md#metric-for-ask-the-question-that-matters-most):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `worth_less_the_interruption`, 40 of 40 cases)
+- **[Measure implementations on real cases](SPECS.md#metric-for-ask-the-question-that-matters-most):** Forty drawn people each live thirty days with nine to twenty-four open questions (evaluation/next_question). What each answer is really worth is drawn around its fields and hidden from the arm. A question passed over costs half a plain open question, a minute of answering a twentieth. One number: worth less cost over the best possible asking for the same person. A person who passed over as many questions in seven days as their patience allows turns the questions off, and the case fails. (leader `worth_less_the_interruption`, 40 of 40 cases)
 
 ## Where to go next
 

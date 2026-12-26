@@ -147,7 +147,7 @@
 
 **Knowledge:**
 - Vary the angle: besides other words for what the task asks, name the kind of document or section that would hold the answer. *(lesson; result:context_prompts real run@2026-12-21: the formed prompt's queries reworded the task three times and missed the card that held the answer (VEC-012, VEC-001))* [context: slot:queries] <!-- k-search-queries-angle -->
-- standard *(evidence; form_choice.choose_form on standard 1.000 at 217 tokens, compact 1.000 at 185 tokens on 47 cases x 2 runs; chance of a difference this large 1.00)* [context: parameter:form] <!-- k-search-queries-form -->
+- standard *(evidence, not checked; form_choice.choose_form on standard 1.000 at 217 tokens, compact 1.000 at 185 tokens on 47 cases x 2 runs; chance of a difference this large 1.00)* [context: parameter:form] <!-- k-search-queries-form -->
 - No difference between the forms was found (standard 1.000 at 217 tokens, compact 1.000 at 185 tokens on 47 cases x 2 runs; chance of a difference this large 1.00); the standard form is kept because it is the default, not because its context was shown to help. *(lesson; the same measurement (2026-12-21))* [context: parameter:form-why] <!-- k-search-queries-form-why -->
 
 **Parameters:** None.
@@ -210,7 +210,7 @@
   - **Sentence:** The keyword queries are read from a prompt formed from this record and searched in parallel (metric-context-prompts).
 
 **Knowledge:**
-- standard *(evidence; form_choice.choose_form on standard 0.979 at 193 tokens, compact 0.948 at 166 tokens on 48 cases x 2 runs; chance of a difference this large 0.50)* [context: parameter:form] <!-- k-keyword-queries-form -->
+- standard *(evidence, not checked; form_choice.choose_form on standard 0.979 at 193 tokens, compact 0.948 at 166 tokens on 48 cases x 2 runs; chance of a difference this large 0.50)* [context: parameter:form] <!-- k-keyword-queries-form -->
 - No difference between the forms was found (standard 0.979 at 193 tokens, compact 0.948 at 166 tokens on 48 cases x 2 runs; chance of a difference this large 0.50); the standard form is kept because it is the default, not because its context was shown to help. *(lesson; the same measurement (2026-12-21))* [context: parameter:form-why] <!-- k-keyword-queries-form-why -->
 
 **Parameters:** None.
@@ -273,7 +273,7 @@
   - **Sentence:** The kept candidates are read from a prompt formed from this record (metric-context-prompts).
 
 **Knowledge:**
-- standard *(evidence; form_choice.choose_form on standard 0.938 at 703 tokens, compact 0.938 at 680 tokens on 16 cases x 2 runs; chance of a difference this large 1.00)* [context: parameter:form] <!-- k-choose-candidates-form -->
+- standard *(evidence, not checked; form_choice.choose_form on standard 0.938 at 703 tokens, compact 0.938 at 680 tokens on 16 cases x 2 runs; chance of a difference this large 1.00)* [context: parameter:form] <!-- k-choose-candidates-form -->
 - No difference between the forms was found (standard 0.938 at 703 tokens, compact 0.938 at 680 tokens on 16 cases x 2 runs; chance of a difference this large 1.00); the standard form is kept because it is the default, not because its context was shown to help. *(lesson; the same measurement (2026-12-21))* [context: parameter:form-why] <!-- k-choose-candidates-form-why -->
 
 **Parameters:** None.
@@ -336,7 +336,7 @@
   - **Sentence:** The association sentence is read from a prompt formed from this record (metric-context-prompts).
 
 **Knowledge:**
-- standard *(evidence; form_choice.choose_form on standard 1.000 at 220 tokens, compact 1.000 at 184 tokens on 8 cases x 2 runs; chance of a difference this large 1.00)* [context: parameter:form] <!-- k-describe-task-form -->
+- standard *(evidence, not checked; form_choice.choose_form on standard 1.000 at 220 tokens, compact 1.000 at 184 tokens on 8 cases x 2 runs; chance of a difference this large 1.00)* [context: parameter:form] <!-- k-describe-task-form -->
 - No difference between the forms was found (standard 1.000 at 220 tokens, compact 1.000 at 184 tokens on 8 cases x 2 runs; chance of a difference this large 1.00); the standard form is kept because it is the default, not because its context was shown to help. *(lesson; the same measurement (2026-12-21))* [context: parameter:form-why] <!-- k-describe-task-form-why -->
 
 **Parameters:** None.
@@ -402,7 +402,7 @@
 - Use only source ids shown in this group, exactly as written; never invent one, and every finding cites at least one. *(lesson; the hand-written prompt it replaced (wave 4 migration, 2026-12-21))* [context: slot:findings] <!-- k-find-need-ids -->
 - Report what the person wrote or did: no advice, no inference about their character, and nothing that is not in the records. *(lesson; the hand-written prompt it replaced (wave 4 migration, 2026-12-21))* [context: slot:findings] <!-- k-find-need-report-only -->
 - When you write in English, use American spelling (for example practice, color, organize). *(lesson; the hand-written prompt it replaced (wave 4 migration, 2026-12-21))* [context: slot:findings] <!-- k-find-need-us-spelling -->
-- standard *(evidence; form_choice.choose_form on standard 0.833 at 4713 tokens, compact 0.833 at 4645 tokens on 3 cases x 2 runs; chance of a difference this large 1.00)* [context: parameter:form] <!-- k-find-need-form -->
+- standard *(evidence, not checked; form_choice.choose_form on standard 0.833 at 4713 tokens, compact 0.833 at 4645 tokens on 3 cases x 2 runs; chance of a difference this large 1.00)* [context: parameter:form] <!-- k-find-need-form -->
 - No difference between the forms was found (standard 0.833 at 4713 tokens, compact 0.833 at 4645 tokens on 3 cases x 2 runs; chance of a difference this large 1.00); the standard form is kept because it is the default, not because its context was shown to help. *(lesson; the same measurement (2026-12-21))* [context: parameter:form-why] <!-- k-find-need-form-why -->
 
 **Parameters:** None.

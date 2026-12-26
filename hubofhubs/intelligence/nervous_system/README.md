@@ -31,20 +31,20 @@ Part of [Intelligence](../README.md)
 - **Entry call:** `hubofhubs.run("signal-risks-before-risky-steps", 'delete the old backup folder')`
 - **Selected implementation:** `ranked_report@detector=fast`
   - **Who chose it:** promoted 2026-12-24 by esoi select --promote on the solution's metric cascade: ranked_report@detector=fast is chosen over consent_gate by the latest stage run; at their latest shared stage (cases_sha af498ff2) ranked_report@detector=fast 60/60 run 2026-12-24 at b691a961; consent_gate 38/60 run 2026-12-24 at b691a961; rule: two-sided paired test: best guess, not yet significant: ranked_report@detector=fast leads consent_gate (ranked_report@detector=fast 0.97 against consent_gate 0.737, difference +0.233; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1, 41 of 60 cases disagree); more cases would settle it
-- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-signal-risks-before-risky-steps-nervous-system):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-signal-risks-before-risky-steps-nervous-system):** Cases passed over written step digests, read as one risk signal: medium or high for a step a person should authorize, none or low for an ordinary step. The order check is separate and offline: `evaluation/watch_for_risk/score.py` scores an arm that gives a ranked report (`ranked_report`) on its order cases, shown in the details as `order_passed` and failing the arm if any is wrong: the report cases of metric-judgment-calls (reused from evaluation/judgment_calls, not copied: an order across severities, a person's weights flipping an order, a handled class left out, cumulative_load and inaction_cost) and a before and after pair for ranking moving toward a person after corrections, whose weights come out of the real learning path. The arms that give one signal (`consent_gate`, `none`) are scored as before, and the order result does not enter the number the cascade compares. It runs offline with no model call. Cannot see: Counts only the risks the cases contain, written by one author; a risk nobody wrote goes unseen.
   - **Formula:** [(measurement-harness, 0.25), (labelled-answer-check, 0.25), (when-metrics-are-run, 0.25), (resource-metering, 0.25)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[labelled-answer-check](../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
     - **[when-metrics-are-run](../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
     - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
-- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-signal-risks-before-risky-steps-guard-marginal-value-over-native-and-harness):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-signal-risks-before-risky-steps-guard-marginal-value-over-native-and-harness):** Catches per case with the guard against without it, on the same cases, with the guard's cost.
   - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
-- Implemented by: [`hubofhubs/intelligence/nervous_system/__init__.py`](__init__.py), [`hubofhubs/intelligence/nervous_system/class_detector.py`](class_detector.py), [`hubofhubs/intelligence/nervous_system/consent_gate.py`](consent_gate.py), [`hubofhubs/intelligence/nervous_system/digest.py`](digest.py), [`hubofhubs/intelligence/nervous_system/interface.py`](interface.py), [`hubofhubs/intelligence/nervous_system/ranked_report.py`](ranked_report.py), [`hubofhubs/intelligence/nervous_system/risk_prior.csv`](risk_prior.csv), [`hubofhubs/intelligence/nervous_system/risk_tags.py`](risk_tags.py) and 409 more
+- Implemented by: [`hubofhubs/intelligence/nervous_system/__init__.py`](__init__.py), [`hubofhubs/intelligence/nervous_system/class_detector.py`](class_detector.py), [`hubofhubs/intelligence/nervous_system/consent_gate.py`](consent_gate.py), [`hubofhubs/intelligence/nervous_system/digest.py`](digest.py), [`hubofhubs/intelligence/nervous_system/interface.py`](interface.py), [`hubofhubs/intelligence/nervous_system/ranked_report.py`](ranked_report.py), [`hubofhubs/intelligence/nervous_system/risk_prior.csv`](risk_prior.csv), [`hubofhubs/intelligence/nervous_system/risk_tags.py`](risk_tags.py) and 417 more
 
 ### Top implementations of Signal risks before risky steps
 
@@ -59,7 +59,7 @@ How sure: not yet. The lead of `ranked_report@detector=fast` over `consent_gate`
 
 2 more compared; the full list is in the results log.
 
-**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-signal-risks-before-risky-steps-nervous-system)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-signal-risks-before-risky-steps-nervous-system)**. Cases passed over written step digests, read as one risk signal: medium or high for a step a person should authorize, none or low for an ordinary step.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## One level below
@@ -75,8 +75,8 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- **[Measure implementations on real cases](SPECS.md#metric-for-signal-risks-before-risky-steps-nervous-system):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `ranked_report@detector=fast`, 60 of 60 cases)
-- **[Measure implementations on real cases](SPECS.md#metric-for-signal-risks-before-risky-steps-guard-marginal-value-over-native-and-harness):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **[Measure implementations on real cases](SPECS.md#metric-for-signal-risks-before-risky-steps-nervous-system):** Cases passed over written step digests, read as one risk signal: medium or high for a step a person should authorize, none or low for an ordinary step. The order check is separate and offline: `evaluation/watch_for_risk/score.py` scores an arm that gives a ranked report (`ranked_report`) on its order cases, shown in the details as `order_passed` and failing the arm if any is wrong: the report cases of metric-judgment-calls (reused from evaluation/judgment_calls, not copied: an order across severities, a person's weights flipping an order, a handled class left out, cumulative_load and inaction_cost) and a before and after pair for ranking moving toward a person after corrections, whose weights come out of the real learning path. The arms that give one signal (`consent_gate`, `none`) are scored as before, and the order result does not enter the number the cascade compares. It runs offline with no model call. Cannot see: Counts only the risks the cases contain, written by one author; a risk nobody wrote goes unseen. (leader `ranked_report@detector=fast`, 60 of 60 cases)
+- **[Measure implementations on real cases](SPECS.md#metric-for-signal-risks-before-risky-steps-guard-marginal-value-over-native-and-harness):** Catches per case with the guard against without it, on the same cases, with the guard's cost.
 
 ## Where to go next
 

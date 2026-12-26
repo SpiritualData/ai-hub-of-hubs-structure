@@ -320,7 +320,7 @@
 >
 > - [think-critically-about-a-request](#think-critically-about-a-request): Translate the request into a metric, weigh each judgement on its evidence, read in the request's context, and the perspectives considered before acting on it, keep working while the goal is unmet and means remain, and let recorded outcomes calibrate the weighing. Chosen now: [Critical Thinking](critical_thinking/SPECS.md#critical_thinking) (it is the one selected and the metric determines it best, 18 of 18 cases).
 > - [prepare-information-for-the-mind](#prepare-information-for-the-mind): Read what Internal Context returns, pick what bears on the request with the Context Retriever within the scope of the asker, and hand the Mind the cards, the pieces and what Intuition offers, with a step for each. Chosen now: [The Subconscious](subconscious/SPECS.md#subconscious) (it is the one selected).
-> - [plan-and-respond-to-a-request](#plan-and-respond-to-a-request): Run the four parts in order, and check the Nervous System signal and Judgment Calls before a risky step. Chosen now: [The Mind](mind/SPECS.md#mind) (it is the one selected).
+> - [plan-and-respond-to-a-request](#plan-and-respond-to-a-request): Run the four parts in order, and check the Nervous System signal and Judgment Calls before a risky step. Chosen now: [One Request Flow Over the Hub's Operations](#plan-and-respond-to-a-requestone_request_flow) (it is the one selected and it leads the metric, 26 of 30 cases).
 > - [keep-working-toward-what-matters-beyond-the-request](#keep-working-toward-what-matters-beyond-the-request): Read Objectives, Long-Term Memory and Guidance for one request and hand the result to the Planner and Critical Thinking. Chosen now: [The Higher Mind](higher_mind/SPECS.md#higher_mind) (it is the one selected).
 > - [signal-risks-before-risky-steps](nervous_system/SPECS.md#signal-risks-before-risky-steps): Read a short digest of each step by fast rule, name every risk class it carries, rank them by weights that start from public sources and follow each person's corrections, and send the top ones, skipping a risk already handled in the run. Chosen now: `ranked_report@detector=fast` (it is the one selected).
 > - [start-standing-work-when-due](proactivity/SPECS.md#start-standing-work-when-due): Given the system's standing schedules and the time, say which are due and as what request, so the Planner can plan them; each trigger says its kind (a requested run, an event, a calendar period, a window of days and time of day, or elapsed time). A schedule may carry a window (`days`, `run_time`, `time_zone`, `grace_minutes`): it is due once in each occasion, from the local time of day until the grace window ends, and not again until the next occasion. Events of a consumer's own come through Body's Intake Sources and are attached to the schedules that name their source. The due work and the other work waiting go to Prioritization, which says what matters first, and the triggers come back in that order. The arms differ in how due is decided (calendar, event, window or elapsed hours). Chosen now: [Calendar Periods and Events](proactivity/SPECS.md#start-standing-work-when-duecalendar_and_events) (it is the one selected and the metric determines it best, 43 of 43 cases).
@@ -402,7 +402,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Application question.
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Application question, Selected by.
 
 ### prepare-information-for-the-mind
 
@@ -473,13 +473,13 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Application question.
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Application question, Selected by.
 
 ### plan-and-respond-to-a-request
 
-<!-- esoi-base: name=2cdd3b21 approach=1543b2f8 purpose=431b0cfe description=2933cc9f out_of_scope=123173bf measures_of_success=272c1eb0 milestones=09376c93 knowledge=5a159a5d parameters=bb2d7d63 inputs=658ae4c8 outputs=cd11bf8f effects=d06650bd usage_notes=02cbec5b application_question=8666f105 problem_ids=4e64a39c ideal_ids=ab4fa1b5 metric_ids=1660c6b4 implementations=ee8684df interface_name=49c951e5 selected=1c48f631 authoritative_metric_id=1660c6b4 milestones_sentence=5c524a3b -->
+<!-- esoi-base: name=2cdd3b21 approach=1543b2f8 purpose=431b0cfe description=2933cc9f out_of_scope=123173bf measures_of_success=272c1eb0 milestones=09376c93 knowledge=5a159a5d parameters=bb2d7d63 inputs=658ae4c8 outputs=cd11bf8f effects=d06650bd usage_notes=02cbec5b application_question=8666f105 problem_ids=4e64a39c ideal_ids=ab4fa1b5 metric_ids=1660c6b4 implementations=ee8684df interface_name=49c951e5 selected=2210e7d5 authoritative_metric_id=1660c6b4 milestones_sentence=5c524a3b selected_by=2a0c0e19 -->
 
-> Chosen now: [The Mind](mind/SPECS.md#mind) (it is the one selected).
+> Chosen now: [One Request Flow Over the Hub's Operations](#plan-and-respond-to-a-requestone_request_flow) (it is the one selected and it leads the metric, 26 of 30 cases).
 
 **Name:** Plan and respond to a request
 
@@ -545,9 +545,11 @@
 
 **Interface name:** Reasoning;Host
 
-**Selected:** [mind](mind/SPECS.md#mind) (The Mind)
+**Selected:** [one_request_flow](#plan-and-respond-to-a-requestone_request_flow) (One Request Flow Over the Hub's Operations)
 
 **Authoritative metric id:** [metric-the-mind](#metric-for-plan-and-respond-to-a-request)
+
+**Selected by:** promoted 2026-12-26 by esoi select --promote on the solution's own metric: one_request_flow was chosen over mind on the same cases (cases_sha 8129bd00); one_request_flow score 0.862 (26/30 passed) run 2026-12-26 at 2dedf4b9; mind score 0.58 (17/30 passed) run 2026-12-26 at 2dedf4b9; rule: two-sided paired test: one_request_flow is ahead of mind, but it may be chance (0.862 against 0.58; two-sided exact sign test on per-case balanced scores, p=0.585, 30 of 30 cases disagree); more cases would settle it; the cases changed since the two were last compared (which ones, the log of runs here doesn't say); on the earlier cases mind had 19/30 and one_request_flow 26/30
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -611,7 +613,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Application question.
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Application question, Selected by.
 
 ## Implementations
 
@@ -648,7 +650,7 @@
 
 ### plan-and-respond-to-a-request:one_request_flow
 
-<!-- esoi-base: name=f8dc602c description=6a1db97c advantages=b004b64b disadvantages=8d4ba987 artifacts=73d7367d solution_id=1796ac8f uses_solution_ids=42832533 -->
+<!-- esoi-base: name=f8dc602c description=6a1db97c advantages=b004b64b disadvantages=1b7faa59 artifacts=73d7367d solution_id=1796ac8f uses_solution_ids=42832533 -->
 
 **Name:** One Request Flow Over the Hub's Operations
 
@@ -656,7 +658,7 @@
 
 **Advantages:** The same request flow a consuming product uses, so a fix to it reaches both. A plain question costs no tool call. What was read reaches the reply because one worker holds both.
 
-**Disadvantages:** Needs a model with native tool calls; without one plan-and-respond-to-a-request:mind answers. No change can be kept for a later yes. Intelligence's standard to meet, guidance and what fell short on an earlier attempt do not reach the worker, since the record of a request has no field for them. Not measured on the metric yet.
+**Disadvantages:** Needs a model with native tool calls; without one plan-and-respond-to-a-request:mind answers. No change can be kept for a later yes. Intelligence's standard to meet, guidance and what fell short on an earlier attempt do not reach the worker, since the record of a request has no field for them.
 
 **Artifacts:**
 - [hubofhubs/intelligence/mind/one_request_flow.py](mind/one_request_flow.py)
@@ -739,7 +741,7 @@
 
 ### Metric for Plan and respond to a request
 
-<!-- esoi-base: purpose=bae29026 limitations=13fd8892 cascading_conditionals=7b435ca3 formula=0099c5fa cascading_conditionals_when=131027c0 solution_ids=1796ac8f measuring_solution_ids=554efb0d ideal_ids=38294d4e command=9e17ca57 parent_metric_ids=991da9df -->
+<!-- esoi-base: purpose=c0523934 limitations=13fd8892 cascading_conditionals=75e1a1ea formula=0099c5fa cascading_conditionals_when=131027c0 solution_ids=1796ac8f measuring_solution_ids=554efb0d ideal_ids=38294d4e command=958925a7 parent_metric_ids=991da9df -->
 
 **Metric id:** metric-the-mind · **Measures:** [plan-and-respond-to-a-request](#plan-and-respond-to-a-request)
 
@@ -749,7 +751,7 @@
 >
 > - **measurement-harness** ([measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness))
 
-**Purpose:** Answer quality per dollar and per second. Its cases are invented requests, replies and changes whose right verdict is known (evaluation/one_worker): whether a reply that the records contradict is sent back, one that they support is left alone, and a change nobody asked for is not made. A product measures whole requests on its own cases. Cannot see: Answer quality per dollar and per second can reward short, cheap answers when quality is judged loosely, and it does not see an answer that is right for the wrong reason.
+**Purpose:** Answer quality per dollar and per second. Its cases are invented requests, replies and changes whose right verdict is known (evaluation/one_worker): whether a reply that the records contradict is sent back, one that they support is left alone, and a change nobody asked for is not made. Whole requests at the front door, each with a known right answer, compare its implementations (evaluation/front_door). Cannot see: Answer quality per dollar and per second can reward short, cheap answers when quality is judged loosely, and it does not see an answer that is right for the wrong reason.
 
 **Limitations:** Formula weights: equal shares among the measuring solutions this metric names (ESOI Weighing D2 and D3); its specification states no reason to favor one, so no D4 node.
 
@@ -760,7 +762,7 @@
   - **When:** the registry and tier-selection tests pass
 - one [sample=sample:1 | real=yes | gate=all-pass | tier=3]
   - **When:** a single real case runs end to end and is hand-read
-- staged [sample=sample | real=yes | gate=competitive | max-age-days=90 | tier=4]
+- staged [sample=sample:30 | real=yes | gate=competitive | max-age-days=90 | tier=4]
   - **When:** the tier default is being challenged and the spend is approved
 
 **Solution ids:**
@@ -772,7 +774,7 @@
 **Ideal ids:**
 - [HI1](../SPECS.md#hi1) (The best option for each case is in use)
 
-**Command:** PYTHONPATH=. python evaluation/one_worker/try_it.py; PYTHONPATH=. python evaluation/one_worker/reply_cases.py 3; PYTHONPATH=. python evaluation/one_worker/asked_for_cases.py 5; PYTHONPATH=. python evaluation/one_worker/grounded_cases.py 5
+**Command:** esoi run front_door --impl one_request_flow; PYTHONPATH=. python evaluation/one_worker/try_it.py; PYTHONPATH=. python evaluation/one_worker/reply_cases.py 3; PYTHONPATH=. python evaluation/one_worker/asked_for_cases.py 5; PYTHONPATH=. python evaluation/one_worker/grounded_cases.py 5
 
 **Parent metric ids:**
 - [metric-the-intelligence](../SPECS.md#metric-for-turn-a-request-into-a-response)

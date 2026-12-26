@@ -239,7 +239,7 @@
   - **Sentence:** Ten real changes by a delegated session, in two projects: their owner agrees with at least nine verdicts.
 
 **Knowledge:**
-- Structure fit cannot stop code changes on a brief made by code: it refused 10 of 11 real changes, and 13 of 24 had no recorded owner to judge them by. *(evidence; person:the author, 2026-12-22 (24 past changes of one consumer))* <!-- k-delegation-coding-1 -->
+- Structure fit cannot stop code changes on a brief made by code: it refused 10 of 11 real changes, and 13 of 24 had no recorded owner to judge them by. *(evidence, not checked; person:the author, 2026-12-22 (24 past changes of one consumer))* <!-- k-delegation-coding-1 -->
 
 **Parameters:**
 - deciding (the rules whose breach, as a model judges it, stops the work)

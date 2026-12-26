@@ -24,7 +24,7 @@ Part of [The Best Parts for AI Intelligence, Assembled and Proven](../esoi/READM
 - **Used by:** [Run the parts as one whole](README.md)
 - **Entry call:** `hubofhubs.run("bring-in-the-outside-world", 'latest Rust version')`
 - **Selected implementation:** **[The World](world/README.md):** Awareness of the outside and interaction with it. Brings the outside in through Tools (Web Search) and Science. Model Plumbing and Learning are the other parts of World and have their own entries.
-- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-bring-in-the-outside-world):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-bring-in-the-outside-world):** The share of outside tasks passed and the cost of each passed task, with the share still passed when the part in use is made to fail. Cannot see: Tasks nobody wrote down are not seen. A low cost can reward a part that passes only the easy tasks.
   - **Formula:** [(measurement-harness, 0.5), (resource-metering, 0.5)]
   - **Measured by:**
     - **[measurement-harness](self/integrity/measuring_methods/SPECS.md#measurement-harness)**
@@ -39,7 +39,7 @@ Part of [The Best Parts for AI Intelligence, Assembled and Proven](../esoi/READM
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
-**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-bring-in-the-outside-world)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-bring-in-the-outside-world)**. The share of outside tasks passed and the cost of each passed task, with the share still passed when the part in use is made to fail.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## [Run the parts as one whole](README.md) ([`run-the-parts-as-one-whole`](SPECS.md#run-the-parts-as-one-whole))
@@ -96,7 +96,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - **Used by:** [Run the parts as one whole](README.md)
 - **Entry call:** `hubofhubs.run("fit-the-hub-to-a-system", '')`
 - **Selected implementation:** **[The Body](body/README.md):** The form and internal context of a system. Describes the form of the system: where its data lives which enduring integrations the AI may use and which common operations it supports.
-- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-fit-the-hub-to-a-system):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-fit-the-hub-to-a-system):** The share of a system's declared data, request sources, integrations and practiced operations that are served with no code written for that system. Cannot see: One invented system and one real one do not show every kind of system.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](self/integrity/measuring_methods/SPECS.md#measurement-harness)**
@@ -111,7 +111,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
-**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-fit-the-hub-to-a-system)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-fit-the-hub-to-a-system)**. The share of a system's declared data, request sources, integrations and practiced operations that are served with no code written for that system.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## [Turn a request into a response](README.md) ([`turn-a-request-into-a-response`](SPECS.md#turn-a-request-into-a-response))
@@ -131,12 +131,12 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - **Used by:** [Run the parts as one whole](README.md)
 - **Entry call:** `hubofhubs.run("turn-a-request-into-a-response", ...)`
 - **Selected implementation:** **[Intelligence](intelligence/README.md):** How the AI processes information. Reads the long view, translates the request into a target, runs the Mind, and checks goal completion and response quality.
-- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-turn-a-request-into-a-response):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-turn-a-request-into-a-response):** The share of requests that meet their measure, with the share of what was shown that bore on the request. Cannot see: Whether information bore on a request is itself a judgement. A request whose measure nobody could state is not counted.
   - **Formula:** [(measurement-harness, 0.5), (reference-set-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[reference-set-check](self/integrity/measuring_methods/SPECS.md#reference-set-check)**
-- Implemented by: [`hubofhubs/intelligence/__init__.py`](intelligence/__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](intelligence/critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/__init__.py`](intelligence/critical_thinking/approach_choice/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/design_choice_scale.csv`](intelligence/critical_thinking/approach_choice/design_choice_scale.csv), [`hubofhubs/intelligence/critical_thinking/approach_choice/forecast_choice.py`](intelligence/critical_thinking/approach_choice/forecast_choice.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/interface.py`](intelligence/critical_thinking/approach_choice/interface.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/tests/test_forecast_choice.py`](intelligence/critical_thinking/approach_choice/tests/test_forecast_choice.py), [`hubofhubs/intelligence/critical_thinking/context_sufficiency/__init__.py`](intelligence/critical_thinking/context_sufficiency/__init__.py) and 409 more
+- Implemented by: [`hubofhubs/intelligence/__init__.py`](intelligence/__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](intelligence/critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/__init__.py`](intelligence/critical_thinking/approach_choice/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/design_choice_scale.csv`](intelligence/critical_thinking/approach_choice/design_choice_scale.csv), [`hubofhubs/intelligence/critical_thinking/approach_choice/forecast_choice.py`](intelligence/critical_thinking/approach_choice/forecast_choice.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/interface.py`](intelligence/critical_thinking/approach_choice/interface.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/tests/test_forecast_choice.py`](intelligence/critical_thinking/approach_choice/tests/test_forecast_choice.py), [`hubofhubs/intelligence/critical_thinking/context_sufficiency/__init__.py`](intelligence/critical_thinking/context_sufficiency/__init__.py) and 417 more
 
 ### Top implementations of Turn a request into a response
 
@@ -146,7 +146,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
-**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-turn-a-request-into-a-response)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-turn-a-request-into-a-response)**. The share of requests that meet their measure, with the share of what was shown that bore on the request.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## [Align with the people served](README.md) ([`align-with-the-people-served`](SPECS.md#align-with-the-people-served))
@@ -161,16 +161,16 @@ Result is the share of the metric's cases an implementation passes (its balanced
   - **[Every person treated alike](SPECS.md#hprob-ai-treats-every-person-alike):** Most AI assistants use the same rule for every person, so they ask a person who wanted them to go ahead and act without asking a person who wanted to be asked.
 - **Ideals:**
   - **[Asked only when wanted](consciousness/SPECS.md#hideal-asked-only-when-the-person-would-want-it):** An AI representative asks a person when that person would want to be asked, and otherwise proceeds or declines.
-- **Uses:** [Apply changes to ESOI specifications](intelligence/critical_thinking/esoi_application/README.md), [Choose who answers a pending input](consciousness/ai_session_experience/who_answers/README.md), [Work with the AI during a session](consciousness/SPECS.md#work-with-the-ai-during-a-session), [Carry an ask to a person and the answer back](consciousness/asks_and_answers/README.md), [Learn from feedback](consciousness/feedback_learning/README.md), [Decide when to ask a person](consciousness/judgment_calls/README.md), [Prioritize what competes for attention](consciousness/prioritization/README.md), [Act as a representative](consciousness/representatives/README.md), [Take in requests once](consciousness/request_intake/README.md), [Simulate people for measurement](consciousness/simulated_people/README.md), [Confirm or proceed on an AI answer](consciousness/judgment_calls/confirm_answer/README.md), [Understand next focus](consciousness/judgment_calls/next_focus/README.md), [Ask the question that matters most](consciousness/judgment_calls/next_question/README.md), [Limit confirmations along a path](consciousness/judgment_calls/path_confirmations/README.md)
+- **Uses:** [Apply changes to ESOI specifications](intelligence/critical_thinking/esoi_application/README.md), [Choose who answers a pending input](consciousness/ai_session_experience/who_answers/README.md), [Work with the AI during a session](consciousness/SPECS.md#work-with-the-ai-during-a-session), [Carry an ask to a person and the answer back](consciousness/asks_and_answers/README.md), [Learn from feedback](consciousness/feedback_learning/README.md), [Decide when to ask a person](consciousness/judgment_calls/README.md), [Prioritize what competes for attention](consciousness/prioritization/README.md), [Act as a representative](consciousness/representatives/README.md), [Take in requests once](consciousness/request_intake/README.md), [Simulate people for measurement](consciousness/simulated_people/README.md), [Confirm or proceed on an AI answer](consciousness/judgment_calls/confirm_answer/README.md), [Understand next focus](consciousness/judgment_calls/next_focus/README.md), [Ask the question that matters most](consciousness/judgment_calls/next_question/README.md), [Offer one thing unasked](consciousness/judgment_calls/one_thing_unasked/README.md), [Limit confirmations along a path](consciousness/judgment_calls/path_confirmations/README.md)
 - **Used by:** [Run the parts as one whole](README.md)
 - **Entry call:** `hubofhubs.run("align-with-the-people-served", '')`
 - **Selected implementation:** **[Consciousness](consciousness/README.md):** Adapting to the humans the system works with. Represents a person, resolves priorities and learns from feedback.
-- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-align-with-the-people-served):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-align-with-the-people-served):** The share of decisions to ask or to proceed that match what the person would want, where any step taken past a person's limit fails its whole case, and the share of corrections followed afterwards. Cannot see: What a person would want is known only from what they stated and how they reacted.
   - **Formula:** [(measurement-harness, 0.5), (labelled-answer-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[labelled-answer-check](self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
-- Implemented by: [`hubofhubs/consciousness/__init__.py`](consciousness/__init__.py), [`hubofhubs/consciousness/ai_session_experience/__init__.py`](consciousness/ai_session_experience/__init__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/__init__.py`](consciousness/ai_session_experience/acp_agent/__init__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/__main__.py`](consciousness/ai_session_experience/acp_agent/__main__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/mapping.py`](consciousness/ai_session_experience/acp_agent/mapping.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/server.py`](consciousness/ai_session_experience/acp_agent/server.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/tests/test_acp_agent.py`](consciousness/ai_session_experience/acp_agent/tests/test_acp_agent.py), [`hubofhubs/consciousness/ai_session_experience/flow.py`](consciousness/ai_session_experience/flow.py) and 242 more
+- Implemented by: [`hubofhubs/consciousness/__init__.py`](consciousness/__init__.py), [`hubofhubs/consciousness/ai_session_experience/__init__.py`](consciousness/ai_session_experience/__init__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/__init__.py`](consciousness/ai_session_experience/acp_agent/__init__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/__main__.py`](consciousness/ai_session_experience/acp_agent/__main__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/mapping.py`](consciousness/ai_session_experience/acp_agent/mapping.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/server.py`](consciousness/ai_session_experience/acp_agent/server.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/tests/test_acp_agent.py`](consciousness/ai_session_experience/acp_agent/tests/test_acp_agent.py), [`hubofhubs/consciousness/ai_session_experience/flow.py`](consciousness/ai_session_experience/flow.py) and 246 more
 
 ### Top implementations of Align with the people served
 
@@ -180,7 +180,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
-**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-align-with-the-people-served)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-align-with-the-people-served)**. The share of decisions to ask or to proceed that match what the person would want, where any step taken past a person's limit fails its whole case, and the share of corrections followed afterwards.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## One level below
@@ -225,6 +225,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - **[Judge response quality](intelligence/critical_thinking/response_quality/README.md)** (solution with implementations): Judge a piece of work against the criteria that apply to it.
 - **[Pass requests through every relevant solution](intelligence/critical_thinking/solution_passes/README.md)** (solution with implementations): Make every relevant solution judge a request against its own records, at every level of the hierarchy, so durable memory and expertise are never skipped.
 - **[Ground conversations in structure](intelligence/critical_thinking/structure_in_conversation/README.md)** (solution with implementations): Give a person grounded clarity in a conversation by building the reply on the structure of their intent, and stay out of the way when a turn needs none.
+- **[Specify what work settles](intelligence/critical_thinking/what_work_settles/README.md)** (solution with implementations): Let people say a thing once, and let whoever works next start from everything the work has already taught.
 - **[Guide toward longer-term outcomes](intelligence/higher_mind/guidance/README.md)** (solution with implementations): Keep the Planner pointed at the longer-term outcome without taking over the request.
 - **[Remember across requests](intelligence/higher_mind/long_term_memory/README.md)** (solution with implementations): Let the AI keep and recall what happened across requests for each subject it serves, a person or a representative, showing each asker only what they may see.
 - **[Track live objectives](intelligence/higher_mind/objectives/README.md)** (solution with implementations): Let the AI keep working toward a goal over many requests and know which objective a request serves.
@@ -307,13 +308,13 @@ The same in words:
 
 ## Metrics
 
-- **[Measure implementations on real cases](SPECS.md#metric-for-bring-in-the-outside-world):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-- **[Measure implementations on real cases](SPECS.md#metric-for-run-the-parts-as-one-whole-the-self):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `whole_hub`, 0 of 6 cases)
-- **[Measure implementations on real cases](SPECS.md#metric-for-fit-the-hub-to-a-system):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-- **[Measure implementations on real cases](SPECS.md#metric-for-turn-a-request-into-a-response):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-- **[Measure implementations on real cases](SPECS.md#metric-for-align-with-the-people-served):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-- **[Measure implementations on real cases](SPECS.md#metric-for-run-the-parts-as-one-whole-integrated-efficiency):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `whole_hub`, 0 of 6 cases)
-- **[Measure implementations on real cases](SPECS.md#metric-for-run-the-parts-as-one-whole-plain-install):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `front_door`, 10 of 10 cases)
+- **[Measure implementations on real cases](SPECS.md#metric-for-bring-in-the-outside-world):** The share of outside tasks passed and the cost of each passed task, with the share still passed when the part in use is made to fail. Cannot see: Tasks nobody wrote down are not seen. A low cost can reward a part that passes only the easy tasks.
+- **[Build a world for a request to act on](SPECS.md#metric-for-run-the-parts-as-one-whole-the-self):** Build the accounts, records and outside services a request acts on and run the request end to end in them. (leader `whole_hub`, 0 of 6 cases)
+- **[Measure implementations on real cases](SPECS.md#metric-for-fit-the-hub-to-a-system):** The share of a system's declared data, request sources, integrations and practiced operations that are served with no code written for that system. Cannot see: One invented system and one real one do not show every kind of system.
+- **[Measure implementations on real cases](SPECS.md#metric-for-turn-a-request-into-a-response):** The share of requests that meet their measure, with the share of what was shown that bore on the request. Cannot see: Whether information bore on a request is itself a judgement. A request whose measure nobody could state is not counted.
+- **[Measure implementations on real cases](SPECS.md#metric-for-align-with-the-people-served):** The share of decisions to ask or to proceed that match what the person would want, where any step taken past a person's limit fails its whole case, and the share of corrections followed afterwards. Cannot see: What a person would want is known only from what they stated and how they reacted.
+- **[Build a world for a request to act on](SPECS.md#metric-for-run-the-parts-as-one-whole-integrated-efficiency):** Build the accounts, records and outside services a request acts on and run the request end to end in them. (leader `whole_hub`, 0 of 6 cases)
+- **[Measure implementations on real cases](SPECS.md#metric-for-run-the-parts-as-one-whole-plain-install):** Share of ten scripted ordinary inputs that pass: the input ends with a real answer (or a plain message that says what to do), the text holds no raw error text (a class name, a pip command, a stop reason that is not true), and the number of warnings is zero (the result's note is empty and no step the answer depends on is broken). The run is the front door itself with an environment mapping holding only a PATH: offline, a program named claude that replays the CLI's JSON reply envelope (so no other part is replaced); live, the real CLI on the login. An arm that did a job another arm could not here is a detail of the result and not a warning. The offline run needs a call budget (`esoi run plain_install --impl front_door --max-calls 60`) because the harness refuses any program named claude without one. Cannot see: Ten cases scripted by the hand that wrote the rules: they show the door holds for these inputs, not for every input; the offline program answers with fixed text, so the quality of a real answer is not measured here (the quality metrics of the response and of web search measure that); the live stage spends the login's allowance. (leader `front_door`, 10 of 10 cases)
 - **[Would they use it](SPECS.md#metric-for-run-the-parts-as-one-whole-would-they-use-it):** How likely it is that people of very different kinds, who doubt it and have looked with their own AI for reasons not to, would use AHOHS for a case of their own and be better off than with their usual way. (no result recorded)
 
 ## Problems

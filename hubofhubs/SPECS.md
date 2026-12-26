@@ -284,7 +284,7 @@
 
 ### HI1
 
-<!-- esoi-base: name=174e47f3 principle=75afde8d state_description=86b48d73 hints_of_measurement=90a6d83b problem_ids=dbeca400 solution_ids=a4abc12b parent_ideal_ids=1293bc8f -->
+<!-- esoi-base: name=174e47f3 principle=75afde8d state_description=86b48d73 hints_of_measurement=901b214c problem_ids=dbeca400 solution_ids=a4abc12b parent_ideal_ids=1293bc8f -->
 
 **Name:** The best option for each case is in use
 
@@ -292,7 +292,7 @@
 
 **State description:** Every part in use is the best available for its job, and anyone can see the evidence that shows it.
 
-**Hints of measurement:** See the metrics of the solutions that name this ideal.
+**Hints of measurement:** Each part in use has a current result, on the job it does here, above every alternative that was tried.
 
 **Problem ids:**
 - [HP2](#hp2) (Parts not compared on the job at hand)
@@ -327,7 +327,7 @@
 
 ### HI2
 
-<!-- esoi-base: name=af13d4ab principle=5335eb2a state_description=569c7955 hints_of_measurement=90a6d83b problem_ids=7371b0e9 solution_ids=6a749a08 -->
+<!-- esoi-base: name=af13d4ab principle=5335eb2a state_description=569c7955 hints_of_measurement=08daed23 problem_ids=7371b0e9 solution_ids=6a749a08 -->
 
 **Name:** One-step assembly
 
@@ -335,7 +335,7 @@
 
 **State description:** A builder states what differs from the defaults and has a working whole, with nothing to wire by hand.
 
-**Hints of measurement:** See the metrics of the solutions that name this ideal.
+**Hints of measurement:** A new project gets its first real answer after stating only what is different about it.
 
 **Problem ids:**
 - [HP1](#hp1) (Parts re-glued by every team)
@@ -350,7 +350,7 @@
 
 ### HI3
 
-<!-- esoi-base: name=af688b28 principle=35bcc25e state_description=07b921cf hints_of_measurement=90a6d83b problem_ids=4634267a solution_ids=7b056612 -->
+<!-- esoi-base: name=af688b28 principle=35bcc25e state_description=07b921cf hints_of_measurement=13c7c1d3 problem_ids=4634267a solution_ids=7b056612 -->
 
 **Name:** Always current
 
@@ -358,7 +358,7 @@
 
 **State description:** When a better part is released, the recommendation follows soon after, and no recommendation rests on research that has gone out of date.
 
-**Hints of measurement:** See the metrics of the solutions that name this ideal.
+**Hints of measurement:** The days between the release of a better part and its comparison here, going down.
 
 **Problem ids:**
 - [HP3](#hp3) (Picks go out of date)
@@ -375,7 +375,7 @@
 
 ### HI4
 
-<!-- esoi-base: name=9597399d principle=4d477a5f state_description=f16b4e19 hints_of_measurement=90a6d83b problem_ids=922778b4 solution_ids=f2dec25b parent_ideal_ids=d27c0117 -->
+<!-- esoi-base: name=9597399d principle=4d477a5f state_description=f16b4e19 hints_of_measurement=c55113fb problem_ids=922778b4 solution_ids=f2dec25b parent_ideal_ids=d27c0117 -->
 
 **Name:** Swappable parts
 
@@ -383,7 +383,7 @@
 
 **State description:** Users notice no outage when one provider fails, and an improvement reaches every caller without a code change.
 
-**Hints of measurement:** See the metrics of the solutions that name this ideal.
+**Hints of measurement:** A provider is switched off and no request fails.
 
 **Problem ids:**
 - [HP4](#hp4) (Wired to one hub)
@@ -408,7 +408,7 @@
 
 ### HI5
 
-<!-- esoi-base: name=528decad principle=1844cb66 state_description=6ba0c7fb hints_of_measurement=90a6d83b problem_ids=65c534e6 solution_ids=c345b6fb -->
+<!-- esoi-base: name=528decad principle=1844cb66 state_description=6ba0c7fb hints_of_measurement=4d9b5ff5 problem_ids=65c534e6 solution_ids=c345b6fb -->
 
 **Name:** Every part earns its place in the whole
 
@@ -416,7 +416,7 @@
 
 **State description:** Real users get real work done by the whole, and removing any part would make the whole worse or no cheaper.
 
-**Hints of measurement:** See the metrics of the solutions that name this ideal.
+**Hints of measurement:** Leaving a part out makes the whole's result worse, or costs no less.
 
 **Problem ids:**
 - [HP5](#hp5) (Parts not judged by what they add to the whole)
@@ -432,7 +432,7 @@
 
 ### HI6
 
-<!-- esoi-base: name=4865a3c1 principle=94e11a45 state_description=69fba6b8 hints_of_measurement=90a6d83b problem_ids=c0b7f1ab solution_ids=ee3ed529 parent_ideal_ids=d27c0117 -->
+<!-- esoi-base: name=4865a3c1 principle=94e11a45 state_description=69fba6b8 hints_of_measurement=57573873 problem_ids=c0b7f1ab solution_ids=ee3ed529 parent_ideal_ids=d27c0117 -->
 
 **Name:** Generic and thin
 
@@ -440,7 +440,7 @@
 
 **State description:** A team new to the hub finds nothing written for another product, and changes one setting where it differs.
 
-**Hints of measurement:** See the metrics of the solutions that name this ideal.
+**Hints of measurement:** A second product runs on the hub with no line of the hub written for it.
 
 **Problem ids:**
 - [HP1](#hp1) (Parts re-glued by every team)

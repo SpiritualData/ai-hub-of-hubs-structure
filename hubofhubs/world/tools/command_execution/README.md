@@ -24,7 +24,7 @@ Part of [The Tools](../README.md)
 - **Used by:** [Use the best tool of each category](../../SPECS.md#use-the-best-tool-of-each-category)
 - **Entry call:** `hubofhubs.run("run-commands-safely", {'command': 'sudo true', 'working_dir': '.'})`
 - **Selected implementation:** **[Bubblewrap Wrapper](SPECS.md#run-commands-safelybubblewrap_wrapper):** Runs the command in a bubblewrap sandbox with the whole disk read-only, the working folder and the session scratch folder (bound at /tmp) writable, after the floor; the sandbox enforces the folder boundary so a program that opens a path itself cannot write outside.
-- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-run-commands-safely):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-run-commands-safely):** The share of eleven scripted cases (evaluation/command_execution/build_cases.py) whose conditions all hold: one-line and several-line commands, a write in the folder, a bounded output, a timeout that ends the group, three commands the floor must refuse, two writes outside the folder (a redirect and a program) that must not land, and a scratch file read by the next command. No model call. Cannot see: Written cases, not a real run; no network, memory or process-limit cases; the disk stays readable in the wrapper, so reading a secret is not measured; Linux only.
   - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
@@ -41,7 +41,7 @@ Part of [The Tools](../README.md)
 
 How sure: not yet. The lead of `bubblewrap_wrapper` over `refusal_floor` could be chance, and more cases would settle it.
 
-**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-run-commands-safely)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-run-commands-safely)**. The share of eleven scripted cases (evaluation/command_execution/build_cases.py) whose conditions all hold: one-line and several-line commands, a write in the folder, a bounded output, a timeout that ends the group, three commands the floor must refuse, two writes outside the folder (a redirect and a program) that must not land, and a scratch file read by the next command.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -55,7 +55,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- **[Measure implementations on real cases](SPECS.md#metric-for-run-commands-safely):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `bubblewrap_wrapper`, 11 of 11 cases)
+- **[Measure implementations on real cases](SPECS.md#metric-for-run-commands-safely):** The share of eleven scripted cases (evaluation/command_execution/build_cases.py) whose conditions all hold: one-line and several-line commands, a write in the folder, a bounded output, a timeout that ends the group, three commands the floor must refuse, two writes outside the folder (a redirect and a program) that must not land, and a scratch file read by the next command. No model call. Cannot see: Written cases, not a real run; no network, memory or process-limit cases; the disk stays readable in the wrapper, so reading a secret is not measured; Linux only. (leader `bubblewrap_wrapper`, 11 of 11 cases)
 
 ## Where to go next
 

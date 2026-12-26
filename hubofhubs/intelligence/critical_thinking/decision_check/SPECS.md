@@ -214,7 +214,7 @@
 **Knowledge:**
 - A claim fails only if it is of the kind the task is about and the evidence does not support it or contradicts it; a claim of any other kind does not fail. *(lesson; the hand-written confirmation prompt it replaced (CONFIRM_PROMPT, wave 4 migration, 2026-12-21))* [context: slot:verdicts] <!-- k-judge-claim-kind -->
 - What the evidence does not say does not support a claim. *(lesson; the hand-written confirmation prompt it replaced (CONFIRM_PROMPT: Use ONLY the evidence below), wave 4 migration 2026-12-21; without it a claim that work was read passed once in 24 runs)* [context: slot:verdicts] <!-- k-judge-silence-is-not-support -->
-- standard *(evidence; form_choice.choose_form on standard 0.967 at 475 tokens, compact 0.967 at 284 tokens on 30 cases x 2 runs; chance of a difference this large 1.00)* [context: parameter:form] <!-- k-judge-form -->
+- standard *(evidence, not checked; form_choice.choose_form on standard 0.967 at 475 tokens, compact 0.967 at 284 tokens on 30 cases x 2 runs; chance of a difference this large 1.00)* [context: parameter:form] <!-- k-judge-form -->
 - No difference between the forms was found (standard 0.967 at 475 tokens, compact 0.967 at 284 tokens on 30 cases x 2 runs; chance of a difference this large 1.00); the standard form is kept because it is the default, not because its context was shown to help. *(lesson; the same measurement (2026-12-21))* [context: parameter:form-why] <!-- k-judge-form-why -->
 
 **Parameters:** standards (the ideals, assumptions and philosophy of the intent the claim serves that bear on it, selected from ESOI records; supplied, never asked)

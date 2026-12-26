@@ -22,7 +22,7 @@ Part of [The Tools](../README.md)
 - **Used by:** [Use the best tool of each category](../../SPECS.md#use-the-best-tool-of-each-category)
 - **Entry call:** `hubofhubs.run("operate-connected-systems", ...)`
 - **Selected implementation:** **[One-Call MCP Write](SPECS.md#operate-connected-systemsmcp_operations):** Picks at most one writable operation of an MCP server and its arguments in one model call and runs it.
-- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-operate-connected-systems):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Build a world for a request to act on](SPECS.md#metric-for-operate-connected-systems):** Build the accounts, records and outside services a request acts on and run the request end to end in them.
   - **Formula:** [(measurement-harness, 0.5), (build-a-world-for-a-request-to-act-on, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
@@ -37,7 +37,7 @@ Part of [The Tools](../README.md)
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
-**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-operate-connected-systems)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+**How it is scored:** **[Build a world for a request to act on](SPECS.md#metric-for-operate-connected-systems)**. Build the accounts, records and outside services a request acts on and run the request end to end in them.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## [Read from a connected source](README.md) ([`read-from-a-connected-source`](SPECS.md#read-from-a-connected-source))
@@ -58,7 +58,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - **Used by:** [Use the best tool of each category](../../SPECS.md#use-the-best-tool-of-each-category)
 - **Entry call:** `hubofhubs.run("read-from-a-connected-source", 'notes/README.md')`
 - **Selected implementation:** **[Local File Tree Reader](SPECS.md#read-from-a-connected-sourcefiles):** Reads and greps files under one configured root using only regular expressions and directory walking, with no shell. It resolves paths through the shared containment check, skips secret-like, binary and oversize files, and returns partial hits within a wall-clock grep budget.
-- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-read-from-a-connected-source):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-read-from-a-connected-source):** Conformance cases written here over fake servers and temporary folders: reads and searches stay inside the source, no credential is printed, a failure is an error observation. Cannot see: the live services themselves (a live check needs real credentials).
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
@@ -75,11 +75,9 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 How sure: not yet. The lead of `chat_threads` over `drive_files`, `mcp_server`, `notion_pages` could be chance, and more cases would settle it.
 
-The one in use is chosen at the deciding stage of the cascade (see the leaderboard), which can differ from the latest run ranked here.
-
 2 more compared; the full list is in the results log.
 
-**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-read-from-a-connected-source)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-read-from-a-connected-source)**. Conformance cases written here over fake servers and temporary folders: reads and searches stay inside the source, no credential is printed, a failure is an error observation.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## [Write through MCP](README.md) ([`write-through-mcp`](SPECS.md#write-through-mcp))
@@ -99,7 +97,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - **Used by:** [Use the best tool of each category](../../SPECS.md#use-the-best-tool-of-each-category)
 - **Entry call:** `hubofhubs.run("write-through-mcp", ...)`
 - **Selected implementation:** **[MCP Operation Writer](SPECS.md#write-through-mcpmcp):** Lists the allow-listed subset of a server's tools as writable operations and executes one by name through the client, refusing anything off the allowlist before the network, with alias namespacing and an audit detail on every result.
-- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-write-through-mcp):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-write-through-mcp):** The pass rate, passed cases out of cases run, of the live implementation on the rule's cases, recorded as a row of the results file pinned to the commit and the cases hash; a rule holds or does not, so the implementations are never ranked and a deliberately broken baseline must fail the same cases. Cannot see: Real MCP servers are not exercised; the fake is at the client seam.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
@@ -114,7 +112,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
-**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-write-through-mcp)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-write-through-mcp)**. The pass rate, passed cases out of cases run, of the live implementation on the rule's cases, recorded as a row of the results file pinned to the commit and the cases hash; a rule holds or does not, so the implementations are never ranked and a deliberately broken baseline must fail the same cases.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -133,9 +131,9 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- **[Measure implementations on real cases](SPECS.md#metric-for-operate-connected-systems):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-- **[Measure implementations on real cases](SPECS.md#metric-for-read-from-a-connected-source):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `chat_threads`, 19 of 21 cases)
-- **[Measure implementations on real cases](SPECS.md#metric-for-write-through-mcp):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (no result recorded)
+- **[Build a world for a request to act on](SPECS.md#metric-for-operate-connected-systems):** Build the accounts, records and outside services a request acts on and run the request end to end in them.
+- **[Measure implementations on real cases](SPECS.md#metric-for-read-from-a-connected-source):** Conformance cases written here over fake servers and temporary folders: reads and searches stay inside the source, no credential is printed, a failure is an error observation. Cannot see: the live services themselves (a live check needs real credentials). (leader `chat_threads`, 19 of 21 cases)
+- **[Measure implementations on real cases](SPECS.md#metric-for-write-through-mcp):** The pass rate, passed cases out of cases run, of the live implementation on the rule's cases, recorded as a row of the results file pinned to the commit and the cases hash; a rule holds or does not, so the implementations are never ranked and a deliberately broken baseline must fail the same cases. Cannot see: Real MCP servers are not exercised; the fake is at the client seam. (no result recorded)
 
 ## Problems
 

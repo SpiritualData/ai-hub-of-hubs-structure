@@ -19,7 +19,7 @@ Part of [Critical Thinking](../README.md)
 - **Used by:** [Think critically about a request](../../SPECS.md#think-critically-about-a-request)
 - **Entry call:** `hubofhubs.run("ground-conversations-in-structure", {'turn': {'move': 'none'}})`
 - **Selected implementation:** **[Structure Move](SPECS.md#ground-conversations-in-structurestructure_move):** Builds the block the move calls for from the records first and the caller's draft for what is missing, and at most one offer that keeps the missing pieces as ensure-one additions; a plain move leaves the reply plain.
-- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-ground-conversations-in-structure):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Judge response quality](SPECS.md#metric-for-ground-conversations-in-structure):** Judge a piece of work against the criteria that apply to it.
   - **Formula:** [(measurement-harness, 0.2), (labelled-answer-check, 0.2), (judge-response-quality, 0.2), (real-use-replay, 0.2), (resource-metering, 0.2)]
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
@@ -27,7 +27,7 @@ Part of [Critical Thinking](../README.md)
     - **[Judge response quality](../response_quality/README.md):** Judge a piece of work against the criteria that apply to it.
     - **[real-use-replay](../../../self/integrity/measuring_methods/SPECS.md#real-use-replay)**
     - **[resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
-- Implemented by: [`hubofhubs/intelligence/critical_thinking/structure_in_conversation/__init__.py`](__init__.py), [`hubofhubs/intelligence/critical_thinking/structure_in_conversation/advisory.py`](advisory.py), [`hubofhubs/intelligence/critical_thinking/structure_in_conversation/interface.py`](interface.py), [`hubofhubs/intelligence/critical_thinking/structure_in_conversation/moves.py`](moves.py), [`hubofhubs/intelligence/critical_thinking/structure_in_conversation/terms.py`](terms.py), [`hubofhubs/intelligence/critical_thinking/structure_in_conversation/tests/test_structure_in_conversation.py`](tests/test_structure_in_conversation.py), [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../__init__.py) and 409 more
+- Implemented by: [`hubofhubs/intelligence/critical_thinking/structure_in_conversation/__init__.py`](__init__.py), [`hubofhubs/intelligence/critical_thinking/structure_in_conversation/advisory.py`](advisory.py), [`hubofhubs/intelligence/critical_thinking/structure_in_conversation/interface.py`](interface.py), [`hubofhubs/intelligence/critical_thinking/structure_in_conversation/moves.py`](moves.py), [`hubofhubs/intelligence/critical_thinking/structure_in_conversation/terms.py`](terms.py), [`hubofhubs/intelligence/critical_thinking/structure_in_conversation/tests/test_structure_in_conversation.py`](tests/test_structure_in_conversation.py), [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../__init__.py) and 417 more
 
 ### Top implementations of Ground conversations in structure
 
@@ -38,7 +38,7 @@ Part of [Critical Thinking](../README.md)
 
 How sure: chance alone would rarely give `structure_move` a lead this large.
 
-**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-ground-conversations-in-structure)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+**How it is scored:** **[Judge response quality](SPECS.md#metric-for-ground-conversations-in-structure)**. Judge a piece of work against the criteria that apply to it.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -50,7 +50,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- **[Measure implementations on real cases](SPECS.md#metric-for-ground-conversations-in-structure):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `structure_move`, 36 of 36 cases)
+- **[Judge response quality](SPECS.md#metric-for-ground-conversations-in-structure):** Judge a piece of work against the criteria that apply to it. (leader `structure_move`, 36 of 36 cases)
 
 ## Where to go next
 

@@ -26,13 +26,13 @@ Part of [Critical Thinking](../README.md)
 - **Used by:** [Plan and respond to a request](../../SPECS.md#plan-and-respond-to-a-request), [Think critically about a request](../../SPECS.md#think-critically-about-a-request), [Verify system integrity](../../../self/integrity/README.md)
 - **Entry call:** `hubofhubs.run("judge-response-quality", ...)`
 - **Selected implementation:** **[Links Held to Their Evidence](SPECS.md#judge-response-qualityevidence_check):** Finds every link in an answer and reports each one the evidence text does not contain.
-- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-judge-response-quality):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-judge-response-quality):** A quality profile is a named set of criteria with weights and target values. A profile change is a new version of the metric, so scores under different profiles are never mixed. The leaderboard compares judge-response-quality methods under each profile, the default profile first. The default profile draws on public judge-response-quality recommendations and evaluations (see the Response Quality area of the registry). First stage: fifteen invented, neutral responses with the evidence text they are held to (evaluation/response_quality/build_cases.py), in four families (figure, dash, date, link) plus a clean one; each arm must report exactly the findings the rule of the case gives and nothing for the rules it does not judge. The weights and budgets are fixed in esoi.toml before any arm is scored. Cannot see: Few cases, all invented to exercise one rule each, and they cover the criteria that have an arm (faithfulness to evidence, tone fit); the other criteria of the default profile are not measured. The repair of an arm is covered by its own tests, not by this score.
   - **Formula:** [(measurement-harness, 0.3333), (labelled-answer-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[labelled-answer-check](../../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
     - **[resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
-- Implemented by: [`hubofhubs/intelligence/critical_thinking/response_quality/__init__.py`](__init__.py), [`hubofhubs/intelligence/critical_thinking/response_quality/citations.py`](citations.py), [`hubofhubs/intelligence/critical_thinking/response_quality/date_arithmetic.py`](date_arithmetic.py), [`hubofhubs/intelligence/critical_thinking/response_quality/em_dash_free.py`](em_dash_free.py), [`hubofhubs/intelligence/critical_thinking/response_quality/evidence_check.py`](evidence_check.py), [`hubofhubs/intelligence/critical_thinking/response_quality/figure_grounding.py`](figure_grounding.py), [`hubofhubs/intelligence/critical_thinking/response_quality/interface.py`](interface.py), [`hubofhubs/intelligence/critical_thinking/response_quality/levelled_rating.py`](levelled_rating.py) and 409 more
+- Implemented by: [`hubofhubs/intelligence/critical_thinking/response_quality/__init__.py`](__init__.py), [`hubofhubs/intelligence/critical_thinking/response_quality/citations.py`](citations.py), [`hubofhubs/intelligence/critical_thinking/response_quality/date_arithmetic.py`](date_arithmetic.py), [`hubofhubs/intelligence/critical_thinking/response_quality/em_dash_free.py`](em_dash_free.py), [`hubofhubs/intelligence/critical_thinking/response_quality/evidence_check.py`](evidence_check.py), [`hubofhubs/intelligence/critical_thinking/response_quality/figure_grounding.py`](figure_grounding.py), [`hubofhubs/intelligence/critical_thinking/response_quality/interface.py`](interface.py), [`hubofhubs/intelligence/critical_thinking/response_quality/levelled_rating.py`](levelled_rating.py) and 417 more
 
 ### Top implementations of Judge response quality
 
@@ -48,7 +48,7 @@ The one in use is chosen at the deciding stage of the cascade (see the leaderboa
 
 1 more compared; the full list is in the results log.
 
-**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-judge-response-quality)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-judge-response-quality)**. A quality profile is a named set of criteria with weights and target values.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -64,7 +64,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- **[Measure implementations on real cases](SPECS.md#metric-for-judge-response-quality):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `date_arithmetic`, 15 of 15 cases)
+- **[Measure implementations on real cases](SPECS.md#metric-for-judge-response-quality):** A quality profile is a named set of criteria with weights and target values. A profile change is a new version of the metric, so scores under different profiles are never mixed. The leaderboard compares judge-response-quality methods under each profile, the default profile first. The default profile draws on public judge-response-quality recommendations and evaluations (see the Response Quality area of the registry). First stage: fifteen invented, neutral responses with the evidence text they are held to (evaluation/response_quality/build_cases.py), in four families (figure, dash, date, link) plus a clean one; each arm must report exactly the findings the rule of the case gives and nothing for the rules it does not judge. The weights and budgets are fixed in esoi.toml before any arm is scored. Cannot see: Few cases, all invented to exercise one rule each, and they cover the criteria that have an arm (faithfulness to evidence, tone fit); the other criteria of the default profile are not measured. The repair of an arm is covered by its own tests, not by this score. (leader `date_arithmetic`, 15 of 15 cases)
 
 ## Problems
 

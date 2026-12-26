@@ -32,6 +32,8 @@ def wanted(said):
         return "edit-files-as-asked", {{"goal": "Fix the bug in calc.py", "brief": "Make add return the sum in calc.py", "their_words": "Fix the bug in calc.py"}}
     if "What can you do" in said:
         return "define-each-parts-role", {{}}
+    if "missing_report.txt" in said:
+        return "read-files-within-a-folder", {{"paths": ["missing_report.txt"]}}
     return None
 
 def reply_from(name, result):
@@ -39,7 +41,7 @@ def reply_from(name, result):
         return "Python 3.15 is the current stable release, says [Download Python](https://www.python.org/downloads/)."
     if name == "read-files-within-a-folder":
         found = re.search(r"Budget: *([^\\n]+)", result)
-        return "notes.txt gives the budget as " + found.group(1).strip().rstrip(".") + "." if found else result
+        return "notes.txt gives the budget as " + found.group(1).strip().rstrip(".") + "." if found else "I could not find that file in the folder I can read."
     return result
 
 def converse():
@@ -62,7 +64,8 @@ def converse():
         need = wanted(said) if number == 0 else None
         number += 1
         if need is None:
-            send({{"type": "result", "result": "ok", "stop_reason": "end_turn"}})
+            text = "I can't see the invoice. Check its due date and who sent it; whether to pay it today is your decision." if "Should I pay" in said else "ok"
+            send({{"type": "result", "result": text, "stop_reason": "end_turn"}})
             continue
         name, inputs = need
         use = "toolu_" + str(number)

@@ -20,7 +20,7 @@ Part of [The Body](../README.md)
 - **Used by:** [Surface useful information unasked](../../intelligence/subconscious/intuition/README.md), [Fit the hub to a system](../../README.md), [Prepare information for the Mind](../../intelligence/SPECS.md#prepare-information-for-the-mind)
 - **Entry call:** `hubofhubs.run("give-the-ai-a-systems-internal-context", 'rust release')`
 - **Selected implementation:** **[Declared Sources, Cards Kept and Built from Files](SPECS.md#give-the-ai-a-systems-internal-contextcomposition):** Reads a system's declared data through the Card Store and proposes cards through Cards From Files.
-- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-give-the-ai-a-systems-internal-context):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-give-the-ai-a-systems-internal-context):** An internal source is declared once and its context reaches the AI. Draft: no cases or runs exist yet.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
@@ -35,7 +35,7 @@ Part of [The Body](../README.md)
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
-**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-give-the-ai-a-systems-internal-context)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-give-the-ai-a-systems-internal-context)**. An internal source is declared once and its context reaches the AI.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## One level below
@@ -68,7 +68,7 @@ The same in words:
 
 ## Metrics
 
-- **[Measure implementations on real cases](SPECS.md#metric-for-give-the-ai-a-systems-internal-context):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **[Measure implementations on real cases](SPECS.md#metric-for-give-the-ai-a-systems-internal-context):** An internal source is declared once and its context reaches the AI. Draft: no cases or runs exist yet.
 
 ## Where to go next
 

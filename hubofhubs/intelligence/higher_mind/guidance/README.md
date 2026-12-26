@@ -19,13 +19,13 @@ Part of [The Higher Mind](../README.md)
 - **Used by:** [Keep working toward what matters beyond the request](../../SPECS.md#keep-working-toward-what-matters-beyond-the-request)
 - **Entry call:** `hubofhubs.run("guide-toward-longer-term-outcomes", ...)`
 - **Selected implementation:** **[Rule Gate](SPECS.md#guide-toward-longer-term-outcomesrule_gate):** Holds back when the moment calls for the answer alone (urgent, upset, asked to stop, nothing to do with the objectives, raised lately) and otherwise points at the focused or most related objective with one sentence holding its next target and reading, plus the criteria the objective states.
-- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-guide-toward-longer-term-outcomes):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-guide-toward-longer-term-outcomes):** Twenty-four invented cases with neutral objectives (evaluation/guidance/build_cases.py), each tagged with the clause of the decision rule it exercises (the rule Quest AI Runner's measured long-term guidance states: speak only when it fits, one grounded sentence, never when urgent, upset, unrelated, asked to stop or raised lately). Twelve nudge cases and twelve restraint cases; one number: the share answered correctly, which is the mean of the nudge and restraint pass rates. Balanced with cost and time by [balance.guidance], weights and budgets fixed before any arm was scored. Cheap offline stage only; no model call. Cannot see: Invented cases written from one system's stated rule, so a pass shows the rule is carried out, not that nudges help people. The grounding check is by code (target and reading present, one sentence, no dash); whether a person feels nagged, and a model-call arm that writes the sentence, have no stage yet.
   - **Formula:** [(measurement-harness, 0.3333), (labelled-answer-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[labelled-answer-check](../../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
     - **[resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
-- Implemented by: [`hubofhubs/intelligence/higher_mind/guidance/__init__.py`](__init__.py), [`hubofhubs/intelligence/higher_mind/guidance/guidance_provider.py`](guidance_provider.py), [`hubofhubs/intelligence/higher_mind/guidance/interface.py`](interface.py), [`hubofhubs/intelligence/higher_mind/guidance/nudging.py`](nudging.py), [`hubofhubs/intelligence/higher_mind/guidance/tests/test_guidance.py`](tests/test_guidance.py), [`hubofhubs/intelligence/higher_mind/guidance/tests/test_guidance_ranking.py`](tests/test_guidance_ranking.py), [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py) and 409 more
+- Implemented by: [`hubofhubs/intelligence/higher_mind/guidance/__init__.py`](__init__.py), [`hubofhubs/intelligence/higher_mind/guidance/guidance_provider.py`](guidance_provider.py), [`hubofhubs/intelligence/higher_mind/guidance/interface.py`](interface.py), [`hubofhubs/intelligence/higher_mind/guidance/nudging.py`](nudging.py), [`hubofhubs/intelligence/higher_mind/guidance/tests/test_guidance.py`](tests/test_guidance.py), [`hubofhubs/intelligence/higher_mind/guidance/tests/test_guidance_ranking.py`](tests/test_guidance_ranking.py), [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py) and 417 more
 
 ### Top implementations of Guide toward longer-term outcomes
 
@@ -37,7 +37,7 @@ Part of [The Higher Mind](../README.md)
 
 How sure: chance alone would rarely give `rule_gate` a lead this large.
 
-**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-guide-toward-longer-term-outcomes)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-guide-toward-longer-term-outcomes)**. Twenty-four invented cases with neutral objectives (evaluation/guidance/build_cases.py), each tagged with the clause of the decision rule it exercises (the rule Quest AI Runner's measured long-term guidance states: speak only when it fits, one grounded sentence, never when urgent, upset, unrelated, asked to stop or raised lately).
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -50,7 +50,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- **[Measure implementations on real cases](SPECS.md#metric-for-guide-toward-longer-term-outcomes):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `rule_gate`, 24 of 24 cases)
+- **[Measure implementations on real cases](SPECS.md#metric-for-guide-toward-longer-term-outcomes):** Twenty-four invented cases with neutral objectives (evaluation/guidance/build_cases.py), each tagged with the clause of the decision rule it exercises (the rule Quest AI Runner's measured long-term guidance states: speak only when it fits, one grounded sentence, never when urgent, upset, unrelated, asked to stop or raised lately). Twelve nudge cases and twelve restraint cases; one number: the share answered correctly, which is the mean of the nudge and restraint pass rates. Balanced with cost and time by [balance.guidance], weights and budgets fixed before any arm was scored. Cheap offline stage only; no model call. Cannot see: Invented cases written from one system's stated rule, so a pass shows the rule is carried out, not that nudges help people. The grounding check is by code (target and reading present, one sentence, no dash); whether a person feels nagged, and a model-call arm that writes the sentence, have no stage yet. (leader `rule_gate`, 24 of 24 cases)
 
 ## Where to go next
 

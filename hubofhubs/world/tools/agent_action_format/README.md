@@ -19,7 +19,7 @@ Part of [The Tools](../README.md)
 - **Used by:** [Use the best tool of each category](../../SPECS.md#use-the-best-tool-of-each-category)
 - **Entry call:** `hubofhubs.run("execute-actions-in-the-models-format", {'reply': 'READ: README.md', 'working_dir': '.'})`
 - **Selected implementation:** **[Either Format](SPECS.md#execute-actions-in-the-models-formatany_format):** Takes native tool calls when the reply is a JSON list of them and the text protocol otherwise, so a harness that drives several model families reads each in the format it emits.
-- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-execute-actions-in-the-models-format):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-execute-actions-in-the-models-format):** The share of fifteen replies, each run through the real reader over a real folder, (evaluation/agent_action_format/build_cases.py) whose effect holds, reported per format: the text protocol, function-call markup (a real defect), a fenced JSON action and native tool calls (Bash, Read, Write, Edit, Glob, several calls, an ambiguous edit, a path outside the folder). No model call: the replies are written from real failure shapes. Cannot see: The replies are written from real failure shapes, not sampled from a model; it measures the reader, not whether the model emits the format; a provider's own agent loop executes its own calls and cannot be scripted, so its share is the paid measure of Delegated Agent Sessions.
   - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
@@ -37,7 +37,7 @@ Part of [The Tools](../README.md)
 
 How sure: not yet. The lead of `any_format` over `text_protocol` could be chance, and more cases would settle it.
 
-**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-execute-actions-in-the-models-format)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-execute-actions-in-the-models-format)**. The share of fifteen replies, each run through the real reader over a real folder, (evaluation/agent_action_format/build_cases.py) whose effect holds, reported per format: the text protocol, function-call markup (a real defect), a fenced JSON action and native tool calls (Bash, Read, Write, Edit, Glob, several calls, an ambiguous edit, a path outside the folder).
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -51,7 +51,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- **[Measure implementations on real cases](SPECS.md#metric-for-execute-actions-in-the-models-format):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `any_format`, 15 of 15 cases)
+- **[Measure implementations on real cases](SPECS.md#metric-for-execute-actions-in-the-models-format):** The share of fifteen replies, each run through the real reader over a real folder, (evaluation/agent_action_format/build_cases.py) whose effect holds, reported per format: the text protocol, function-call markup (a real defect), a fenced JSON action and native tool calls (Bash, Read, Write, Edit, Glob, several calls, an ambiguous edit, a path outside the folder). No model call: the replies are written from real failure shapes. Cannot see: The replies are written from real failure shapes, not sampled from a model; it measures the reader, not whether the model emits the format; a provider's own agent loop executes its own calls and cannot be scripted, so its share is the paid measure of Delegated Agent Sessions. (leader `any_format`, 15 of 15 cases)
 
 ## Where to go next
 

@@ -20,12 +20,12 @@ Part of [The Mind](../README.md)
 - **Used by:** [Plan and respond to a request](../../SPECS.md#plan-and-respond-to-a-request)
 - **Entry call:** `hubofhubs.run("merge-context-into-one-view", {'request': 'what is the latest Rust version?'})`
 - **Selected implementation:** **[Merge into One Labelled View](SPECS.md#merge-context-into-one-viewone_view):** Merges the cards, picked file pieces and offered items the Subconscious prepared with the answer and sources the World brought into one view, each line naming where it came from.
-- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-merge-context-into-one-view):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-merge-context-into-one-view):** Conformance cases written here (tests/test_orchestrate_parts.py): cards, picked file pieces, offered items and a search answer with its sources. Cannot see: Checks the merge and the labels, not whether the view helps the Planner.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
-- Implemented by: [`hubofhubs/intelligence/mind/context_intake/__init__.py`](__init__.py), [`hubofhubs/intelligence/mind/context_intake/doctrine.py`](doctrine.py), [`hubofhubs/intelligence/mind/context_intake/intake.py`](intake.py), [`hubofhubs/intelligence/mind/context_intake/interface.py`](interface.py), [`hubofhubs/intelligence/mind/context_intake/tests/test_doctrine.py`](tests/test_doctrine.py), [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/__init__.py`](../../critical_thinking/approach_choice/__init__.py) and 409 more
+- Implemented by: [`hubofhubs/intelligence/mind/context_intake/__init__.py`](__init__.py), [`hubofhubs/intelligence/mind/context_intake/doctrine.py`](doctrine.py), [`hubofhubs/intelligence/mind/context_intake/intake.py`](intake.py), [`hubofhubs/intelligence/mind/context_intake/interface.py`](interface.py), [`hubofhubs/intelligence/mind/context_intake/tests/test_doctrine.py`](tests/test_doctrine.py), [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/__init__.py`](../../critical_thinking/approach_choice/__init__.py) and 417 more
 
 ### Top implementations of Merge context into one view
 
@@ -35,7 +35,7 @@ Part of [The Mind](../README.md)
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
-**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-merge-context-into-one-view)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-merge-context-into-one-view)**. Conformance cases written here (tests/test_orchestrate_parts.py): cards, picked file pieces, offered items and a search answer with its sources.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -46,7 +46,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- **[Measure implementations on real cases](SPECS.md#metric-for-merge-context-into-one-view):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **[Measure implementations on real cases](SPECS.md#metric-for-merge-context-into-one-view):** Conformance cases written here (tests/test_orchestrate_parts.py): cards, picked file pieces, offered items and a search answer with its sources. Cannot see: Checks the merge and the labels, not whether the view helps the Planner.
 
 ## Where to go next
 

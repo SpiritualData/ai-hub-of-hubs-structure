@@ -19,7 +19,7 @@ Part of [The Tools](../README.md)
 - **Used by:** [Give the AI a system's internal context](../../../body/internal_context/README.md), [Use the best tool of each category](../../SPECS.md#use-the-best-tool-of-each-category)
 - **Entry call:** `hubofhubs.run("read-files-within-a-folder", {'root': '.', 'paths': []})`
 - **Selected implementation:** **[Folder Reader](SPECS.md#read-files-within-a-folderfolder_reader):** Lists and reads the text files of one folder, never outside it, skipping what is not text or too large.
-- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-read-files-within-a-folder):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-read-files-within-a-folder):** Conformance cases written here over a temporary folder. Cannot see: Local files only; a remote file system is a researched candidate with no arm yet.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
@@ -34,7 +34,7 @@ Part of [The Tools](../README.md)
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
-**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-read-files-within-a-folder)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-read-files-within-a-folder)**. Conformance cases written here over a temporary folder.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -45,7 +45,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- **[Measure implementations on real cases](SPECS.md#metric-for-read-files-within-a-folder):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **[Measure implementations on real cases](SPECS.md#metric-for-read-files-within-a-folder):** Conformance cases written here over a temporary folder. Cannot see: Local files only; a remote file system is a researched candidate with no arm yet.
 
 ## Where to go next
 

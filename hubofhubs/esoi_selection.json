@@ -201,7 +201,7 @@
  "apply-changes-to-esoi-specifications": {
   "default": "record_field_edit",
   "evidence": {
-   "detail": "record_field_edit is better than append_to_description (record_field_edit 1 (95% 0.72 to 1.00) against append_to_description 0 (95% 0.00 to 0.28), difference +1; two-sided exact McNemar test, Holm-adjusted p=0.00195, 10 of 10 cases disagree)",
+   "detail": "record_field_edit is better than append_to_description (1 against 0; two-sided exact McNemar test, p=0.00195, 10 of 10 cases disagree)",
    "p": 0.001953,
    "verdict": "WIN"
   },
@@ -213,7 +213,7 @@
  "ask-the-question-that-matters-most": {
   "default": "worth_less_the_interruption",
   "evidence": {
-   "detail": "worth_less_the_interruption is better than most_important_always (worth_less_the_interruption 0.652 against most_important_always 0.524, difference +0.128; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=9.31e-10, 31 of 40 cases disagree); worth_less_the_interruption is better than oldest_first (worth_less_the_interruption 0.652 against oldest_first 0.474, difference +0.178; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=9.31e-10, 32 of 40 cases disagree)",
+   "detail": "worth_less_the_interruption is better than most_important_always (0.652 against 0.524; two-sided exact sign test on per-case balanced scores, p=9.31e-10, 31 of 40 cases disagree); worth_less_the_interruption is better than oldest_first (0.652 against 0.474; two-sided exact sign test on per-case balanced scores, p=9.31e-10, 32 of 40 cases disagree)",
    "p": 0.0,
    "verdict": "WIN"
   },
@@ -243,7 +243,7 @@
  "bring-in-public-science": {
   "default": "openalex_semantic",
   "evidence": {
-   "detail": "openalex_semantic leads openalex (openalex_semantic 0.3 (95% 0.18 to 0.45) against openalex 0.05 (95% 0.01 to 0.17), difference +0.25; best guess, not yet significant, two-sided exact McNemar test, Holm-adjusted p=0.019, 12 of 40 cases disagree; look 3, alpha 0.00338); openalex_semantic leads openalex_keywords (openalex_semantic 0.3 (95% 0.18 to 0.45) against openalex_keywords 0.075 (95% 0.03 to 0.20), difference +0.225; best guess, not yet significant, two-sided exact McNemar test, Holm-adjusted p=0.0234, 13 of 40 cases disagree; look 3, alpha 0.00338); openalex_semantic leads openalex_keywords_model (openalex_semantic 0.3 (95% 0.18 to 0.45) against openalex_keywords_model 0.075 (95% 0.03 to 0.20), difference +0.225; best guess, not yet significant, two-sided exact McNemar test, Holm-adjusted p=0.0234, 11 of 40 cases disagree; look 3, alpha 0.00338); openalex_semantic is better than openalex_semantic_and_web (openalex_semantic 0.533 against openalex_semantic_and_web 0.509, difference +0.024; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=6.2e-31, 150 of 150 cases disagree); openalex_semantic is better than web_research (openalex_semantic 0.533 against web_research 0.37, difference +0.163; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1.12e-25, 150 of 150 cases disagree)",
+   "detail": "openalex_semantic is ahead of openalex, but it may be chance (0.3 against 0.05; two-sided exact McNemar test, p=0.019, 12 of 40 cases disagree; look 3, alpha 0.00338); openalex_semantic is ahead of openalex_keywords, but it may be chance (0.3 against 0.075; two-sided exact McNemar test, p=0.0234, 13 of 40 cases disagree; look 3, alpha 0.00338); openalex_semantic is ahead of openalex_keywords_model, but it may be chance (0.3 against 0.075; two-sided exact McNemar test, p=0.0234, 11 of 40 cases disagree; look 3, alpha 0.00338); openalex_semantic is better than openalex_semantic_and_web (0.533 against 0.509; two-sided exact sign test on per-case balanced scores, p=6.2e-31, 150 of 150 cases disagree); openalex_semantic is better than web_research (0.533 against 0.37; two-sided exact sign test on per-case balanced scores, p=1.12e-25, 150 of 150 cases disagree)",
    "p": 0.0,
    "verdict": "WIN"
   },
@@ -265,7 +265,7 @@
  "call-a-vendors-model": {
   "default": "multi_provider",
   "evidence": {
-   "detail": "multi_provider is better than single_provider (multi_provider 1 (95% 0.89 to 1.00) against single_provider 0.4 (95% 0.25 to 0.58), difference +0.6; two-sided exact McNemar test, Holm-adjusted p=7.63e-06, 18 of 30 cases disagree)",
+   "detail": "multi_provider is better than single_provider (1 against 0.4; two-sided exact McNemar test, p=7.63e-06, 18 of 30 cases disagree)",
    "p": 8e-06,
    "verdict": "WIN"
   },
@@ -281,7 +281,7 @@
  "carry-an-ask-to-a-person-and-the-answer-back": {
   "default": "esoi_queue",
   "evidence": {
-   "detail": "esoi_queue is better than as_text (esoi_queue 0.99 against as_text 0.667, difference +0.323; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.000488, 12 of 26 cases disagree)",
+   "detail": "esoi_queue is better than as_text (0.99 against 0.667; two-sided exact sign test on per-case balanced scores, p=0.000488, 12 of 26 cases disagree)",
    "p": 0.000488,
    "verdict": "WIN"
   },
@@ -299,7 +299,7 @@
  "check-a-decision-with-independent-views": {
   "default": "agreement_check",
   "evidence": {
-   "detail": "agreement_check is better than draft_as_given (agreement_check 0.952 (95% 0.77 to 0.99) against draft_as_given 0.476 (95% 0.28 to 0.68), difference +0.476; two-sided exact Fisher test on the pass counts (unpaired: per-case outcomes are not kept for both), Holm-adjusted p=0.00279, draft_as_given passed 10 of 21, agreement_check 20 of 21); single_verify is exactly equal to agreement_check on the metric (single_verify 0.952 (95% 0.77 to 0.99) against agreement_check 0.952 (95% 0.77 to 0.99), difference +0), so agreement_check stays",
+   "detail": "agreement_check is better than draft_as_given (0.952 against 0.476; two-sided exact Fisher test on the pass counts (unpaired: per-case outcomes are not kept for both), p=0.00279, draft_as_given passed 10 of 21, agreement_check 20 of 21); single_verify is exactly equal to agreement_check on the metric (0.952 against 0.952), so agreement_check stays",
    "p": 0.002786,
    "verdict": "TIE"
   },
@@ -314,7 +314,7 @@
  "check-goal-completion": {
   "default": "independent_review",
   "evidence": {
-   "detail": "independent_review is better than evidence_standard (independent_review 1 against evidence_standard 0.711, difference +0.289; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1.46e-11, 38 of 92 cases disagree); independent_review is better than nonempty (independent_review 1 against nonempty 0.677, difference +0.323; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1.07e-14, 49 of 92 cases disagree); independent_review leads pragmatic_stop (independent_review 1 against pragmatic_stop 0.985, difference +0.0152; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.5, 2 of 92 cases disagree)",
+   "detail": "independent_review is better than evidence_standard (1 against 0.711; two-sided exact sign test on per-case balanced scores, p=1.46e-11, 38 of 92 cases disagree); independent_review is better than nonempty (1 against 0.677; two-sided exact sign test on per-case balanced scores, p=1.07e-14, 49 of 92 cases disagree); independent_review is ahead of pragmatic_stop, but it may be chance (1 against 0.985; two-sided exact sign test on per-case balanced scores, p=0.5, 2 of 92 cases disagree)",
    "p": 0.0,
    "verdict": "WIN"
   },
@@ -342,7 +342,7 @@
  "choose-approaches-by-likelihood": {
   "default": "forecast_choice",
   "evidence": {
-   "detail": "forecast_choice is better than first_named (forecast_choice 1 against first_named 0.3, difference +0.7; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.000977, 11 of 11 cases disagree)",
+   "detail": "forecast_choice is better than first_named (1 against 0.3; two-sided exact sign test on per-case balanced scores, p=0.000977, 11 of 11 cases disagree)",
    "p": 0.000977,
    "verdict": "WIN"
   },
@@ -354,7 +354,7 @@
  "choose-folder-files-to-show-first": {
   "default": "evidence_ranked",
   "evidence": {
-   "detail": "best guess, not yet significant: evidence_ranked 0.97 against model_pick 0.97 (95% 0.85 to 0.99), difference +0.000603 on the point estimate; no case counts or per-case rows allow a test; evidence_ranked is better than ported_baseline (evidence_ranked 0.976 against ported_baseline 0.698, difference +0.278; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1.94e-06, 36 of 41 cases disagree)",
+   "detail": "evidence_ranked is ahead of model_pick, but it may be chance (0.97 against 0.97; a best guess, since no case counts or per-case rows allow a test); evidence_ranked is better than ported_baseline (0.976 against 0.698; two-sided exact sign test on per-case balanced scores, p=1.94e-06, 36 of 41 cases disagree)",
    "p": 2e-06,
    "verdict": "WIN"
   },
@@ -378,7 +378,7 @@
  "choose-who-answers-a-pending-input": {
   "default": "by_what_only_a_person_holds",
   "evidence": {
-   "detail": "by_what_only_a_person_holds is better than ask_every_person (by_what_only_a_person_holds 0.994 against ask_every_person 0.422, difference +0.571; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=2.33e-10, 33 of 40 cases disagree)",
+   "detail": "by_what_only_a_person_holds is better than ask_every_person (0.994 against 0.422; two-sided exact sign test on per-case balanced scores, p=2.33e-10, 33 of 40 cases disagree)",
    "p": 0.0,
    "verdict": "WIN"
   },
@@ -390,7 +390,7 @@
  "confirm-or-proceed-on-an-ai-answer": {
   "default": "expected_loss",
   "evidence": {
-   "detail": "expected_loss leads ask_every_answer (expected_loss 0.99 against ask_every_answer 0.988, difference +0.0018; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1, 0 of 480 cases disagree); expected_loss is better than certainty_line (expected_loss 0.99 against certainty_line 0.977, difference +0.013; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.0156, 8 of 480 cases disagree)",
+   "detail": "expected_loss is ahead of ask_every_answer, but it may be chance (0.99 against 0.988; two-sided exact sign test on per-case balanced scores, p=1, 0 of 480 cases disagree); expected_loss is better than certainty_line (0.99 against 0.977; two-sided exact sign test on per-case balanced scores, p=0.0156, 8 of 480 cases disagree)",
    "p": 0.015625,
    "verdict": "WIN"
   },
@@ -414,7 +414,7 @@
  "continue-a-path-from-kept-outputs": {
   "default": "kept_by_digest",
   "evidence": {
-   "detail": "kept_by_digest is better than start_over (kept_by_digest 1 against start_over 0.299, difference +0.7; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1.86e-09, 30 of 30 cases disagree)",
+   "detail": "kept_by_digest is better than start_over (1 against 0.299; two-sided exact sign test on per-case balanced scores, p=1.86e-09, 30 of 30 cases disagree)",
    "p": 0.0,
    "verdict": "WIN"
   },
@@ -426,7 +426,7 @@
  "decide-when-to-ask-a-person": {
   "default": "severity_policy",
   "evidence": {
-   "detail": "severity_policy leads ask_every_time (severity_policy 1 (95% 0.95 to 1.00) against ask_every_time 0.944 (95% 0.87 to 0.98), difference +0.0556; best guess, not yet significant, two-sided exact McNemar test, Holm-adjusted p=0.125, 4 of 72 cases disagree)",
+   "detail": "severity_policy is ahead of ask_every_time, but it may be chance (1 against 0.944; two-sided exact McNemar test, p=0.125, 4 of 72 cases disagree)",
    "p": 0.125,
    "verdict": "WIN"
   },
@@ -444,7 +444,7 @@
  "define-each-parts-role": {
   "default": "checked_role",
   "evidence": {
-   "detail": "checked_role leads recorded_role (checked_role 1 against recorded_role 0.785, difference +0.215; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.125, 4 of 13 cases disagree)",
+   "detail": "checked_role is ahead of recorded_role, but it may be chance (1 against 0.785; two-sided exact sign test on per-case balanced scores, p=0.125, 4 of 13 cases disagree)",
    "p": 0.125,
    "verdict": "WIN"
   },
@@ -456,7 +456,7 @@
  "delegate-work-to-agent-sessions": {
   "default": "native_tool_loop_runner@provider=anthropic,tier=fast",
   "evidence": {
-   "detail": "beaten by opencode_hub_runner@provider=anthropic,tier=fast: lead 0.928 vs 0.893 not significant at 0.05 (difference +0.0348; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.719 against 0.0304 for this look, 9 of 9 cases disagree, counting the newest of up to 3 runs of a case); opencode_hub_runner@provider=anthropic,tier=fast cheaper per case",
+   "detail": "opencode_hub_runner@provider=anthropic,tier=fast is to replace native_tool_loop_runner@provider=anthropic,tier=fast: lead 0.928 vs 0.893 not significant at 0.05 (difference +0.0348; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.719 against 0.0304 for this look, 9 of 9 cases disagree, counting the newest of up to 3 runs of a case); opencode_hub_runner@provider=anthropic,tier=fast cheaper per case",
    "p": 1.0,
    "verdict": "LOSS"
   },
@@ -494,7 +494,7 @@
  "edit-files-as-asked": {
   "default": "str_replace",
   "evidence": {
-   "detail": "str_replace is better than claude_code_edit (str_replace 0.992 against claude_code_edit 0.919, difference +0.0726; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=5.59e-09, 30 of 30 cases disagree); str_replace leads fast_edit (str_replace 0.992 against fast_edit 0.971, difference +0.0214; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.0428, 30 of 30 cases disagree); best guess, not yet significant: str_replace 0.992 against none 0.298, difference +0.694 on the point estimate; no case counts or per-case rows allow a test; str_replace is better than udiff (str_replace 0.992 against udiff 0.987, difference +0.0046; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=5.59e-09, 30 of 30 cases disagree)",
+   "detail": "str_replace is better than claude_code_edit (0.992 against 0.919; two-sided exact sign test on per-case balanced scores, p=5.59e-09, 30 of 30 cases disagree); str_replace is ahead of fast_edit, but it may be chance (0.992 against 0.971; two-sided exact sign test on per-case balanced scores, p=0.0428, 30 of 30 cases disagree); str_replace is ahead of none, but it may be chance (0.992 against 0.298; a best guess, since no case counts or per-case rows allow a test); str_replace is better than udiff (0.992 against 0.987; two-sided exact sign test on per-case balanced scores, p=5.59e-09, 30 of 30 cases disagree)",
    "p": 0.0,
    "verdict": "WIN"
   },
@@ -506,7 +506,7 @@
  "execute-actions-in-the-models-format": {
   "default": "any_format",
   "evidence": {
-   "detail": "any_format is better than native_tool_calls (any_format 1 (95% 0.80 to 1.00) against native_tool_calls 0.4 (95% 0.20 to 0.64), difference +0.6; two-sided exact McNemar test, Holm-adjusted p=0.00781, 9 of 15 cases disagree); any_format leads text_protocol (any_format 1 (95% 0.80 to 1.00) against text_protocol 0.6 (95% 0.36 to 0.80), difference +0.4; best guess, not yet significant, two-sided exact McNemar test, Holm-adjusted p=0.0312, 6 of 15 cases disagree)",
+   "detail": "any_format is better than native_tool_calls (1 against 0.4; two-sided exact McNemar test, p=0.00781, 9 of 15 cases disagree); any_format is ahead of text_protocol, but it may be chance (1 against 0.6; two-sided exact McNemar test, p=0.0312, 6 of 15 cases disagree)",
    "p": 0.007812,
    "verdict": "WIN"
   },
@@ -527,7 +527,7 @@
  "find-relevant-solutions": {
   "default": "records_index",
   "evidence": {
-   "detail": "records_index is better than records_then_model (records_index 0.775 against records_then_model 0.621, difference +0.154; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=8.47e-16, 62 of 62 cases disagree)",
+   "detail": "records_index is better than records_then_model (0.775 against 0.621; two-sided exact sign test on per-case balanced scores, p=8.47e-16, 62 of 62 cases disagree)",
    "p": 0.0,
    "verdict": "WIN"
   },
@@ -539,7 +539,7 @@
  "find-the-guide-sections-that-answer-a-question": {
   "default": "shortlist_model_choice",
   "evidence": {
-   "detail": "shortlist_model_choice leads words_alone (shortlist_model_choice 0.7 against words_alone 0.66, difference +0.0397; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.832, 22 of 22 cases disagree)",
+   "detail": "shortlist_model_choice is ahead of words_alone, but it may be chance (0.7 against 0.66; two-sided exact sign test on per-case balanced scores, p=0.832, 22 of 22 cases disagree)",
    "p": 0.831812,
    "verdict": "WIN"
   },
@@ -597,7 +597,7 @@
  "gather-context-for-problems": {
   "default": "signals_first",
   "evidence": {
-   "detail": "signals_first leads support_what_is_named (signals_first 0.999 against support_what_is_named 0.859, difference +0.14; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.125, 4 of 20 cases disagree)",
+   "detail": "signals_first is ahead of support_what_is_named, but it may be chance (0.999 against 0.859; two-sided exact sign test on per-case balanced scores, p=0.125, 4 of 20 cases disagree)",
    "p": 0.125,
    "verdict": "WIN"
   },
@@ -626,7 +626,7 @@
  "ground-conversations-in-structure": {
   "default": "structure_move",
   "evidence": {
-   "detail": "structure_move is better than none (structure_move 1 (95% 0.90 to 1.00) against none 0.167 (95% 0.08 to 0.32), difference +0.833; two-sided exact McNemar test, Holm-adjusted p=1.86e-09, 30 of 36 cases disagree)",
+   "detail": "structure_move is better than none (1 against 0.167; two-sided exact McNemar test, p=1.86e-09, 30 of 36 cases disagree)",
    "p": 0.0,
    "verdict": "WIN"
   },
@@ -649,7 +649,7 @@
  "guide-toward-longer-term-outcomes": {
   "default": "rule_gate",
   "evidence": {
-   "detail": "rule_gate is better than always_nudge (rule_gate 1 against always_nudge 0.475, difference +0.525; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1.53e-05, 18 of 24 cases disagree); rule_gate is better than overlap_only (rule_gate 1 against overlap_only 0.592, difference +0.408; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.000122, 14 of 24 cases disagree)",
+   "detail": "rule_gate is better than always_nudge (1 against 0.475; two-sided exact sign test on per-case balanced scores, p=1.53e-05, 18 of 24 cases disagree); rule_gate is better than overlap_only (1 against 0.592; two-sided exact sign test on per-case balanced scores, p=0.000122, 14 of 24 cases disagree)",
    "p": 1.5e-05,
    "verdict": "WIN"
   },
@@ -706,7 +706,7 @@
  "keep-recommendations-current": {
   "default": "systematic_review",
   "evidence": {
-   "detail": "systematic_review is better than registry_research (systematic_review 1 (95% 0.89 to 1.00) against registry_research 0.0333 (95% 0.01 to 0.17), difference +0.967; two-sided exact McNemar test, Holm-adjusted p=3.73e-09, 29 of 30 cases disagree)",
+   "detail": "systematic_review is better than registry_research (1 against 0.0333; two-sided exact McNemar test, p=3.73e-09, 29 of 30 cases disagree)",
    "p": 0.0,
    "verdict": "WIN"
   },
@@ -725,7 +725,7 @@
  "learn-from-feedback": {
   "default": "scoped_record_edit",
   "evidence": {
-   "detail": "scoped_record_edit is better than kept_note (scoped_record_edit 1 (95% 0.83 to 1.00) against kept_note 0 (95% 0.00 to 0.17), difference +1; two-sided exact McNemar test, Holm-adjusted p=3.81e-06, 19 of 19 cases disagree)",
+   "detail": "scoped_record_edit is better than kept_note (1 against 0; two-sided exact McNemar test, p=3.81e-06, 19 of 19 cases disagree)",
    "p": 4e-06,
    "verdict": "WIN"
   },
@@ -739,7 +739,7 @@
  "limit-confirmations-along-a-path": {
   "default": "batched_and_learned",
   "evidence": {
-   "detail": "batched_and_learned is better than never_ask (batched_and_learned 0.646 against never_ask 0.373, difference +0.273; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=3.05e-05, 17 of 40 cases disagree); batched_and_learned leads one_by_one (batched_and_learned 0.646 against one_by_one 0.496, difference +0.15; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.0625, 5 of 40 cases disagree)",
+   "detail": "batched_and_learned is better than never_ask (0.646 against 0.373; two-sided exact sign test on per-case balanced scores, p=3.05e-05, 17 of 40 cases disagree); batched_and_learned is ahead of one_by_one, but it may be chance (0.646 against 0.496; two-sided exact sign test on per-case balanced scores, p=0.0625, 5 of 40 cases disagree)",
    "p": 3.1e-05,
    "verdict": "WIN"
   },
@@ -752,7 +752,7 @@
  "make-integrations-accessible-to-the-ai": {
   "default": "declared_and_used",
   "evidence": {
-   "detail": "declared_and_used leads declaration_only (declared_and_used 1 (95% 0.68 to 1.00) against declaration_only 0.5 (95% 0.22 to 0.78), difference +0.5; best guess, not yet significant, two-sided exact McNemar test, Holm-adjusted p=0.125, 4 of 8 cases disagree)",
+   "detail": "declared_and_used is ahead of declaration_only, but it may be chance (1 against 0.5; two-sided exact McNemar test, p=0.125, 4 of 8 cases disagree)",
    "p": 0.125,
    "verdict": "WIN"
   },
@@ -764,7 +764,7 @@
  "match-requests-to-labeled-examples": {
   "default": "voted_examples",
   "evidence": {
-   "detail": "voted_examples is better than example_matching.broken.shared_characters:build (voted_examples 0.979 (95% 0.93 to 0.99) against example_matching.broken.shared_characters:build 0.875, difference +0.105; two-sided exact McNemar test, Holm-adjusted p=0.000244, 15 of 96 cases disagree); voted_examples leads fused_masked_examples (voted_examples 0.979 (95% 0.93 to 0.99) against fused_masked_examples 0.958 (95% 0.90 to 0.98), difference +0.0208; best guess, not yet significant, two-sided exact McNemar test, Holm-adjusted p=1, 4 of 96 cases disagree); voted_examples leads masked_examples (voted_examples 0.979 (95% 0.93 to 0.99) against masked_examples 0.958 (95% 0.90 to 0.98), difference +0.0208; best guess, not yet significant, two-sided exact McNemar test, Holm-adjusted p=1, 4 of 96 cases disagree); voted_examples leads nearest_example (voted_examples 0.979 (95% 0.93 to 0.99) against nearest_example 0.948 (95% 0.88 to 0.98), difference +0.0312; best guess, not yet significant, two-sided exact McNemar test, Holm-adjusted p=0.75, 3 of 96 cases disagree)",
+   "detail": "voted_examples is better than example_matching.broken.shared_characters:build (0.979 against 0.875; two-sided exact McNemar test, p=0.000244, 15 of 96 cases disagree); voted_examples is ahead of fused_masked_examples, but it may be chance (0.979 against 0.958; two-sided exact McNemar test, p=1, 4 of 96 cases disagree); voted_examples is ahead of masked_examples, but it may be chance (0.979 against 0.958; two-sided exact McNemar test, p=1, 4 of 96 cases disagree); voted_examples is ahead of nearest_example, but it may be chance (0.979 against 0.948; two-sided exact McNemar test, p=0.75, 3 of 96 cases disagree)",
    "p": 0.000244,
    "verdict": "WIN"
   },
@@ -807,7 +807,7 @@
  "offer-steps-that-similar-requests-needed": {
   "default": "matched_paths",
   "evidence": {
-   "detail": "matched_paths is better than no_pathway (matched_paths 0.896 (95% 0.78 to 0.95) against no_pathway 0.592, difference +0.304; two-sided exact McNemar test, Holm-adjusted p=3.05e-05, 29 of 48 cases disagree); matched_paths leads strengthened_paths (matched_paths 0.896 (95% 0.78 to 0.95) against strengthened_paths 0.869, difference +0.027; best guess, not yet significant, two-sided exact McNemar test, Holm-adjusted p=0.344, 10 of 48 cases disagree)",
+   "detail": "matched_paths is better than no_pathway (0.896 against 0.592; two-sided exact McNemar test, p=3.05e-05, 29 of 48 cases disagree); matched_paths is ahead of strengthened_paths, but it may be chance (0.896 against 0.869; two-sided exact McNemar test, p=0.344, 10 of 48 cases disagree)",
    "p": 3e-05,
    "verdict": "WIN"
   },
@@ -837,7 +837,7 @@
  "plan-a-request-into-pieces": {
   "default": "cue_router",
   "evidence": {
-   "detail": "cue_router is better than one_piece (cue_router 0.638 (95% 0.54 to 0.72) against one_piece 0.229 (95% 0.16 to 0.32), difference +0.41; two-sided exact McNemar test, Holm-adjusted p=3.38e-08, 63 of 105 cases disagree)",
+   "detail": "cue_router is better than one_piece (0.638 against 0.229; two-sided exact McNemar test, p=3.38e-08, 63 of 105 cases disagree)",
    "p": 0.0,
    "verdict": "WIN"
   },
@@ -847,7 +847,12 @@
   }
  },
  "plan-and-respond-to-a-request": {
-  "default": "mind",
+  "default": "one_request_flow",
+  "evidence": {
+   "detail": "one_request_flow is ahead of mind, but it may be chance (0.862 against 0.58; two-sided exact sign test on per-case balanced scores, p=0.585, 30 of 30 cases disagree)",
+   "p": 0.584665,
+   "verdict": "WIN"
+  },
   "modules": {
    "mind": "hubofhubs.intelligence.mind.flow",
    "one_record": "hubofhubs.intelligence.mind.one_worker.parts",
@@ -863,7 +868,7 @@
  "prioritize-what-competes-for-attention": {
   "default": "stated_fields",
   "evidence": {
-   "detail": "stated_fields is better than as_given (stated_fields 1 against as_given 0.321, difference +0.679; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=2.33e-10, 33 of 34 cases disagree)",
+   "detail": "stated_fields is better than as_given (1 against 0.321; two-sided exact sign test on per-case balanced scores, p=2.33e-10, 33 of 34 cases disagree)",
    "p": 0.0,
    "verdict": "WIN"
   },
@@ -875,7 +880,7 @@
  "propose-cards-from-files": {
   "default": "import_graph_topic_cards",
   "evidence": {
-   "detail": "import_graph_topic_cards leads cochange_topic_cards (import_graph_topic_cards 0.609 against cochange_topic_cards 0.582, difference +0.0276; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.492, 90 of 252 cases disagree); import_graph_topic_cards leads file_plus_topic_cards (import_graph_topic_cards 0.609 against file_plus_topic_cards 0.299, difference +0.31; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.362, 201 of 252 cases disagree); import_graph_topic_cards leads llm_topic_cards (import_graph_topic_cards 0.609 against llm_topic_cards 0.387, difference +0.223; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=3.68e-05, 247 of 252 cases disagree); import_graph_topic_cards is better than one_card (import_graph_topic_cards 0.609 against one_card 0.297, difference +0.312; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=9.59e-70, 241 of 252 cases disagree); import_graph_topic_cards is better than one_card_per_folder (import_graph_topic_cards 0.609 against one_card_per_folder 0.403, difference +0.206; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1.63e-36, 166 of 252 cases disagree); import_graph_topic_cards leads per_file_symbols (import_graph_topic_cards 0.609 against per_file_symbols 0.299, difference +0.31; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.492, 209 of 252 cases disagree); import_graph_topic_cards leads topic_cards_replay (import_graph_topic_cards 0.609 against topic_cards_replay 0.416, difference +0.193; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.00328, 225 of 252 cases disagree); import_graph_topic_cards is better than two_cards (import_graph_topic_cards 0.609 against two_cards 0.297, difference +0.312; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=2.76e-70, 243 of 252 cases disagree)",
+   "detail": "import_graph_topic_cards is ahead of cochange_topic_cards, but it may be chance (0.609 against 0.582; two-sided exact sign test on per-case balanced scores, p=0.492, 90 of 252 cases disagree); import_graph_topic_cards is ahead of file_plus_topic_cards, but it may be chance (0.609 against 0.299; two-sided exact sign test on per-case balanced scores, p=0.362, 201 of 252 cases disagree); import_graph_topic_cards is ahead of llm_topic_cards, but it may be chance (0.609 against 0.387; two-sided exact sign test on per-case balanced scores, p=3.68e-05, 247 of 252 cases disagree); import_graph_topic_cards is better than one_card (0.609 against 0.297; two-sided exact sign test on per-case balanced scores, p=9.59e-70, 241 of 252 cases disagree); import_graph_topic_cards is better than one_card_per_folder (0.609 against 0.403; two-sided exact sign test on per-case balanced scores, p=1.63e-36, 166 of 252 cases disagree); import_graph_topic_cards is ahead of per_file_symbols, but it may be chance (0.609 against 0.299; two-sided exact sign test on per-case balanced scores, p=0.492, 209 of 252 cases disagree); import_graph_topic_cards is ahead of topic_cards_replay, but it may be chance (0.609 against 0.416; two-sided exact sign test on per-case balanced scores, p=0.00328, 225 of 252 cases disagree); import_graph_topic_cards is better than two_cards (0.609 against 0.297; two-sided exact sign test on per-case balanced scores, p=2.76e-70, 243 of 252 cases disagree)",
    "p": 0.0,
    "verdict": "WIN"
   },
@@ -915,7 +920,7 @@
  "read-from-a-connected-source": {
   "default": "files",
   "evidence": {
-   "detail": "chat_threads leads drive_files (chat_threads 0.92 against drive_files 0.92, difference +0.0007; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1, 0 of 21 cases disagree); chat_threads leads mcp_server (chat_threads 0.92 against mcp_server 0.919, difference +0.0015; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1, 0 of 21 cases disagree); chat_threads leads notion_pages (chat_threads 0.92 against notion_pages 0.82, difference +0.101; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.75, 3 of 21 cases disagree); chat_threads is better than remote_files (chat_threads 0.92 against remote_files 0.783, difference +0.137; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=3.81e-06, 21 of 21 cases disagree)",
+   "detail": "chat_threads is ahead of drive_files, but it may be chance (0.92 against 0.92; two-sided exact sign test on per-case balanced scores, p=1, 0 of 21 cases disagree); chat_threads is ahead of mcp_server, but it may be chance (0.92 against 0.919; two-sided exact sign test on per-case balanced scores, p=1, 0 of 21 cases disagree); chat_threads is ahead of notion_pages, but it may be chance (0.92 against 0.82; two-sided exact sign test on per-case balanced scores, p=0.75, 3 of 21 cases disagree); chat_threads is better than remote_files (0.92 against 0.783; two-sided exact sign test on per-case balanced scores, p=3.81e-06, 21 of 21 cases disagree)",
    "p": 4e-06,
    "verdict": "WIN"
   },
@@ -943,7 +948,7 @@
  "remember-across-requests": {
   "default": "file_recall",
   "evidence": {
-   "detail": "file_recall leads card_store_recall (file_recall 0.972 against card_store_recall 0.944, difference +0.028; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1, 1 of 25 cases disagree); file_recall leads recent_window (file_recall 0.972 against recent_window 0.776, difference +0.196; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.0781, 9 of 25 cases disagree)",
+   "detail": "file_recall is ahead of card_store_recall, but it may be chance (0.972 against 0.944; two-sided exact sign test on per-case balanced scores, p=1, 1 of 25 cases disagree); file_recall is ahead of recent_window, but it may be chance (0.972 against 0.776; two-sided exact sign test on per-case balanced scores, p=0.0781, 9 of 25 cases disagree)",
    "p": 0.078125,
    "verdict": "WIN"
   },
@@ -973,7 +978,7 @@
  "resolve-a-reference": {
   "default": "exact_match",
   "evidence": {
-   "detail": "exact_match is better than shared_words (exact_match 0.875 (95% 0.72 to 0.95) against shared_words 0.625 (95% 0.45 to 0.77), difference +0.25; two-sided exact McNemar test, Holm-adjusted p=0.0215, 10 of 32 cases disagree)",
+   "detail": "exact_match is better than shared_words (0.875 against 0.625; two-sided exact McNemar test, p=0.0215, 10 of 32 cases disagree)",
    "p": 0.021484,
    "verdict": "WIN"
   },
@@ -986,7 +991,7 @@
  "retrieve-context-within-a-token-budget": {
   "default": "bm25_capped_outline_floorpathrare_memcap",
   "evidence": {
-   "detail": "bm25_capped_outline_floorpathrare_memcap is better than abstaining_affinity (bm25_capped_outline_floorpathrare_memcap 0.715 against abstaining_affinity 0.589, difference +0.126; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1.32e-45, 249 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is better than abstaining_aware (bm25_capped_outline_floorpathrare_memcap 0.715 against abstaining_aware 0.588, difference +0.128; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1.46e-44, 245 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is better than abstaining_fenced (bm25_capped_outline_floorpathrare_memcap 0.715 against abstaining_fenced 0.581, difference +0.135; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=7.24e-46, 246 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is better than abstaining_hybrid (bm25_capped_outline_floorpathrare_memcap 0.715 against abstaining_hybrid 0.591, difference +0.124; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=7.32e-46, 250 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is better than abstaining_learned (bm25_capped_outline_floorpathrare_memcap 0.715 against abstaining_learned 0.548, difference +0.167; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=2.66e-51, 262 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is better than abstaining_recency (bm25_capped_outline_floorpathrare_memcap 0.715 against abstaining_recency 0.588, difference +0.128; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1.32e-45, 249 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is better than bm25_body (bm25_capped_outline_floorpathrare_memcap 0.715 against bm25_body 0.658, difference +0.0576; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.00175, 67 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap leads bm25_body_silent (bm25_capped_outline_floorpathrare_memcap 0.715 against bm25_body_silent 0.69, difference +0.0254; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.59, 33 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap leads bm25_body_silent_capped (bm25_capped_outline_floorpathrare_memcap 0.715 against bm25_body_silent_capped 0.697, difference +0.0186; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.267, 17 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap leads bm25_body_silent_compact (bm25_capped_outline_floorpathrare_memcap 0.715 against bm25_body_silent_compact 0.697, difference +0.0185; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.787, 22 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap leads bm25_body_silent_trimmed (bm25_capped_outline_floorpathrare_memcap 0.715 against bm25_body_silent_trimmed 0.697, difference +0.0185; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.267, 17 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is better than bm25_capped_outline (bm25_capped_outline_floorpathrare_memcap 0.715 against bm25_capped_outline 0.692, difference +0.0235; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=2.04e-09, 81 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap leads bm25_capped_outline_fallback (bm25_capped_outline_floorpathrare_memcap 0.715 against bm25_capped_outline_fallback 0.704, difference +0.0116; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1, 15 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap leads bm25_capped_outline_floor (bm25_capped_outline_floorpathrare_memcap 0.715 against bm25_capped_outline_floor 0.707, difference +0.0081; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1, 9 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is better than bm25_capped_outline_floorfile (bm25_capped_outline_floorpathrare_memcap 0.715 against bm25_capped_outline_floorfile 0.701, difference +0.0146; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=6.89e-13, 57 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is better than bm25_capped_outline_floorgeneric (bm25_capped_outline_floorpathrare_memcap 0.715 against bm25_capped_outline_floorgeneric 0.704, difference +0.0114; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1.68e-05, 48 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap leads bm25_capped_outline_floorkind (bm25_capped_outline_floorpathrare_memcap 0.715 against bm25_capped_outline_floorkind 0.714, difference +0.0012; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1, 0 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is better than bm25_capped_outline_floorpath (bm25_capped_outline_floorpathrare_memcap 0.715 against bm25_capped_outline_floorpath 0.705, difference +0.0101; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=3.1e-60, 225 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap leads bm25_capped_outline_floorpathrare (bm25_capped_outline_floorpathrare_memcap 0.715 against bm25_capped_outline_floorpathrare 0.713, difference +0.0019; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1, 1 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap leads bm25_capped_outline_floorpathrare_compact (bm25_capped_outline_floorpathrare_memcap 0.715 against bm25_capped_outline_floorpathrare_compact 0.712, difference +0.003; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1, 5 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap leads bm25_capped_outline_floorpathrare_filegap (bm25_capped_outline_floorpathrare_memcap 0.715 against bm25_capped_outline_floorpathrare_filegap 0.709, difference +0.0067; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1, 18 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap leads bm25_capped_outline_floorpathrare_focus (bm25_capped_outline_floorpathrare_memcap 0.715 against bm25_capped_outline_floorpathrare_focus 0.678, difference +0.0369; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.0914, 44 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap leads bm25_capped_outline_floorpathrare_gap (bm25_capped_outline_floorpathrare_memcap 0.715 against bm25_capped_outline_floorpathrare_gap 0.709, difference +0.0065; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1, 17 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap leads bm25_capped_outline_floorpathrare_stop (bm25_capped_outline_floorpathrare_memcap 0.715 against bm25_capped_outline_floorpathrare_stop 0.712, difference +0.0036; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1, 2 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap leads bm25_capped_outline_floorself (bm25_capped_outline_floorpathrare_memcap 0.715 against bm25_capped_outline_floorself 0.711, difference +0.004; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.43, 24 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap leads bm25_capped_outline_floorturn (bm25_capped_outline_floorpathrare_memcap 0.715 against bm25_capped_outline_floorturn 0.709, difference +0.0068; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1, 21 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap leads bm25_capped_outline_newfile (bm25_capped_outline_floorpathrare_memcap 0.715 against bm25_capped_outline_newfile 0.703, difference +0.0125; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1, 17 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap leads bm25_capped_outline_novel (bm25_capped_outline_floorpathrare_memcap 0.715 against bm25_capped_outline_novel 0.7, difference +0.0152; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1, 35 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap leads bm25_capped_outline_rare (bm25_capped_outline_floorpathrare_memcap 0.715 against bm25_capped_outline_rare 0.699, difference +0.0168; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1, 29 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap leads bm25_compact_dedent (bm25_capped_outline_floorpathrare_memcap 0.715 against bm25_compact_dedent 0.699, difference +0.0168; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.89, 19 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap leads bm25_compact_trimmed (bm25_capped_outline_floorpathrare_memcap 0.715 against bm25_compact_trimmed 0.697, difference +0.0186; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.59, 23 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap leads bm25_contextual_capped (bm25_capped_outline_floorpathrare_memcap 0.715 against bm25_contextual_capped 0.69, difference +0.0257; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.187, 29 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap leads bm25_dedent_trimmed (bm25_capped_outline_floorpathrare_memcap 0.715 against bm25_dedent_trimmed 0.696, difference +0.019; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.479, 21 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is better than bm25_fielded (bm25_capped_outline_floorpathrare_memcap 0.715 against bm25_fielded 0.629, difference +0.0858; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=9.3e-07, 87 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap leads bm25_file_evidence (bm25_capped_outline_floorpathrare_memcap 0.715 against bm25_file_evidence 0.696, difference +0.0196; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.26, 20 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap leads bm25_outline_tail (bm25_capped_outline_floorpathrare_memcap 0.715 against bm25_outline_tail 0.698, difference +0.017; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1, 33 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap leads bm25_unit_coverage (bm25_capped_outline_floorpathrare_memcap 0.715 against bm25_unit_coverage 0.688, difference +0.0273; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.0979, 25 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is better than bm25_whole_files (bm25_capped_outline_floorpathrare_memcap 0.715 against bm25_whole_files 0.506, difference +0.21; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=2.26e-39, 179 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is better than dense_bge_small (bm25_capped_outline_floorpathrare_memcap 0.715 against dense_bge_small 0.46, difference +0.255; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=2.25e-21, 158 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is better than feature_rerank (bm25_capped_outline_floorpathrare_memcap 0.715 against feature_rerank 0.596, difference +0.12; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1.95e-28, 183 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is better than feature_rerank_no_priors (bm25_capped_outline_floorpathrare_memcap 0.715 against feature_rerank_no_priors 0.584, difference +0.132; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1.87e-27, 168 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is better than hybrid_convex (bm25_capped_outline_floorpathrare_memcap 0.715 against hybrid_convex 0.492, difference +0.223; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=4.97e-64, 304 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is better than hybrid_rrf (bm25_capped_outline_floorpathrare_memcap 0.715 against hybrid_rrf 0.596, difference +0.119; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=3.86e-20, 139 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is better than learned_rerank (bm25_capped_outline_floorpathrare_memcap 0.715 against learned_rerank 0.547, difference +0.168; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=5.21e-31, 170 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is better than live_scan (bm25_capped_outline_floorpathrare_memcap 0.715 against live_scan 0.196, difference +0.52; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=8.92e-113, 395 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is better than lsi (bm25_capped_outline_floorpathrare_memcap 0.715 against lsi 0.58, difference +0.136; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=5.1e-26, 151 of 395 cases disagree)",
+   "detail": "bm25_capped_outline_floorpathrare_memcap is better than abstaining_affinity (0.715 against 0.589; two-sided exact sign test on per-case balanced scores, p=1.32e-45, 249 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is better than abstaining_aware (0.715 against 0.588; two-sided exact sign test on per-case balanced scores, p=1.46e-44, 245 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is better than abstaining_fenced (0.715 against 0.581; two-sided exact sign test on per-case balanced scores, p=7.24e-46, 246 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is better than abstaining_hybrid (0.715 against 0.591; two-sided exact sign test on per-case balanced scores, p=7.32e-46, 250 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is better than abstaining_learned (0.715 against 0.548; two-sided exact sign test on per-case balanced scores, p=2.66e-51, 262 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is better than abstaining_recency (0.715 against 0.588; two-sided exact sign test on per-case balanced scores, p=1.32e-45, 249 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is better than bm25_body (0.715 against 0.658; two-sided exact sign test on per-case balanced scores, p=0.00175, 67 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is ahead of bm25_body_silent, but it may be chance (0.715 against 0.69; two-sided exact sign test on per-case balanced scores, p=0.59, 33 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is ahead of bm25_body_silent_capped, but it may be chance (0.715 against 0.697; two-sided exact sign test on per-case balanced scores, p=0.267, 17 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is ahead of bm25_body_silent_compact, but it may be chance (0.715 against 0.697; two-sided exact sign test on per-case balanced scores, p=0.787, 22 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is ahead of bm25_body_silent_trimmed, but it may be chance (0.715 against 0.697; two-sided exact sign test on per-case balanced scores, p=0.267, 17 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is better than bm25_capped_outline (0.715 against 0.692; two-sided exact sign test on per-case balanced scores, p=2.04e-09, 81 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is ahead of bm25_capped_outline_fallback, but it may be chance (0.715 against 0.704; two-sided exact sign test on per-case balanced scores, p=1, 15 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is ahead of bm25_capped_outline_floor, but it may be chance (0.715 against 0.707; two-sided exact sign test on per-case balanced scores, p=1, 9 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is better than bm25_capped_outline_floorfile (0.715 against 0.701; two-sided exact sign test on per-case balanced scores, p=6.89e-13, 57 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is better than bm25_capped_outline_floorgeneric (0.715 against 0.704; two-sided exact sign test on per-case balanced scores, p=1.68e-05, 48 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is ahead of bm25_capped_outline_floorkind, but it may be chance (0.715 against 0.714; two-sided exact sign test on per-case balanced scores, p=1, 0 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is better than bm25_capped_outline_floorpath (0.715 against 0.705; two-sided exact sign test on per-case balanced scores, p=3.1e-60, 225 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is ahead of bm25_capped_outline_floorpathrare, but it may be chance (0.715 against 0.713; two-sided exact sign test on per-case balanced scores, p=1, 1 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is ahead of bm25_capped_outline_floorpathrare_compact, but it may be chance (0.715 against 0.712; two-sided exact sign test on per-case balanced scores, p=1, 5 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is ahead of bm25_capped_outline_floorpathrare_filegap, but it may be chance (0.715 against 0.709; two-sided exact sign test on per-case balanced scores, p=1, 18 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is ahead of bm25_capped_outline_floorpathrare_focus, but it may be chance (0.715 against 0.678; two-sided exact sign test on per-case balanced scores, p=0.0914, 44 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is ahead of bm25_capped_outline_floorpathrare_gap, but it may be chance (0.715 against 0.709; two-sided exact sign test on per-case balanced scores, p=1, 17 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is ahead of bm25_capped_outline_floorpathrare_stop, but it may be chance (0.715 against 0.712; two-sided exact sign test on per-case balanced scores, p=1, 2 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is ahead of bm25_capped_outline_floorself, but it may be chance (0.715 against 0.711; two-sided exact sign test on per-case balanced scores, p=0.43, 24 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is ahead of bm25_capped_outline_floorturn, but it may be chance (0.715 against 0.709; two-sided exact sign test on per-case balanced scores, p=1, 21 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is ahead of bm25_capped_outline_newfile, but it may be chance (0.715 against 0.703; two-sided exact sign test on per-case balanced scores, p=1, 17 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is ahead of bm25_capped_outline_novel, but it may be chance (0.715 against 0.7; two-sided exact sign test on per-case balanced scores, p=1, 35 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is ahead of bm25_capped_outline_rare, but it may be chance (0.715 against 0.699; two-sided exact sign test on per-case balanced scores, p=1, 29 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is ahead of bm25_compact_dedent, but it may be chance (0.715 against 0.699; two-sided exact sign test on per-case balanced scores, p=0.89, 19 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is ahead of bm25_compact_trimmed, but it may be chance (0.715 against 0.697; two-sided exact sign test on per-case balanced scores, p=0.59, 23 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is ahead of bm25_contextual_capped, but it may be chance (0.715 against 0.69; two-sided exact sign test on per-case balanced scores, p=0.187, 29 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is ahead of bm25_dedent_trimmed, but it may be chance (0.715 against 0.696; two-sided exact sign test on per-case balanced scores, p=0.479, 21 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is better than bm25_fielded (0.715 against 0.629; two-sided exact sign test on per-case balanced scores, p=9.3e-07, 87 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is ahead of bm25_file_evidence, but it may be chance (0.715 against 0.696; two-sided exact sign test on per-case balanced scores, p=0.26, 20 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is ahead of bm25_outline_tail, but it may be chance (0.715 against 0.698; two-sided exact sign test on per-case balanced scores, p=1, 33 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is ahead of bm25_unit_coverage, but it may be chance (0.715 against 0.688; two-sided exact sign test on per-case balanced scores, p=0.0979, 25 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is better than bm25_whole_files (0.715 against 0.506; two-sided exact sign test on per-case balanced scores, p=2.26e-39, 179 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is better than dense_bge_small (0.715 against 0.46; two-sided exact sign test on per-case balanced scores, p=2.25e-21, 158 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is better than feature_rerank (0.715 against 0.596; two-sided exact sign test on per-case balanced scores, p=1.95e-28, 183 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is better than feature_rerank_no_priors (0.715 against 0.584; two-sided exact sign test on per-case balanced scores, p=1.87e-27, 168 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is better than hybrid_convex (0.715 against 0.492; two-sided exact sign test on per-case balanced scores, p=4.97e-64, 304 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is better than hybrid_rrf (0.715 against 0.596; two-sided exact sign test on per-case balanced scores, p=3.86e-20, 139 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is better than learned_rerank (0.715 against 0.547; two-sided exact sign test on per-case balanced scores, p=5.21e-31, 170 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is better than live_scan (0.715 against 0.196; two-sided exact sign test on per-case balanced scores, p=8.92e-113, 395 of 395 cases disagree); bm25_capped_outline_floorpathrare_memcap is better than lsi (0.715 against 0.58; two-sided exact sign test on per-case balanced scores, p=5.1e-26, 151 of 395 cases disagree)",
    "p": 0.0,
    "verdict": "WIN"
   },
@@ -1047,7 +1052,7 @@
  "route-a-request": {
   "default": "single_classifier",
   "evidence": {
-   "detail": "single_classifier is better than majority_floor (single_classifier 1 (95% 0.94 to 1.00) against majority_floor 0.281 (95% 0.18 to 0.41), difference +0.719; two-sided exact McNemar test, Holm-adjusted p=1.82e-12, 41 of 57 cases disagree); single_classifier is better than plan_derived (single_classifier 1 (95% 0.94 to 1.00) against plan_derived 0.281 (95% 0.18 to 0.41), difference +0.719; two-sided exact McNemar test, Holm-adjusted p=1.82e-12, 41 of 57 cases disagree)",
+   "detail": "single_classifier is better than majority_floor (1 against 0.281; two-sided exact McNemar test, p=1.82e-12, 41 of 57 cases disagree); single_classifier is better than plan_derived (1 against 0.281; two-sided exact McNemar test, p=1.82e-12, 41 of 57 cases disagree)",
    "p": 0.0,
    "verdict": "WIN"
   },
@@ -1077,7 +1082,7 @@
  "run-commands-safely": {
   "default": "bubblewrap_wrapper",
   "evidence": {
-   "detail": "bubblewrap_wrapper leads refusal_floor (bubblewrap_wrapper 1 (95% 0.74 to 1.00) against refusal_floor 0.818 (95% 0.52 to 0.95), difference +0.182; best guess, not yet significant, two-sided exact McNemar test, Holm-adjusted p=0.5, 2 of 11 cases disagree)",
+   "detail": "bubblewrap_wrapper is ahead of refusal_floor, but it may be chance (1 against 0.818; two-sided exact McNemar test, p=0.5, 2 of 11 cases disagree)",
    "p": 0.5,
    "verdict": "WIN"
   },
@@ -1100,7 +1105,7 @@
  "search-the-web": {
   "default": "claude_login",
   "evidence": {
-   "detail": "claude_login leads gemini (claude_login 0.875 (95% 0.74 to 0.95) against gemini 0.8 (95% 0.65 to 0.90), difference +0.075; best guess, not yet significant, two-sided exact McNemar test, Holm-adjusted p=1, 13 of 40 cases disagree); claude_login is better than provider (claude_login 0.875 (95% 0.74 to 0.95) against provider 0.3 (95% 0.18 to 0.45), difference +0.575; two-sided exact McNemar test, Holm-adjusted p=4.65e-06, 25 of 40 cases disagree); claude_login leads searxng (claude_login 0.875 (95% 0.74 to 0.95) against searxng 0.85 (95% 0.71 to 0.93), difference +0.025; best guess, not yet significant, two-sided exact McNemar test, Holm-adjusted p=1, 7 of 40 cases disagree)",
+   "detail": "claude_login is ahead of gemini, but it may be chance (0.875 against 0.8; two-sided exact McNemar test, p=1, 13 of 40 cases disagree); claude_login is better than provider (0.875 against 0.3; two-sided exact McNemar test, p=4.65e-06, 25 of 40 cases disagree); claude_login is ahead of searxng, but it may be chance (0.875 against 0.85; two-sided exact McNemar test, p=1, 7 of 40 cases disagree)",
    "p": 5e-06,
    "verdict": "WIN"
   },
@@ -1151,7 +1156,7 @@
   "applies": "@esoi/evolve-python-code",
   "default": "ranked_report@detector=fast",
   "evidence": {
-   "detail": "ranked_report@detector=fast leads consent_gate (ranked_report@detector=fast 0.97 against consent_gate 0.737, difference +0.233; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1, 41 of 60 cases disagree); ranked_report@detector=fast leads none (ranked_report@detector=fast 0.97 against none 0.643, difference +0.328; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.995, 52 of 60 cases disagree); ranked_report@detector=fast leads ranked_report (ranked_report@detector=fast 0.97 against ranked_report 0.741, difference +0.229; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1, 41 of 60 cases disagree)",
+   "detail": "ranked_report@detector=fast is ahead of consent_gate, but it may be chance (0.97 against 0.737; two-sided exact sign test on per-case balanced scores, p=1, 41 of 60 cases disagree); ranked_report@detector=fast is ahead of none, but it may be chance (0.97 against 0.643; two-sided exact sign test on per-case balanced scores, p=0.995, 52 of 60 cases disagree); ranked_report@detector=fast is ahead of ranked_report, but it may be chance (0.97 against 0.741; two-sided exact sign test on per-case balanced scores, p=1, 41 of 60 cases disagree)",
    "p": 0.995249,
    "verdict": "WIN"
   },
@@ -1185,7 +1190,7 @@
  "start-from-the-persons-focus": {
   "default": "llm_judged_focus_context",
   "evidence": {
-   "detail": "llm_judged_focus_context leads configured_focus_context (llm_judged_focus_context 0.923 (95% 0.82 to 0.97) against configured_focus_context 0.846 (95% 0.72 to 0.92), difference +0.0769; best guess, not yet significant, two-sided exact Fisher test on the pass counts (unpaired: per-case outcomes are not kept for both), Holm-adjusted p=0.358, configured_focus_context passed 44 of 52, llm_judged_focus_context 48 of 52); llm_judged_focus_context is better than filesystem_search (llm_judged_focus_context 0.923 (95% 0.82 to 0.97) against filesystem_search 0.212 (95% 0.12 to 0.34), difference +0.712; two-sided exact Fisher test on the pass counts (unpaired: per-case outcomes are not kept for both), Holm-adjusted p=1.61e-13, filesystem_search passed 11 of 52, llm_judged_focus_context 48 of 52); llm_judged_focus_context is better than no_context (llm_judged_focus_context 0.923 (95% 0.82 to 0.97) against no_context 0.462 (95% 0.33 to 0.59), difference +0.462; two-sided exact Fisher test on the pass counts (unpaired: per-case outcomes are not kept for both), Holm-adjusted p=7.73e-07, no_context passed 24 of 52, llm_judged_focus_context 48 of 52)",
+   "detail": "llm_judged_focus_context is ahead of configured_focus_context, but it may be chance (0.923 against 0.846; two-sided exact Fisher test on the pass counts (unpaired: per-case outcomes are not kept for both), p=0.358, configured_focus_context passed 44 of 52, llm_judged_focus_context 48 of 52); llm_judged_focus_context is better than filesystem_search (0.923 against 0.212; two-sided exact Fisher test on the pass counts (unpaired: per-case outcomes are not kept for both), p=1.61e-13, filesystem_search passed 11 of 52, llm_judged_focus_context 48 of 52); llm_judged_focus_context is better than no_context (0.923 against 0.462; two-sided exact Fisher test on the pass counts (unpaired: per-case outcomes are not kept for both), p=7.73e-07, no_context passed 24 of 52, llm_judged_focus_context 48 of 52)",
    "p": 0.0,
    "verdict": "WIN"
   },
@@ -1200,7 +1205,7 @@
  "start-standing-work-when-due": {
   "default": "calendar_and_events",
   "evidence": {
-   "detail": "calendar_and_events is better than elapsed_hours (calendar_and_events 1 (95% 0.92 to 1.00) against elapsed_hours 0.512 (95% 0.37 to 0.65), difference +0.488; two-sided exact McNemar test, Holm-adjusted p=9.54e-07, 21 of 43 cases disagree)",
+   "detail": "calendar_and_events is better than elapsed_hours (1 against 0.512; two-sided exact McNemar test, p=9.54e-07, 21 of 43 cases disagree)",
    "p": 1e-06,
    "verdict": "WIN"
   },
@@ -1226,7 +1231,7 @@
  "surface-useful-information-unasked": {
   "default": "co_taken",
   "evidence": {
-   "detail": "co_taken is better than nearest_cards (co_taken 1 (95% 0.84 to 1.00) against nearest_cards 0.5 (95% 0.30 to 0.70), difference +0.5; two-sided exact McNemar test, Holm-adjusted p=0.00195, 10 of 20 cases disagree)",
+   "detail": "co_taken is better than nearest_cards (1 against 0.5; two-sided exact McNemar test, p=0.00195, 10 of 20 cases disagree)",
    "p": 0.001953,
    "verdict": "WIN"
   },
@@ -1255,7 +1260,7 @@
  "track-live-objectives": {
   "default": "rolled_up",
   "evidence": {
-   "detail": "rolled_up is better than flat_list (rolled_up 1 against flat_list 0.58, difference +0.42; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.000488, 12 of 20 cases disagree)",
+   "detail": "rolled_up is better than flat_list (1 against 0.58; two-sided exact sign test on per-case balanced scores, p=0.000488, 12 of 20 cases disagree)",
    "p": 0.000488,
    "verdict": "WIN"
   },
@@ -1300,7 +1305,7 @@
  "watch-the-structure": {
   "default": "best_tier_call",
   "evidence": {
-   "detail": "best_tier_call leads findings_only (best_tier_call 1 against findings_only 0.806, difference +0.194; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.0625, 5 of 18 cases disagree)",
+   "detail": "best_tier_call is ahead of findings_only, but it may be chance (1 against 0.806; two-sided exact sign test on per-case balanced scores, p=0.0625, 5 of 18 cases disagree)",
    "p": 0.0625,
    "verdict": "WIN"
   },

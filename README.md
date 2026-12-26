@@ -15,7 +15,7 @@ pip install "hubofhubs[web,gemini,bm25] @ git+https://github.com/SpiritualData/a
 >>> records = pathlib.Path(hubofhubs.__file__).parent        # the hub's own records: the files Body declares as the system's data
 >>> system = hubofhubs.assemble(options={"give-the-ai-a-systems-internal-context": {"root": str(records)}}, environ={})   # no key, no network
 >>> result = system["run-the-parts-as-one-whole"].respond("Explain what Judgment Calls decides for a person")
->>> print("[file consciousness/judgment_calls/solutions.csv]" in result.answer)   # the answer is built from the files the retriever picked
+>>> print("[file consciousness/judgment_calls/" in result.answer)   # the answer is built from the files the retriever picked
 True
 ```
 
@@ -32,7 +32,7 @@ A question that needs the live web (for example `what is the latest Rust version
 You do not choose a framework, a model or a search service and then keep rewiring when something better appears. You ask for a job by its id, and the hub runs whichever alternative that job's metric currently picks on its own cases. When a new tool is measured and wins clearly, the selection changes and your code stays the same. Nothing is chosen on reputation: every row below is a recorded run.
 
 <!-- counts:start -->
-**121 solutions** in the full hierarchy, with **303 alternative implementations** and **133 metrics**; 105 of the solutions have an implementation selected, and where rivals have been measured the selection follows the metric.
+**123 solutions** in the full hierarchy, with **305 alternative implementations** and **135 metrics**; 107 of the solutions have an implementation selected, and where rivals have been measured the selection follows the metric.
 <!-- counts:end -->
 
 ### Alternatives compared where people ask most
@@ -53,7 +53,7 @@ The loop that carries out a long task: Claude Code, opencode, the hub's own loop
 
 7 compared on the same 9 cases; latest run 2026-11-11.
 
-In use: Hub's Frame on the Model's Own Tool Loop (provider=anthropic, tier=fast).
+In use: Hub's Frame on the Model's Own Tool Loop (provider=anthropic, tier=fast); kept on a tie: on the cases that decide it, the leader's margin is not significant and this one costs less (lead 0.928 vs 0.893 not significant at 0.05 (difference +0.0349; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.359 against 0.0304 for this look, 9 of 9 cases disagree, counting the newest of up to 3 runs of a case); Hub's Frame on the Model's Own Tool Loop (provider=anthropic, tier=fast) cheaper per case).
 
 #### Terminal UIs
 

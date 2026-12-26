@@ -19,13 +19,13 @@ Part of [The Higher Mind](../README.md)
 - **Used by:** [Keep working toward what matters beyond the request](../../SPECS.md#keep-working-toward-what-matters-beyond-the-request)
 - **Entry call:** `hubofhubs.run("track-live-objectives", '')`
 - **Selected implementation:** **[Rolled-Up Hierarchy and Word Placement](SPECS.md#track-live-objectivesrolled_up):** Reads the recorded objectives as a hierarchy: an objective's progress is the share of its units met, its units being its own criteria and its children (each counting its own progress), so a goal rolls up to its parent; it is met only when every unit is, and one with no criteria and no children is met only when it says so. A request is placed under the live (not met) objective whose title and criteria share the most meaningful words with it, the deeper one on a tie, and the answer carries the path from the top.
-- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-track-live-objectives):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-track-live-objectives):** Rule cases written with invented neutral objectives (a garden, a house move, a study plan, a trip), every case tagged origin rule and naming the rule it exercises (evaluation/live_objectives/build_cases.py): a goal rolls up to its parent, an objective is met only when every unit is, and a request goes under the live objective it serves with its path from the top. One number: the share of cases whose whole answer equals the reviewed one, balanced with cost and time by [balance.live_objectives], weights and budgets fixed before any arm was scored. Cannot see: Twenty invented cases from the stated rules, none from a recording of real use, so they show that the rules hold and not how often real requests are phrased in other words; a model or retrieval arm for placement is specified and not built.
   - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
-- Implemented by: [`hubofhubs/intelligence/higher_mind/objectives/__init__.py`](__init__.py), [`hubofhubs/intelligence/higher_mind/objectives/hierarchy.py`](hierarchy.py), [`hubofhubs/intelligence/higher_mind/objectives/interface.py`](interface.py), [`hubofhubs/intelligence/higher_mind/objectives/next_milestone.py`](next_milestone.py), [`hubofhubs/intelligence/higher_mind/objectives/tests/test_next_milestone.py`](tests/test_next_milestone.py), [`hubofhubs/intelligence/higher_mind/objectives/tests/test_objectives.py`](tests/test_objectives.py), [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py) and 409 more
+- Implemented by: [`hubofhubs/intelligence/higher_mind/objectives/__init__.py`](__init__.py), [`hubofhubs/intelligence/higher_mind/objectives/hierarchy.py`](hierarchy.py), [`hubofhubs/intelligence/higher_mind/objectives/interface.py`](interface.py), [`hubofhubs/intelligence/higher_mind/objectives/next_milestone.py`](next_milestone.py), [`hubofhubs/intelligence/higher_mind/objectives/tests/test_next_milestone.py`](tests/test_next_milestone.py), [`hubofhubs/intelligence/higher_mind/objectives/tests/test_objectives.py`](tests/test_objectives.py), [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py) and 417 more
 
 ### Top implementations of Track live objectives
 
@@ -36,7 +36,7 @@ Part of [The Higher Mind](../README.md)
 
 How sure: chance alone would rarely give `rolled_up` a lead this large.
 
-**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-track-live-objectives)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-track-live-objectives)**. Rule cases written with invented neutral objectives (a garden, a house move, a study plan, a trip), every case tagged origin rule and naming the rule it exercises (evaluation/live_objectives/build_cases.py): a goal rolls up to its parent, an objective is met only when every unit is, and a request goes under the live objective it serves with its path from the top.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -49,7 +49,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- **[Measure implementations on real cases](SPECS.md#metric-for-track-live-objectives):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `rolled_up`, 20 of 20 cases)
+- **[Measure implementations on real cases](SPECS.md#metric-for-track-live-objectives):** Rule cases written with invented neutral objectives (a garden, a house move, a study plan, a trip), every case tagged origin rule and naming the rule it exercises (evaluation/live_objectives/build_cases.py): a goal rolls up to its parent, an objective is met only when every unit is, and a request goes under the live objective it serves with its path from the top. One number: the share of cases whose whole answer equals the reviewed one, balanced with cost and time by [balance.live_objectives], weights and budgets fixed before any arm was scored. Cannot see: Twenty invented cases from the stated rules, none from a recording of real use, so they show that the rules hold and not how often real requests are phrased in other words; a model or retrieval arm for placement is specified and not built. (leader `rolled_up`, 20 of 20 cases)
 
 ## Where to go next
 

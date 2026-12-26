@@ -9,7 +9,7 @@
 
 ### critical_thinking
 
-<!-- esoi-base: name=d0b1fa4e vision_statement=641779e0 opportunities=762b3b73 solution_coherence=e5066c64 implements=86cc1503 artifacts=816ec755 disadvantages=72ca94eb advantages=e0eab558 description=4c489b36 -->
+<!-- esoi-base: name=d0b1fa4e vision_statement=641779e0 opportunities=762b3b73 solution_coherence=9b677147 implements=86cc1503 artifacts=816ec755 disadvantages=72ca94eb advantages=e0eab558 description=4c489b36 -->
 
 **Name:** Critical Thinking
 
@@ -17,7 +17,7 @@
 
 **Opportunities:** Translating a request into a metric, creating and editing the specs and metrics, judging goal completion, replanning an unmet goal and judging response quality and checking a draft decision with independent views are six ML tasks, each improvable on its own accuracy. Judging a request separately for each solution it concerns is a seventh task, improvable on whether the record that decides a case reaches the right pass. Weighing a judgement before acting on it, and calibrating that weighing against recorded outcomes, is an eighth task, improvable on calibration.
 
-**Solution coherence:** Critical Thinking is ESOI applied to a request as the work runs: it holds the request to a measure, and it weighs each judgement made for it by how likely it is to hold, on the two parts of ESOI's think-critically-about-a-request scale: the evidence for judgements of its kind (the records Solution Passes reads), read in this request's context (the target Metric Translation sets), and the perspectives considered (the independent checks of Decision Check); the outcomes Goal Completion records later test that weighing, level by level. Approach Choice, adopted from ESOI, forecasts each approach a reply proposes or a task tries before it runs, from its effectiveness, the perspectives considered and the skill of what carries it, so alternatives are compared by a stated likelihood rather than by impression. Metric Translation turns the request into a metric with a target value or improvement and a budget, adjustable while the work runs. ESOI Application records that metric as a spec and applies the principles, creating and editing specs and metrics. Before a problem is worked on, Gather context for problems looks in what a person's sources already hold for the signals that show it, names the problem that leftover signals show, and leaves both for the person to keep; ESOI Application writes what they keep. Judge whether context is sufficient says whether what a person gave or the system holds for an item of an interface is enough to act on, by the consumer's score for that item read at a line fixed from labelled cases; ESOI Application's Elicit takes it as its sufficiency check, so a value that is present but too thin is asked again and one that is enough is not. Goal Completion says whether the goal's condition was met against its done-standard, and whether iteration the person did not ask for should go on (continue, stop when met, stop when good enough or not worth its cost, or ask the person), within what the person stated and the policy that bounds it. When it was not, the composition's pursue step uses the untried read-only means within a budget before the response is sent, says once that the rest is still being worked on when the work is long, and otherwise reports what was tried and what is missing. Response Quality judges the response against the quality profile resolved for the request. Decision Check tests a draft decision (a pick among options, or a reply) with small independent checks that each see only their own evidence and run in parallel: where they agree the draft stands, where they disagree one call decides from quoted evidence or the check abstains, and only a failing part of a reply is repaired; the mistakes it finds become known-mistake lines that the checks carry only while their metric says they pay. Metric Upkeep keeps a milestone's metrics able to show progress: it decides each metric's state from its fields and reads what it can. When the milestone's own metric moves only through a person, Metric Upkeep first has an intermediate metric the AI can move proposed, then relies on Decision Check to agree that this metric tracks the done test, and on ESOI Application to write it. The composition's progress step runs Metric Upkeep, picks the first rung of the increment ladder that applies, measures it before, does it, has pursue refuse a result that is bookkeeping alone, and measures it after with a check that is not the writer. Solution Passes gives each solution the request concerns its own cheap pass on the prompt its records form, then a narrower pass for each scope above until one finds no effect on how its children combine, and a narrow pass for each solution relying on it. The targets those passes read from each solution's own metric are what the goal is held to, piece by piece, and what the passes and the checks taught is recorded for the next request. Structure in Conversation decides what structure a reply to a person carries: from the move the turn calls for it shows the problem, ideal, solution, alternatives, metric and milestone the records already hold, proposes only what is missing, and makes at most one offer that ESOI Application later applies as ensure-one additions, so a plain turn stays plain and what a reply proposes is built on in the next conversation.
+**Solution coherence:** Critical Thinking is ESOI applied to a request as the work runs: it holds the request to a measure, and it weighs each judgement made for it by how likely it is to hold, on the two parts of ESOI's think-critically-about-a-request scale: the evidence for judgements of its kind (the records Solution Passes reads), read in this request's context (the target Metric Translation sets), and the perspectives considered (the independent checks of Decision Check); the outcomes Goal Completion records later test that weighing, level by level. Approach Choice, adopted from ESOI, forecasts each approach a reply proposes or a task tries before it runs, from its effectiveness, the perspectives considered and the skill of what carries it, so alternatives are compared by a stated likelihood rather than by impression. Metric Translation turns the request into a metric with a target value or improvement and a budget, adjustable while the work runs. ESOI Application records that metric as a spec and applies the principles, creating and editing specs and metrics. Before a problem is worked on, Gather context for problems looks in what a person's sources already hold for the signals that show it, names the problem that leftover signals show, and leaves both for the person to keep; ESOI Application writes what they keep. Judge whether context is sufficient says whether what a person gave or the system holds for an item of an interface is enough to act on, by the consumer's score for that item read at a line fixed from labelled cases; ESOI Application's Elicit takes it as its sufficiency check, so a value that is present but too thin is asked again and one that is enough is not. Specify what work settles stands at both ends of the work: before it, what is already specified and bears on the request is put before whoever does it, and after it, what the person settled or the work found out is written, through ESOI Application, for the sessions to come. Goal Completion says whether the goal's condition was met against its done-standard, and whether iteration the person did not ask for should go on (continue, stop when met, stop when good enough or not worth its cost, or ask the person), within what the person stated and the policy that bounds it. When it was not, the composition's pursue step uses the untried read-only means within a budget before the response is sent, says once that the rest is still being worked on when the work is long, and otherwise reports what was tried and what is missing. Response Quality judges the response against the quality profile resolved for the request. Decision Check tests a draft decision (a pick among options, or a reply) with small independent checks that each see only their own evidence and run in parallel: where they agree the draft stands, where they disagree one call decides from quoted evidence or the check abstains, and only a failing part of a reply is repaired; the mistakes it finds become known-mistake lines that the checks carry only while their metric says they pay. Metric Upkeep keeps a milestone's metrics able to show progress: it decides each metric's state from its fields and reads what it can. When the milestone's own metric moves only through a person, Metric Upkeep first has an intermediate metric the AI can move proposed, then relies on Decision Check to agree that this metric tracks the done test, and on ESOI Application to write it. The composition's progress step runs Metric Upkeep, picks the first rung of the increment ladder that applies, measures it before, does it, has pursue refuse a result that is bookkeeping alone, and measures it after with a check that is not the writer. Solution Passes gives each solution the request concerns its own cheap pass on the prompt its records form, then a narrower pass for each scope above until one finds no effect on how its children combine, and a narrow pass for each solution relying on it. The targets those passes read from each solution's own metric are what the goal is held to, piece by piece, and what the passes and the checks taught is recorded for the next request. Structure in Conversation decides what structure a reply to a person carries: from the move the turn calls for it shows the problem, ideal, solution, alternatives, metric and milestone the records already hold, proposes only what is missing, and makes at most one offer that ESOI Application later applies as ensure-one additions, so a plain turn stays plain and what a reply proposes is built on in the next conversation.
 
 **Implements:** [think-critically-about-a-request](../SPECS.md#think-critically-about-a-request) (Think critically about a request)
 
@@ -240,6 +240,62 @@
 
 > Not filled in (add a line such as `**Parent problem ids:** text` to fill one): Parent problem ids.
 
+### hprob-settled-things-are-said-again
+
+<!-- esoi-base: name=bf8fe204 description=2b314285 who_has_it=1e569c0e significance=c65c73ac context=78c09be1 impediment=eb7c2b40 constraints=4411ebbb workarounds=89c22fd7 solution_ids=63b8f37f ideal_ids=b78dedff -->
+
+**Name:** Settled things are said again
+
+**Description:** A person tells an AI how they want something, why they do it or what they ruled out, and the next session knows none of it, so they say it again or get the old mistake back.
+
+**Who has it:** Anyone who works with an AI in more than one session, and the AI that takes over the work.
+
+**Significance:** The person becomes the memory of the work: each new session costs them the same explanations, and one rule that was forgotten can undo work they had already approved.
+
+**Context:** 2026-12-26: a person asked for two newsletter edits and gave a standing rule for every subject line in the same sentence. Both edits were made well, in a session and at the front door, and nothing of the rule was left for the next one.
+
+**Impediment:** Writing it down was a separate act that somebody had to ask for, and a request that settles something seldom looks different from one that does not.
+
+**Constraints:** Nothing is kept that was meant for once, that is still being weighed, or that the person wants left out; what is kept stays few enough to be read again each time.
+
+**Workarounds:** Telling the AI to remember it, keeping a file of instructions by hand, or saying it again.
+
+**Solution ids:**
+- [specify-what-work-settles](what_work_settles/SPECS.md#specify-what-work-settles) (Specify what work settles)
+
+**Ideal ids:**
+- [hideal-said-once-and-held](#hideal-said-once-and-held) (Settled understanding that lasts)
+
+> Not filled in (add a line such as `**Parent problem ids:** text` to fill one): Parent problem ids.
+
+### hprob-work-starts-without-its-priorities
+
+<!-- esoi-base: name=da032650 description=d74eabb8 who_has_it=ad19c21c significance=b03a5551 context=ecaa5990 impediment=a2e351bc constraints=d2169a84 workarounds=2bf94903 solution_ids=63b8f37f ideal_ids=b78dedff -->
+
+**Name:** Work starts without its priorities
+
+**Description:** The next session can't tell what success is, what comes first or what was already found out, so it does the task as it is worded and misses what matters.
+
+**Who has it:** Whoever takes up work that somebody else, or an earlier session, began.
+
+**Significance:** Work that is done well in the wrong order, or towards the wrong end, has to be done again, and nobody sees it until the result is there.
+
+**Context:** 2026-12-26: asked what to work on next, in a folder whose first open milestone was the safety check of a kiln, the hub's answer did not mention the kiln.
+
+**Impediment:** What success is and what comes first is said once, at the start, and a task seldom repeats it.
+
+**Constraints:** What is shown stays short enough to be read before every request.
+
+**Workarounds:** Pasting the plan into each new session.
+
+**Solution ids:**
+- [specify-what-work-settles](what_work_settles/SPECS.md#specify-what-work-settles) (Specify what work settles)
+
+**Ideal ids:**
+- [hideal-said-once-and-held](#hideal-said-once-and-held) (Settled understanding that lasts)
+
+> Not filled in (add a line such as `**Parent problem ids:** text` to fill one): Parent problem ids.
+
 ## Ideals
 
 ### hideal-every-request-has-a-target
@@ -407,5 +463,26 @@
 
 **Solution ids:**
 - [gather-context-for-problems](problem_context/SPECS.md#gather-context-for-problems) (Gather context for problems)
+
+> Not filled in (add a line such as `**Parent ideal ids:** text` to fill one): Parent ideal ids.
+
+### hideal-said-once-and-held
+
+<!-- esoi-base: name=7ba974b7 principle=0c02c008 state_description=1221aae5 hints_of_measurement=6cfa3cb4 problem_ids=9e75eef2 solution_ids=63b8f37f -->
+
+**Name:** Settled understanding that lasts
+
+**Principle:** What a person has settled once is part of the work from then on, whoever works on it.
+
+**State description:** I mention in passing how I like it done, and go on with my day. Weeks later a new session hands me the work, already that way. It names the one thing I had ruled out and why, and starts on what I said matters first. I never asked it to remember.
+
+**Hints of measurement:** A later session that is told nothing acts on what was settled; nothing said for once is found among the specifications.
+
+**Problem ids:**
+- [hprob-settled-things-are-said-again](#hprob-settled-things-are-said-again) (Settled things are said again)
+- [hprob-work-starts-without-its-priorities](#hprob-work-starts-without-its-priorities) (Work starts without its priorities)
+
+**Solution ids:**
+- [specify-what-work-settles](what_work_settles/SPECS.md#specify-what-work-settles) (Specify what work settles)
 
 > Not filled in (add a line such as `**Parent ideal ids:** text` to fill one): Parent ideal ids.

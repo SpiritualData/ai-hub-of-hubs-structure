@@ -20,12 +20,12 @@ Part of [The Subconscious](../README.md)
 - **Used by:** [Prepare information for the Mind](../../SPECS.md#prepare-information-for-the-mind)
 - **Entry call:** `hubofhubs.run("provide-local-file-context", ...)`
 - **Selected implementation:** **[Folder View and Card Builder, Called as They are Selected](SPECS.md#provide-local-file-contextcomposition):** Prepares a working folder by calling the selected Folder View for the files to show first and the folders left out, and hands card building to the selected Cards From Files.
-- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-provide-local-file-context):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-provide-local-file-context):** Draft: no cases or runs of its own yet. It is read from the authoritative metrics of its two parts (metric-cards-from-files and metric-folder-view), each on its own cases. Cannot see: It has no measure of the two parts together, such as a folder both indexed and viewed for one piece of work.
   - **Formula:** [(measurement-harness, 0.5), (reference-set-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[reference-set-check](../../../self/integrity/measuring_methods/SPECS.md#reference-set-check)**
-- Implemented by: [`hubofhubs/intelligence/subconscious/local_file_context/__init__.py`](__init__.py), [`hubofhubs/intelligence/subconscious/local_file_context/cards_from_files/__init__.py`](cards_from_files/__init__.py), [`hubofhubs/intelligence/subconscious/local_file_context/cards_from_files/cards_dataset.py`](cards_from_files/cards_dataset.py), [`hubofhubs/intelligence/subconscious/local_file_context/cards_from_files/cards_from_files.py`](cards_from_files/cards_from_files.py), [`hubofhubs/intelligence/subconscious/local_file_context/cards_from_files/cards_from_graphify.py`](cards_from_files/cards_from_graphify.py), [`hubofhubs/intelligence/subconscious/local_file_context/cards_from_files/cards_from_topics.py`](cards_from_files/cards_from_topics.py), [`hubofhubs/intelligence/subconscious/local_file_context/cards_from_files/context_card_dedup.py`](cards_from_files/context_card_dedup.py), [`hubofhubs/intelligence/subconscious/local_file_context/cards_from_files/conversation_card_builder.py`](cards_from_files/conversation_card_builder.py) and 409 more
+- Implemented by: [`hubofhubs/intelligence/subconscious/local_file_context/__init__.py`](__init__.py), [`hubofhubs/intelligence/subconscious/local_file_context/cards_from_files/__init__.py`](cards_from_files/__init__.py), [`hubofhubs/intelligence/subconscious/local_file_context/cards_from_files/cards_dataset.py`](cards_from_files/cards_dataset.py), [`hubofhubs/intelligence/subconscious/local_file_context/cards_from_files/cards_from_files.py`](cards_from_files/cards_from_files.py), [`hubofhubs/intelligence/subconscious/local_file_context/cards_from_files/cards_from_graphify.py`](cards_from_files/cards_from_graphify.py), [`hubofhubs/intelligence/subconscious/local_file_context/cards_from_files/cards_from_topics.py`](cards_from_files/cards_from_topics.py), [`hubofhubs/intelligence/subconscious/local_file_context/cards_from_files/context_card_dedup.py`](cards_from_files/context_card_dedup.py), [`hubofhubs/intelligence/subconscious/local_file_context/cards_from_files/conversation_card_builder.py`](cards_from_files/conversation_card_builder.py) and 417 more
 
 ### Top implementations of Provide local file context
 
@@ -35,7 +35,7 @@ Part of [The Subconscious](../README.md)
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
-**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-provide-local-file-context)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-provide-local-file-context)**. Draft: no cases or runs of its own yet.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## One level below
@@ -72,7 +72,7 @@ The same in words:
 
 ## Metrics
 
-- **[Measure implementations on real cases](SPECS.md#metric-for-provide-local-file-context):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **[Measure implementations on real cases](SPECS.md#metric-for-provide-local-file-context):** Draft: no cases or runs of its own yet. It is read from the authoritative metrics of its two parts (metric-cards-from-files and metric-folder-view), each on its own cases. Cannot see: It has no measure of the two parts together, such as a folder both indexed and viewed for one piece of work.
 
 ## Problems
 

@@ -31,12 +31,12 @@ Part of [The Self](../README.md)
 - **Used by:** [Run the parts as one whole](../../README.md)
 - **Entry call:** `hubofhubs.run("assemble-the-whole-hub", {})`
 - **Selected implementation:** **[One-Call Assembly of the Whole Hub](SPECS.md#assemble-the-whole-hubzero_config):** Answers a question from what is remembered and from the web, holds the answer to its sources, acts on a goal only when the risk watch lets the step through, and audits the hub for consumer wording; each part comes from its selected arm.
-- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-assemble-the-whole-hub):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-assemble-the-whole-hub):** Cases passed over written assemblies, including each arm and each pending seat. Cannot see: Passing here does not show the assembly suits a particular consumer.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../integrity/measuring_methods/SPECS.md#scripted-check)**
-- Implemented by: [`hubofhubs/self/assembler/__init__.py`](__init__.py), [`hubofhubs/self/assembler/arm_needs.py`](arm_needs.py), [`hubofhubs/self/assembler/availability.py`](availability.py), [`hubofhubs/self/assembler/cli.py`](cli.py), [`hubofhubs/self/assembler/interface.py`](interface.py), [`hubofhubs/self/assembler/oneline.py`](oneline.py), [`hubofhubs/self/assembler/resolution.py`](resolution.py), [`hubofhubs/self/assembler/tests/test_availability.py`](tests/test_availability.py) and 786 more
+- Implemented by: [`hubofhubs/self/assembler/__init__.py`](__init__.py), [`hubofhubs/self/assembler/arm_needs.py`](arm_needs.py), [`hubofhubs/self/assembler/availability.py`](availability.py), [`hubofhubs/self/assembler/cli.py`](cli.py), [`hubofhubs/self/assembler/interface.py`](interface.py), [`hubofhubs/self/assembler/oneline.py`](oneline.py), [`hubofhubs/self/assembler/resolution.py`](resolution.py), [`hubofhubs/self/assembler/tests/test_availability.py`](tests/test_availability.py) and 793 more
 
 ### Top implementations of Assemble the whole hub
 
@@ -46,7 +46,7 @@ Part of [The Self](../README.md)
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
-**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-assemble-the-whole-hub)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-assemble-the-whole-hub)**. Cases passed over written assemblies, including each arm and each pending seat.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -57,7 +57,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- **[Measure implementations on real cases](SPECS.md#metric-for-assemble-the-whole-hub):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **[Measure implementations on real cases](SPECS.md#metric-for-assemble-the-whole-hub):** Cases passed over written assemblies, including each arm and each pending seat. Cannot see: Passing here does not show the assembly suits a particular consumer.
 
 ## Problems
 

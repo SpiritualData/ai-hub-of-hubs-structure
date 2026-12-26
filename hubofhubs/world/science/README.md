@@ -16,7 +16,7 @@ How sure: not yet. The lead of `openalex_semantic` over `openalex`, `openalex_ke
 
 3 more compared; the full list is in the results log.
 
-**How it is scored:** **[Measure implementations on real cases](../SPECS.md#metric-for-bring-in-public-science)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+**How it is scored:** **[Measure implementations on real cases](../SPECS.md#metric-for-bring-in-public-science)**. Cases passed over LitSearch questions, matched by exact title.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations

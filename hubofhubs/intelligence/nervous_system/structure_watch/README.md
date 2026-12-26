@@ -21,14 +21,14 @@ Part of [Signal risks before risky steps](../README.md)
 - **Used by:** [Turn a request into a response](../../../README.md)
 - **Entry call:** `hubofhubs.run("watch-the-structure", ...)`
 - **Selected implementation:** **[Best Tier Call](SPECS.md#watch-the-structurebest_tier_call):** One call on the best tier over the code-built digest, none when the digest is unchanged, the run is at its ceiling or the watch is off; a reply that is not the JSON asked for falls back to the code's findings. Items are routed through Judgment Calls.
-- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-watch-the-structure):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-watch-the-structure):** Eighteen scripted cases (evaluation/structure_watch/build_cases.py) with a fixed model reply and no network: five planted problems (an experiment past its reevaluation with work piling on what it holds fixed, three implementations and no metric, a duplicate added by recent work, a milestone past its date that planned work depends on, an investigation past refresh that planned work relies on), three clean structures, no call for an unchanged digest, a repeat and a worse repeat, the caps on a large structure and an over-long reply, both routes of an item (applied and recorded for AI-made unreviewed structure; a proposal for a person's, a running experiment's or an irreversible one), a run at its ceiling and the setting off. One number: the share of cases whose last step shows exactly what is expected. Cannot see: Written by one author with a fixed reply, so it measures the plumbing, the rules and the routing and not whether a real best-tier reply is wise; the real call is a single later case.
   - **Formula:** [(measurement-harness, 0.25), (scripted-check, 0.25), (when-metrics-are-run, 0.25), (resource-metering, 0.25)]
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[when-metrics-are-run](../../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
     - **[resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
-- Implemented by: [`hubofhubs/intelligence/nervous_system/structure_watch/__init__.py`](__init__.py), [`hubofhubs/intelligence/nervous_system/structure_watch/digest.py`](digest.py), [`hubofhubs/intelligence/nervous_system/structure_watch/interface.py`](interface.py), [`hubofhubs/intelligence/nervous_system/structure_watch/session.py`](session.py), [`hubofhubs/intelligence/nervous_system/structure_watch/tests/test_structure_watch.py`](tests/test_structure_watch.py), [`hubofhubs/intelligence/nervous_system/structure_watch/watch.py`](watch.py), [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py) and 409 more
+- Implemented by: [`hubofhubs/intelligence/nervous_system/structure_watch/__init__.py`](__init__.py), [`hubofhubs/intelligence/nervous_system/structure_watch/digest.py`](digest.py), [`hubofhubs/intelligence/nervous_system/structure_watch/interface.py`](interface.py), [`hubofhubs/intelligence/nervous_system/structure_watch/session.py`](session.py), [`hubofhubs/intelligence/nervous_system/structure_watch/tests/test_structure_watch.py`](tests/test_structure_watch.py), [`hubofhubs/intelligence/nervous_system/structure_watch/watch.py`](watch.py), [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py) and 417 more
 
 ### Top implementations of Watch the structure
 
@@ -39,7 +39,7 @@ Part of [Signal risks before risky steps](../README.md)
 
 How sure: not yet. The lead of `best_tier_call` over `findings_only` could be chance, and more cases would settle it.
 
-**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-watch-the-structure)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-watch-the-structure)**. Eighteen scripted cases (evaluation/structure_watch/build_cases.py) with a fixed model reply and no network: five planted problems (an experiment past its reevaluation with work piling on what it holds fixed, three implementations and no metric, a duplicate added by recent work, a milestone past its date that planned work depends on, an investigation past refresh that planned work relies on), three clean structures, no call for an unchanged digest, a repeat and a worse repeat, the caps on a large structure and an over-long reply, both routes of an item (applied and recorded for AI-made unreviewed structure; a proposal for a person's, a running experiment's or an irreversible one), a run at its ceiling and the setting off.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -51,7 +51,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- **[Measure implementations on real cases](SPECS.md#metric-for-watch-the-structure):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `best_tier_call`, 18 of 18 cases)
+- **[Measure implementations on real cases](SPECS.md#metric-for-watch-the-structure):** Eighteen scripted cases (evaluation/structure_watch/build_cases.py) with a fixed model reply and no network: five planted problems (an experiment past its reevaluation with work piling on what it holds fixed, three implementations and no metric, a duplicate added by recent work, a milestone past its date that planned work depends on, an investigation past refresh that planned work relies on), three clean structures, no call for an unchanged digest, a repeat and a worse repeat, the caps on a large structure and an over-long reply, both routes of an item (applied and recorded for AI-made unreviewed structure; a proposal for a person's, a running experiment's or an irreversible one), a run at its ceiling and the setting off. One number: the share of cases whose last step shows exactly what is expected. Cannot see: Written by one author with a fixed reply, so it measures the plumbing, the rules and the routing and not whether a real best-tier reply is wise; the real call is a single later case. (leader `best_tier_call`, 18 of 18 cases)
 
 ## Problems
 

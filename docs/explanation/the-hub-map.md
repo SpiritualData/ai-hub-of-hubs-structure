@@ -155,6 +155,7 @@ The table below is generated from the specifications. Names lead, each part says
 | Apply changes to ESOI specifications | Think critically about a request | 0 | 0 | 0 | none | `apply-changes-to-esoi-specifications` |
 | Translate success into metrics | Think critically about a request | 0 | 0 | 0 | none | `translate-success-into-metrics` |
 | Check goal completion | Think critically about a request | 0 | 0 | 0 | none | `check-goal-completion` |
+| Specify what work settles | Think critically about a request | 0 | 0 | 0 | none | `specify-what-work-settles` |
 | Judge response quality | Think critically about a request | 5 | 5 | 32 | 2026-10-30 | `judge-response-quality` |
 | Check a decision with independent views | Think critically about a request | 0 | 0 | 0 | none | `check-a-decision-with-independent-views` |
 | Keep milestones measurable | Think critically about a request | 0 | 0 | 0 | none | `keep-milestones-measurable` |

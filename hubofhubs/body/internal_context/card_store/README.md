@@ -23,7 +23,7 @@ Part of [Give the AI a system's internal context](../README.md)
 - **Used by:** [Give the AI a system's internal context](../README.md), [Remember across requests](../../../intelligence/higher_mind/long_term_memory/README.md), [Fit the hub to a system](../../../README.md)
 - **Entry call:** `hubofhubs.run("store-and-find-cards", 'rust release')`
 - **Selected implementation:** **[Local Card Store](SPECS.md#store-and-find-cardslocal_card_store):** Keeps the hub's cards in SQLite, in memory or in one file; search matches every word of the query as a substring.
-- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-store-and-find-cards):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-store-and-find-cards):** Cases passed over written add and search sequences. Cannot see: Does not test scale or several writers at once.
   - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
@@ -37,7 +37,7 @@ Part of [Give the AI a system's internal context](../README.md)
 |---|---|---|---|---|
 | 1 | Local Card Store (`local_card_store`) | 100% (35 of 35 cases) | free | selected |
 
-**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-store-and-find-cards)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-store-and-find-cards)**. Cases passed over written add and search sequences.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## [Index by meaning](README.md) ([`index-by-meaning`](SPECS.md#index-by-meaning))
@@ -59,7 +59,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - **Used by:** [Fit the hub to a system](../../../README.md)
 - **Entry call:** `hubofhubs.run("index-by-meaning", 'rust release')`
 - **Selected implementation:** **[Qdrant Vector Store](SPECS.md#index-by-meaningqdrant):** Embeds each item and keeps it as a point of one Qdrant collection (embedded on disk or on a server) with the scope as a payload filter; sync re-embeds only the items whose fingerprint changed, and a search embeds the query and ranks by cosine closeness. Settings (collection prefix, default folder, seeded-card scope, embed batch size and length cap) come in as a VectorStoreSettings value.
-- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-index-by-meaning):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-index-by-meaning):** Draft: no cases or runs exist in this repository yet. Quest AI Runner measures the arm on its own labelled cards (vector_recall: the pass rate, passed cases out of cases run, with the recorded cost as the tie-break); this repository takes the measure over when the cases move here.
   - **Formula:** [(measurement-harness, 0.5), (reference-set-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
@@ -74,7 +74,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
-**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-index-by-meaning)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-index-by-meaning)**. Draft: no cases or runs exist in this repository yet.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -86,8 +86,8 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- **[Measure implementations on real cases](SPECS.md#metric-for-store-and-find-cards):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `local_card_store`, 35 of 35 cases)
-- **[Measure implementations on real cases](SPECS.md#metric-for-index-by-meaning):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **[Measure implementations on real cases](SPECS.md#metric-for-store-and-find-cards):** Cases passed over written add and search sequences. Cannot see: Does not test scale or several writers at once. (leader `local_card_store`, 35 of 35 cases)
+- **[Measure implementations on real cases](SPECS.md#metric-for-index-by-meaning):** Draft: no cases or runs exist in this repository yet. Quest AI Runner measures the arm on its own labelled cards (vector_recall: the pass rate, passed cases out of cases run, with the recorded cost as the tie-break); this repository takes the measure over when the cases move here.
 
 ## Where to go next
 
