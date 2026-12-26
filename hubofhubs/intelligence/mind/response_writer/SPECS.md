@@ -10,7 +10,7 @@
 
 <!-- esoi-base: name=5fd173d5 approach=5d1fc65a purpose=96164448 description=65c63081 out_of_scope=c5aa4798 measures_of_success=e219c8fb milestones=339b942b knowledge=55aa9d66 parameters=903ea500 inputs=c5a6ee6f outputs=dd785aac effects=a05c2e34 usage_notes=2c95445c problem_ids=a13ac673 ideal_ids=6b6d74b6 metric_ids=33ee6180 implementations=5eb7ee5b interface_name=6833d669 selected=2b649316 authoritative_metric_id=33ee6180 milestones_sentence=2f8def73 -->
 
-> Chosen now: [Cited Results](#write-the-responsecited_results) (it is the one selected and the metric determines it best, 44 of 44 cases).
+> Chosen now: [Cited Results](#write-the-responsecited_results) (it is the one selected and the metric determines it best, 83 of 88 in 2 runs of 44 cases).
 
 **Name:** Write the response
 

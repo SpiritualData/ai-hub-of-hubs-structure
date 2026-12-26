@@ -619,11 +619,11 @@
 
 ### plan-and-respond-to-a-request:one_record
 
-<!-- esoi-base: name=3a219207 description=4d656803 advantages=f3334c07 disadvantages=c68c04ab artifacts=d50eb4dc solution_id=1796ac8f uses_solution_ids=e9e9bdb7 -->
+<!-- esoi-base: name=3a219207 description=5a0b84b0 advantages=f3334c07 disadvantages=c68c04ab artifacts=ca2d24ea solution_id=1796ac8f uses_solution_ids=e9e9bdb7 -->
 
 **Name:** One Record, Read and Written by One Worker
 
-**Description:** Answers a request in one conversation with one model that has the provider's native tool calls. It is given the record of the request; the operations the system offers are its tools, and a closed one is named with why. It calls them until it can answer and writes the reply itself; a change carries the person's own words, and a plain change is answered by its receipt. Code checks the reply for links, DOIs, figures, dates and form, then one model call judges each sentence against the same record and whether part of the request was left out. What is found goes back into the same conversation, and the best version checked is sent. Where a product asks for help with a whole life, a short call first says which situations the message holds (money, grief, two aims that compete); the worker is given only the brief and the checks for those, and all of them when that call fails.
+**Description:** Answers a request in one conversation with one model that has the provider's native tool calls. It is given the record of the request; the operations the system offers are its tools, and a closed one is named with why. It calls them until it can answer and writes the reply itself; a change carries the person's own words, and a plain change is answered by its receipt. Code checks the reply for links, DOIs, figures, dates and form, then one model call judges each sentence against the same record and whether part of the request was left out. What is found goes back into the same conversation, and the best version checked is sent. Where a product asks for help with a whole life, a short call first says which kind of message it is (thanks, an order, a plain question); such a message gets its own short brief and few checks. Every other one gets one brief of a few principles, and a second reader, who did not write the reply, says once what would help this person more.
 
 **Advantages:** What was read reaches the reply because the same worker holds both, and the conversation only grows, so the model's prompt cache holds. A plain change costs one model call, a question about records about three (call, reply, check). A product plugs in by offering its operations. Runs on a subscription login or a vendor key.
 
@@ -632,7 +632,7 @@
 **Artifacts:**
 - [hubofhubs/intelligence/mind/one_worker/parts.py](mind/one_worker/parts.py)
 - [hubofhubs/intelligence/mind/one_worker/conversation.py](mind/one_worker/conversation.py)
-- [hubofhubs/intelligence/mind/one_worker/situations.py](mind/one_worker/situations.py)
+- [hubofhubs/intelligence/mind/one_worker/kind.py](mind/one_worker/kind.py)
 - [hubofhubs/intelligence/mind/one_worker/tools.py](mind/one_worker/tools.py)
 - [hubofhubs/intelligence/mind/one_worker/check.py](mind/one_worker/check.py)
 - [hubofhubs/world/model_plumbing/vendor_model_caller/claude_cli_turns.py](../world/model_plumbing/vendor_model_caller/claude_cli_turns.py)
