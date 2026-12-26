@@ -228,3 +228,10 @@ def test_the_native_runner_reads_the_person_s_words_and_the_notes_from_the_conte
     monkeypatch.setattr(helpers, "helper_definition", lambda model, original="", notes="": given.append((original, notes)) or real(model, original, notes))
     runner.run_goal(goal=ASKED + "\n\nWhat is already known about practice:\n\n[1] Daily log", brief="")
     assert given and given[0] == (ASKED, "[1] Daily log") and runner.original_input == ASKED
+
+
+def test_what_holds_already_is_told_to_the_check_and_to_every_later_round():
+    seen, low = [], json.dumps({"parts": [{"part": "a", "met": False}], "about_subject": True, "invents_task": False})
+    replies = iter([low, GOOD])
+    check.run_round(ASKED, "An answer.", lambda system, prompt: seen.append(prompt) or next(replies), resume=lambda steer: "A better answer.", holds="Plain Python only.")
+    assert len(seen) == 2 and all("WHAT HOLDS FOR THIS WORK ALREADY" in prompt and "Plain Python only." in prompt for prompt in seen)

@@ -15,10 +15,12 @@ from typing import Any
 class RunContext:
     """``original``: the person's first message of the session, verbatim ("" on a resumed turn: the runner keeps the first one). ``notes``: the saved-notes block the helpers carry ("" when none).
     ``now``: the person's own words of this turn, for a runner that does not know the first message, as in a process that takes an earlier session up again: the goal text holds what a wrapper
-    added too, and that is nothing they asked for. ``apart``: what of the request is seen to beside the session, for the answer check, which would otherwise ask the session for it ("" when nothing is)."""
+    added too, and that is nothing they asked for. ``apart``: what of the request is seen to beside the session, for the answer check, which would otherwise ask the session for it ("" when nothing is).
+    ``holds``: what is specified for this work already, for the same check, so that it never sends the session back to break a rule the person gave earlier."""
     original: str = ""
     notes: str = ""
     apart: str = ""
+    holds: str = ""
     now: str = ""
 
 

@@ -18,6 +18,7 @@ from typing import Any, Dict, Iterator, List, Mapping, Optional
 from hubofhubs.intelligence.critical_thinking.esoi_application.apply import NO_SUCH_MILESTONE
 from hubofhubs.intelligence.critical_thinking.esoi_application.repo_records import RepoRecords
 from hubofhubs.intelligence.subconscious.relevant_solutions.network import forget
+from hubofhubs.world.tools.file_reading.read_files import names_in
 
 READMES, README_READ = ("README.md", "README.txt", "README"), 1500
 KINDS = {"problems": "problem", "ideals": "ideal", "solutions": "solution"}
@@ -89,7 +90,8 @@ class FolderSpecifications(RepoRecords):
         found = next((path for name in READMES if (path := root / name).is_file()), None)
         text = found.read_text(encoding="utf-8", errors="replace")[:README_READ] if found is not None else ""
         others = "" if self.quotes else " Others may read what is specified here: leave out private facts about a person, such as their health, family, money, address or contact details."
-        return f"The folder \"{root.name}\"." + others + (f" Its README starts:\n{text.strip()}" if text.strip() else "")
+        names = names_in(str(root))
+        return f"The folder \"{root.name}\"." + (f" It holds: {names}." if names else "") + others + (f" Its README starts:\n{text.strip()}" if text.strip() else "")
 
     def read(self, subject: str = "") -> Mapping[str, Mapping[str, Mapping[str, Any]]]:
         self.exists = self.exists or marked(Path(self.root))

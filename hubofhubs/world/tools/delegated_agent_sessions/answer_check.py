@@ -21,9 +21,10 @@ ROLE = "answer_check"
 FALLBACK_TIER = "fast"
 INPUT_LIMIT = 4000
 ANSWER_LIMIT = 7000
+HOLDS_LIMIT = 6000
 
 SYSTEM = ("You check whether an answer does what a person asked. You are given the person's request, word for word, and the answer that was given. Judge the answer against the request "
-          "only, never against anything else. Reply with JSON only, no other text, no em dashes.")
+          "only, and what holds for the work already where that is given, never against anything else. Reply with JSON only, no other text, no em dashes.")
 
 PROMPT = """REQUEST (the person's own words, the only reference):
 <<<
@@ -35,7 +36,7 @@ ANSWER:
 {answer}
 >>>
 
-{apart}Do this:
+{holds}{apart}Do this:
 1. Split the request into the parts it asks for, each a short phrase (for example "use a helper", "find something about X", "give your own opinion on what it finds"). Keep them in the order asked. A request that asks one thing has one part.
 2. For each part say whether the answer itself does it. A part is met only when the answer contains the doing (the finding, the opinion, the explanation), not a promise, a plan or a list of questions for the person. A part that asks the answer to find something is met when the answer gives it, or says plainly and specifically what was looked at and that nothing relevant was found; a vague or invented finding is unmet. A part about HOW the work was done (use a helper, search the web, read a file) cannot be seen in the answer: count it met unless the answer says it was not done, and judge only the parts that ask for something in the answer itself.
    Set "only_they_can" to true for an unmet part when the answer says that something only the person can give or allow stood in its way (a command or a permission that was refused, a login, a device, a fact only they know).
@@ -44,6 +45,14 @@ ANSWER:
 
 Reply with exactly this JSON shape:
 {{"parts": [{{"part": "...", "met": true, "reason": "one short sentence", "only_they_can": false}}], "subject": "...", "about_subject": true, "invents_task": false}}"""
+
+HOLDS = """WHAT HOLDS FOR THIS WORK ALREADY (settled earlier by the people it is for):
+<<<
+{holds}
+>>>
+Where the request only suggests or leaves open something that goes against this ("something like X would do it, I suppose"), that is no part of its own: an answer that keeps to what holds has done it. Where the request plainly asks for the departure, the request wins. Take nothing from here that the request does not ask for.
+
+"""
 
 STEER = ("The request was: {request}\n"
          "{misses}"
@@ -98,13 +107,13 @@ def parse_verdict(raw: Any) -> Optional[Dict[str, Any]]:
             "passed": all(p["met"] for p in parts) and about and not invents}
 
 
-def judge(original_input: str, answer: str, ask: Callable[[str, str], str], apart: str = "") -> Optional[Dict[str, Any]]:
+def judge(original_input: str, answer: str, ask: Callable[[str, str], str], apart: str = "", holds: str = "") -> Optional[Dict[str, Any]]:
     """One call: the verdict on ``answer`` against ``original_input`` (see ``parse_verdict``), or None when there is nothing to judge or the call or its reply failed.
-    ``ask(system, prompt)`` returns the reply text. ``apart`` says which parts are seen to beside the session, so that they are not asked of it."""
+    ``ask(system, prompt)`` returns the reply text. ``apart`` says which parts are seen to beside the session, so that they are not asked of it; ``holds``, what the person settled earlier for this work."""
     if not str(original_input or "").strip() or not str(answer or "").strip():
         return None
     try:
-        reply = ask(SYSTEM, PROMPT.format(request=clip(original_input, INPUT_LIMIT), answer=clip(answer, ANSWER_LIMIT), apart=f"SEEN TO APART FROM THE ANSWER:\n{apart}\nWhere a rule bears on what was to be made now, make two parts of it: \"what was made now follows it\", judged like any other part, and \"it holds for later\". Only the second is seen to in this way: give it \"apart\": true.\n\n" if apart else ""))
+        reply = ask(SYSTEM, PROMPT.format(request=clip(original_input, INPUT_LIMIT), answer=clip(answer, ANSWER_LIMIT), holds=HOLDS.format(holds=clip(holds, HOLDS_LIMIT)) if holds else "", apart=f"SEEN TO APART FROM THE ANSWER:\n{apart}\nWhere a rule bears on what was to be made now, make two parts of it: \"what was made now follows it\", judged like any other part, and \"it holds for later\". Only the second is seen to in this way: give it \"apart\": true.\n\n" if apart else ""))
     except Exception:  # noqa: BLE001 -- a failed call is no opinion
         return None
     return parse_verdict(reply)
@@ -186,7 +195,7 @@ def answer_ask(model_of: Callable[[str], Optional[str]], requested: str = "", ti
 
 
 def run_round(original_input: str, answer: str, ask: Optional[Callable[[str, str], str]], resume: Callable[[str], Any], *, allowed: Callable[[], str] = lambda: "",
-          emit: Optional[Callable[[str, str, Mapping[str, Any]], None]] = None, apart: str = "") -> Dict[str, Any]:
+          emit: Optional[Callable[[str, str, Mapping[str, Any]], None]] = None, apart: str = "", holds: str = "") -> Dict[str, Any]:
     """The answer check's rounds. Judges ``answer`` against ``original_input``; on a fail asks ``allowed()`` (an empty string: the runner's resume limit and ceilings allow another
     resume, else the reason it does not) and, when allowed, calls ``resume(steer)``, which resumes the session to do what is missing and returns the new answer text (None when it
     failed), and judges that again. ``emit(phase, text, data)`` tells a watcher. Returns the record: ``verdict`` (the first), ``resumed``, ``skipped`` (why no further resume),
@@ -196,7 +205,7 @@ def run_round(original_input: str, answer: str, ask: Optional[Callable[[str, str
     if ask is None:
         record["skipped"] = "no model for the check"
         return record
-    verdict = judge(original_input, answer, ask, apart)
+    verdict = judge(original_input, answer, ask, apart, holds)
     record["verdict"] = record["final"] = verdict
     if verdict is None:
         record["skipped"] = "the check gave no readable verdict"
@@ -226,7 +235,7 @@ def run_round(original_input: str, answer: str, ask: Optional[Callable[[str, str
         if not (new and str(new).strip()):
             return stop("round_failed", "Critical Thinking: a further round could not be run, so the answer stands as it is.")
         record["answer"] = str(new)
-        after = judge(original_input, str(new), ask, apart)
+        after = judge(original_input, str(new), ask, apart, holds)
         record["after"] = record["final"] = after
         if after is None:
             return record

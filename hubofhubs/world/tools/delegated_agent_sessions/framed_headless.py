@@ -143,6 +143,7 @@ class HubWrapped:
         given = getattr(self, "run_context", None)         # what a wrapper told this runner apart from the goal text (``run_context``)
         self.local.original_input = ((given.original or given.now) if given is not None else "") or brief or goal          # the person's own words, verbatim: the stop decision's goal and the answer check's only reference
         self.local.apart = given.apart if given is not None else ""      # what of the request is seen to beside this session (``answer_check``)
+        self.local.holds = given.holds if given is not None else ""      # what is specified for the work already, for the same check
         self.local.hub_resumes = 0
         before = snapshot(root)
         watch = self.local.watch = LimitWatch(self.ceiling_usd, self.ceiling_seconds, self.soft_fraction, log=log, throttle=0.0)
@@ -263,7 +264,7 @@ class HubWrapped:
             result.cost_usd = float(result.cost_usd or 0.0) + float(cost or 0.0)
             return more.text.strip()
 
-        record = answer_check.run_round(original, str(result.output), ask, resume, allowed=allowed, emit=tell, apart=str(getattr(self.local, "apart", "") or ""))
+        record = answer_check.run_round(original, str(result.output), ask, resume, allowed=allowed, emit=tell, apart=str(getattr(self.local, "apart", "") or ""), holds=str(getattr(self.local, "holds", "") or ""))
         result.output = record["answer"]
         result.answer_check = record                         # type: ignore[attr-defined]
         return answer_check.settle(result, record)          # an answer that still fails when the rounds stop is not a met goal

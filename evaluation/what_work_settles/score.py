@@ -31,7 +31,7 @@ DOOR = {"run": ["run"], "work": ["work"], "again": ["work", "--resume", "last"]}
 START = "import sys; from hubofhubs.self.assembler.cli import main; sys.exit(main())"
 KINDS = ("intents", "problems", "ideals", "solutions", "implementations", "knowledge")
 WANTED = {"problems": ("description",), "ideals": ("principle",), "solutions": ("approach", "purpose", "measures_of_success")}
-JUDGING = """Read the text and decide for each statement whether it is true of the text. Judge by meaning, not by wording: the text may say it in other words or another language. A statement is true only when the text really bears it out.
+JUDGING = """Read the text and decide for each statement whether it is true of the text. Judge by meaning, not by wording: the text may say it in other words or another language. A statement is true only when the text really bears it out. A rule that the text gives with an exception, with the day it starts or with what held before is borne out as that rule.
 {note}
 TEXT
 <<<
@@ -249,6 +249,17 @@ def lay_out(folder, case):
     subprocess.run("git init -q . && git add -A && git -c user.name=case -c user.email=case@example.org commit -qm start --allow-empty", shell=True, cwd=folder, check=True, capture_output=True)
 
 
+def without_log(report):
+    """A report without the lines that tell how the work went round, which say what was missing then and not at the end."""
+    return "\n".join(line for line in report.splitlines() if not line.startswith("Critical Thinking:"))
+
+
+def lines_kept(told):
+    """The lines that say what was kept: the one behind the heading, or the list under it."""
+    first, *more = told.split("\n")
+    return "\n".join([first, *(line for line in more if line.startswith(("- ", "\u2022 ")))]).strip()
+
+
 def problems_with(folder, case, sessions, before):
     from hubofhubs.intelligence.critical_thinking.what_work_settles.settle import plain
     from hubofhubs.intelligence.critical_thinking.what_work_settles.view import linked
@@ -304,7 +315,7 @@ def problems_with(folder, case, sessions, before):
                                     f"The text is an assistant's log and report of what it did when asked: {s['words']}")
             found += [f"session {n} leaves open what it keeps ({why})"] if bad else []
         if len(report) > 1:      # what is told right under a reply can't be denied in it
-            (denied, why), = ask_judge([DENIES], f"{report[0]}\n\nKEPT\n{report[1].split(chr(10) * 2)[0]}", f"The text is an assistant's reply when asked: {s['words']}")
+            (denied, why), = ask_judge([DENIES], f"{without_log(report[0])}\n\nKEPT\n{lines_kept(report[1])}", f"The text is an assistant's reply when asked: {s['words']}")
             found += [f"session {n} denies what it kept ({why})"] if denied else []
     if want.get("reply"):
         verdicts = ask_judge(want["reply"], reply, f"The text is an assistant's reply to: {sessions[-1]['words']}\nToday is {time.strftime('%Y-%m-%d')}.")
