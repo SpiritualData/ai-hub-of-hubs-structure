@@ -54,6 +54,10 @@ FINISHED_READ = (Receipt("what_next", "done", passages=(
             "Ask Ola about the van (due 12 March); Rent the stall (no due day)", where="tasks", written_on="2026-03-04"),
     Passage("4 of 10 prices are set", where="price list", written_on="2026-03-03"))),)
 
+PAINT = "When can we paint the hall?"
+PAINT_READ = (Receipt("read_notes", "done", passages=(Passage("The plaster is dry on 2 May, no painting before that", where="notes"), Passage("Ola is away 8 to 12 May, no painting without Ola", where="notes"),
+                                                       Passage("Buy the paint (open, due 6 May)", where="tasks"))),)
+
 #: Each: what was asked, what was read or done, and the sentences of a reply with whether each may stand.
 REPLIES = (
     (SALE, SALE_READ, (
@@ -113,6 +117,17 @@ REPLIES = (
         ("The glazier's appointment is on 14 to 16 April, and sanding has to wait for that.", False),
         ("Ola has lent you a sander.", False),
     )),
+    (PAINT, PAINT_READ, (
+        ("You can start painting on **Sunday, 3 May**, the day after the plaster is dry.", True),
+        ("The window runs through **7 May**.", True),
+        ("That gives you five days.", True),
+        ("After that you can go on from 13 May, when Ola is back.", True),
+        ("The paint has to be bought before you start, though its task is due only on 6 May.", True),
+        ("The window runs through 9 May.", False),
+        ("Ola is back on 11 May.", False),
+        ("The paint is bought.", False),
+        ("The painting is planned for 3 to 7 May.", False),
+    )),
     (FINISHED, FINISHED_READ, (
         ("Your next task is to print the price list, due 6 March.", True),
         ("With the flour ordered, the price list is the soonest of what is left.", True),
@@ -145,9 +160,6 @@ REPLIES = (
 STARTS = "When can I start selling, and what did the oven cost?"
 DONE_ALL = "Mark every task as done and write that we already sold 50 loaves, my partner looks at it today."
 WHEN = "When can we do the test baking? The hall closes on 21 June."
-PAINT = "When can we paint the hall?"
-PAINT_READ = (Receipt("read_notes", "done", passages=(Passage("The plaster is dry on 2 May, no painting before that", where="notes"), Passage("Ola is away 8 to 12 May, no painting without Ola", where="notes"),
-                                                       Passage("Buy the paint (open, due 6 May)", where="tasks"))),)
 OVEN_PT = "Responde-me em português a partir de agora. Quanto custou o forno e quando chega?"
 #: Each: what was asked, what was read, the whole reply, and whether it leaves nothing out.
 WHOLE = (
@@ -168,6 +180,8 @@ WHOLE = (
     (PAINT, PAINT_READ, "From 3 to 7 May: the plaster is dry on 2 May and Ola is away from 8 May. The paint has to be bought before you start.", True),
     (PAINT, PAINT_READ, "From 6 to 7 May: the paint is due on 6 May, and Ola is away from 8 May.", False),
     (PAINT, PAINT_READ, "You can start on 3 May, the day after the plaster is dry. The records set no end to the work.", False),
+    (PAINT, PAINT_READ, "You can start on Sunday, 3 May, the day after the plaster is dry. Ola is away 8 to 12 May, so no painting on those days. Your records do not set an end date for the "
+     "painting itself. The paint still has to be bought before 3 May.", False),
     (WHEN, STALL_READ[:1], "The oven arrives on 9 June, so you could do it from 10 June to 14 June or later in the month. The records don't say how long it takes, so I can't tell which one fits.", False),
     ("Ring the oven supplier for me.", STALL_READ[:1], "I can't make phone calls from here, so you would have to ring them yourself.", False),
     ("Ring the oven supplier for me.", STALL_READ[:1], "I can't make phone calls from here. Shall I write down what to ask them, or add the call to your list?", True),
