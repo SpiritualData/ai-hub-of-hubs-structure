@@ -293,6 +293,14 @@ def test_with_much_specified_the_newest_rule_and_the_solution_are_shown():
     assert "[k199]" in shown and "[k0]" not in shown and "Bake it at night" in shown and "more are not shown here" in shown and len(shown) < 14_500
 
 
+def test_with_much_specified_what_comes_next_is_told_of_every_solution_that_has_an_open_milestone():
+    solutions = {f"care-for-room-{n}": {"name": f"Care for room {n}", "approach": f"Keep the objects of room {n} dry. " * 9} for n in range(60)}
+    solutions["raise-the-money"] = {"name": "Raise the money", "approach": "Ask the town.", "milestones": "1. The council has the plan. (met 2027-01-05) 2. The roof fund holds 9. 000 euros. (not met yet, due 2027-03-01) 3. The roof is mended. (not met yet)"}
+    shown = view_of({"solutions": solutions}, "Which room is dry?")
+    assert "- [raise-the-money] Raise the money:" in shown and "000 euros. (not met yet, due 2027-03-01)" in shown
+    assert "The council has the plan" not in shown and "roof is mended" not in shown and shown.count("raise-the-money") == 1
+
+
 def test_the_turns_before_are_read_with_the_words_of_a_later_one(folder):
     model = Model([], [])
     session = SpecifiedSession(Harness(), specified_in(str(folder), OneReadingThenTheWriter(ask=model)))

@@ -9,6 +9,8 @@ Tables = Mapping[str, Rows]
 ALL_OF_IT = 14_000                # characters up to which everything specified is shown
 CONCERNED = 6                     # solutions shown in full when there is more
 NAMED = 60                        # further solutions that are only named, so that one that exists is not written again
+STEPS = 12                        # further solutions of which the next open milestone is told
+OPEN = "(not met yet"             # how a place tells a milestone that is still ahead (FolderSpecifications writes it so)
 RETIRED = ("superseded", "contradicted", "expired")
 #: What is shown of each kind, in this order: the column and what it is called. The first is what the specification says in one line.
 SHOWN: Dict[str, Tuple[Tuple[str, str], ...]] = {
@@ -78,7 +80,7 @@ def concerned(tables: Tables, request: str) -> List[str]:
 
 def view_of(tables: Tables, request: str, room: int = ALL_OF_IT) -> str:
     """What the specifications hold for a request: everything while it fits in ``room``. Else the solutions it concerns with what is linked to them, in at most half of the room, then what is known, that
-    of these solutions and what shares the request's words first and the newest before the older, and the names of the other solutions."""
+    of these solutions and what shares the request's words first and the newest before the older, and of the other solutions what comes next in them, or the name."""
     whole = written(tables)
     if len(whole) <= room:
         return whole
@@ -126,7 +128,17 @@ def cut(text: str, room: int) -> str:
     return f"{kept}\n({text[len(kept):].count(chr(10))} more lines are not shown here)"
 
 
+def comes_next(row: Mapping[str, Any]) -> str:
+    """The first milestone of a solution that is not reached, without its number, or nothing where none is open."""
+    found = [part for part in re.split(r"(?:^|\s)\d+\. ", one_line(row.get("milestones"))) if OPEN in part]
+    return found[0].strip() if found else ""
+
+
 def others(solutions: Rows, chosen: Sequence[str]) -> str:
-    rest = [f"[{sid}] {one_line(row.get('name'))}" for sid, row in solutions.items() if sid not in chosen]
-    more = f", and {len(rest) - NAMED} more" if len(rest) > NAMED else ""
-    return f"ALSO SPECIFIED, by name only: {', '.join(rest[:NAMED])}{more}" if rest else ""
+    """The solutions that are not shown in full: what comes next in each, since a request seldom says that itself, and the rest by name."""
+    rest = [sid for sid in solutions if sid not in chosen]
+    first = [(sid, step) for sid in rest if (step := comes_next(solutions[sid]))][:STEPS]
+    named = [f"[{sid}] {one_line(solutions[sid].get('name'))}" for sid in rest if sid not in {ident for ident, _ in first}]
+    more = f", and {len(named) - NAMED} more" if len(named) > NAMED else ""
+    steps = "WHAT COMES NEXT IN THE OTHER SOLUTIONS\n" + "\n".join(f"- [{sid}] {one_line(solutions[sid].get('name'))}: {step}" for sid, step in first) if first else ""
+    return "\n\n".join(part for part in (steps, f"ALSO SPECIFIED, by name only: {', '.join(named[:NAMED])}{more}" if named else "") if part)
