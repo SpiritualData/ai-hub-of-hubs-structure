@@ -13,7 +13,7 @@ from hubofhubs.world.model_plumbing.vendor_model_caller.tool_calling import Tool
 THEIR_WORDS, SETTLES = "their_words", "settles"
 CHANGE_INPUTS = {
     THEIR_WORDS: {"type": "string", "description": "Their words that ask for this, copied exactly."},
-    SETTLES: {"type": "boolean", "description": "True when this message's changes are all they asked, with nothing left to answer."},
+    SETTLES: {"type": "boolean", "description": "True when this message's changes are all it holds. False when it also asks a question or says something that needs an answer."},
 }
 
 

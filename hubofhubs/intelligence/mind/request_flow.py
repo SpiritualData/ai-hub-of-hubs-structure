@@ -10,7 +10,7 @@ from typing import Any, Callable, Mapping, Optional, Protocol, Sequence, Tuple
 
 from hubofhubs.body.hands.system_operations.interface import SystemOperating
 from hubofhubs.body.hands.system_operations.words import ALREADY_SO, DONE, FAILED, HANDED_ON, NEEDS_A_YES, READS, REFUSED, UNKNOWN, WAITING, Operation, Receipt
-from hubofhubs.intelligence.mind.request_record import FORM, Asked, Finding, RequestRecord
+from hubofhubs.intelligence.mind.request_record import FORM, Asked, Finding, RequestRecord, without_shown
 from hubofhubs.world.model_plumbing.scope import ScopedThreadPoolExecutor
 
 STOPPED_BY_PERSON, OUT_OF_TIME, OUT_OF_ROUNDS = "stopped by the person", "out of time", "out of rounds"
@@ -124,7 +124,7 @@ def respond_to_request(asked: Asked, system: SystemOperating, parts: Parts, limi
 def write_reply(record: RequestRecord, parts: Parts, limits: Limits, ready: str = "") -> RequestRecord:
     """The record with its reply: the one that is ready, else a written one, checked, and written again where something is wrong with it."""
     for text in [ready] * bool(ready) + [""] * (limits.rewrites + (not ready)):
-        text = text or parts.write(record)
+        text = without_shown(record.receipts, text or parts.write(record))
         record = record.version(text, tuple(parts.check(record, text)))
         if not record.versions[-1].findings:
             break

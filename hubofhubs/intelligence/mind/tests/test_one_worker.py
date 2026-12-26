@@ -6,7 +6,7 @@ import json
 from hubofhubs.intelligence.mind.one_worker import Reader, one_worker_parts, parts_for_tiers
 from hubofhubs.intelligence.mind.request_flow import Limits, QuietHost, respond_to_request
 from hubofhubs.intelligence.mind.one_worker.check import REPLY_GIVEN, untold_changes
-from hubofhubs.intelligence.mind.request_record import Asked, RequestRecord, told
+from hubofhubs.intelligence.mind.request_record import Asked, RequestRecord, told, without_shown
 from hubofhubs.body.hands.system_operations.words import Operation, Passage, Receipt
 from hubofhubs.world.model_plumbing.vendor_model_caller.tool_calling import ModelTurn, ToolCall
 
@@ -338,4 +338,7 @@ def test_a_written_reply_says_what_a_change_saved():
 def test_a_change_shown_beside_the_reply_is_not_repeated_in_it():
     saved = Receipt("add_item", "done", "adds", said="Your note \u201cthe wicks ship with the wax\u201d is on Plan.", shown=True)
     assert untold_changes(RequestRecord(Asked("Add a note. When is the fair?")).received((saved,)), "It is on 4 October.") == []
+    copied = saved.said.replace("\u201c", '"').replace("\u201d", '"')
+    assert without_shown((saved,), f"{copied}\n\nIt is on 4 October.") == "It is on 4 October."
+    assert without_shown((saved,), copied) == saved.said and without_shown((saved,), "It is on 4 October.") == "It is on 4 October."
     assert told(saved).endswith(f"reply with exactly this sentence: {saved.said}") and "beside your reply" not in told(Receipt("add_item", "done", "adds", said=saved.said))
