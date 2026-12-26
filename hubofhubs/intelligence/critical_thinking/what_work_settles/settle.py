@@ -207,7 +207,8 @@ class Writing:
         source = f"person:{who}, {self.today}{said}" if whose == "person" else f"found while working, {self.today}{said}"
         answer = self.carry_out({"kind": "record_add", "table": "knowledge", "key": claim, "fields": {
             "claim": claim, "kind": "evidence" if whose == "work" else kind if kind in KNOWLEDGE_KINDS else "lesson", "source": source, "solution_ids": ";".join(about), **({"replaces": ";".join(replaces)} if replaces else {})}}, words)
-        return claim if answer.get("created") else ""
+        gone = "; ".join(self.name_of(name) for name in replaces)
+        return (f"{claim} (instead of: {gone})" if gone else claim) if answer.get("created") else ""
 
     def write_change(self, item: Mapping[str, Any], words: str, whose: str) -> str:
         target = self.place(item.get("about"), *TABLE.values())
