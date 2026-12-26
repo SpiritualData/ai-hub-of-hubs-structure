@@ -27,16 +27,17 @@ LOGGER = logging.getLogger(__name__)
 TURNS_BEFORE, TURN_CHARS = 2, 600
 
 
-def situations(record: RequestRecord, ask: Callable[[str], str], part: str, instead: str = "") -> Tuple[Tuple[str, ...], Callable[[], Tuple[str, ...]]]:
+def situations(record: RequestRecord, ask: Callable[[str], str], part: str, instead: str = "", began: Optional[Callable[[], Tuple[str, ...]]] = None) -> Tuple[Tuple[str, ...], Callable[[], Tuple[str, ...]]]:
     """The kind of the newest message, where it is one of those the brief ``instead`` has a part for, and a call that gives the options of ``part`` it calls for: all of them when no answer
     came, since too much guidance harms less than the missing piece of it. The two are asked side by side and apart: the kind goes by the person's words alone, and beside all that is known
-    of them a small model read money and pain into "what should I do next" one time in three. A message whose kind is found does not wait for what it holds of their life."""
+    of them a small model read money and pain into "what should I do next" one time in three. A message whose kind is found does not wait for what it holds of their life. ``began`` gives the
+    kind where it was asked for before."""
     if not instead:
         return (), partial(in_their_life, record, ask, part)
     pool = ScopedThreadPoolExecutor(max_workers=2)
     try:
-        life, kind = pool.submit(in_their_life, record, ask, part), pool.submit(kind_of, record, ask, instead)
-        return kind.result(), life.result
+        life, kind = pool.submit(in_their_life, record, ask, part), None if began else pool.submit(kind_of, record, ask, instead)
+        return began() if began else kind.result(), life.result
     finally:
         pool.shutdown(wait=False)
 
@@ -44,6 +45,8 @@ def situations(record: RequestRecord, ask: Callable[[str], str], part: str, inst
 def in_their_life(record: RequestRecord, ask: Callable[[str], str], part: str) -> Tuple[str, ...]:
     """The options of ``part`` that the message holds, read with what is known of the person; all of them when that could not be read."""
     known = brief_options(part)
+    if not known:      # a brief that says the same for every message needs no reading of it
+        return ()
     said = f"<known>\n{record.view()[:KNOWN_CHARS]}\n</known>\n\n<newest_message>\n{record.asked.words}\n</newest_message>"
     named = named_in(f"{said}\n\n{brief_text('one_worker_situations')}", ask)
     return known if named is None else tuple(option for option in known if option in named)

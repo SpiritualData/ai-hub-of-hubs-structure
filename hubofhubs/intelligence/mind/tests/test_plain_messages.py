@@ -2,10 +2,11 @@
 from threading import Event
 from time import monotonic
 
-from hubofhubs.intelligence.mind.one_worker import Reader
+from hubofhubs.intelligence.mind.one_worker import Reader, one_worker_parts
 from hubofhubs.intelligence.mind.one_worker.check import HOW_IT_STANDS, OF_A_PLAIN_ONE, OVERLOOKED
 from hubofhubs.intelligence.mind.one_worker.check import about_the_whole as asked_of_the_whole
 from hubofhubs.intelligence.mind.one_worker.situations import situations
+from hubofhubs.intelligence.mind.request_flow import respond_to_request
 from hubofhubs.intelligence.mind.request_record import Asked, RequestRecord
 from hubofhubs.intelligence.mind.tests.test_one_worker import Model, Shop, calls, run, says, shown
 from hubofhubs.body.hands.system_operations.words import Receipt
@@ -93,3 +94,17 @@ def test_a_change_waits_until_the_worker_has_its_brief():
     model.holds, model.looks = '["body"]', calls(("add_item", {"title": "Oil", "their_words": "add oil"}))
     _, shop = run("My knee hurts, add oil", model, reader=Reader(whole_life=True))
     assert model.looked and shop.calls == []
+
+
+def test_the_kind_of_a_message_can_be_asked_before_the_rest_of_the_request_is_there_and_is_asked_once():
+    model = Model()
+    model.holds = '["plain_question"]'
+    parts = one_worker_parts(model.turn, model.ask, Reader(whole_life=True))
+    asked = Asked("How many?", person="p1", now="2026-12-26 10:00")
+    parts.expects(asked)
+    model.turns = [says("There are 3.")]
+    assert respond_to_request(asked, Shop(), parts).text == "There are 3."
+    assert sum("<known>" not in prompt for prompt in model.situated) == 1
+    silent = Model()
+    one_worker_parts(silent.turn, silent.ask).expects(asked)
+    assert silent.situated == []

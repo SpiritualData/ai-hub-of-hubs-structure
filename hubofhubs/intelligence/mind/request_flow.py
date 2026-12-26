@@ -49,6 +49,8 @@ class Parts:
     check: Callable[[RequestRecord, str], Sequence[Finding]]
     not_asked_for: Callable[[str, Sequence[Change], Sequence[Sequence[Mapping[str, Any]]]], Sequence[str]]
     """What was said, the changes about to be made and, for each, the standards of the texts it writes: why each change is not made, empty when it is."""
+    expects: Callable[[Asked], None] = lambda asked: None
+    """For who still gathers what the request is answered with: told of its words and of what was said before, it begins with what hangs on these alone. It may be left out."""
 
 
 @dataclass(frozen=True)

@@ -11,9 +11,10 @@ from hubofhubs.intelligence.critical_thinking.decision_check.failures_named impo
 from hubofhubs.intelligence.mind.one_worker.asked_for import not_asked_for
 from hubofhubs.intelligence.mind.one_worker.check import about_the_world_alone, check_reply
 from hubofhubs.intelligence.mind.one_worker.conversation import INSTEAD, Found, Conversation, Turn, needs_no_look
-from hubofhubs.intelligence.mind.one_worker.situations import situations
+from hubofhubs.intelligence.mind.one_worker.situations import kind_of, situations
 from hubofhubs.intelligence.mind.request_flow import Parts
-from hubofhubs.intelligence.mind.request_record import Finding, RequestRecord
+from hubofhubs.intelligence.mind.request_record import Asked, Finding, RequestRecord
+from hubofhubs.world.model_plumbing.scope import ScopedThreadPoolExecutor
 from hubofhubs.world.model_plumbing.vendor_model_caller.tool_calling import user_message
 from hubofhubs.world.model_plumbing.via_vendor import ViaVendor
 
@@ -37,8 +38,16 @@ def one_worker_parts(turn: Turn, ask: Callable[[str], str], reader: Reader = Rea
         judge = FormedJudge()
     held: List[str] = []      # the situations found in the message, which also tell the check what it can ask
 
+    began: List[Callable[[], Tuple[str, ...]]] = []
+
+    def expects(asked: Asked) -> None:      # the kind of a message goes by what was said alone
+        if reader.whole_life:
+            pool = ScopedThreadPoolExecutor(max_workers=1)
+            began[:] = [pool.submit(kind_of, RequestRecord(asked), ask, INSTEAD).result]
+            pool.shutdown(wait=False)
+
     def found(record: RequestRecord, part: str) -> Found:
-        kind, life = situations(record, ask, part, INSTEAD)
+        kind, life = situations(record, ask, part, INSTEAD, began.pop() if began else None)
         held[:] = kind
 
         def in_life() -> Tuple[str, ...]:
@@ -55,7 +64,7 @@ def one_worker_parts(turn: Turn, ask: Callable[[str], str], reader: Reader = Rea
         weighs = reader.whole_life and not plain
         return check_reply(record, text, conversation.operations, reading, ask, reader.private_roots, reader.liked, weighs, held, plain, second if weighs and not about_the_world_alone(held) else None)      # a second reader knows their life, and such an answer holds none of it
     return Parts(conversation.decide, conversation.write, check,
-                 lambda said, changes, standards: not_asked_for(said, changes, judge, ask, standards))
+                 lambda said, changes, standards: not_asked_for(said, changes, judge, ask, standards), expects)
 
 
 def parts_for_tiers(vendor: Any, resolve_tier: Callable[[str], str], reader: Reader = Reader(), worker: str = "fast", checker: str = "fast") -> Parts:
