@@ -298,3 +298,22 @@ def test_a_long_value_waiting_for_a_yes_is_kept_whole():
     record = operation_record({"declared": {"name": "n"}, "state": "awaiting_approval", "arguments": {"value": {"value": long, "source": "stated"}},
                                "proposed_steps": [{"call": "write", "arguments": {"value": long}}]})
     assert record["arguments"]["value"]["value"] == long and record["proposed_steps"][0]["arguments"]["value"] == long
+
+
+def test_two_steps_of_the_same_call_each_take_their_own_values_and_a_value_for_one_never_goes_to_the_other():
+    field = lambda name, required=True: {"name": name, "label": name, "type": "text", "required": required}      # noqa: E731
+    steps = [{"call": "create_item", "from": "request", "writes": True, "arguments": {"1.title": "stamps", "1.start": "07:00"}, "fields": ["1.title", "1.start", "1.note"]},
+             {"call": "create_item", "from": "request", "writes": True, "arguments": {"2.title": "ink"}, "fields": ["2.title", "2.start"]}]
+    declared = {"name": "several", "title": "Several", "reply": "result", "steps": steps, "fields": [field("1.title"), field("1.start"), field("1.note", False), field("2.title"), field("2.start", False)]}
+    waiting = {"operation": "several", "state": "awaiting_approval", "request": "add stamps and ink", "arguments": {}, "steps": [],
+               "proposed_steps": [{key: step[key] for key in ("call", "from", "arguments")} for step in steps], "declared": declared}
+    ran = []
+
+    def run_step(call, arguments):
+        ran.append(arguments)
+        return {"ok": True, "text": "added"}
+
+    assert run_proposed(waiting, {}, run_step)["state"] == "done" and ran == [{"1.title": "stamps", "1.start": "07:00"}, {"2.title": "ink"}]
+    ran.clear()
+    run_proposed(waiting, {"1.start": "08:00", "1.note": "blue", "2.start": "09:00"}, run_step)
+    assert ran == [{"1.title": "stamps", "1.start": "08:00", "1.note": "blue"}, {"2.title": "ink", "2.start": "09:00"}]

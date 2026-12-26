@@ -246,7 +246,7 @@ def missing_names(declared: Mapping[str, Any], step: Mapping[str, Any]) -> List[
     from hubofhubs.body.muscle_memory import operation_records as records
     names = {str(field["name"]) for field in records.fields_of(declared)}
     values = step.get("arguments") or {}
-    wanted = (next((s.get("arguments") for s in declared.get("steps", ()) if s.get("call") == step.get("call")), None) or values)
+    wanted = records.declared_step(declared, step).get("arguments") or values
     return [name for name in wanted if name in names and (values.get(name) is None or (isinstance(values.get(name), str) and not values[name].strip()))]
 
 

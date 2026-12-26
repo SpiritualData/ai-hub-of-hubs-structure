@@ -142,10 +142,24 @@ def fields_of(declared: Mapping[str, Any]) -> List[Dict[str, Any]]:
     return [{"name": name, "label": humanize(name), "type": "text"} for name in seen]
 
 
+def declared_step(declared: Mapping[str, Any], step: Mapping[str, Any]) -> Mapping[str, Any]:
+    """The declared step that ``step`` carries out. An operation may make the same call several times (two items at once), so among those the one that shares most of its argument names."""
+    own = set(step.get("arguments") or {})
+    same = [s for s in (declared.get("steps") or ()) if s.get("call") == step.get("call")]
+    return max(same, key=lambda s: len(own & set(s.get("arguments") or {})), default={})
+
+
+def takes(declared: Mapping[str, Any], step: Mapping[str, Any], name: str) -> bool:
+    """Whether a value a person gave for ``name`` belongs to ``step``: not when only other steps name it, in their ``arguments`` or in the ``fields`` a step may list as its own."""
+    named_by = [s for s in (declared.get("steps") or ()) if name in (s.get("arguments") or {}) or name in (s.get("fields") or ())]
+    own = declared_step(declared, step)
+    return not named_by or any(s is own for s in named_by)
+
+
 def apply_defaults(declared: Mapping[str, Any], step: Mapping[str, Any], arguments: Dict[str, Any], defaults: Optional[Callable[[str, Mapping[str, Any]], Any]] = None) -> List[str]:
     """Fill, in ``arguments`` (the values for ``step``), each declared field of the step that has none and has a default: the field's own ``default``, else what the
     consumer's ``defaults(name, field)`` says (a value that depends on today, say). Returns the names filled; their source is ``default``, and they are never asked for."""
-    wanted = (next((s.get("arguments") for s in (declared.get("steps") or ()) if s.get("call") == step.get("call")), None) or step.get("arguments") or {})
+    wanted = declared_step(declared, step).get("arguments") or step.get("arguments") or {}
     filled: List[str] = []
     for field in fields_of(declared):
         name = str(field["name"])
@@ -352,7 +366,7 @@ def run_proposed(proposal: Mapping[str, Any], arguments: Mapping[str, Any], run_
     if not pending:
         return {"direct": False, "why": "nothing is waiting to run", "done": done}
     for step in pending:
-        step["arguments"] = {**(step.get("arguments") or {}), **{k: v for k, v in clean.items() if k in (step.get("arguments") or {}) or str(step.get("from", "request")) == "request" and k in names}}
+        step["arguments"] = {**(step.get("arguments") or {}), **{k: v for k, v in clean.items() if k in (step.get("arguments") or {}) or str(step.get("from", "request")) == "request" and k in names and takes(declared, step, k)}}
     defaulted: List[str] = []
     for step in pending:
         if str(step.get("from", "request")) == "request":
