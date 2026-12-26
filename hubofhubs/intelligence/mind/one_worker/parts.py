@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from functools import partial
-from typing import Any, Callable, Optional, Tuple
+from typing import Any, Callable, List, Optional, Tuple
 
 from hubofhubs.intelligence.critical_thinking.decision_check.interface import ClaimJudging
 from hubofhubs.intelligence.critical_thinking.decision_check.failures_named import FailuresNamed
@@ -13,6 +13,7 @@ from hubofhubs.intelligence.mind.one_worker.check import check_reply
 from hubofhubs.intelligence.mind.one_worker.conversation import Conversation, Turn
 from hubofhubs.intelligence.mind.one_worker.situations import situations
 from hubofhubs.intelligence.mind.request_flow import Parts
+from hubofhubs.intelligence.mind.request_record import RequestRecord
 from hubofhubs.world.model_plumbing.via_vendor import ViaVendor
 
 
@@ -33,9 +34,14 @@ def one_worker_parts(turn: Turn, ask: Callable[[str], str], reader: Reader = Rea
     if judge is None:
         from hubofhubs.intelligence.critical_thinking.decision_check.checks import FormedJudge
         judge = FormedJudge()
-    conversation = Conversation(turn, reader, lambda record, part: situations(record, ask, part))
+    held: List[str] = []      # the situations found in the message, which also tell the check what it can ask
+
+    def found(record: RequestRecord, part: str) -> Tuple[str, ...]:
+        held[:] = situations(record, ask, part)
+        return tuple(held)
+    conversation = Conversation(turn, reader, found)
     return Parts(conversation.decide, conversation.write,
-                 lambda record, text: check_reply(record, text, conversation.operations, reading, ask, reader.private_roots, reader.liked, reader.whole_life),
+                 lambda record, text: check_reply(record, text, conversation.operations, reading, ask, reader.private_roots, reader.liked, reader.whole_life, held),
                  lambda said, changes, standards: not_asked_for(said, changes, judge, ask, standards))
 
 

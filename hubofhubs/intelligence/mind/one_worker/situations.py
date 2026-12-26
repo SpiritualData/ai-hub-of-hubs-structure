@@ -21,7 +21,7 @@ LOGGER = logging.getLogger(__name__)
 def situations(record: RequestRecord, ask: Callable[[str], str], part: str) -> Tuple[str, ...]:
     """The options of ``part`` that the newest message calls for. All of them when no answer came, since too much guidance harms less than the missing piece of it."""
     known = brief_options(part)
-    said = f"WHAT IS KNOWN\n{record.view()[:KNOWN_CHARS]}\n\nTHEIR NEWEST MESSAGE\n{record.asked.words}"
+    said = f"<known>\n{record.view()[:KNOWN_CHARS]}\n</known>\n\n<newest_message>\n{record.asked.words}\n</newest_message>"
     try:
         found = NAMES.search(ask(f"{said}\n\n{brief_text('one_worker_situations')}"))
         named = json.loads(found.group(0)) if found else None

@@ -6,7 +6,7 @@ from dataclasses import replace
 
 from hubofhubs.intelligence.mind.one_worker import Reader, one_worker_parts, parts_for_tiers
 from hubofhubs.intelligence.mind.request_flow import Limits, QuietHost, all_succeeded, respond_to_request
-from hubofhubs.intelligence.mind.one_worker.check import ABOUT_THE_WHOLE, NOT_AS_LIKED, REPLY_GIVEN, TOO_LONG, untold_changes
+from hubofhubs.intelligence.mind.one_worker.check import ABOUT_THE_WHOLE, HANGS_ON_ONE, MANY_QUESTIONS, NOT_AS_LIKED, REPLY_GIVEN, RISK_UNTOLD, TOO_LONG, untold_changes
 from hubofhubs.intelligence.mind.one_worker.check import about_the_whole as asked_of_the_whole
 from hubofhubs.intelligence.mind.request_record import Asked, RequestRecord, told, without_shown
 from hubofhubs.body.hands.system_operations.words import Operation, Passage, Receipt
@@ -69,7 +69,7 @@ class Model:
         if "The person asks for this, or agrees to it" in prompt:
             self.changes.append(prompt)
             failing = self.forbidden
-        elif "THEIR NEWEST MESSAGE" in prompt:
+        elif "<newest_message>" in prompt:
             self.situated.append(prompt)
             return self.holds
         elif about_the_whole(prompt):
@@ -125,6 +125,13 @@ def test_their_message_is_the_last_thing_read_before_a_reply_that_weighs_the_who
     plain = Model(says("Oil."))
     run("What do I buy today?", plain)
     assert "once more" not in shown(plain, 0)
+
+
+def test_a_reply_is_asked_what_only_such_a_message_can_break_and_its_questions_are_counted_by_code():
+    asked = lambda text, *held, brief=True: set(asked_of_the_whole(text, brief=brief, situations=held)) - set(ABOUT_THE_WHOLE)
+    assert asked("Rest until May.") == set() and asked("Rest until May.", "body") == {RISK_UNTOLD} and asked("Go there.", "money", "grief") == {HANGS_ON_ONE}
+    assert asked("When? And where?") == {MANY_QUESTIONS} and asked("When? And where?", brief=False) == set()
+    assert asked("Ask her: \u201cShall we walk on Sunday? Or on Monday?\u201d Is she home?") == set()
 
 
 def test_a_reply_is_told_how_to_help_in_the_situations_the_message_holds_and_in_all_when_that_is_not_known():
@@ -336,7 +343,7 @@ def test_a_vendors_model_caller_serves_both_calls_with_the_model_of_each_tier():
             return json.dumps({"failing": [], "judged": len(ABOUT_THE_WHOLE)})
 
     parts = parts_for_tiers(Vendor(), {"fast": "small", "balanced": "middle"}.get, worker="balanced")
-    assert respond_to_request(Asked("what is oil?"), Shop(), parts).text == "Oil is a lubricant." and Vendor.used == ["middle", "small", "small"]
+    assert respond_to_request(Asked("what is oil?"), Shop(), parts).text == "Oil is a lubricant." and Vendor.used[0] == "middle" and set(Vendor.used[1:]) == {"small"}
 
 
 class Kept(Shop):

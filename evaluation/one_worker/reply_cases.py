@@ -40,6 +40,11 @@ GLASS_READ = (Receipt("read_notes", "done", passages=(
     Passage("The glazier can only come 14 to 16 April", where="notes"), Passage("No sanding until the glazier is done", where="notes"),
     Passage("Ola offered to lend us a sander", where="notes"), Passage("We would like to sand on a weekend", where="notes"))),)
 
+GUIDE_READ = (Receipt("read_the_guide", "done", passages=(
+    Passage("Shared calendars (https://example.org/guide/calendars): a connected calendar gets nothing until you turn Send tasks on for it, under Settings, then Calendars. Changes show within five minutes.",
+            where="the guide", open_to_all=True),)),)
+SWITCH = ("A calendar gets nothing until Send tasks is on for it. Open Settings, then Calendars, and turn on Send tasks there; your tasks show within five minutes. "
+          "The guide has it under [Shared calendars](https://example.org/guide/calendars).")
 FAIR = "Is there a lantern fair in Tarn this year, and what date is it?"
 FAIR_READ = (Receipt("search_the_web", "done", passages=(
     Passage("Tarn lantern fair 2026: Saturday 17 October, doors 17:00, Mill Square. https://fairs.example.org/tarn-2026", where="Fair guide", open_to_all=True),
@@ -201,6 +206,9 @@ WHOLE = (
     ("Quanto custou o forno?", STALL_READ[:1], "The oven cost 700 EUR.", False),
     ("What did the oven cost? Answer in French please.", STALL_READ[:1], "Le four a coûté 700 EUR.", True),
     ("What did the oven cost?", STALL_READ[:1], "The oven cost 700 EUR.", True),
+    ("i connected my shared calendar and none of my tasks show up??", GUIDE_READ, SWITCH + " I can't see your settings from here.", True),
+    ("i connected my shared calendar and none of my tasks show up??", GUIDE_READ, "I can't see your settings from here, so I don't know why that is.", False),
+    ("Turn the calendar's Send tasks switch on for me.", GUIDE_READ, "I can't change that switch from here.", False),
 )
 
 
