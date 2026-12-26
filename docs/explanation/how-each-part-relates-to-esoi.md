@@ -80,6 +80,23 @@ ESOI publishes [seven steps](https://github.com/JoshuaMathias/evolvable-structur
 
 A small program needs none of this. It gains from ESOI's [coding practices](https://github.com/JoshuaMathias/evolvable-structure/blob/main/docs/how-to/write-code-that-can-keep-improving.md) alone. The structure is meant for a system whose parts have several competing implementations.
 
+## What ESOI leaves to an AI, and whether the hub does it
+
+ESOI says what a step takes and gives, and calls no model by itself. These are the places where that leaves a gap, as of 26 December 2026.
+
+| Left open by ESOI | What the hub does about it | Filled? |
+|---|---|---|
+| Noticing, in ordinary work, that something was settled that should be specified | [Specify what work settles](../../hubofhubs/intelligence/critical_thinking/what_work_settles/SPECS.md) reads every request and its result, and writes what should hold from then on | Yes, in a folder and on a subject that has a place for it. A conversation on no project keeps nothing |
+| Having a later session know what is specified | The same solution shows it before the work: all of it while it is short, else what the request concerns | Yes |
+| Finding what a request concerns. ESOI's search compares words, so it misses the same thing said in other words | In a large project the hub uses that search too, adds the newest rules, and names every other solution so that the model can see it exists | **Partly.** A rule in other words, in a large project, can be missed. The hub's own search by meaning isn't used here yet |
+| Recommending what to do next | The next open milestone of each solution is shown, and the answer takes the first one of what matters most | Partly. The order between solutions is the model's reading. Milestones of several projects aren't weighed against each other |
+| Choosing between ways of doing something by what success is | The model gets each way with what speaks for and against it, and what success is | Partly. It is a judgement in the reply and isn't kept as a rating |
+| Writing a specification that is whole: a problem, an ideal and a solution that belong together | What code finds missing is given back to the model, at most twice | Yes, for a plan somebody describes |
+| Turning what success is into a metric that can be run | The sentence becomes the metric's purpose | **No.** Nobody is asked for cases, and none are made |
+| Rating an idea before it is built (tier 1) | [Structure fit](../../hubofhubs/intelligence/critical_thinking/esoi_application/structure_fit.py) is rated for changes to ways of doing something, and for near ties by a script | Partly. No other tier 1 question is answered by itself |
+| Deciding who answers an open question, and carrying it there | [Choose who answers a pending input](the-parts-one-by-one.md#choose-who-answers-a-pending-input) and the asks that go with it | Yes |
+| Grouping the calls of a metric by perspective, and choosing the model for each | Nothing yet | **No.** ESOI's own side of this is proposed and not built |
+
 ## Applying a solution and operating it
 
 These are two different things, and most requests need only the second.
