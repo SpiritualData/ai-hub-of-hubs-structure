@@ -20,7 +20,7 @@ from hubofhubs.world.model_plumbing.solution_prompts.brief import brief_text
 
 log = logging.getLogger("hubofhubs.what_work_settles")
 TIER = "fast"
-PLAN_TIER = "balanced"             # a plan is written once and worked by for months: its many texts have to agree, and the small model says the same thing in three of them
+WRITING_TIER = "balanced"          # who writes what is kept: it is read again in every later session, and the small model, which tells well that there is something, loses whose or what exactly it is
 READINGS = 3                      # the first, and up to two more while something was refused or left unfinished, with why
 CONVERSATION, REPORT = 12_000, 6_000      # characters of each that are read, the newest of the conversation and the start of the report
 ENOUGH = 3                        # words a quote needs at least, unless it is all that somebody said in that turn
@@ -81,6 +81,10 @@ class Writing:
             return self.quoted(item)[1] != "place"
         except Refused:
             return True
+
+    def settles(self, answer: Mapping[str, Any]) -> bool:
+        """Whether a reading found anything to keep: an intent that only repeats what the place says of itself settles nothing."""
+        return any(isinstance(item, Mapping) and self.settled(item) for item in answer.get("keep") or ())
 
     def unfinished(self) -> List[str]:
         """What this reading began and the specifications can't be worked by yet: a problem that no solution takes on, a solution for no problem, a plan with no solution."""
@@ -226,8 +230,8 @@ class Writing:
 
 @implementation("specify-what-work-settles", "one_reading_then_the_writer")
 class OneReadingThenTheWriter:
-    """One call to a small model reads what was said and done beside what is specified, and names what should hold beyond this request, each with the words it rests on; when that is a whole plan, a
-    stronger model reads it instead. Code checks those words and places and writes through ``apply-changes-to-esoi-specifications``; what was refused is given back once with why. Before the work no model is called: the specifications that bear on the request
+    """One call to a small model reads what was said and done beside what is specified, and tells whether anything should hold beyond this request; when something should, a middle model reads the
+    same and writes it, each thing with the words it rests on. Code checks those words and places and writes through ``apply-changes-to-esoi-specifications``; what was refused is given back once with why. Before the work no model is called: the specifications that bear on the request
     are found by ESOI's own search."""
     REQUIRES = ()     # the seat it is handed
 
@@ -241,12 +245,12 @@ class OneReadingThenTheWriter:
         found = view_of(source.read(""), request)
         return brief_text("specified_already", {"specified": found}) if found else ""
 
-    def plan_read(self, prompt: str, first: Mapping[str, Any]) -> Mapping[str, Any]:
-        """The same reading by a stronger model, and the first one's where that gives none."""
+    def written_well(self, prompt: str, first: Mapping[str, Any]) -> Mapping[str, Any]:
+        """The same reading by the model that writes, which may also find that nothing is to be kept; the first one's where it gives none."""
         try:
-            return parse_json(self.ask(prompt, PLAN_TIER))
-        except Exception:      # noqa: BLE001  a looser plan is better than none
-            log.warning("the plan could not be read by the stronger model", exc_info=True)
+            return parse_json(self.ask(prompt, WRITING_TIER))
+        except Exception:      # noqa: BLE001  a looser text is better than none
+            log.warning("what was settled could not be read by the model that writes it", exc_info=True)
             return first
 
     def settle(self, source: Any, said: Mapping[str, Any]) -> Mapping[str, Sequence[str]]:
@@ -262,22 +266,20 @@ class OneReadingThenTheWriter:
             prompt = brief_text("what_work_settles", {"specified": view_of(writing.tables, str(said["words"])) or "Nothing yet, not even an intent.", "today": today, "happened": happened(said, place),
                                                       **({"refused": "\n".join(f"- {line}" for line in refused)} if refused else {})}, options=("again",) if refused else ())
             try:
-                answer = parse_json(self.ask(prompt, PLAN_TIER if writing.plan else TIER))
-                if answer.get("plan") is True and not writing.plan and any(isinstance(item, Mapping) and writing.settled(item) for item in answer.get("keep") or ()):
-                    if callable(said.get("noticed")):
+                answer = parse_json(self.ask(prompt, WRITING_TIER if reading else TIER))
+                if not reading and writing.settles(answer):
+                    if callable(said.get("noticed")):      # whoever waits for the lines knows by now that there is something to wait for
                         said["noticed"]()
-                    writing.plan, answer = True, self.plan_read(prompt, answer)
+                    answer = self.written_well(prompt, answer)
             except Exception:      # noqa: BLE001  what an earlier reading wrote is there, and is told
                 if not reading:
                     raise
                 log.warning("what was refused or unfinished could not be read again", exc_info=True)
                 break
             writing.plan = writing.plan or answer.get("plan") is True
-            items = [item for item in (answer.get("keep") or ()) if isinstance(item, Mapping)]
-            if not any(writing.settled(item) for item in items):      # an intent that only repeats what the place says of itself settles nothing
+            if not writing.settles(answer):
                 break
-            if callable(said.get("noticed")):      # whoever waits for the lines knows by now that there is something to wait for
-                said["noticed"]()
+            items = [item for item in answer["keep"] if isinstance(item, Mapping)]
             if callable(said.get("dropped")) and said["dropped"]():
                 break
             writing.refused = []

@@ -47,7 +47,7 @@ class Grounded:
         notes = notes_block(found.notes, found.focus) if found is not None else ""
         # the runner is told the person's own words and the saved notes apart from the goal text it is started with (which carries the brief), so its checks read the words
         # and the helpers it offers carry the notes; a resumed turn keeps the first message
-        attach(self.harness, RunContext(original="" if resume_session_id else goal, notes=notes))
+        attach(self.harness, RunContext(original="" if resume_session_id else goal, now=goal, notes=notes))
         if found is None or not found.brief:
             return self.harness.start(goal, sink, resume_session_id)
         said = {"done": False}

@@ -127,10 +127,10 @@ class SpecifiedSession:
     def start(self, goal: str, sink: Callable[[SessionEvent], None], resume_session_id: str = "") -> Finished:
         runner = runner_of(self.harness)
         given = getattr(runner, "run_context", None)
-        words = (given.original if given is not None else "") or goal      # a wrapper outside this one may have added to the goal
+        words = ((given.original or given.now) if given is not None else "") or goal      # a wrapper outside this one may have added to the goal
         bearing = self.specified.bearing(words)
         notes = "\n\n".join(text for text in (given.notes if given is not None else "", bearing) if text)
-        attach(self.harness, RunContext(original="" if resume_session_id else words, notes=notes, apart="" if self.specified.reads_only else brief_text(APART)))
+        attach(self.harness, RunContext(original="" if resume_session_id else words, now=words, notes=notes, apart="" if self.specified.reads_only else brief_text(APART)))
         ended = []
 
         def shown(event: SessionEvent) -> None:

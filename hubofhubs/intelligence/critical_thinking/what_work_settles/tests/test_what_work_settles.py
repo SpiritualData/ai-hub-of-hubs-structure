@@ -20,15 +20,19 @@ RULE = {"type": "knowledge", "about": ["news"], "claim": "The newsletter has no 
 class Model:
     """Gives each of its lists in turn, and keeps what it was asked."""
 
-    plan = False
+    plan, written, first = False, None, ""
 
     def __init__(self, *lists):
         self.lists, self.asked, self.tiers = list(lists), [], []
 
     def __call__(self, prompt, tier):
-        self.asked.append(prompt)
         self.tiers.append(tier)
-        return json.dumps({"plan": self.plan, "keep": self.lists.pop(0) if self.lists else []})
+        if len(self.tiers) == 2 and self.asked == [prompt] and self.written is None:      # the model that writes finds the same, unless a test says otherwise
+            return self.first
+        self.asked.append(prompt)
+        found = self.written if len(self.tiers) == 2 and self.written is not None else self.lists.pop(0) if self.lists else []
+        self.first = json.dumps({"plan": self.plan, "keep": found})
+        return self.first
 
 
 @pytest.fixture
@@ -152,40 +156,43 @@ def test_a_problem_nothing_takes_on_is_given_back_until_a_solution_does(folder):
 
 
 def test_a_plan_with_no_solution_is_given_back(folder):
-    only, model = specified(folder, [INTENT, RULE], [INTENT, RULE])
+    only, model = specified(folder, [INTENT, RULE])
     model.plan = True
     only.settle({"words": WORDS})
-    assert "it has no solution yet" in model.asked[2]
+    assert "it has no solution yet" in model.asked[1]
 
 
-def test_a_plan_is_read_by_a_stronger_model_and_by_the_small_one_where_that_fails(folder):
-    looser = {**RULE, "claim": "No exclamation marks."}
-    only, model = specified(folder, [INTENT, looser], [INTENT, RULE])
-    model.plan = True
-    assert only.settle({"words": WORDS})[1] == RULE["claim"]      # the small model's own list is not written beside it
-    assert model.tiers[:2] == ["fast", "balanced"] and model.asked[0] == model.asked[1]
+def test_what_is_kept_is_written_by_a_stronger_model_and_by_the_small_one_where_that_fails(folder):
+    only, model = specified(folder, [INTENT, {**RULE, "claim": "No exclamation marks."}])
+    model.written = [INTENT, RULE]
+    assert only.settle({"words": WORDS})[1] == RULE["claim"]      # the small model's own words are not written beside it
+    assert model.tiers == ["fast", "balanced"] and model.asked[0] == model.asked[1]
 
-
-def test_a_plan_is_kept_as_first_read_when_the_stronger_model_gives_nothing(folder):
     class Alone(Model):
-        plan = True
-
         def __call__(self, prompt, tier):
             if tier != "fast":
                 raise TimeoutError("no such model here")
             return super().__call__(prompt, tier)
-    only = specified_in(str(folder), OneReadingThenTheWriter(ask=Alone([INTENT, RULE])))
-    assert only.settle({"words": WORDS}) == ("Bakery newsletter (a new intent)", RULE["claim"])
+    other = folder.parent / "other"
+    other.mkdir()
+    (other / "README.md").write_text("# Bakery\nCustomers read our newsletter every second Friday.\n", encoding="utf-8")
+    assert specified_in(str(other), OneReadingThenTheWriter(ask=Alone([INTENT, RULE]))).settle({"words": WORDS}) == ("Bakery newsletter (a new intent)", RULE["claim"])
+
+
+def test_the_model_that_writes_may_find_that_nothing_is_to_be_kept(folder):
+    only, model = specified(folder, [INTENT, RULE])
+    model.written = []
+    assert only.settle({"words": WORDS}) == () and len(model.tiers) == 2
 
 
 def test_a_plan_without_an_ideal_is_given_back_for_one_once(folder):
     problem = {"type": "problem", "as": "p", "name": "Nobody opens it", "description": "Customers do not open the newsletter.", "words": "Nobody opens it"}
     solution = {"type": "solution", "as": "s", "name": "Write it better", "approach": "Write one good thing.", "purpose": "Serve readers.", "measures_of_success": "A third open it.", "problem_ids": ["p"],
                 "words": "a third to open it"}
-    only, model = specified(folder, [INTENT, problem, solution], [INTENT, problem, solution], [], [])
+    only, model = specified(folder, [INTENT, problem, solution], [], [])
     model.plan = True
     only.settle({"words": "Nobody opens it. I want a third to open it."})
-    assert "has no ideal yet" in model.asked[2] and len(model.asked) == 3      # their words may say none, so it is not asked again
+    assert "has no ideal yet" in model.asked[1] and len(model.asked) == 2      # their words may say none, so it is not asked again
 
 
 def test_what_another_session_wrote_meanwhile_is_seen(folder):

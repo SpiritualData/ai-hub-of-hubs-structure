@@ -82,15 +82,15 @@
 
 ### specify-what-work-settles:one_reading_then_the_writer
 
-<!-- esoi-base: name=9106e29e description=02eeabd8 advantages=59c1408f disadvantages=5ac26a4c artifacts=2ed88313 solution_id=63b8f37f uses_solution_ids=905650bf -->
+<!-- esoi-base: name=9106e29e description=6a1853e8 advantages=1c56f49c disadvantages=7cc70f0f artifacts=2ed88313 solution_id=63b8f37f uses_solution_ids=905650bf -->
 
 **Name:** One Reading, Then the Writer
 
-**Description:** Before the work, no model is called: everything specified is shown while it is short, and otherwise the solutions that ESOI's search finds for the request, whole with their priorities and what success is, then what is known of them and what is newest, and of every further solution its next open milestone, so that what comes first is told also when the request doesn't mention it. After it, one call to a small model names what should hold, with the words each thing rests on; code checks the words and the places and writes through Apply changes to ESOI specifications, and gives back, at most twice, what it refused and what a plan still lacks, with why. A whole plan is read by a middle model instead, since its many texts have to agree with each other. At the front door the reading runs beside the reply.
+**Description:** Before the work, no model is called: everything specified is shown while it is short, and otherwise the solutions that ESOI's search finds for the request, whole with their priorities and what success is, then what is known of them and what is newest, and of every further solution its next open milestone, so that what comes first is told also when the request doesn't mention it. After it, one call to a small model tells whether anything should hold, which is seldom, and only then a middle model writes it, with the words each thing rests on; code checks the words and the places and writes through Apply changes to ESOI specifications, and gives back, at most twice, what it refused and what a plan still lacks, with why. At the front door the reading runs beside the reply.
 
-**Advantages:** One cheap call for each request; each thing kept carries the exact words it rests on, and words that were not said are refused; a person who settles nothing hardly waits; it works on any place that can be read and written as specifications.
+**Advantages:** One cheap call for a request that settles nothing, and good wording where something is read again in every later session; each thing kept carries the exact words it rests on, and words that were not said are refused; a person who settles nothing hardly waits; it works on any place that can be read and written as specifications.
 
-**Disadvantages:** A small model can miss something said very indirectly, and a whole plan is read twice, by the small model that finds that it is one and by the one that writes it, which the person waits for so that nothing is kept unseen. Whether the words bear a claim out is that model's judgement. The words are kept with the claim, also in a project that is public.
+**Disadvantages:** A small model can miss something said very indirectly, and what settles something is read twice, which the person waits for so that nothing is kept unseen. Whether the words bear a claim out is that model's judgement. The words are kept with the claim, also in a project that is public.
 
 **Artifacts:**
 - [hubofhubs/intelligence/critical_thinking/what_work_settles/settle.py](settle.py)

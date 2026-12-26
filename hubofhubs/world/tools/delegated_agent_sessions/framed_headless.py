@@ -141,7 +141,7 @@ class HubWrapped:
         self.prepare(goal, brief, preamble or "", root)
         self.local.goal_text = brief or goal
         given = getattr(self, "run_context", None)         # what a wrapper told this runner apart from the goal text (``run_context``)
-        self.local.original_input = (given.original if given is not None else "") or brief or goal          # the person's own words, verbatim: the stop decision's goal and the answer check's only reference
+        self.local.original_input = ((given.original or given.now) if given is not None else "") or brief or goal          # the person's own words, verbatim: the stop decision's goal and the answer check's only reference
         self.local.apart = given.apart if given is not None else ""      # what of the request is seen to beside this session (``answer_check``)
         self.local.hub_resumes = 0
         before = snapshot(root)

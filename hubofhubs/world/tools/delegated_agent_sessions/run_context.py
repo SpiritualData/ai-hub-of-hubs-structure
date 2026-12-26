@@ -14,10 +14,12 @@ from typing import Any
 @dataclass(frozen=True)
 class RunContext:
     """``original``: the person's first message of the session, verbatim ("" on a resumed turn: the runner keeps the first one). ``notes``: the saved-notes block the helpers carry ("" when none).
-    ``apart``: what of the request is seen to beside the session, for the answer check, which would otherwise ask the session for it ("" when nothing is)."""
+    ``now``: the person's own words of this turn, for a runner that does not know the first message, as in a process that takes an earlier session up again: the goal text holds what a wrapper
+    added too, and that is nothing they asked for. ``apart``: what of the request is seen to beside the session, for the answer check, which would otherwise ask the session for it ("" when nothing is)."""
     original: str = ""
     notes: str = ""
     apart: str = ""
+    now: str = ""
 
 
 def runner_of(harness: Any, depth: int = 8) -> Any:

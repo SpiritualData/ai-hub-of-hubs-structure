@@ -130,6 +130,14 @@ def test_the_native_runner_resumes_the_same_session_once_with_a_steer_from_the_o
     assert ASKED in runner.answer_asker.prompts[0] and runner.original_input == ASKED
 
 
+def test_a_session_taken_up_in_a_new_process_is_checked_against_the_words_of_its_turn(tmp_path, monkeypatch):
+    from hubofhubs.world.tools.delegated_agent_sessions.run_context import RunContext
+    runner, _log, _work = runner_for(tmp_path, monkeypatch, check_answer=True)
+    runner.answer_asker, runner.run_context = Scripted(GOOD), RunContext(now=ASKED)
+    runner.run_goal(goal=ASKED + "\n\nKeep nothing in another file.", brief="", resume_session_id="sess-1")
+    assert runner.original_input == ASKED and "another file" not in runner.answer_asker.prompts[0]      # what was added to the goal is nothing they asked for
+
+
 def test_a_passing_answer_makes_one_check_and_no_resume(tmp_path, monkeypatch):
     runner, log, _work = runner_for(tmp_path, monkeypatch, check_answer=True)
     runner.answer_asker = Scripted(GOOD)
@@ -202,7 +210,7 @@ def test_a_wrapper_attaches_the_context_to_the_runner_under_it_and_a_resumed_tur
     assert context.original == ASKED and "Daily log" in context.notes and "Background only" not in context.notes     # the notes, without the main session's rule
     assert inner.goals[0].startswith(ASKED + "\n\n")                                                                     # the goal the harness is started with carries the brief
     wrapped.start("and now shorter", lambda event: None, "sess-1")
-    assert inner.runner.run_context.original == ""
+    assert inner.runner.run_context.original == "" and inner.runner.run_context.now == "and now shorter"
     assert attach(object(), RunContext()) is False
 
 

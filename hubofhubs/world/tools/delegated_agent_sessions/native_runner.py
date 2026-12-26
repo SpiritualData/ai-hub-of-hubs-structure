@@ -365,7 +365,7 @@ class NativeToolLoopRunner(StreamJsonGoalRunner):
         self.local.resumed = False
         given = self.run_context                           # what a wrapper told this runner apart from the goal text (``run_context``): the person's words, the saved notes
         if resume_session_id is None or not self.original_input:
-            self.original_input = (given.original if given is not None and given.original else "") or brief or goal    # the person's first message, verbatim: the reference of the stop decision, the helpers' brief and the answer check
+            self.original_input = ((given.original or given.now) if given is not None else "") or brief or goal    # the person's first message, verbatim: the reference of the stop decision, the helpers' brief and the answer check
         self.run_notes = given.notes if given is not None else ""
         self.apart = given.apart if given is not None else ""
         self.local.hub_resumes = 0
