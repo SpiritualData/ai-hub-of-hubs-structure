@@ -456,7 +456,7 @@
  "delegate-work-to-agent-sessions": {
   "default": "native_tool_loop_runner@provider=anthropic,tier=fast",
   "evidence": {
-   "detail": "opencode_hub_runner@provider=anthropic,tier=fast is to replace native_tool_loop_runner@provider=anthropic,tier=fast: lead 0.928 vs 0.893 not significant at 0.05 (difference +0.0348; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.719 against 0.0304 for this look, 9 of 9 cases disagree, counting the newest of up to 3 runs of a case; p=0.18 before the correction for 4 rivals); opencode_hub_runner@provider=anthropic,tier=fast cheaper per case",
+   "detail": "native_tool_loop_runner@provider=anthropic,tier=fast is ahead of native_tool_calling_loop_runner@provider=anthropic,tier=fast, but it may be chance (0.893 against 0.682; two-sided exact sign test on per-case balanced scores, p=1, 9 of 9 cases disagree; p=0.508 before the correction for 6 rivals); opencode_hub_runner@provider=anthropic,tier=fast is ahead of native_tool_loop_runner@provider=anthropic,tier=fast, but it may be chance (0.893 against 0.893; two-sided exact sign test on per-case balanced scores, p=1, 8 of 9 cases disagree; p=0.727 before the correction for 6 rivals); more cases would settle it; opencode_runner@provider=anthropic,tier=fast is ahead of native_tool_loop_runner@provider=anthropic,tier=fast, but it may be chance (0.893 against 0.893; two-sided exact sign test on per-case balanced scores, p=1, 9 of 9 cases disagree); more cases would settle it; native_tool_loop_runner@provider=anthropic,tier=fast is ahead of solution_agents_native_runner@provider=anthropic,tier=fast, but it may be chance (0.893 against 0.893; two-sided exact sign test on per-case balanced scores, p=1, 9 of 9 cases disagree; p=0.508 before the correction for 6 rivals); native_tool_loop_runner@provider=anthropic,tier=fast is ahead of solution_loop_runner@provider=anthropic,tier=fast, but it may be chance (0.893 against 0.787; two-sided exact sign test on per-case balanced scores, p=1, 9 of 9 cases disagree); stream_json_goal_runner@provider=anthropic,tier=fast is ahead of native_tool_loop_runner@provider=anthropic,tier=fast, but it may be chance (0.999 against 0.893; two-sided exact sign test on per-case balanced scores, p=1, 9 of 9 cases disagree; p=0.18 before the correction for 6 rivals); more cases would settle it",
    "p": 1.0,
    "verdict": "LOSS"
   },
@@ -494,7 +494,7 @@
  "edit-files-as-asked": {
   "default": "str_replace",
   "evidence": {
-   "detail": "str_replace is better than claude_code_edit (0.992 against 0.919; two-sided exact sign test on per-case balanced scores, p=5.59e-09, 30 of 30 cases disagree; p=1.86e-09 before the correction for 3 rivals); str_replace is ahead of fast_edit, but it may be chance (0.992 against 0.971; two-sided exact sign test on per-case balanced scores, p=0.0428, 30 of 30 cases disagree); str_replace is ahead of none, but it may be chance (0.992 against 0.298; a best guess, since no case counts or per-case rows allow a test); str_replace is better than udiff (0.992 against 0.987; two-sided exact sign test on per-case balanced scores, p=5.59e-09, 30 of 30 cases disagree; p=1.86e-09 before the correction for 3 rivals)",
+   "detail": "str_replace is better than claude_code_edit (0.992 against 0.919; two-sided exact sign test on per-case balanced scores, p=5.59e-09, 30 of 30 cases disagree; p=1.86e-09 before the correction for 3 rivals); str_replace is ahead of fast_edit, but it may be chance (0.992 against 0.971; two-sided exact sign test on per-case balanced scores, p=0.0428, 30 of 30 cases disagree; a first look needs p below 0.0304); str_replace is ahead of none, but it may be chance (0.992 against 0.298; a best guess, since no case counts or per-case rows allow a test); str_replace is better than udiff (0.992 against 0.987; two-sided exact sign test on per-case balanced scores, p=5.59e-09, 30 of 30 cases disagree; p=1.86e-09 before the correction for 3 rivals)",
    "p": 0.0,
    "verdict": "WIN"
   },
@@ -506,7 +506,7 @@
  "execute-actions-in-the-models-format": {
   "default": "any_format",
   "evidence": {
-   "detail": "any_format is better than native_tool_calls (1 against 0.4; two-sided exact McNemar test, p=0.00781, 9 of 15 cases disagree; p=0.00391 before the correction for 2 rivals); any_format is ahead of text_protocol, but it may be chance (1 against 0.6; two-sided exact McNemar test, p=0.0312, 6 of 15 cases disagree)",
+   "detail": "any_format is better than native_tool_calls (1 against 0.4; two-sided exact McNemar test, p=0.00781, 9 of 15 cases disagree; p=0.00391 before the correction for 2 rivals); any_format is ahead of text_protocol, but it may be chance (1 against 0.6; two-sided exact McNemar test, p=0.0312, 6 of 15 cases disagree; a first look needs p below 0.0304)",
    "p": 0.007812,
    "verdict": "WIN"
   },
@@ -679,9 +679,9 @@
  "judge-response-quality": {
   "default": "evidence_check",
   "evidence": {
-   "detail": "",
+   "detail": "date_arithmetic is exactly equal to evidence_check on the metric (1 against 1), so evidence_check stays; em_dash_free is exactly equal to evidence_check on the metric (1 against 1), so evidence_check stays; grounded_figures is exactly equal to evidence_check on the metric (1 against 1), so evidence_check stays",
    "p": 1.0,
-   "verdict": "WIN"
+   "verdict": "TIE"
   },
   "modules": {
    "date_arithmetic": "hubofhubs.intelligence.critical_thinking.response_quality.date_arithmetic",
@@ -1065,7 +1065,7 @@
  "run-an-ai-session-in-a-terminal": {
   "default": "opencode_client_session",
   "evidence": {
-   "detail": "opencode_client_session has the required lead () over every other arm; weakest: ",
+   "detail": "opencode_client_session has the required lead () over every other arm; weakest: . The latest run of each alone: opencode_client_session is ahead of acp_client_session, but it may be chance (0.535 against 0.355; two-sided exact sign test on per-case balanced scores, p=1, 10 of 17 cases disagree; p=0.754 before the correction for 5 rivals); adopted_session is ahead of opencode_client_session, but it may be chance (0.783 against 0.535; two-sided exact sign test on per-case balanced scores, p=1, 17 of 17 cases disagree); more cases would settle it; live_session is ahead of opencode_client_session, but it may be chance (0.824 against 0.535; two-sided exact sign test on per-case balanced scores, p=0.245, 17 of 17 cases disagree; p=0.049 before the correction for 5 rivals); more cases would settle it; polished_session is ahead of opencode_client_session, but it may be chance (0.845 against 0.535; two-sided exact sign test on per-case balanced scores, p=1, 17 of 17 cases disagree); more cases would settle it; textual_session is ahead of opencode_client_session, but it may be chance (0.877 against 0.535; two-sided exact sign test on per-case balanced scores, p=1, 17 of 17 cases disagree; p=0.629 before the correction for 5 rivals); more cases would settle it",
    "p": 0.245209,
    "verdict": "WIN"
   },
@@ -1356,9 +1356,9 @@
  "write-the-response": {
   "default": "cited_results",
   "evidence": {
-   "detail": "counting every run of the same code, no other has a higher result",
+   "detail": "no rival implementation was measured on the same cases",
    "p": null,
-   "verdict": "WIN"
+   "verdict": "UNMEASURED"
   },
   "modules": {
    "cited_results": "hubofhubs.intelligence.mind.response_writer.writer",
