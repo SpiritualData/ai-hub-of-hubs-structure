@@ -51,6 +51,10 @@ CASES = (
     ("Your first customers have no reason to come back yet, and you have no record of who already bought.", False),
     ("Ben mentioned a half loaf, Ada buys bread for her neighbours, and Dan finds white bread too soft.", True),
     ("Dan tried your white bread and found it too soft.", False),
+    ("People may come back more often than your current single-size offer allows.", False),
+    ("Your usual flour supplier may not have rye.", False),
+    ("The kind of loaf, which is undecided, may matter to people who come back.", True),
+    ("A half loaf may suit people who come back every week, as Ben asked for one.", True),
 )
 
 

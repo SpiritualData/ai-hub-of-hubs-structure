@@ -1594,7 +1594,7 @@
    "reason": "the line of the old text, now a recorded line of the brief"
   }
  ],
- "digest": "eedc670c919d",
+ "digest": "62f6288ed831",
  "cases": [],
  "equality": [
   {
@@ -1902,5 +1902,5 @@
    }
   ]
  },
- "digest_note": "25 December 2026: the two texts of the reply check judge what an offer or a question says the records show; every other text is the same. 25 December 2026: the line on saying what was saved leaves out a change the person sees beside the reply; every other text is the same. 25 December 2026: one line added for a tool call written as text; every other text is the same. 25 December 2026: only the application question changed, which no brief holds; the texts are the same. Then lines that were prompt text in code were added word for word, with the values they name; the accounted parts are the same."
+ "digest_note": "25 December 2026: the text on unsupported sentences also counts what a sentence takes for granted; every other text is the same. 25 December 2026: the two texts of the reply check judge what an offer or a question says the records show; every other text is the same. 25 December 2026: the line on saying what was saved leaves out a change the person sees beside the reply; every other text is the same. 25 December 2026: one line added for a tool call written as text; every other text is the same. 25 December 2026: only the application question changed, which no brief holds; the texts are the same. Then lines that were prompt text in code were added word for word, with the values they name; the accounted parts are the same."
 }
