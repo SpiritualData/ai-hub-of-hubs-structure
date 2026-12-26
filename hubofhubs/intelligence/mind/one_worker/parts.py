@@ -41,7 +41,7 @@ def one_worker_parts(turn: Turn, ask: Callable[[str], str], reader: Reader = Rea
         return tuple(held)
     conversation = Conversation(turn, reader, found)
     return Parts(conversation.decide, conversation.write,
-                 lambda record, text: check_reply(record, text, conversation.operations, reading, ask, reader.private_roots, reader.liked, reader.whole_life and not needs_no_look(held), held),
+                 lambda record, text: check_reply(record, text, conversation.operations, reading, ask, reader.private_roots, reader.liked, reader.whole_life and not needs_no_look(held), held, needs_no_look(held)),
                  lambda said, changes, standards: not_asked_for(said, changes, judge, ask, standards))
 
 

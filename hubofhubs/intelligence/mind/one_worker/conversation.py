@@ -57,7 +57,7 @@ class Conversation:
         got = self.next_turn()
         if got.calls:
             settled = settles(got.calls, self.by_tool, record.asked.words)
-            beside = self.clean(got.text) if settled and self.whole_life else ""      # written with the calls, so that it costs no turn of its own
+            beside = self.clean(got.text) if settled and self.reader.whole_life else ""      # written with the calls, so that it costs no turn of its own
             return Decision(tuple(step_of(call, self.by_tool) for call in got.calls), reply=beside, settled=settled)
         return Decision(reply=self.clean(got.text))
 
@@ -103,7 +103,7 @@ class Conversation:
         extra = "\n\n".join(part for part in (said, note) if part)
         if self.waiting:
             results = results_of(self.waiting, fresh, self.by_tool)
-            whole = whole_life_text("one_worker_whole_reply", self.reader) if self.whole_life else ""      # what it said beside a call is not kept, and it wrote only what was left to say
+            whole = whole_life_text("one_worker_whole_reply" if self.whole_life else "one_worker_plain_reply", self.reader)      # what it said beside a call is not kept, and it wrote only what was left to say
             results[-1]["text"] = "\n\n".join(part for part in (results[-1]["text"], whole, extra, self.their_words(record)) if part)
             self.transcript.append(tool_message(results))
             self.waiting = []

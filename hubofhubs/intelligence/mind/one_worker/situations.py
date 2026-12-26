@@ -13,6 +13,7 @@ from hubofhubs.world.model_plumbing.solution_prompts.brief import brief_options,
 
 #: Characters of what is known that are shown before the message: "is the trip going well" is about money only to somebody who knows that they save for it.
 KNOWN_CHARS = 16_000
+ONLY_THANKS = "only_thanks"
 #: What was said last ended in a question or an offer, so that a bare "ok" is the answer to it and never only a word of thanks. The small model misses this, and code does not.
 ENDS_ASKING = re.compile(r"[?\uff1f\u061f][^?\uff1f\u061f]{0,80}\Z")
 #: The list a reply holds, also an empty one.
@@ -36,6 +37,6 @@ def situations(record: RequestRecord, ask: Callable[[str], str], part: str, inst
     LOGGER.info("situations of the message: %s", named)
     held = tuple(option for option in known if option in named)
     before = str(record.asked.conversation[-1].get("text") or "") if record.asked.conversation else ""
-    if held or not instead or ENDS_ASKING.search(before.strip()):
+    if held or not instead:
         return held
-    return tuple(option for option in brief_options(instead) if option in named)
+    return tuple(option for option in brief_options(instead) if option in named and not (option == ONLY_THANKS and ENDS_ASKING.search(before.strip())))
