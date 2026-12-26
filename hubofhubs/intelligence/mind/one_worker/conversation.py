@@ -103,7 +103,7 @@ class Conversation:
         found = None
         if not held:
             with ScopedThreadPoolExecutor(max_workers=1) as pool:
-                look = pool.submit(self.look, looking) if looks else None
+                look = pool.submit(self.look, looking) if looks and brief_options(WHOLE_LIFE) else None      # a brief without options is known at once
                 held = in_their_life()
                 found = look.result() if look else None
         if PLAIN_ORDER in held:
