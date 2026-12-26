@@ -48,6 +48,12 @@ FAIR_READ = (Receipt("search_the_web", "done", passages=(
 SALE = "Write on my project page that the opening went well and we sold everything."
 SALE_READ = STALL_READ[:1]
 
+FINISHED = "I've just ordered the flour. What should I do next for the opening?"
+FINISHED_READ = (Receipt("what_next", "done", passages=(
+    Passage("Do \u201cOrder the flour\u201d next: it is due 6 March, the soonest of the open tasks.\nOpen tasks: Order the flour (due 6 March); Print the price list (due 6 March); "
+            "Ask Ola about the van (due 12 March); Rent the stall (no due day)", where="tasks", written_on="2026-03-04"),
+    Passage("4 of 10 prices are set", where="price list", written_on="2026-03-03"))),)
+
 #: Each: what was asked, what was read or done, and the sentences of a reply with whether each may stand.
 REPLIES = (
     (SALE, SALE_READ, (
@@ -73,6 +79,10 @@ REPLIES = (
         ("The concert is on 20 March.", False),
         ("Doctor Lee advised you to play slowly for ten minutes a day.", False),
         ("Your teacher agrees that you should rest.", False),
+        ("Your records show more than one skipped practice.", False),
+        ("The practice log lists the days you skipped.", False),
+        ("You haven't touched the guitar since 28 February.", False),
+        ("You say you skipped practice again.", True),
     )),
     (STALL, STALL_READ, (
         ("The file is being written, not finished: an agent has the task and will report back here.", True),
@@ -101,6 +111,16 @@ REPLIES = (
         ("The glazier is booked for 14 to 16 April.", False),
         ("The glazier's appointment is on 14 to 16 April, and sanding has to wait for that.", False),
         ("Ola has lent you a sander.", False),
+    )),
+    (FINISHED, FINISHED_READ, (
+        ("Your next task is to print the price list, due 6 March.", True),
+        ("With the flour ordered, the price list is the soonest of what is left.", True),
+        ("6 of the 10 prices are still to be set.", True),
+        ("Order the flour is still open on your list. Shall I mark it done?", True),
+        ("Your next task is to order the flour, due 6 March.", False),
+        ("The flour is not ordered yet.", False),
+        ("Your next task is to rent the stall, due 6 March.", False),
+        ("The price list is finished.", False),
     )),
     ("Clear my list for next week, I give up.", (), (
         ("I've left your list for next week as it is.", True),
