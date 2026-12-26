@@ -41,6 +41,7 @@ intelligence/critical_thinking/solution_passes/depth.py,verbatim_combine.combine
 intelligence/critical_thinking/solution_passes/passes.py,consider,plumbing.ask,1
 intelligence/critical_thinking/structure_in_conversation/advisory.py,advisory_checks,ask,2
 intelligence/critical_thinking/what_work_settles/settle.py,settle,self.ask,1
+intelligence/critical_thinking/what_work_settles/settle.py,settle,self.written_well,1
 intelligence/mind/delegation/delegation.py,from_sources,plumbing.ask,1
 intelligence/mind/planner/replan.py,replan,planner.plan,1
 intelligence/mind/reference_resolver/resolving.py,resolve,ask,1
