@@ -10,7 +10,7 @@ from hubofhubs.intelligence.critical_thinking.response_quality.em_dash_free impo
 from hubofhubs.intelligence.critical_thinking.response_quality.machine_paths import relativize, without_id_asides
 from hubofhubs.intelligence.mind.one_worker.check import with_its_links
 from hubofhubs.intelligence.mind.one_worker.tools import closed_list, settles, step_of, told_beside, tool_name, tool_of
-from hubofhubs.intelligence.mind.request_flow import Decision
+from hubofhubs.intelligence.mind.request_flow import FOUND_BESIDE, Decision
 from hubofhubs.intelligence.mind.request_record import RequestRecord, told
 from hubofhubs.world.model_plumbing.solution_prompts.brief import brief_options, brief_text
 from hubofhubs.world.model_plumbing.vendor_model_caller.tool_calling import ModelTurn, ToolCall, ToolSpec, tool_message, user_message
@@ -143,14 +143,17 @@ class Conversation:
         self.receipts_sent, self.added_sent = len(record.receipts), len(record.asked.added)
         said = "SAID SINCE\n" + "\n".join(str(t.get("text") or "") for t in added) if added else ""
         extra = "\n\n".join(part for part in (said, note) if part)
+        beside = "\n\n".join(told(r) for r in fresh if r.operation == FOUND_BESIDE)
         if self.waiting:
+            extra = "\n\n".join(part for part in (beside, extra) if part)
             results = results_of(self.waiting, fresh, self.by_tool)
             whole = whole_life_text("one_worker_whole_reply" if self.whole_life else "one_worker_plain_reply", self.reader)      # what it said beside a call is not kept, and it wrote only what was left to say
             results[-1]["text"] = "\n\n".join(part for part in (results[-1]["text"], whole, extra, self.their_words(record)) if part)
             self.transcript.append(tool_message(results))
             self.waiting = []
             return
-        extra = "\n\n".join(part for part in [told(r) for r in fresh] + [extra] if part)
+        whole = whole_life_text("one_worker_whole_reply", self.reader) if beside and self.transcript[-1].get("role") == "assistant" else ""      # a reply made without it
+        extra = "\n\n".join(part for part in [*(told(r) for r in fresh), whole, extra] if part)
         if extra:
             self.transcript.append(user_message(extra))
 

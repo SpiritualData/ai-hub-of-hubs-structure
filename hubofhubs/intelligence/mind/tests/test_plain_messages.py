@@ -1,4 +1,7 @@
 """A message that needs no look at somebody's whole life: a word of thanks, a plain order, a plain question."""
+from threading import Event
+from time import monotonic
+
 from hubofhubs.intelligence.mind.one_worker import Reader, one_worker_parts
 from hubofhubs.intelligence.mind.one_worker.check import HOW_IT_STANDS, OF_A_PLAIN_ONE, OVERLOOKED
 from hubofhubs.intelligence.mind.one_worker.check import about_the_whole as asked_of_the_whole
@@ -152,3 +155,26 @@ def test_an_order_or_a_question_and_nothing_more_leaves_nothing_to_specify_and_i
         model.holds = holds
         parts = one_worker_parts(model.turn, model.ask, Reader(whole_life=True))
         assert respond_to_request(Asked("yes, add it", person="p1"), Shop(), parts, specified=held).kept == kept and held.dropped == (not kept)
+
+
+def test_what_is_found_beside_the_work_comes_with_the_first_results_and_is_never_waited_for_by_a_plain_order():
+    from hubofhubs.intelligence.mind.request_flow import FoundBeside
+    late = Event()
+
+    def answered(words, holds, model, find):
+        model.holds = holds
+        parts = one_worker_parts(model.turn, model.ask, Reader(whole_life=True))
+        return respond_to_request(Asked(words, person="p1"), Shop(), parts, beside=FoundBeside(find))
+
+    model = Model(calls(("find_list", {})), says("Stay under 900."), says("Nothing."))
+    response = answered("Shall I enter?", "[]", model, lambda: "I live on 900 a month")
+    assert response.text == "Stay under 900." and "I live on 900 a month" in shown(model, 1) and "I live on 900 a month" in response.record.view()
+    model = Model(says("Enter it."), says("Stay under 900."), says("Nothing."))
+    assert answered("Shall I enter?", "[]", model, lambda: "I live on 900 a month").text == "Stay under 900." and "I live on 900 a month" in shown(model, 1)
+    began, model = monotonic(), Model(calls(("add_item", {"title": "Oil", "their_words": "add oil", "else_said": "", "told_when_done": ""})))
+    assert answered("add oil", '["plain_order"]', model, lambda: late.wait(5) or "").text == "Oil is on your list." and monotonic() - began < 3
+    late.set()
+
+    def broken():
+        raise RuntimeError("no records")
+    assert FoundBeside(broken)(1.0) == "" and FoundBeside(lambda: "it")(1.0) == "it"

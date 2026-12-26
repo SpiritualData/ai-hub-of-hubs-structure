@@ -4,8 +4,10 @@ Everything the AI can do for a request is an operation of the connected system: 
 handing work to another worker. So there is one kind of step and one door every step goes through (``DOOR``), and each rule about what may happen is stated there, once."""
 from __future__ import annotations
 
+import logging
 import re
 import time
+from contextvars import copy_context
 from dataclasses import dataclass, field, replace
 from typing import Any, Callable, Mapping, Optional, Protocol, Sequence, Tuple
 
@@ -13,6 +15,8 @@ from hubofhubs.body.hands.system_operations.interface import SystemOperating
 from hubofhubs.body.hands.system_operations.words import ALREADY_SO, DONE, FAILED, HANDED_ON, NEEDS_A_YES, READS, REFUSED, UNKNOWN, WAITING, Operation, Receipt
 from hubofhubs.intelligence.mind.request_record import FORM, Asked, Finding, RequestRecord, Version, without_shown
 from hubofhubs.world.model_plumbing.scope import ScopedThreadPoolExecutor
+
+log = logging.getLogger(__name__)
 
 STOPPED_BY_PERSON, OUT_OF_TIME, OUT_OF_ROUNDS = "stopped by the person", "out of time", "out of rounds"
 GO_ON = "go on with this request"
@@ -93,6 +97,31 @@ class Host(Protocol):
     def said_since(self) -> Sequence[Mapping[str, Any]]: ...                              # what the person added while this ran, each with ``by`` and ``text``
 
 
+#: The receipt of what was found beside the work, and how many seconds after the request came in it is still waited for.
+FOUND_BESIDE, FOUND_WITHIN = "what_they_said_before", 8.0
+
+
+class FoundBeside:
+    """Something found while a request is worked on, so that nobody waits for it before the work begins. Called with the seconds it may still take, it gives the text; empty when it is not
+    there by then, when nothing was found, and when it was given already."""
+
+    def __init__(self, find: Callable[[], str]):
+        pool = ScopedThreadPoolExecutor(max_workers=1)
+        self.given, self.found = False, pool.submit(copy_context().run, find)
+        pool.shutdown(wait=False)
+
+    def __call__(self, seconds: float = 0.0) -> str:
+        if self.given:
+            return ""
+        try:
+            text = self.found.result(timeout=max(0.0, seconds))
+        except Exception as error:      # noqa: BLE001  the request is answered without it
+            log.info("what is found beside the work is not there: %s", type(error).__name__)
+            return ""
+        self.given = True
+        return str(text or "")
+
+
 class Specified(Protocol):
     """The specifications of the work this request belongs to (``specify-what-work-settles`` bound to one place). Neither ever raises."""
 
@@ -118,16 +147,18 @@ class QuietHost:
 # ---- the flow ----------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 def respond_to_request(asked: Asked, system: SystemOperating, parts: Parts, limits: Limits = Limits(), host: Host = QuietHost(),
-                       specified: Optional[Specified] = None) -> Response:
+                       specified: Optional[Specified] = None, beside: Callable[[float], str] = lambda seconds: "") -> Response:
     """Answer one request: decide, carry out, and decide again on what came back, until the reply can be written; then write it and check it. With ``specified`` the request is answered
-    from what is specified already, and what it settles for later is specified beside it. Where changes wait for their yes, it is offered to them like any other change."""
+    from what is specified already, and what it settles for later is specified beside it. Where changes wait for their yes, it is offered to them like any other change. ``beside`` gives what else of
+    theirs bears on it, found while the work goes on (``FoundBeside``): it comes with the first results, or sends a reply that was made without it back once. A message that is complete in itself needs none."""
     settles, kept = "", tuple
     if specified is not None:
         settles = "" if asked.only_talk else "settled_offered" if asked.changes_wait else "settled_now"
         asked = replace(asked, specified=specified.bearing(asked.words, settles))
         if settles:
             kept = specified.beside({"words": asked.words, "person": asked.person, "conversation": asked.conversation, "today": asked.now}, settles)
-    until = time.monotonic() + limits.seconds
+    began = time.monotonic()
+    until = began + limits.seconds
     record = RequestRecord(asked)
     operations = tuple(system.offered(asked.words, asked.person, asked.subject))
     stopped = ""
@@ -139,9 +170,16 @@ def respond_to_request(asked: Asked, system: SystemOperating, parts: Parts, limi
         if decision.by_itself and settles:
             kept.drop()      # it is not waited for either: reading a bare "yes, do it" for what holds later kept one person 34 seconds for a change made in 6
             settles, kept = "", tuple
+        before = len(record.receipts)
+        if decision.steps:
+            record = carry_out(decision.steps, record, operations, system, parts, limits, host)
+        more = "" if decision.by_itself else beside(FOUND_WITHIN - (time.monotonic() - began))
+        if more:      # it stands before what was just done, so that the last receipts are still those of the last steps
+            record = replace(record, receipts=(*record.receipts[:before], Receipt(FOUND_BESIDE, DONE, said=more), *record.receipts[before:]))
         if not decision.steps:
+            if more:
+                continue
             break
-        record = carry_out(decision.steps, record, operations, system, parts, limits, host)
         settled = decision.settled and all_succeeded(record, len(decision.steps)) and (bool(decision.reply) or not is_a_plan(record, len(decision.steps)))
         stopped = why_stop(host, until, settled)
         if stopped or settled:

@@ -708,7 +708,7 @@ NAMES = {
         "Reader", "one_worker_parts", "parts_for_tiers",
     ),
     "hubofhubs.intelligence.mind.request_flow": (
-        "Decision", "Host", "Limits", "Parts", "QuietHost", "Response", "respond_to_request",
+        "Decision", "FoundBeside", "Host", "Limits", "Parts", "QuietHost", "Response", "respond_to_request",
     ),
     "hubofhubs.intelligence.mind.request_record": (
         "Asked", "Finding", "RequestRecord", "Version",
