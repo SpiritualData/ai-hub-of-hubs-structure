@@ -311,3 +311,19 @@ def test_who_waits_hears_what_takes_time_between_the_steps():
     host = Listening()
     run("Which kinds are there?", [Decision((Step("read_notes"),))], host=host)
     assert host.heard[0] == "thinking" and host.heard[-2:] == ["answering", "checking"]
+
+
+def test_what_only_puts_something_before_the_person_needs_no_asking_for():
+    report = Operation("draft_report", "A report is written up for them to confirm.", effect="changes", only_shows=True)
+
+    class Reporting(Shop):
+        def offered(self, request="", person="", subject=""):
+            return (*OPERATIONS, report)
+
+        def carry_out(self, name, inputs, person="", subject=""):
+            return Receipt(name, "done", "changes", said="The report is below; nothing is sent until you confirm it.")
+
+    def forbids(said, changes, standards):
+        return ["they did not ask"] * len(changes)
+    response, _, _ = run("The timer is broken", [Decision((Step("draft_report", {}, "The timer is broken"),), settled=True)], shop=Reporting(), not_asked_for=forbids)
+    assert response.text.startswith("The report is below")

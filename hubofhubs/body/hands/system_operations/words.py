@@ -33,6 +33,7 @@ class Operation:
     ends_only_talk: bool = False                # it returns the conversation to doing, so it alone may be carried out while they want only to talk
     places: Tuple[str, ...] = ()                # the inputs that only name the record it is done in, which the records may call something else than the person does
     finds: bool = False                         # a read that only finds which record is meant, so what it gives is no answer to anything by itself
+    only_shows: bool = False                    # it only puts something before the person, who confirms or drops it there: nothing changes by it, so nobody has to have asked for it
     proposable: bool = False                    # a change the AI may put before the person unasked: the system shows it with its values and makes it only after their yes (its ``hold``)
 
     def __post_init__(self) -> None:

@@ -248,7 +248,8 @@ def through_the_door(step: Step, record: RequestRecord, known: Mapping[str, Oper
 def why_not_asked(steps: Sequence[Step], record: RequestRecord, known: Mapping[str, Operation], parts: Parts, system: SystemOperating) -> Sequence[str]:
     """For each change, why nobody asked for it, empty when they did. ``DOOR`` tells that the quoted words are theirs. Whether those words ask for this change ("do not move it" holds
     "move it") is judged here, by a part that is given only what was said. It never sees what was read, so a text planted in a record or a page can't talk it into anything."""
-    judged = [index for index, step in enumerate(steps) if not step.proposed and not any(rule(step, record, known) for rule in DOOR)]
+    judged = [index for index, step in enumerate(steps) if not step.proposed and not any(rule(step, record, known) for rule in DOOR)
+              and not known[step.operation].only_shows]
     changes = [(known[steps[index].operation], steps[index]) for index in judged]
     reasons = parts.not_asked_for(record.said(), changes, [standards_of(step, record, system) for _, step in changes]) if judged else ()
     found = dict(zip(judged, reasons, strict=True))
