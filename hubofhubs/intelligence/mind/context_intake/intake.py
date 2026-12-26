@@ -25,6 +25,10 @@ class OneView:
         prepared, outside, instructions = prepared or {}, outside or {}, instructions or {}
         lines: List[str] = []
         sources: List[Dict[str, Any]] = []
+        specified = str(prepared.get("specified") or "").strip()
+        if specified:      # what the person already settled comes first and whole: the rest is read in its light
+            lines.append(specified)
+            sources.append({"kind": "specified", "id": "specified"})
         terms = [t for t in prepared.get("terms") or () if isinstance(t, Mapping)]
         for text in term_lines(terms):      # what the request's names stand for comes first, so no later step guesses it
             lines.append(line("terms", text))
@@ -45,5 +49,5 @@ class OneView:
         chosen = within_budget(instructions.get("rules") or (), instructions.get("situation") or {}, int(instructions.get("budget_tokens") or 0))
         if chosen.text:
             lines.append(line("instructions", chosen.text))
-        return {"request": request, "view": "\n".join(lines), "sources": sources, "terms": terms,
+        return {"request": request, "view": "\n".join(lines), "sources": sources, "terms": terms, "specified": specified,
                 "instructions": {"included": list(chosen.included), "excluded": list(chosen.excluded), "tokens": chosen.tokens}}

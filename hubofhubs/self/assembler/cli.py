@@ -140,9 +140,11 @@ def task_kind_choices() -> tuple:
 
 
 def working_folder_options(folder: str = ".") -> dict:
-    """The folder the person works in, handed to the Subconscious so a name in the request is looked up in the files around it (``term_grounding``)."""
+    """The folder the person works in, handed to the Subconscious so a name in the request is looked up in the files around it (``term_grounding``), and to Critical Thinking so the
+    request is answered from the specifications of that folder and adds to them what it settles."""
     from pathlib import Path
-    return {"prepare-information-for-the-mind": {"folder": str(Path(folder).resolve())}}
+    place = {"folder": str(Path(folder).resolve())}
+    return {"prepare-information-for-the-mind": place, "think-critically-about-a-request": place}
 
 
 def main(argv: Optional[List[str]] = None) -> int:

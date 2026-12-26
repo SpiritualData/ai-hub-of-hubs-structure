@@ -10,10 +10,10 @@ from hubofhubs.intelligence.critical_thinking.esoi_application import structure_
 from hubofhubs.world.model_plumbing.interface import ModelPlumbing
 
 EDITABLE = {"spec_edit": "solutions", "metric_edit": "metrics", "quality_profile_edit": "profiles", "risk_weights_edit": "risk_weights", "ask_policy_edit": "policies", "problem_edit": "problems", "ideal_edit": "ideals",
-            "implementation_edit": "implementations"}
+            "implementation_edit": "implementations", "intent_edit": "intents"}
 ADDING = ("record_add", "milestone_add")
 REMOVING = ("record_retire", "record_undo")
-ADDABLE = ("problems", "ideals", "solutions", "implementations", "metrics", "knowledge")
+ADDABLE = ("intents", "problems", "ideals", "solutions", "implementations", "metrics", "knowledge")
 WORK_EDIT = "milestone_work"
 STRUCTURAL = ("description", "purpose", "approach", "formula", "out_of_scope", "name")     # the fields whose text shapes the structure; readings and settings are not rated
 STRUCTURAL_TABLES = ("problems", "ideals", "solutions", "implementations", "metrics")

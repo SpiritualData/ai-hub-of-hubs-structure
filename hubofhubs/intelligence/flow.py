@@ -4,6 +4,7 @@ from esoi import implementation
 from esoi import Lazy
 from hubofhubs.consciousness.representatives.quality import resolve_profile
 from hubofhubs.intelligence.critical_thinking.interface import CriticalThinking
+from hubofhubs.intelligence.critical_thinking.what_work_settles.around_work import kept_line
 from hubofhubs.intelligence.higher_mind.interface import HigherMind
 from hubofhubs.consciousness.judgment_calls.interface import JudgmentCalling
 from hubofhubs.consciousness.prioritization.interface import Prioritizing
@@ -78,6 +79,12 @@ class IntelligenceComposition:
         prepared = support(self.subconscious, "prepare-information-for-the-mind", method="prepare", request=request,
                         **({"records": records, "knowledge": knowledge} if records is not None else {}))
         briefs = (done(prepared) or {}).get("solutions") or {}
+        found = support(self.critical, "think-critically-about-a-request", method="specified")
+        specified, kept = done(found), tuple      # what is specified where this work happens is read before it, and what this work settles is specified beside it
+        ready = done(prepared)
+        if specified is not None:
+            ready = {**dict(ready or {}), "specified": specified.bearing(request)}
+            kept = specified.beside({"words": request, "person": person, "today": now})
         considered_step = (support(self.critical, "think-critically-about-a-request", method="consider", request=request, briefs=briefs, own_passes=own_passes, ask=ask)
                            if briefs.get("solutions") else skipped("think-critically-about-a-request", "the request concerns no solution of the consumer's records"
                                                                    if records is not None else "no ESOI specifications were given"))
@@ -99,7 +106,7 @@ class IntelligenceComposition:
         text, results, escalation, stopped = "", [], None, ""
         for attempt in range(1, max(attempts, 1) + 1):
             thought = take(self.mind, "plan-and-respond-to-a-request", request=request, authority=representative, target=target, guidance=long_view.get("guidance"),
-                           profile=resolve_profile(**profile_inputs), prepared=done(prepared), unmet=unmet, outside=outside, budget=budget,
+                           profile=resolve_profile(**profile_inputs), prepared=ready, unmet=unmet, outside=outside, budget=budget,
                            cancelled=cancelled, handled=handled, evidence=evidence, **with_solutions)
             thinking = done(thought) or {}
             text, results = thinking.get("text", ""), thinking.get("results", [])
@@ -149,6 +156,8 @@ class IntelligenceComposition:
             notes = []
         else:      # an answer exists but part of it could not be looked up: one line, with how to enable it
             notes = [f"{r['unavailable']} could not run here, so this answer is weaker. To enable it, {r.get('how', 'see `ahohs --help`')}." for r in missing]
-        return {"answer": text, "results": results, "attempts": attempt, "stopped": stopped, "escalation": escalation, "steps": listing(log),
+        lines = () if stopped == "cancelled" else kept()
+        text = "\n\n".join(part for part in (text, kept_line(lines)) if part.strip())
+        return {"answer": text, "kept": list(lines), "results": results, "attempts": attempt, "stopped": stopped, "escalation": escalation, "steps": listing(log),
                 "reason": reason, "notes": list(dict.fromkeys(notes)),
                 **({"considered": considered} if with_solutions else {})}

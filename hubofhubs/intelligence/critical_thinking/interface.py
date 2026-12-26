@@ -14,6 +14,7 @@ class CriticalThinking(typing.Protocol):
     pass (Solution Passes), ``check_pieces`` holds each plan piece to its own solution's target and says whether the pieces still combine, and
     ``write_back`` has ESOI Application record what the passes and checks taught, ``build_out`` gives a piece that falls short of its metric depth (split by its missing requirements, each part with its own sub-prompt, recombined and checked again); ``translate`` given ``solutions`` holds the goal to their own targets."""
 
+    def specified(self) -> Any: ...      # what is specified where this work happens (``bearing`` before the work, ``beside`` for what it settles), or None
     def translate(self, request: str, parent: Optional[Mapping[str, Any]] = None, solutions: Sequence[Mapping[str, Any]] = ()) -> Mapping[str, Any]: ...
     def consider(self, request: str, briefs: Mapping[str, Any], own_passes: Optional[Mapping[str, Callable[..., Mapping[str, Any]]]] = None,
                  limits: Optional[Mapping[str, int]] = None, ask: Optional[Callable[[str], str]] = None) -> Mapping[str, Any]: ...

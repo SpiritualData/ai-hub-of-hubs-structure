@@ -322,7 +322,7 @@ HUB_TREE = (
     ("provide-local-file-context", "prepare-information-for-the-mind"), ("choose-folder-files-to-show-first", "provide-local-file-context"), ("start-from-the-persons-focus", "prepare-information-for-the-mind"),
     ("offer-steps-that-similar-requests-needed", "prepare-information-for-the-mind"),
     ("think-critically-about-a-request", "turn-a-request-into-a-response"), ("apply-changes-to-esoi-specifications", "think-critically-about-a-request"), ("translate-success-into-metrics", "think-critically-about-a-request"),
-    ("check-goal-completion", "think-critically-about-a-request"), ("judge-response-quality", "think-critically-about-a-request"), ("check-a-decision-with-independent-views", "think-critically-about-a-request"), ("keep-milestones-measurable", "think-critically-about-a-request"),
+    ("check-goal-completion", "think-critically-about-a-request"), ("specify-what-work-settles", "think-critically-about-a-request"), ("judge-response-quality", "think-critically-about-a-request"), ("check-a-decision-with-independent-views", "think-critically-about-a-request"), ("keep-milestones-measurable", "think-critically-about-a-request"),
     ("pass-requests-through-every-relevant-solution", "think-critically-about-a-request"), ("ground-conversations-in-structure", "think-critically-about-a-request"),
     ("signal-risks-before-risky-steps", "turn-a-request-into-a-response"), ("watch-the-structure", "signal-risks-before-risky-steps"), ("start-standing-work-when-due", "turn-a-request-into-a-response"),
     ("bring-in-the-outside-world", ""),

@@ -82,7 +82,7 @@ class OneRequestFlow:
                                handled=answered, evidence=evidence, request=request, view=view, solutions=(considered or {}).get("prompts"))
         earlier = list((unmet or {}).get("results") or ())
         said = str((outside or {}).get("answer") or "")
-        asked = Asked(request, person=str(authority.get("person", "")), now=datetime.now().astimezone().strftime("%Y-%m-%dT%H:%M%z (%A)"),
+        asked = Asked(request, person=str(authority.get("person", "")), now=datetime.now().astimezone().strftime("%Y-%m-%dT%H:%M%z (%A)"), specified=str((view or {}).get("specified") or ""),
                       conversation=({"by": "assistant", "text": said},) if said else (),
                       already_done=tuple((str(r["operation"]), dict(r["inputs"])) for r in earlier if r.get("operation")))
         try:

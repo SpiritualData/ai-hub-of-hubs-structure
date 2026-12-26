@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- What a request settles for later is specified beside the reply, in the ESOI specifications of the folder or subject it belongs to, and one line says what was kept: a decision and why, a standing rule, what success is, an alternative ruled out, a milestone met. What is specified already and bears on a request is read before it. Nobody has to ask for either, and a place with no specifications gets them with the first thing worth keeping. Where changes wait for a person's yes, it is worked out on a draft that writes nothing and put up as one thing. New solution `specify-what-work-settles` under Critical Thinking; a consumer binds its own place with `Specified`.
+- `evaluation/what_work_settles` measures that on thirty real sessions, and `evaluation/front_door` compares the two ways the front door can answer on thirty whole requests.
 - A change can name what it may leave out of step (`Receipt.raises`): the request is not settled by it, and the reply offers to change what no longer fits.
 - A change whose receipt the person sees beside the reply (`Receipt.shown`) is not repeated in the reply: copied or retold sentences are taken out, and the rest of the message is still answered.
 - The context a caller gives of where the person is reaches the request flow also when the conversation is on no subject.

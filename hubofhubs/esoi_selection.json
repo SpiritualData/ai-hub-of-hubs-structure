@@ -149,6 +149,7 @@
    "signal-risks-before-risky-steps": "hubofhubs",
    "simulate-people-for-measurement": "hubofhubs",
    "specification-writing": "hubofhubs",
+   "specify-what-work-settles": "hubofhubs",
    "start-from-the-persons-focus": "hubofhubs",
    "start-standing-work-when-due": "hubofhubs",
    "store-and-find-cards": "hubofhubs",
@@ -1168,6 +1169,17 @@
   },
   "modules": {
    "attribute_grid_cast": "hubofhubs.consciousness.simulated_people.attribute_grid_cast"
+  }
+ },
+ "specify-what-work-settles": {
+  "default": "one_reading_then_the_writer",
+  "evidence": {
+   "detail": "the selected implementation has no recorded row",
+   "p": null,
+   "verdict": "UNMEASURED"
+  },
+  "modules": {
+   "one_reading_then_the_writer": "hubofhubs.intelligence.critical_thinking.what_work_settles.settle"
   }
  },
  "start-from-the-persons-focus": {

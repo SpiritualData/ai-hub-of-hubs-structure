@@ -47,7 +47,9 @@ class Conversation:
             self.deliver(record)
         got = self.next_turn()
         if got.calls:
-            return Decision(tuple(step_of(call, self.by_tool) for call in got.calls), settled=settles(got.calls, self.by_tool, record.asked.words))
+            settled = settles(got.calls, self.by_tool, record.asked.words)
+            beside = self.clean(got.text) if settled and self.reader.whole_life else ""      # written with the calls, so that it costs no turn of its own
+            return Decision(tuple(step_of(call, self.by_tool) for call in got.calls), reply=beside, settled=settled)
         return Decision(reply=self.clean(got.text))
 
     def write(self, record: RequestRecord) -> str:

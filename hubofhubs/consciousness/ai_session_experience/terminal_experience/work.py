@@ -19,6 +19,7 @@ from hubofhubs.consciousness.ai_session_experience.session_events import Finishe
 from hubofhubs.consciousness.ai_session_experience.session_harnesses import Briefed, Framed, Limited, LoopHarness, StreamHarness
 from hubofhubs.consciousness.ai_session_experience.terminal_experience.live import LiveSession
 from hubofhubs.consciousness.ai_session_experience.terminal_experience.session_view import SessionReport, SessionView
+from hubofhubs.intelligence.critical_thinking.what_work_settles.around_work import SpecifiedSession, specified_in
 
 #: the names a person types, and the harness of Delegated Agent Sessions each one is
 HARNESSES = {"native": "native_tool_loop_runner", "stream": "stream_json_goal_runner", "loop": "solution_loop_runner",
@@ -139,7 +140,7 @@ def harness_builder(*, folder: str, tier: str = "balanced", ceiling_usd: Any = N
         if solution:
             harness = Framed(harness, solution=solution, milestone=milestone)
             harness = Briefed(harness, HELPER_NOTE.format(solution=solution))
-        return harness
+        return SpecifiedSession(harness, specified_in(folder))      # it starts from what is specified in the folder, and what it settles is specified there
     return build
 
 

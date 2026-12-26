@@ -66,6 +66,8 @@ class Response:
     text: str
     record: RequestRecord
     stopped: str = ""
+    kept: Tuple[str, ...] = ()      # what this request settled for later and is now specified, one line each, which a product shows beside the reply
+    offered: Tuple[str, ...] = ()   # the same where changes wait for their yes: put up for it, and not specified yet
 
     @property
     def unsettled(self) -> Tuple[Finding, ...]:
@@ -87,6 +89,13 @@ class Host(Protocol):
     def said_since(self) -> Sequence[Mapping[str, Any]]: ...                              # what the person added while this ran, each with ``by`` and ``text``
 
 
+class Specified(Protocol):
+    """The specifications of the work this request belongs to (``specify-what-work-settles`` bound to one place). Neither ever raises."""
+
+    def bearing(self, request: str, settles: str = "settled_now") -> str: ...            # what they hold that bears on the request, and who sees to what it settles
+    def beside(self, said: Mapping[str, Any], settles: str = "settled_now") -> Callable[[], Tuple[str, ...]]: ...      # specify what was settled, or put it up for their yes, while the reply is made
+
+
 class QuietHost:
     """A host that shows nothing and adds nothing."""
 
@@ -103,8 +112,16 @@ class QuietHost:
 
 # ---- the flow ----------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-def respond_to_request(asked: Asked, system: SystemOperating, parts: Parts, limits: Limits = Limits(), host: Host = QuietHost()) -> Response:
-    """Answer one request: decide, carry out, and decide again on what came back, until the reply can be written; then write it and check it."""
+def respond_to_request(asked: Asked, system: SystemOperating, parts: Parts, limits: Limits = Limits(), host: Host = QuietHost(),
+                       specified: Optional[Specified] = None) -> Response:
+    """Answer one request: decide, carry out, and decide again on what came back, until the reply can be written; then write it and check it. With ``specified`` the request is answered
+    from what is specified already, and what it settles for later is specified beside it. Where changes wait for their yes, it is offered to them like any other change."""
+    settles, kept = "", tuple
+    if specified is not None:
+        settles = "" if asked.only_talk else "settled_offered" if asked.changes_wait else "settled_now"
+        asked = replace(asked, specified=specified.bearing(asked.words, settles))
+        if settles:
+            kept = specified.beside({"words": asked.words, "person": asked.person, "conversation": asked.conversation, "today": asked.now}, settles)
     until = time.monotonic() + limits.seconds
     record = RequestRecord(asked)
     operations = tuple(system.offered(asked.words, asked.person, asked.subject))
@@ -127,8 +144,9 @@ def respond_to_request(asked: Asked, system: SystemOperating, parts: Parts, limi
         return Response("", record, stopped)
     if stopped:
         record = record.received((Receipt(GO_ON, REFUSED, why=f"{stopped}, so what is not in this record was not done"),))
-    record = write_reply(record, parts, limits, decision.reply or what_receipts_say(record, decision, operations), host)
-    return Response(record.reply().text, record, stopped)
+    record = write_reply(record, parts, limits, reply_beside(record, decision) or what_receipts_say(record, decision, operations), host)
+    lines = kept()
+    return Response(record.reply().text, record, stopped, **({"offered": lines} if settles == "settled_offered" else {"kept": lines}))
 
 
 def write_reply(record: RequestRecord, parts: Parts, limits: Limits, ready: str = "", host: Host = QuietHost()) -> RequestRecord:
@@ -159,6 +177,11 @@ def all_succeeded(record: RequestRecord, count: int) -> bool:
 def is_a_plan(record: RequestRecord, count: int) -> bool:
     """Whether the last ``count`` steps put several changes before the person at once: what they make together is said in words, which no receipt of one of them does."""
     return sum(r.state == WAITING for r in record.receipts[-count:]) > 1
+
+
+def reply_beside(record: RequestRecord, decision: Decision) -> str:
+    """The reply the decision came with. One written beside steps was written before they were taken, so it stands only when all of them went as asked and nothing is left to say."""
+    return decision.reply if not decision.steps or (decision.settled and all_succeeded(record, len(decision.steps))) else ""
 
 
 def what_receipts_say(record: RequestRecord, decision: Decision, operations: Sequence[Operation]) -> str:

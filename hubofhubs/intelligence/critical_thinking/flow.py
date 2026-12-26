@@ -13,6 +13,8 @@ from hubofhubs.intelligence.critical_thinking.metric_upkeep.interface import Met
 from hubofhubs.intelligence.critical_thinking.pursuit import REFUSED_BOOKKEEPING, BoundedReplan, choose_increment, doable_by_ai
 from hubofhubs.intelligence.critical_thinking.metric_translation.interface import MetricTranslating
 from hubofhubs.intelligence.critical_thinking.response_quality.interface import ResponseJudging
+from hubofhubs.intelligence.critical_thinking.what_work_settles.around_work import Specified, specified_in
+from hubofhubs.intelligence.critical_thinking.what_work_settles.interface import WorkSpecifying
 from hubofhubs.intelligence.critical_thinking.solution_passes.interface import SolutionConsidering
 from hubofhubs.intelligence.critical_thinking.solution_passes.depth import build_out
 from hubofhubs.intelligence.critical_thinking.solution_passes.write_back import combined_check, proposals_of
@@ -28,13 +30,20 @@ class CriticalThinkingComposition:
     composes one measurable step on a milestone: Metric Upkeep, then the increment rule, the before reading, the work, ``pursue`` (which refuses a bookkeeping-only
     result) and the after reading. ``consider`` gives each solution the request concerns its own pass through Solution Passes, ``check_pieces``
     holds each plan piece to its own solution's target through Goal Completion and checks that the pieces still combine, and ``write_back`` has ESOI
-    Application record what was learned (knowledge items, results, candidates) so the next request's prompts carry it."""
+    Application record what was learned (knowledge items, results, candidates) so the next request's prompts carry it. ``specified`` gives what is specified where the work
+    happens, read before the work and added to after it (Specify what work settles)."""
     REQUIRES = ()     # the seats it is handed
 
     def __init__(self, metric: Lazy[MetricTranslating], esoi: Lazy[EsoiApplying], goal: Lazy[GoalCompleting], quality: Lazy[ResponseJudging],
-                 decision: Lazy[DecisionChecking], upkeep: Lazy[MetricUpkeeping], consideration: Lazy[SolutionConsidering] = None):
+                 decision: Lazy[DecisionChecking], upkeep: Lazy[MetricUpkeeping], consideration: Lazy[SolutionConsidering] = None,
+                 specifying: Lazy[WorkSpecifying] = None, folder: str = ""):
         self.metric, self.esoi, self.goal, self.quality, self.decision, self.metric_upkeep = metric, esoi, goal, quality, decision, upkeep
         self.consideration = consideration
+        self.specifying, self.folder = specifying, folder
+
+    def specified(self) -> Optional[Specified]:
+        """The specifications of the folder this work happens in, bound to the solution that reads them before the work and adds to them what the work settles. None where there is no folder."""
+        return specified_in(self.folder, self.specifying) if self.folder and self.specifying is not None else None
 
     def consider(self, request: str, briefs: Mapping[str, Any], own_passes: Optional[Mapping[str, Callable[..., Mapping[str, Any]]]] = None,
                  limits: Optional[Mapping[str, int]] = None, ask: Optional[Callable[[str], str]] = None) -> Mapping[str, Any]:

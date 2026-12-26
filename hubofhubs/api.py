@@ -474,6 +474,9 @@ NAMES = {
     "hubofhubs.intelligence.critical_thinking.esoi_application.certainty": (
         "certainty_from_words",
     ),
+    "hubofhubs.intelligence.critical_thinking.what_work_settles.interface": ("WorkSpecifying",),
+    "hubofhubs.intelligence.critical_thinking.what_work_settles.settle": ("OneReadingThenTheWriter",),
+    "hubofhubs.intelligence.critical_thinking.what_work_settles.around_work": ("Specified", "SpecifiedSession", "kept_line", "specified_in"),
     "hubofhubs.intelligence.critical_thinking.structure_in_conversation.interface": ("StructureInConversation",),
     "hubofhubs.intelligence.critical_thinking.structure_in_conversation.moves": ("MOVES", "NoStructure", "StructureMove", "missing", "ids_of"),
     "hubofhubs.intelligence.critical_thinking.structure_in_conversation.terms": ("TERMS", "vocabulary_note"),
@@ -977,6 +980,7 @@ NAMES = {
     "hubofhubs.world.model_plumbing.solution_prompts.call_sites": (
         "scan_model_calls", "ratchet",
     ),
+    "hubofhubs.world.model_plumbing.via_vendor": ("ViaVendor",),
     "hubofhubs.world.model_plumbing.interface": (
         "ModelPlumbing",
     ),

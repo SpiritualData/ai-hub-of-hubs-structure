@@ -9,7 +9,7 @@ root_python_allow = ["conftest.py"]   # the one shared pytest conftest serves te
 # Evaluation: one component folder per seat under evaluation/ (cases.json, score.py, impls/), results and per-case logs beside the records.
 # The measured code is the package; docs are not code.
 # Arms that may spend money: never run by `esoi run --stale` without --include-paid (esoi harness.paid_reason).
-paid_arms = ["search_backend/claude_login", "cards_from_files/llm_topic_cards", "goal_completion/fast_tier_stop", "plain_install/real_login"]
+paid_arms = ["search_backend/claude_login", "cards_from_files/llm_topic_cards", "goal_completion/fast_tier_stop", "plain_install/real_login", "front_door/mind", "front_door/one_request_flow", "what_work_settles/one_reading_then_the_writer"]
 evaluation_dir = "evaluation"
 results = "esoi/results.csv"
 # The coverage of the whole assembly is recorded by `esoi run assemble_the_whole --impl zero_config --record`; the solution has no arm to select, so it is a shared
@@ -81,6 +81,20 @@ seconds_per_case = 60
 weights = { accuracy = 0.95, cost = 0.025, time = 0.025 }
 cost_per_case_usd = 0.10
 seconds_per_case = 120
+
+# The balanced score of front_door (metric-the-mind, whole requests): a request is worth at most ten cents and a minute and a half to the person who waits for it, fixed on 2026-12-26 before any arm was
+# scored through this entry. A wrong answer is what costs a person most, so accuracy holds 0.95.
+[balance.front_door]
+weights = { accuracy = 0.95, cost = 0.025, time = 0.025 }
+cost_per_case_usd = 0.10
+seconds_per_case = 90
+
+# The balanced score of what_work_settles (esoi/balance.py): one to two whole sessions of the hub for each case, whose own work is most of the cost. Keeping something wrong, or missing what was said, costs
+# every later session, so accuracy holds 0.95 and no price or time buys back a failed case. A case is worth at most twenty cents and four minutes, fixed on 2026-12-26 before any arm was scored.
+[balance.what_work_settles]
+weights = { accuracy = 0.95, cost = 0.025, time = 0.025 }
+cost_per_case_usd = 0.20
+seconds_per_case = 240
 
 # The balanced score of the hard stage of Delegated Agent Sessions: real deep work (multi-file coding changes with hidden tests, milestone
 # deliverables judged item by item), which takes minutes. A task of this kind is worth at most a dollar and ten minutes, fixed before any arm was scored

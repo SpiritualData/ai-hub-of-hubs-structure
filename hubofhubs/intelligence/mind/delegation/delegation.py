@@ -76,6 +76,13 @@ def worker_request(category: str, piece: Mapping[str, Any], terms: Sequence[Mapp
     return {"goal": text, "brief": text} if category in WRITING else text
 
 
+def in_its_light(request: Any, specified: str) -> Any:
+    """What a worker that writes is handed, with what is specified where it works: a rule the person gave earlier holds for its work too."""
+    if not specified or not isinstance(request, Mapping) or "goal" not in request:
+        return request
+    return {**request, **{key: f"{request[key]}\n\n{specified}" for key in ("goal", "brief") if request.get(key)}}
+
+
 def files_text(got: Mapping[str, str], limit: int = 6000) -> str:
     """What a file read returned, one block per file, each capped so one file cannot flood the answer."""
     return "\n\n".join(f"{path}:\n{body[:limit]}" + ("\n(shortened)" if len(body) > limit else "") for path, body in got.items())
@@ -118,6 +125,7 @@ class ToTools:
         authority, budget = authority or {}, budget or {}
         results: List[Dict[str, Any]] = []
         spent = 0.0
+        specified = str((context or {}).get("specified") or "")
         for index, piece in enumerate(pieces):
             base = {"piece": str(piece.get("piece", "")), "tool": str(piece.get("tool", "")), "sub_goal": piece.get("sub_goal"),
                     "authority": dict(authority), "items": [], "text": "", "met": None,
@@ -129,7 +137,7 @@ class ToTools:
             if not category:       # no worker is needed: the piece is answered from the view Context Intake built
                 found = from_view(context)
                 if found.get("met") is not False or not allowed(SEARCH, authority):
-                    said = self.from_sources(piece, found) if self.plumbing is not None and found.get("met") and placed(context) else ""
+                    said = self.from_sources(piece, found) if self.plumbing is not None and found.get("met") and (specified or placed(context)) else ""
                     results.append({**base, **found, **({"text": said} if said.strip() else {})})
                     continue
                 category = SEARCH      # the view holds nothing to answer from: the web is the one place left to look
@@ -148,7 +156,7 @@ class ToTools:
                     got = self.science.search(base["piece"])
                     results.append({**base, "text": str(getattr(got, "text", "")), "met": getattr(got, "kind", "") != "error"})
                     continue
-                got = self.tools.use(category=category, request=worker_request(category, piece, (context or {}).get("terms") or ()), cancel_check=cancelled, authority=authority)
+                got = self.tools.use(category=category, request=in_its_light(worker_request(category, piece, (context or {}).get("terms") or ()), specified), cancel_check=cancelled, authority=authority)
                 spent += float(getattr(got, "cost_usd", 0.0) or 0.0)
                 results.append({**base, **outcome(category, got)})
             except Exception as error:      # noqa: BLE001  a failing worker is a result, not a crash of the flow
