@@ -434,7 +434,7 @@ bearing, kept, refused = specify_what_work_settles(said, source, request)
 
 **Purpose:** Let people say a thing once, and let whoever works next start from everything the work has already taught.
 
-**Approach:** Before any work, read what is specified that bears on it; after it, write into the specifications what was settled beyond the request, each thing resting on words that were said.
+**Approach:** Before any work, read what is specified that bears on it; after it, write into the specifications what was settled beyond the request, each thing resting on words that were said or reported.
 
 **Application question:** Where do the specifications of this work live?
 
@@ -449,7 +449,7 @@ bearing, kept, refused = specify_what_work_settles(said, source, request)
 - **Used by:** [Think critically about a request](../SPECS.md#think-critically-about-a-request)
 - **Entry call:** `hubofhubs.run("specify-what-work-settles", ...)`
 - **Selected implementation:** **[One Reading, Then the Writer](what_work_settles/SPECS.md#specify-what-work-settlesone_reading_then_the_writer):** Before the work, no model is called: everything specified is shown while it is short, and otherwise the solutions that ESOI's search finds for the request, whole with their priorities and what success is, then what is known of them and what is newest, and of every further solution its next open milestone, so that what comes first is told also when the request doesn't mention it. After it, one call to a small model tells whether anything should hold, which is seldom, and only then a middle model writes it, with the words each thing rests on; code checks the words and the places and writes through Apply changes to ESOI specifications, and gives back, at most twice, what it refused and what a plan still lacks, with why. At the front door the reading runs beside the reply.
-- **Latest result:** One Reading, Then the Writer (`one_reading_then_the_writer`), score 0.87 (26 of 30 cases), 2026-12-26
+- **Latest result:** One Reading, Then the Writer (`one_reading_then_the_writer`), score 0.93 (28 of 30 cases), 2026-12-26
 - **Metric:** **[Measure implementations on real cases](what_work_settles/SPECS.md#metric-for-specify-what-work-settles):** Ensures that ESOI is applied in real work without being asked for: what deserves to last is specified well and in its place, what is specified guides later work, and nothing else is kept.
   - **Formula:** [(measurement-harness, 0.3333), (labelled-answer-check, 0.3333), (when-metrics-are-run, 0.3333)]
   - **Measured by:**

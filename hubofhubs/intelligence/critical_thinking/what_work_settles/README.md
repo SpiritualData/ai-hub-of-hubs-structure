@@ -8,7 +8,7 @@ Part of [Critical Thinking](../README.md)
 
 ## [Specify what work settles](README.md) ([`specify-what-work-settles`](SPECS.md#specify-what-work-settles))
 
-**Approach:** Before any work, read what is specified that bears on it; after it, write into the specifications what was settled beyond the request, each thing resting on words that were said.
+**Approach:** Before any work, read what is specified that bears on it; after it, write into the specifications what was settled beyond the request, each thing resting on words that were said or reported.
 
 **Application question:** Where do the specifications of this work live?
 
@@ -35,9 +35,7 @@ Part of [Critical Thinking](../README.md)
 
 | # | Implementation | Result | Cost per pass | In use |
 |---|---|---|---|---|
-| 1 | One Reading, Then the Writer (`one_reading_then_the_writer`) | score 0.87 (26 of 30 cases), may not be adopted | $0.0088 | selected |
-
-`one_reading_then_the_writer` may not be adopted, whatever its result: its pass rate is below the stage's minimum of 0.9. It is in use all the same.
+| 1 | One Reading, Then the Writer (`one_reading_then_the_writer`) | score 0.93 (28 of 30 cases) | $0.0082 | selected |
 
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-specify-what-work-settles)**. Ensures that ESOI is applied in real work without being asked for: what deserves to last is specified well and in its place, what is specified guides later work, and nothing else is kept.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
@@ -50,7 +48,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- **[Measure implementations on real cases](SPECS.md#metric-for-specify-what-work-settles):** Ensures that ESOI is applied in real work without being asked for: what deserves to last is specified well and in its place, what is specified guides later work, and nothing else is kept. (leader `one_reading_then_the_writer`, 26 of 30 cases)
+- **[Measure implementations on real cases](SPECS.md#metric-for-specify-what-work-settles):** Ensures that ESOI is applied in real work without being asked for: what deserves to last is specified well and in its place, what is specified guides later work, and nothing else is kept. (leader `one_reading_then_the_writer`, 28 of 30 cases)
 
 ## Where to go next
 

@@ -53,7 +53,7 @@ The loop that carries out a long task: Claude Code, opencode, the hub's own loop
 
 7 compared on the same 9 cases; latest run 2026-11-11.
 
-In use: Hub's Frame on the Model's Own Tool Loop (provider=anthropic, tier=fast); kept on a tie: on the cases that decide it, the leader's margin is not significant and this one costs less (lead 0.928 vs 0.893 not significant at 0.05 (difference +0.0349; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.359 against 0.0304 for this look, 9 of 9 cases disagree, counting the newest of up to 3 runs of a case); Hub's Frame on the Model's Own Tool Loop (provider=anthropic, tier=fast) cheaper per case).
+In use: Hub's Frame on the Model's Own Tool Loop (provider=anthropic, tier=fast); kept on a tie: on the cases that decide it, the leader's margin is not significant and this one costs less (lead 0.928 vs 0.893 not significant at 0.05 (difference +0.0349; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.359 against 0.0304 for this look, 9 of 9 cases disagree, counting the newest of up to 3 runs of a case; p=0.18 before the correction for 2 rivals); Hub's Frame on the Model's Own Tool Loop (provider=anthropic, tier=fast) cheaper per case).
 
 #### Terminal UIs
 

@@ -8,33 +8,35 @@
 
 ### specify-what-work-settles
 
-<!-- esoi-base: name=d3a6d714 approach=f9704386 purpose=9b78883d description=6bfdff65 out_of_scope=775fff44 measures_of_success=8eb46fc0 milestones=67ececbb knowledge=323d0a41 inputs=84c9bf1c outputs=43455557 effects=7da61056 usage_notes=e2ee666a application_question=1d36c6c0 problem_ids=9e75eef2 ideal_ids=b78dedff metric_ids=db0344c1 implementations=a4b3c595 interface_name=08503dfc selected=a4b3c595 authoritative_metric_id=db0344c1 milestones_sentence=271f176a -->
+<!-- esoi-base: name=d3a6d714 approach=7ce3a06b purpose=9b78883d description=9e1f5dfa out_of_scope=775fff44 measures_of_success=8eb46fc0 milestones=d0df4ab2 knowledge=7524bc9a inputs=84c9bf1c outputs=43455557 effects=7da61056 usage_notes=e2ee666a application_question=1d36c6c0 problem_ids=9e75eef2 ideal_ids=b78dedff metric_ids=db0344c1 implementations=a4b3c595 interface_name=08503dfc selected=a4b3c595 authoritative_metric_id=db0344c1 milestones_sentence=271f176a -->
 
-> Chosen now: [One Reading, Then the Writer](#specify-what-work-settlesone_reading_then_the_writer) (it is the one selected and it leads the metric, 26 of 30 cases).
+> Chosen now: [One Reading, Then the Writer](#specify-what-work-settlesone_reading_then_the_writer) (it is the one selected and the metric determines it best, 28 of 30 cases).
 
 **Name:** Specify what work settles
 
-**Approach:** Before any work, read what is specified that bears on it; after it, write into the specifications what was settled beyond the request, each thing resting on words that were said.
+**Approach:** Before any work, read what is specified that bears on it; after it, write into the specifications what was settled beyond the request, each thing resting on words that were said or reported.
 
 **Purpose:** Let people say a thing once, and let whoever works next start from everything the work has already taught.
 
-**Description:** Keeps a rule that was mentioned in passing as surely as one that was written down on purpose. Puts ESOI around every piece of work without anyone asking for it. Three choices make it what it is. It is always on: the two moments sit in the one flow of a request and around every session, not in an instruction that a model may forget. What deserves to last is judged by meaning, by one small model call that sees what was said, what was done and what is specified already, and most often answers that nothing does. What is written is held by code: it quotes the words it rests on, names a place that exists, extends or replaces what is there before it adds, and goes through the specifications' own writer. A place with no specifications gets them with the first thing worth keeping. Where a person's changes wait for their yes, so does this: it is worked out on a draft that writes nothing, and put up for that yes as one thing.
+**Description:** Keeps a rule that was mentioned in passing as surely as one that was written down on purpose: "Which subject line is best? And from now on, no exclamation marks, my father hated them" gets its subject line, and every later newsletter follows the rule and knows why. Puts ESOI around every piece of work without anyone asking for it. Three choices make it what it is. It is always on: the two moments sit in the one flow of a request and around every session, not in an instruction that a model may forget. What deserves to last is judged by meaning, by a reading that sees what was said, what was done and what is specified already, and most often finds that nothing does. What is written is held by code: it quotes the words it rests on, names a place that exists, extends or replaces what is there before it adds, and goes through the specifications' own writer. A place with no specifications gets them with the first thing worth keeping. Where a person's changes wait for their yes, so does this: it is worked out on a draft that writes nothing, and put up for that yes as one thing.
 
 **Out of scope:** Facts about a person that belong to no piece of work, the record of what was said, and choosing between ways to do the work.
 
 **Measures of success:** In real sessions where nobody mentions specifications, what was settled is specified in the right place, a later session acts on it, and nothing is kept that was meant for once.
 
 **Milestones:**
-- kept-in-a-real-session [metric=metric-what-work-settles@tier-3]
+- kept-in-a-real-session [metric=metric-what-work-settles@tier-3 | met=2026-12-26]
   - **Sentence:** A rule given in passing in one real session is followed in the next one, which was told nothing.
-- thirty-varied-cases [metric=metric-what-work-settles@tier-4]
+- thirty-varied-cases [metric=metric-what-work-settles@tier-4 | met=2026-12-26]
   - **Sentence:** Thirty varied real cases pass: feedback kept, noticed later, plans specified, restraint, and the next step or choice taken from what is specified.
 - a-hundred-cases [metric=metric-what-work-settles@tier-5]
   - **Sentence:** A hundred real cases pass across every kind of work and place the hub serves.
 
 **Knowledge:**
-- - 2026-12-26, evidence: on thirty real cases the hub before this solution passed 11, all of them cases where nothing had to be kept, and with it 29, the last one passing when run again alone. An instruction to a worker was not enough: a worker that was only told to offer the change saved a rule for the whole work as one person's own preference, so the next person got the opposite advice. So what is kept, and what is put up for a yes, is worked out by this solution and not left to the worker.
+- - 2026-12-26, evidence: of thirty real cases the hub before this solution passed 7, all of them cases where nothing had to be kept. An instruction to a worker was not enough: a worker that was only told to offer the change saved a rule for the whole work as one person's own preference, so the next person got the opposite advice. So what is kept, and what is put up for a yes, is worked out by this solution and not left to the worker.
 - - 2026-12-26, evidence: a reading that may name only new things leaves plans that nobody can work by: a problem no solution takes on, a solution for no problem. What code finds unfinished is given back to the model, at most twice, and most plans are then whole.
+- - 2026-12-26, evidence: with a small model writing what is kept, 26 of the thirty cases passed, twice, and other cases failed each time: it lost whose rule it was, what exactly it applied to, or a fact it had said twice. The small model told well whether there was anything to keep. With a middle model writing it 28 passed, so who finds and who writes are two calls.
+- - 2026-12-26, lesson: a check that asks only whether the right things are specified passes a specification that also contradicts, repeats or invents. The same sessions scored 29 before those faults were looked for and 20 after.
 - - 2026-12-26, evidence: a worker that is not told what becomes of a standing rule says that it can't save it, or offers to. It is told in one line that this is seen to.
 - - 2026-12-26, evidence: a place that keeps what is known only with a solution refused a rule for the whole work, and the rule was lost without a word. A location says where such a rule goes instead of refusing it.
 - - 2026-12-26, evidence: six sessions that wrote in one folder at the same moment all said their rule was kept, and one of the six was lost, until each write read the files again under a lock.
