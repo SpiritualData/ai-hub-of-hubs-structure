@@ -74,6 +74,7 @@ class Receipt:
     inputs: Mapping[str, Any] = field(default_factory=dict)      # what the call was given, so the same change is recognized
     words: str = ""                             # the person's words a change rested on
     open_to_all: bool = False                   # whether everybody who reads the conversation may see ``said`` of a read; the system says so, and silence means no
+    shown: bool = False                         # the person sees ``said`` beside the reply, with a way to correct it, so the reply doesn't repeat it
 
     def __post_init__(self) -> None:
         if self.state not in STATES:

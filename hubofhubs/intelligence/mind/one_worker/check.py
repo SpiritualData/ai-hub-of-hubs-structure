@@ -82,10 +82,11 @@ TOLD_SHARE = 0.5
 
 
 def untold_changes(record: RequestRecord, text: str) -> List[Finding]:
-    """Changes of which the reply does not tell what was saved: under half of the words its receipt quotes first are in the reply. A person has to see what was written to notice a mistake in it."""
+    """Changes of which the reply does not tell what was saved: under half of the words its receipt quotes first are in the reply. A person has to see what was written to notice a mistake in it,
+    so a receipt they are shown needs no words."""
     held, found = set(re.findall(r"\w+", text.lower())), []
     for receipt in record.receipts:
-        quoted = QUOTED.search(receipt.said) if receipt.effect != READS and receipt.state == DONE else None
+        quoted = QUOTED.search(receipt.said) if receipt.effect != READS and receipt.state == DONE and not receipt.shown else None
         words = set(re.findall(r"\w+", quoted.group(1).lower())) if quoted else set()
         if words and len(words & held) < TOLD_SHARE * len(words):
             found.append(Finding(REQUEST, f"It does not say what was saved. This is so now: {receipt.said}"))

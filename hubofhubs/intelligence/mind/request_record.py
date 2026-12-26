@@ -171,6 +171,11 @@ def plain_words(text: str) -> str:
     return " ".join(re.findall(r"\w+", text.lower()))
 
 
+#: What a worker is told of a change the person sees beside its reply.
+SHOWN_BESIDE = ("They see this beside your reply, and what is asked next. Repeat neither, and don't ask the next question. Answer whatever else is in their message. "
+                "If there is nothing else in it, reply with exactly this sentence: {}")
+
+
 def told(receipt: Receipt) -> str:
     """One receipt as text: what was called, what became of it, and each passage with who wrote it and when."""
     if receipt.effect != READS:
@@ -184,7 +189,8 @@ def told(receipt: Receipt) -> str:
         elif receipt.state == DONE and not (receipt.passages or receipt.said or receipt.why):
             head += ", nothing found"
     asked = f'They asked for it with: "{receipt.words}"' if receipt.words else ""
-    lines = [head] + [text for text in (asked, receipt.said, receipt.why, "missing: " + ", ".join(receipt.missing) if receipt.missing else "") if text]
+    lines = [head] + [text for text in (asked, receipt.said, receipt.why, "missing: " + ", ".join(receipt.missing) if receipt.missing else "",
+                                       SHOWN_BESIDE.format(receipt.said) if receipt.shown and receipt.state == DONE else "") if text]
     for passage in receipt.passages:
         source = [passage.where, f"written by {passage.written_by}" if passage.written_by else "writer not recorded",
                   f"about {passage.about}" if passage.about else "", f"written on {passage.written_on}" if passage.written_on else "",
