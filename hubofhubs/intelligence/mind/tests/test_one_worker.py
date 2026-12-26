@@ -6,7 +6,7 @@ from dataclasses import replace
 
 from hubofhubs.intelligence.mind.one_worker import Reader, one_worker_parts, parts_for_tiers
 from hubofhubs.intelligence.mind.request_flow import Limits, QuietHost, all_succeeded, respond_to_request
-from hubofhubs.intelligence.mind.one_worker.check import REPLY_GIVEN, untold_changes
+from hubofhubs.intelligence.mind.one_worker.check import ABOUT_THE_WHOLE, REPLY_GIVEN, untold_changes
 from hubofhubs.intelligence.mind.request_record import Asked, RequestRecord, told, without_shown
 from hubofhubs.body.hands.system_operations.words import Operation, Passage, Receipt
 from hubofhubs.world.model_plumbing.vendor_model_caller.tool_calling import ModelTurn, ToolCall
@@ -87,14 +87,14 @@ def shown(model, turn=-1):
 
 
 def test_a_plain_change_costs_one_turn_and_one_judgement_and_its_receipt_is_the_reply():
-    model = Model(calls(("add_item", {"title": "Oil", "their_words": "add oil", "settles": True})))
+    model = Model(calls(("add_item", {"title": "Oil", "their_words": "add oil", "else_said": ""})))
     response, shop = run("Please add oil", model)
     assert response.text == "Oil is on your list." and shop.calls == [("add_item", {"title": "Oil"})]
     assert len(model.given) == 1 and model.judged == [] and len(model.changes) == 1
 
 
 def test_a_change_after_a_read_that_only_found_its_place_is_its_own_reply_and_is_not_judged():
-    model = Model(calls(("find_list", {})), calls(("add_item", {"title": "Oil", "their_words": "add oil", "settles": True})))
+    model = Model(calls(("find_list", {})), calls(("add_item", {"title": "Oil", "their_words": "add oil", "else_said": ""})))
     response, _ = run("Please add oil", model)
     assert response.text == "Oil is on your list." and model.judged == []
 
@@ -113,7 +113,7 @@ def test_a_change_nobody_could_judge_is_not_made():
 
 
 def test_a_change_needs_the_persons_own_words():
-    model = Model(calls(("add_item", {"title": "Oil", "their_words": "please buy oil", "settles": True})), says("Nothing was added."))
+    model = Model(calls(("add_item", {"title": "Oil", "their_words": "please buy oil", "else_said": ""})), says("Nothing was added."))
     response, shop = run("What is on my list?", model)
     assert shop.calls == [] and "the words given for this change are not theirs" in shown(model)
 
@@ -127,6 +127,18 @@ def test_the_offered_operations_are_the_tools_and_a_closed_one_is_named_with_why
     add = next(tool for tool in model.tools[0] if tool.name == "add_item")
     read = next(tool for tool in model.tools[0] if tool.name == "read_notes")
     assert "their_words" in add.schema["required"] and "their_words" not in read.schema["properties"]
+
+
+def test_a_change_with_no_words_of_theirs_is_a_proposal_where_the_operation_can_be_proposed():
+    from hubofhubs.intelligence.mind.one_worker.tools import settles, step_of, tool_of
+    from hubofhubs.world.model_plumbing.vendor_model_caller.tool_calling import ToolCall
+    plain = Operation("add_item", "An item is on the list.", effect="adds", inputs={"required": ["title"]})
+    open_to_it = Operation("add_item", "An item is on the list.", effect="adds", inputs={"required": ["title"]}, proposable=True)
+    unasked = ToolCall(id="1", name="add_item", args={"title": "Oil", "else_said": ""})
+    assert "proposed" in tool_of(open_to_it).schema["properties"] and "their_words" not in tool_of(open_to_it).schema["required"]
+    assert "proposed" not in tool_of(plain).schema["properties"]
+    assert step_of(unasked, {"add_item": open_to_it}).proposed and not step_of(unasked, {"add_item": plain}).proposed
+    assert not settles([unasked], {"add_item": open_to_it}, "Oil") and settles([unasked], {"add_item": plain}, "Oil")
 
 
 def test_what_a_read_gave_comes_back_uncut_in_the_same_conversation():
@@ -147,7 +159,7 @@ def test_each_result_answers_its_own_call():
 
 def test_a_follow_up_yes_has_the_conversation_and_can_order_the_change():
     before = ({"by": "p1", "text": "what should I buy?"}, {"by": "assistant", "text": "Shall I add oil to your list?"})
-    model = Model(calls(("add_item", {"title": "Oil", "their_words": "yes", "settles": True})))
+    model = Model(calls(("add_item", {"title": "Oil", "their_words": "yes", "else_said": ""})))
     response, shop = run("yes", model, conversation=before)
     assert shop.calls and "Shall I add oil" in shown(model, 0)
 
@@ -275,7 +287,7 @@ def test_a_vendors_model_caller_serves_both_calls_with_the_model_of_each_tier():
 
         def answer(self, messages, *, model, system=None):
             self.used.append(model)
-            return json.dumps({"failing": [], "judged": 9})
+            return json.dumps({"failing": [], "judged": len(ABOUT_THE_WHOLE)})
 
     parts = parts_for_tiers(Vendor(), {"fast": "small", "balanced": "middle"}.get, worker="balanced")
     assert respond_to_request(Asked("what is oil?"), Shop(), parts).text == "Oil is a lubricant." and Vendor.used == ["middle", "small", "small"]
@@ -297,7 +309,7 @@ def test_a_text_below_its_standard_is_refused_with_it_once_and_the_next_one_is_m
 
 
 def test_the_judge_is_told_that_words_the_person_gave_are_theirs_to_choose():
-    model = Model(calls(("add_item", {"title": "winter stuff", "their_words": "add winter stuff", "settles": True})))
+    model = Model(calls(("add_item", {"title": "winter stuff", "their_words": "add winter stuff", "else_said": ""})))
     _, shop = run("Please add winter stuff", model, Kept())
     assert shop.calls == [("add_item", {"title": "winter stuff"})] and "what the person gave, word for word" in model.changes[0]
 
@@ -353,3 +365,20 @@ def test_a_change_shown_beside_the_reply_is_not_repeated_in_it():
     assert without_shown((both,), f"It is on 4 October. {retold}\n\nBring a coat.") == "It is on 4 October.\n\nBring a coat."
     assert without_shown((both,), "The Plan has room for it.") == "The Plan has room for it."
     assert told(saved).endswith(f"reply with exactly this sentence: {saved.said}") and "beside your reply" not in told(Receipt("add_item", "done", "adds", said=saved.said))
+
+
+def test_a_change_beside_something_else_they_said_gets_a_reply_in_words():
+    from hubofhubs.intelligence.mind.one_worker.tools import nothing_else
+    said = lambda args: ToolCall(id="1", name="add_item", args=args)
+    assert nothing_else(said({"else_said": " "}))
+    assert not nothing_else(said({"else_said": "Noor says I'm never there"}))
+    assert not nothing_else(said({}))
+
+
+def test_a_message_that_holds_more_than_the_words_quoted_for_its_changes_is_not_settled():
+    from hubofhubs.intelligence.mind.one_worker.tools import left_over
+    assert left_over("Please add oil!", ["add oil"]) == 1
+    assert left_over("Noor says I'm never there anymore. Anyway, how do I add a fourth run?", ["add a fourth run"]) > 3
+    model = Model(calls(("add_item", {"title": "Oil", "their_words": "add oil", "else_said": ""})), says("That sounds hard. Oil is on your list."))
+    response, _ = run("My sister left today and I miss her. Add oil", model)
+    assert response.text.startswith("That sounds hard.")

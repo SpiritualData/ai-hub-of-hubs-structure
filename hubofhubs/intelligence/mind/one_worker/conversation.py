@@ -47,7 +47,7 @@ class Conversation:
             self.deliver(record)
         got = self.next_turn()
         if got.calls:
-            return Decision(tuple(step_of(call, self.by_tool) for call in got.calls), settled=settles(got.calls, self.by_tool))
+            return Decision(tuple(step_of(call, self.by_tool) for call in got.calls), settled=settles(got.calls, self.by_tool, record.asked.words))
         return Decision(reply=self.clean(got.text))
 
     def write(self, record: RequestRecord) -> str:
@@ -73,7 +73,7 @@ class Conversation:
         self.operations = tuple(operations)
         self.by_tool = {tool_name(op.name): op for op in operations if op.open}
         self.tools = [tool_of(op) for op in self.by_tool.values()]
-        self.transcript.append(user_message("\n\n".join(part for part in (record.view(), closed_list(operations)) if part)))
+        self.transcript.append(user_message("\n\n".join(part for part in (record.view(), closed_list(operations), whole_life_text("one_worker_whole_life", self.reader)) if part)))
         self.receipts_sent, self.added_sent = len(record.receipts), len(record.asked.added)
 
     def deliver(self, record: RequestRecord, note: str = "") -> None:
@@ -84,7 +84,8 @@ class Conversation:
         extra = "\n\n".join(part for part in (said, note) if part)
         if self.waiting:
             results = results_of(self.waiting, fresh, self.by_tool)
-            results[-1]["text"] = "\n\n".join(part for part in (results[-1]["text"], extra) if part)
+            whole = whole_life_text("one_worker_whole_reply", self.reader)      # what it said beside a call is not kept, and it wrote only what was left to say
+            results[-1]["text"] = "\n\n".join(part for part in (results[-1]["text"], whole, extra) if part)
             self.transcript.append(tool_message(results))
             self.waiting = []
             return
@@ -111,10 +112,20 @@ class Conversation:
         return str(without_id_asides(relativize(remove_em_dashes(CALL_AS_TEXT.sub("", text or "")), self.reader.private_roots))).strip()
 
 
+def liked_text(reader: "Reader") -> str:
+    """How this reader likes replies, empty when nothing is known of it."""
+    liked = "\n".join(f"- {line}" for line in ((reader.voice,) if reader.voice else ()) + tuple(reader.preferences))
+    return "HOW THEY LIKE REPLIES\n" + liked if liked else ""
+
+
 def system_text(reader: "Reader") -> str:
     """The worker's rules, formed from their record, and how this reader likes replies."""
-    liked = "\n".join(f"- {line}" for line in ((reader.voice,) if reader.voice else ()) + tuple(reader.preferences))
-    return "\n\n".join(part for part in (brief_text("one_worker_rules"), "HOW THEY LIKE REPLIES\n" + liked if liked else "") if part)
+    return "\n\n".join(part for part in (brief_text("one_worker_rules"), liked_text(reader)) if part)
+
+
+def whole_life_text(purpose: str, reader: "Reader") -> str:
+    """The brief ``purpose`` for a reader whose whole life is in view, with how they like replies after it: what is said last is what a long prompt is held to. Empty for any other reader."""
+    return "\n\n".join(part for part in (brief_text(purpose), liked_text(reader)) if part) if reader.whole_life else ""
 
 
 def rewrite_note(record: RequestRecord) -> str:

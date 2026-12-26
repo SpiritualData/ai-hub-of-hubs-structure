@@ -1,0 +1,44 @@
+"""Offer one thing unasked: what is worth saying to somebody before they have said a word, or that nothing is.
+
+One model call reads what stands around the person now and how they took the earlier offers. It first writes down what they have likely not seen, which serves any talk that follows, and answers with one thing, why it comes first now and what the system can do for them with it, or with quiet. The words the
+model is given are recorded lines of the hub's own brief (part ``one_thing_unasked``); what it answers is held to its form here, and an answer that does not keep it is quiet, never a guess."""
+from __future__ import annotations
+
+from typing import Any, Callable, Dict, Mapping, Optional, Sequence
+
+from hubofhubs.intelligence.critical_thinking.response_quality.em_dash_free import remove_em_dashes
+from hubofhubs.world.model_plumbing.solution_prompts.brief import brief_text
+from hubofhubs.world.model_plumbing.vendor_model_caller.claude_cli import extract_json_object
+
+from esoi import implementation
+
+TOOK, PASSED, SHOWN = "took", "passed", "shown"
+QUIET: Dict[str, Any] = {"noticed": [], "say": "", "why": "", "offer": "", "ask": "", "quiet": "nothing is worth raising now"}
+LONGEST = {"say": 160, "why": 200, "offer": 40, "ask": 300}
+EARLIER_READ = 12
+NOTICED, NOTICED_CHARS = 7, 420
+
+
+def earlier_lines(earlier: Sequence[Mapping[str, Any]]) -> str:
+    """How they took what was offered before, the newest last."""
+    said = {TOOK: "they took it up", PASSED: "they put it aside", SHOWN: "they saw it and did nothing with it"}
+    return "\n".join(f"- {row.get('at', '')}: {row.get('say', '')} ({said[row['outcome']]})" for row in list(earlier)[-EARLIER_READ:] if row.get("say") and row.get("outcome") in said)
+
+
+@implementation("offer-one-thing-unasked", "one_call_over_their_days")
+class OneCallOverTheirDays:
+    """One call with everything in view: which thing has most at stake now is a judgment over all of it at once, which no rule on single items makes."""
+
+    def offer(self, around: str, now: str, ask: Optional[Callable[[str], str]] = None, earlier: Sequence[Mapping[str, Any]] = (), language: str = "") -> Mapping[str, Any]:
+        if ask is None or not around.strip():
+            return dict(QUIET)
+        given = {name: text for name, text in (("taken", earlier_lines(earlier)), ("language", language)) if text}
+        around_them = brief_text("one_thing_unasked_data", {"now": now, "around": around, **given}, tuple(given))
+        prompt = "\n\n".join((brief_text("one_thing_unasked"), brief_text("one_thing_unasked_look"), around_them, brief_text("one_thing_unasked_form")))
+        got = extract_json_object(ask(prompt) or "") or {}
+        listed = got.get("noticed") if isinstance(got.get("noticed"), list) else []
+        noticed = [text for one in listed if (text := remove_em_dashes(" ".join(str(one or "").split()))) and len(text) <= NOTICED_CHARS][:NOTICED]
+        said = {key: remove_em_dashes(" ".join(str(got.get(key) or "").split())) for key in LONGEST}
+        if got.get("quiet") or not all(said.values()) or any(len(said[key]) > limit for key, limit in LONGEST.items()):
+            return {**QUIET, "noticed": noticed, "quiet": str(got.get("quiet") or QUIET["quiet"])}
+        return {**said, "noticed": noticed, "quiet": ""}

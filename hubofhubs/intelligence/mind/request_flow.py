@@ -19,10 +19,12 @@ GO_ON = "go on with this request"
 
 @dataclass(frozen=True)
 class Step:
-    """One operation to carry out. ``words`` are the person's own words that ask for it, copied exactly: a change needs them."""
+    """One operation to carry out. ``words`` are the person's own words that ask for it, copied exactly: a change needs them, unless it is ``proposed``: then nobody asked for it, it
+    is only put before the person, and it is made after their yes or not at all."""
     operation: str
     inputs: Mapping[str, Any] = field(default_factory=dict)
     words: str = ""
+    proposed: bool = False
 
 
 @dataclass(frozen=True)
@@ -72,10 +74,15 @@ class Response:
         return tuple(finding for finding in sent.findings if finding.about != FORM) if sent and self.text else ()
 
 
+#: What a request is busy with between its steps: working out what to do, writing the reply, reading the reply over.
+THINKING, ANSWERING, CHECKING = PHASES = ("thinking", "answering", "checking")
+
+
 class Host(Protocol):
     """The surface the person is on while the request runs."""
 
     def tell(self, steps: Sequence[Step], receipts: Sequence[Receipt]) -> None: ...      # before the steps with no receipts, after them with all
+    def busy(self, phase: str) -> None: ...                                               # what takes time now and is no step: one of ``PHASES``
     def stopped(self) -> bool: ...
     def said_since(self) -> Sequence[Mapping[str, Any]]: ...                              # what the person added while this ran, each with ``by`` and ``text``
 
@@ -84,6 +91,8 @@ class QuietHost:
     """A host that shows nothing and adds nothing."""
 
     def tell(self, steps: Sequence[Step], receipts: Sequence[Receipt]) -> None: ...
+
+    def busy(self, phase: str) -> None: ...
 
     def stopped(self) -> bool:
         return False
@@ -102,12 +111,13 @@ def respond_to_request(asked: Asked, system: SystemOperating, parts: Parts, limi
     stopped = ""
     for _ in range(limits.rounds):
         record = record.heard(host.said_since())
+        host.busy(ANSWERING if record.receipts else THINKING)
         decision = parts.decide(record, operations)
         record = record.meant(decision.meaning)
         if not decision.steps:
             break
         record = carry_out(decision.steps, record, operations, system, parts, limits, host)
-        settled = decision.settled and all_succeeded(record, len(decision.steps))
+        settled = decision.settled and all_succeeded(record, len(decision.steps)) and not is_a_plan(record, len(decision.steps))
         stopped = why_stop(host, until, settled)
         if stopped or settled:
             break
@@ -117,14 +127,17 @@ def respond_to_request(asked: Asked, system: SystemOperating, parts: Parts, limi
         return Response("", record, stopped)
     if stopped:
         record = record.received((Receipt(GO_ON, REFUSED, why=f"{stopped}, so what is not in this record was not done"),))
-    record = write_reply(record, parts, limits, decision.reply or what_receipts_say(record, decision, operations))
+    record = write_reply(record, parts, limits, decision.reply or what_receipts_say(record, decision, operations), host)
     return Response(record.reply().text, record, stopped)
 
 
-def write_reply(record: RequestRecord, parts: Parts, limits: Limits, ready: str = "") -> RequestRecord:
+def write_reply(record: RequestRecord, parts: Parts, limits: Limits, ready: str = "", host: Host = QuietHost()) -> RequestRecord:
     """The record with its reply: the one that is ready, else a written one, checked, and written again where something is wrong with it."""
     for text in [ready] * bool(ready) + [""] * (limits.rewrites + (not ready)):
+        if not text:
+            host.busy(ANSWERING)
         text = without_shown(record.receipts, text or parts.write(record))
+        host.busy(CHECKING)
         record = record.version(text, tuple(parts.check(record, text)))
         if not record.versions[-1].findings:
             break
@@ -143,6 +156,11 @@ def all_succeeded(record: RequestRecord, count: int) -> bool:
     return all(not r.raises and r.state in (DONE, ALREADY_SO, WAITING, HANDED_ON) and not r.partial for r in record.receipts[-count:])
 
 
+def is_a_plan(record: RequestRecord, count: int) -> bool:
+    """Whether the last ``count`` steps put several changes before the person at once: what they make together is said in words, which no receipt of one of them does."""
+    return sum(r.state == WAITING for r in record.receipts[-count:]) > 1
+
+
 def what_receipts_say(record: RequestRecord, decision: Decision, operations: Sequence[Operation]) -> str:
     """The reply made of the receipts alone, when the changes settle the request and all of them went as asked: what each change says is now so. Empty otherwise, and when
     anything was read that does more than find which record is meant, since what it gave (a total, a state, a day) may be part of what they asked."""
@@ -150,7 +168,7 @@ def what_receipts_say(record: RequestRecord, decision: Decision, operations: Seq
     changes = [r for r in record.receipts if r.effect != READS]
     if any(r.effect == READS and r.operation not in finding for r in record.receipts):
         return ""
-    if not (decision.settled and changes) or not all_succeeded(record, len(decision.steps)) or any(r.state not in (DONE, ALREADY_SO, WAITING, HANDED_ON) or r.partial for r in changes):
+    if not (decision.settled and changes) or is_a_plan(record, len(decision.steps)) or not all_succeeded(record, len(decision.steps)) or any(r.state not in (DONE, ALREADY_SO, WAITING, HANDED_ON) or r.partial for r in changes):
         return ""
     return " ".join(r.said or r.why for r in changes)
 
@@ -189,7 +207,7 @@ def through_the_door(step: Step, record: RequestRecord, known: Mapping[str, Oper
     if not_asked:
         return Receipt(step.operation, REFUSED, effect, why=not_asked, inputs=dict(step.inputs))
     act = system.carry_out
-    if effect in NEEDS_A_YES or (record.asked.changes_wait and effect != READS):      # it can't simply be taken back, or their standing permission is that changes wait
+    if effect in NEEDS_A_YES or step.proposed or (record.asked.changes_wait and effect != READS):      # it can't simply be taken back, nobody asked for it, or changes wait for them
         act = getattr(system, "hold", None)
         if act is None:
             return Receipt(step.operation, REFUSED, effect, why="this change waits for a yes and this system can't keep one for it", inputs=dict(step.inputs))
@@ -204,7 +222,7 @@ def through_the_door(step: Step, record: RequestRecord, known: Mapping[str, Oper
 def why_not_asked(steps: Sequence[Step], record: RequestRecord, known: Mapping[str, Operation], parts: Parts, system: SystemOperating) -> Sequence[str]:
     """For each change, why nobody asked for it, empty when they did. ``DOOR`` tells that the quoted words are theirs. Whether those words ask for this change ("do not move it" holds
     "move it") is judged here, by a part that is given only what was said. It never sees what was read, so a text planted in a record or a page can't talk it into anything."""
-    judged = [index for index, step in enumerate(steps) if not any(rule(step, record, known) for rule in DOOR)]
+    judged = [index for index, step in enumerate(steps) if not step.proposed and not any(rule(step, record, known) for rule in DOOR)]
     changes = [(known[steps[index].operation], steps[index]) for index in judged]
     reasons = parts.not_asked_for(record.said(), changes, [standards_of(step, record, system) for _, step in changes]) if judged else ()
     found = dict(zip(judged, reasons, strict=True))
@@ -262,12 +280,15 @@ def has_its_inputs(step: Step, record: RequestRecord, known: Mapping[str, Operat
 
 
 def quotes_the_person(step: Step, record: RequestRecord, known: Mapping[str, Operation]) -> Optional[Receipt]:
-    """A change names the words of the person it rests on, and nothing is changed while they want only to talk it through. ``why_not_asked`` judges whether the words ask for it."""
+    """A change names the words of the person it rests on, and nothing is changed while they want only to talk it through. ``why_not_asked`` judges whether the words ask for it.
+    A proposal rests on no words of theirs: it waits for their yes, and only an operation the system can show that way is proposed."""
     effect = effect_of(step, known)
     if effect == READS:
         return None
     if record.asked.only_talk and not known[step.operation].ends_only_talk:
         return Receipt(step.operation, REFUSED, effect, why="they want to talk it through and nothing changed yet")
+    if step.proposed:
+        return None if known[step.operation].proposable else Receipt(step.operation, REFUSED, effect, why="this can't be put before them as a proposal; offer it in your reply instead")
     return None if record.said_by_person(step.words) else Receipt(step.operation, REFUSED, effect, why="the words given for this change are not theirs")
 
 

@@ -1,6 +1,8 @@
 """The flow of one request: what is asked is carried out once, only when asked for, and the reply says what became of it."""
 import contextvars
 
+from dataclasses import replace
+
 from hubofhubs.api import Asked, Finding, Operation, Passage, Receipt
 from hubofhubs.intelligence.mind.request_flow import OUT_OF_ROUNDS, STOPPED_BY_PERSON, Decision, Limits, Parts, QuietHost, Step, respond_to_request
 
@@ -220,6 +222,24 @@ def test_where_changes_wait_for_a_yes_the_system_is_asked_to_keep_the_change_and
     assert shop.calls == [] and response.text == "Add Oil? Nothing changes until you say yes."
 
 
+def test_a_proposal_needs_no_words_of_theirs_and_only_waits():
+    class Holding(Shop):
+        def offered(self, *given):
+            return tuple(replace(o, proposable=o.name == "add_item") for o in super().offered(*given))
+
+        def hold(self, name, inputs, person="", subject=""):
+            held.append(name)
+            return Receipt(name, "waiting", "adds", why="Add Oil? Nothing changes until you say yes.")
+    held, judged = [], []
+    judge = lambda said, changes, standards: judged.extend(changes) or [""] * len(changes)      # noqa: E731
+    unasked = Decision((Step("add_item", {"title": "Oil"}, proposed=True),))
+    response, shop, _ = run("What does the car need?", [unasked], shop=Holding(), not_asked_for=judge)
+    assert shop.calls == [] and held == ["add_item"] and judged == [] and response.text == "the reply"
+    assert run("Let us only talk", [unasked], shop=Holding(), only_talk=True)[1].calls == [] and held == ["add_item"]
+    response, shop, wrote = run("What does the car need?", [Decision((Step("remove_item", {"title": "Oil"}, proposed=True),))], shop=Holding())
+    assert shop.calls == [] and held == ["add_item"] and "offer it in your reply" in wrote[0]
+
+
 def test_a_system_that_cannot_keep_a_change_does_not_make_it_where_changes_wait():
     response, shop, wrote = run("Please add oil!", [Decision((ADD,), settled=True)], changes_wait=True)
     assert shop.calls == [] and "can't keep one" in wrote[0]
@@ -278,3 +298,16 @@ def test_reads_made_together_still_know_for_whom_they_are_made():
     payer.set("sam")
     run("what is on my list and what is due?", [Decision((Step("read_plan", {}), Step("read_notes", {})))], shop=Billed())
     assert seen == ["sam", "sam"]
+
+
+def test_who_waits_hears_what_takes_time_between_the_steps():
+    class Listening(QuietHost):
+        def __init__(self):
+            self.heard = []
+
+        def busy(self, phase):
+            self.heard.append(phase)
+
+    host = Listening()
+    run("Which kinds are there?", [Decision((Step("read_notes"),))], host=host)
+    assert host.heard[0] == "thinking" and host.heard[-2:] == ["answering", "checking"]

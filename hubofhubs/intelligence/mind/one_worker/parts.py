@@ -21,6 +21,7 @@ class Reader:
     voice: str = ""
     preferences: Tuple[str, ...] = ()
     private_roots: Tuple[str, ...] = ()
+    whole_life: bool = False      # what stands around their days is in the request: the reply weighs it, and is told how as the last thing before it answers
 
 
 def one_worker_parts(turn: Turn, ask: Callable[[str], str], reader: Reader = Reader(), judge: Optional[ClaimJudging] = None) -> Parts:

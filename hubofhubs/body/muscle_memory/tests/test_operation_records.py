@@ -317,3 +317,8 @@ def test_two_steps_of_the_same_call_each_take_their_own_values_and_a_value_for_o
     ran.clear()
     run_proposed(waiting, {"1.start": "08:00", "1.note": "blue", "2.start": "09:00"}, run_step)
     assert ran == [{"1.title": "stamps", "1.start": "08:00", "1.note": "blue"}, {"2.title": "ink", "2.start": "09:00"}]
+
+
+def test_several_values_read_as_a_list_and_not_as_code():
+    from hubofhubs.body.muscle_memory.operation_records import display_of
+    assert display_of("text", ["Mon", "Thu"]) == "Mon, Thu" and display_of("time", ["07:00"]) == "7:00 AM"

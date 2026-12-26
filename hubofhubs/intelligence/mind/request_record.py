@@ -176,6 +176,10 @@ def plain_words(text: str) -> str:
 SHOWN_BESIDE = ("They see this beside your reply, and what is asked next, so repeat neither and don't ask the next question. When their message also asks or needs something else, "
                 "your reply is the answer to that, in full, and nothing about this. Only when it holds nothing else, reply with exactly this sentence: {}")
 
+#: What a worker is told of a change that waits for the person's yes.
+WAITS_BESIDE = ("They see it in full with your reply: each item with its day and hour, and the button that carries it out. So your reply lists none of these items, names none of their days or hours again and "
+                "does not explain the button. One sentence says what it does for them and why, and the rest of the reply is what only you can say: to the person, about what matters most.")
+
 
 #: What a change may leave out of step: it is looked at, and only what does not fit any more is offered.
 RAISES = ("Look at this before you reply: {} Name each one that no longer fits, say what it would become, and offer to change it. Change none of them yourself, except what is only proposed and still waits for their yes: "
@@ -225,6 +229,7 @@ def told(receipt: Receipt) -> str:
     asked = f'They asked for it with: "{receipt.words}"' if receipt.words else ""
     lines = [head] + [text for text in (asked, receipt.said, receipt.why, "missing: " + ", ".join(receipt.missing) if receipt.missing else "",
                                        SHOWN_BESIDE.format(receipt.said) if receipt.shown and receipt.state == DONE else "",
+                                       WAITS_BESIDE if receipt.state == WAITING else "",
                                        RAISES.format(receipt.raises) if receipt.raises else "") if text]
     for passage in receipt.passages:
         source = [passage.where, f"written by {passage.written_by}" if passage.written_by else "writer not recorded",

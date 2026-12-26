@@ -119,6 +119,7 @@
    "match-requests-to-labeled-examples": "hubofhubs",
    "merge-context-into-one-view": "hubofhubs",
    "migrate-a-prompt-to-a-solution": "hubofhubs",
+   "offer-one-thing-unasked": "hubofhubs",
    "offer-steps-that-similar-requests-needed": "hubofhubs",
    "operate-connected-systems": "hubofhubs",
    "pass-requests-through-every-relevant-solution": "hubofhubs",
@@ -794,6 +795,12 @@
   },
   "modules": {
    "accounted_gate": "hubofhubs.world.model_plumbing.solution_prompts.migrate"
+  }
+ },
+ "offer-one-thing-unasked": {
+  "default": "one_call_over_their_days",
+  "modules": {
+   "one_call_over_their_days": "hubofhubs.consciousness.judgment_calls.one_thing_unasked.choosing"
   }
  },
  "offer-steps-that-similar-requests-needed": {

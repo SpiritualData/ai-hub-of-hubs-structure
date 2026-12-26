@@ -316,6 +316,12 @@ NAMES = {
     "hubofhubs.consciousness.judgment_calls.next_question.choosing": (
         "MostImportantAlways", "OldestFirst", "WorthLessTheInterruption",
     ),
+    "hubofhubs.consciousness.judgment_calls.one_thing_unasked.interface": (
+        "OfferingUnasked",
+    ),
+    "hubofhubs.consciousness.judgment_calls.one_thing_unasked.choosing": (
+        "OneCallOverTheirDays",
+    ),
     "hubofhubs.intelligence.mind.kept_path.interface": (
         "KeptOutputs", "NothingHappened", "PathContinuing", "PathResult", "PathStep",
     ),

@@ -9,12 +9,16 @@ from hubofhubs.intelligence.critical_thinking.response_quality.figure_grounding 
 from hubofhubs.intelligence.mind.request_flow import Step
 from hubofhubs.world.model_plumbing.vendor_model_caller.tool_calling import ToolCall, ToolSpec
 
-#: The two inputs every change tool has beside its own.
-THEIR_WORDS, SETTLES = "their_words", "settles"
+#: The two inputs every change tool has beside its own, and the one of a change that may be proposed.
+THEIR_WORDS, ELSE_SAID, PROPOSED = "their_words", "else_said", "proposed"
 CHANGE_INPUTS = {
     THEIR_WORDS: {"type": "string", "description": "Their words that ask for this, copied exactly."},
-    SETTLES: {"type": "boolean", "description": "True when this message's changes are all it holds. False when it also asks a question or says something that needs an answer."},
+    ELSE_SAID: {"type": "string", "description": "Everything their message holds besides the words that ask for its changes, copied exactly: a question, how they or somebody else feels, what somebody said to them, a reason that weighs on them. Empty only when it holds nothing else."},
 }
+PROPOSAL = {PROPOSED: {"type": "boolean", "description": "True when they did not ask for this change and you recommend it. It is shown with your reply, each value open to them, and happens only when they say yes. Then leave their_words empty and give only what a person would write in a diary (what, day, hour, length)."}}
+
+#: Words of a message that may stand beside the ones that ask for a change and still say nothing (please, thank you so).
+SMALL_TALK = 3
 
 
 def tool_name(operation: str) -> str:
@@ -29,11 +33,12 @@ def tool_of(operation: Operation) -> ToolSpec:
     schema["type"] = "object"
     schema["properties"] = dict(schema.get("properties") or {name: {} for name in schema.get("required") or ()})
     if operation.effect != READS:
-        taken = [name for name in CHANGE_INPUTS if name in schema["properties"]]
+        added = {**CHANGE_INPUTS, **(PROPOSAL if operation.proposable else {})}
+        taken = [name for name in added if name in schema["properties"]]
         if taken:      # left as it is, the operation would never be given its own input
             raise ValueError(f"{operation.name}: rename its input {', '.join(taken)}, every change already has one of that name")
-        schema["properties"].update(CHANGE_INPUTS)
-        schema["required"] = list(schema.get("required") or ()) + [THEIR_WORDS]
+        schema["properties"].update(added)
+        schema["required"] = list(schema.get("required") or ()) + ([] if operation.proposable else [THEIR_WORDS]) + [ELSE_SAID]
     return ToolSpec(tool_name(operation.name), " ".join(part for part in described if part), schema)
 
 
@@ -53,10 +58,30 @@ def step_of(call: ToolCall, by_tool: Mapping[str, Operation]) -> Step:
     operation = by_tool.get(call.name)
     if operation is None or operation.effect == READS:
         return Step(operation.name if operation else call.name, dict(call.args))
-    inputs = {name: value for name, value in call.args.items() if name not in (THEIR_WORDS, SETTLES)}
-    return Step(operation.name, inputs, str(call.args.get(THEIR_WORDS) or ""))
+    inputs = {name: value for name, value in call.args.items() if name not in (THEIR_WORDS, ELSE_SAID, PROPOSED)}
+    words = str(call.args.get(THEIR_WORDS) or "")
+    return Step(operation.name, inputs, words, operation.proposable and (is_true(call.args.get(PROPOSED)) or not words.strip()))      # with no words of theirs it is a proposal, said or not
 
 
-def settles(calls: Sequence[ToolCall], by_tool: Mapping[str, Operation]) -> bool:
-    """Whether the worker said that these calls, all changes, leave nothing more to do when they succeed."""
-    return all(call.name in by_tool and by_tool[call.name].effect != READS and call.args.get(SETTLES) in (True, "true") for call in calls)
+def is_true(given: object) -> bool:
+    return given in (True, "true")
+
+
+def settles(calls: Sequence[ToolCall], by_tool: Mapping[str, Operation], message: str) -> bool:
+    """Whether these calls, all changes, leave nothing more to say when they succeed: the worker copied nothing else out of the message, and the words it copied for the changes, with
+    what the changes hold, are nearly all of it. Both are looked at, since a worker asked only whether something is left passed over what somebody told in passing. A proposal never settles: the reply says why it is made."""
+    return (all(call.name in by_tool and by_tool[call.name].effect != READS and nothing_else(call) and not step_of(call, by_tool).proposed for call in calls)
+            and left_over(message, [value for call in calls for name, value in call.args.items() if name != ELSE_SAID and isinstance(value, str)]) <= SMALL_TALK)
+
+
+def nothing_else(call: ToolCall) -> bool:
+    """Whether the call says that the message holds nothing else; a call that leaves it out does not say so."""
+    return ELSE_SAID in call.args and not re.search(r"\w", str(call.args[ELSE_SAID] or ""))
+
+
+def left_over(message: str, quotes: Sequence[str]) -> int:
+    """How many words of the message none of the quotes holds, each quote taken where it stands."""
+    left = " ".join(re.findall(r"\w+", message.lower()))
+    for quote in sorted({" ".join(re.findall(r"\w+", quote.lower())) for quote in quotes} - {""}, key=len, reverse=True):
+        left = re.sub(rf"(?<!\S){re.escape(quote)}(?!\S)", " ", left)
+    return len(left.split())

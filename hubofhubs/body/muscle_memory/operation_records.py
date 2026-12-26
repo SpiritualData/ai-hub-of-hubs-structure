@@ -212,9 +212,11 @@ def resolve(value: Any, namespace: Mapping[str, Any]) -> Any:
 
 
 def display_of(kind: str, value: Any) -> str:
-    """What a person reads for a raw value of a field type: a time as ``3:00 PM``, a day as ``Tue, Dec 15``, a boolean as Yes or No."""
+    """What a person reads for a raw value of a field type: a time as ``3:00 PM``, a day as ``Tue, Dec 15``, a boolean as Yes or No, several as a list with commas."""
     if value in (None, ""):
         return ""
+    if isinstance(value, (list, tuple)):
+        return ", ".join(display_of(kind, one) for one in value)
     try:
         if kind == "time":
             hour, minute = [int(part) for part in str(value).split(":")[:2]]
