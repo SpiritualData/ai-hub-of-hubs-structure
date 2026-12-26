@@ -12,6 +12,7 @@ from hubofhubs.intelligence.mind.delegation.delegation import HANDS, ROLE, allow
 from hubofhubs.intelligence.mind.response_writer.writer import GO_AHEAD, REFUSALS
 from hubofhubs.self.steps import step_action_of
 from hubofhubs.world.model_plumbing.solution_prompts.brief import brief_text
+from hubofhubs.world.tools.file_reading.read_files import names_in
 
 EFFECT_OF_STEP = {"answer": READS, "read": READS, "search": READS, "update": CHANGES}      # every other step is work another worker carries out
 PREPARED, SOLUTIONS = "merge-context-into-one-view", "find-relevant-solutions"      # what Intelligence prepared, read by the worker like any record
@@ -55,6 +56,7 @@ class HubOperations:
         self.results: List[Dict[str, Any]] = []
         self.taken: List[Any] = []      # the steps of the gate, for the record above
         self.spent = 0.0
+        self.files = names_in()      # of the folder the person works in, which the reads are made in
 
     def offered(self, request: str = "", person: str = "", subject: str = "") -> Sequence[Operation]:
         offered = []
@@ -66,7 +68,10 @@ class HubOperations:
             effect = effect_of(category)
             # A change they haven't allowed stays open, so that asking for one ends in a recorded refusal that says how to allow it; no worker is built for it.
             why = not_set_up(self.tools, category) if allowed(category, self.authority) else REFUSALS["authority"] if effect == READS else ""
-            offered.append(Operation(category, brief_text("hub_operation_" + category.replace("-", "_")), inputs=INPUTS.get(category, GOAL_INPUTS),
+            does = brief_text("hub_operation_" + category.replace("-", "_"))
+            if category == READ_FILES and not why and self.files:
+                does += f" It holds: {self.files}."
+            offered.append(Operation(category, does, inputs=INPUTS.get(category, GOAL_INPUTS),
                                      effect=effect, open=not why, closed_because=why))
         return offered
 
@@ -103,7 +108,10 @@ class HubOperations:
             budget["usd"] = budget["usd"] - self.spent
         result = dict(self.delegation.delegate(pieces=[piece], authority=self.authority, budget=budget, cancelled=self.cancelled, context=self.view or None)[0])
         self.results.append(result)
-        return receipt_of(name, effect, result)
+        receipt = receipt_of(name, effect, result)
+        if name == READ_FILES and result.get("met") is False and self.files:      # a name that is not there is answered with those that are
+            return Receipt(name, DONE, passages=(*receipt.passages, Passage(f"The folder holds: {self.files}")))
+        return receipt
 
     def gated(self, piece: Mapping[str, Any], name: str, effect: str) -> Optional[Receipt]:
         """The receipt that says why a change is not handed on, None when it may be."""

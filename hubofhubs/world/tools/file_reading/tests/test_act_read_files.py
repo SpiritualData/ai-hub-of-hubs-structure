@@ -22,3 +22,15 @@ def test_a_path_outside_the_folder_is_refused(tmp_path):
     (tmp_path / "secret.txt").write_text("s")
     with pytest.raises(ValueError, match="outside the folder"):
         FolderReader().read(str(tmp_path / "inner"), ["../secret.txt"])
+
+
+def test_the_names_of_a_folder_come_nearest_first_and_say_when_there_are_more(tmp_path):
+    from hubofhubs.world.tools.file_reading import read_files
+    (tmp_path / "notes" / "old").mkdir(parents=True)
+    (tmp_path / ".git").mkdir()
+    for name in ("prices.csv", "notes/a.md", "notes/old/b.md", ".git/config", ".env"):
+        (tmp_path / name).write_text("x")
+    assert read_files.names_in(str(tmp_path)) == "prices.csv, notes/a.md, notes/old/b.md"
+    for n in range(read_files.MOST_NAMES):
+        (tmp_path / f"f{n:03}.txt").write_text("x")
+    assert read_files.names_in(str(tmp_path)).endswith(", and more") and read_files.names_in(str(tmp_path / "nowhere")) == ""
