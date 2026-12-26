@@ -215,6 +215,8 @@ ahohs work --max-spend 5 --max-time 30m "..."         # ceilings (or unlimited);
 ahohs chat                               # talk to the whole hub line by line
 ```
 
+What you settle in passing (a rule from now on, a decision and why, a step that is reached) is kept in the `esoi/` folder of the project you work in, and the next session follows it. The reply lists what was kept. Where the repository has a remote, your own words are left out. To keep nothing: `--keep off` for one run, `git config ahohs.keep off` for one repository, `AHOHS_KEEP=off` everywhere.
+
 Keys while it works: Esc stops and keeps the session, a typed line steers, Tab shows the structure tree (Up, Down, Right and Left move through it and open a solution), `?` lists the keys. A consumer binds `hubofhubs.api.WorkTerminal` to its own harnesses and commands: [talk to the hub in a terminal](docs/how-to/talk-to-the-hub-in-a-terminal.md).
 
 ## What is measured
