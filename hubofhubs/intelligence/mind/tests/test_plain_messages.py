@@ -120,3 +120,15 @@ def test_a_question_about_the_app_reads_its_documentation_with_no_model_call_for
     response, _ = run("Who sees it?", model, shop=shop, reader=Reader(whole_life=True), conversation=({"by": "p1", "text": "I made a list"}, {"by": "assistant", "text": "Good."}))
     assert response.text == "A list is seen by you alone." and shop.calls == [("read_help", {"question": "I made a list Who sees it?"})]
     assert len(model.given) == 1 and "A list is private." in shown(model) and "They ask about this app" in shown(model)
+
+
+def test_the_reason_beside_a_plain_order_needs_no_reply_and_a_question_beside_it_does():
+    def model(else_said):
+        found = Model(calls(("add_item", {"title": "Oil", "their_words": "add oil", "else_said": else_said, "told_when_done": ""})), says("It is Monday."))
+        found.holds = '["plain_order"]'
+        return found
+
+    reason, asked = model(""), model("is it Monday?")
+    done, _ = run("We ran out last week when my sister came, add oil", reason, reader=Reader(whole_life=True))
+    answered, _ = run("Add oil, is it Monday?", asked, reader=Reader(whole_life=True))
+    assert len(reason.given) == 1 and "Oil" in done.text and answered.text == "It is Monday."

@@ -19,7 +19,8 @@ PROPOSAL = {PROPOSED: {"type": "boolean", "description": "True when they did not
 
 #: What a change tool also asks for where the message is a plain order, so that the reply needs no turn of its own: a model that calls a tool seldom writes beside the call, and always fills in its inputs.
 TOLD = "told_when_done"
-REPLY_BESIDE = {TOLD: {"type": "string", "description": "Empty as a rule: what this changes is told to them for you, with its name, day and figures. Only when it runs into something, moves a total or a limit of theirs, their message holds more than the order, or it is in another language than English: your whole reply for when this has gone through, as YOUR REPLY says, in the language of their message. With several changes in one turn it stands on the last one, for all of them."}}
+REPLY_BESIDE = {ELSE_SAID: {"type": "string", "description": "What their message holds that is neither the order nor the reason for it, copied exactly: a question, something that hurts or worries them, what somebody said to them. Empty as a rule."},
+                TOLD: {"type": "string", "description": "Empty as a rule: what this changes is told to them for you, with its name, day and figures. Only when it runs into something, moves a total or a limit of theirs, their message holds more than the order, or it is in another language than English: your whole reply for when this has gone through, as YOUR REPLY says, in the language of their message. With several changes in one turn it stands on the last one, for all of them."}}
 
 #: Words of a message that may stand beside the ones that ask for a change and still say nothing (please, thank you so).
 SMALL_TALK = 3
@@ -71,11 +72,12 @@ def is_true(given: object) -> bool:
     return given in (True, "true")
 
 
-def settles(calls: Sequence[ToolCall], by_tool: Mapping[str, Operation], message: str) -> bool:
+def settles(calls: Sequence[ToolCall], by_tool: Mapping[str, Operation], message: str, plain_order: bool = False) -> bool:
     """Whether these calls, all changes, leave nothing more to say when they succeed: the worker copied nothing else out of the message, and the words it copied for the changes, with
-    what the changes hold, are nearly all of it. Both are looked at, since a worker asked only whether something is left passed over what somebody told in passing. A proposal never settles: the reply says why it is made."""
+    what the changes hold, are nearly all of it. Both are looked at, since a worker asked only whether something is left passed over what somebody told in passing. A proposal never settles: the reply says why it is made.
+    In a ``plain_order`` words may stand beside it, since the reason for it needs no answer: there the worker was asked for what is neither."""
     return (all(call.name in by_tool and by_tool[call.name].effect != READS and nothing_else(call) and not step_of(call, by_tool).proposed for call in calls)
-            and left_over(message, [value for call in calls for name, value in call.args.items() if name != ELSE_SAID and isinstance(value, str)]) <= SMALL_TALK)
+            and (plain_order or left_over(message, [value for call in calls for name, value in call.args.items() if name != ELSE_SAID and isinstance(value, str)]) <= SMALL_TALK))
 
 
 def told_beside(calls: Sequence[ToolCall], by_tool: Mapping[str, Operation]) -> str:

@@ -54,6 +54,7 @@ class Conversation:
         self.waiting: List[ToolCall] = []                  # calls that have no result yet
         self.receipts_sent = self.added_sent = 0
         self.whole_life = reader.whole_life                 # until a message turns out to need no look at their life
+        self.plain_order = False                            # the message is known to hold an order and nothing else
         self.owed = ""                                      # the brief for this message, when the worker began to look before it was known
 
     # ---- the two parts of the flow ----------------------------------------------------------------------------------------------------------------------------------------
@@ -68,7 +69,7 @@ class Conversation:
         got = got or self.next_turn()
         if got.calls:
             told = told_beside(got.calls, self.by_tool)
-            settled = bool(told) or settles(got.calls, self.by_tool, record.asked.words)
+            settled = bool(told) or settles(got.calls, self.by_tool, record.asked.words, self.plain_order)
             beside = self.clean(told or got.text) if settled and self.reader.whole_life else ""      # written with the calls, so that it costs no turn of its own
             return Decision(tuple(step_of(call, self.by_tool) for call in got.calls), reply=beside, settled=settled)
         return Decision(reply=self.clean(got.text))
@@ -112,7 +113,8 @@ class Conversation:
                 found = look.result() if look else None
         if looks and ABOUT_THE_APP in held:
             found = self.documentation(record)
-        if PLAIN_ORDER in held:
+        self.plain_order = PLAIN_ORDER in held
+        if self.plain_order:
             self.tools = [tool_of(op, True) for op in self.by_tool.values()]
         self.whole_life = not needs_no_look(held)
         brief = whole_life_text(WHOLE_LIFE if self.whole_life else INSTEAD, self.reader, held)
