@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- A second reader is left out only for somebody who has waited 30 seconds, no longer 8: without one, 9 of 13 whole lives were served well, with one 11 to 13. What has its last day today is kept, made small or let go with what it costs.
 - The brief of a reply to somebody whose whole life is in view is a few principles of about 520 words, in place of 2,000 words of rules for one situation or another, and no longer waits for a reading of which situations a message holds. A second reader, who did not write the reply, says what would help this person more, and what would tell them of a feeling or a failing they never spoke of.
 - Digest by need keeps a finding when the model wrote a wrong phrase for how sure it is, and when it cited an id in the brackets it was shown in. Both threw a true finding away before.
 - What a request settles for later is specified beside the reply, in the ESOI specifications of the folder or subject it belongs to, and one line says what was kept: a decision and why, a standing rule, what success is, an alternative ruled out, a milestone met. What is specified already and bears on a request is read before it. Nobody has to ask for either, and a place with no specifications gets them with the first thing worth keeping. Where changes wait for a person's yes, it is worked out on a draft that writes nothing and put up as one thing. New solution `specify-what-work-settles` under Critical Thinking; a consumer binds its own place with `Specified`.

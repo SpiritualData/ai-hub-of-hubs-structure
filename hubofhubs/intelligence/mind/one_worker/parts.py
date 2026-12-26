@@ -19,8 +19,9 @@ from hubofhubs.world.model_plumbing.vendor_model_caller.tool_calling import user
 from hubofhubs.world.model_plumbing.via_vendor import ViaVendor
 
 
-#: Seconds after which a finished reply is no longer read by a second reader. What that one adds takes 6 to 9 seconds more, and whoever has waited this long is helped more by the reply.
-TIME_FOR_A_SECOND_READER = 8.0
+#: Seconds after which a finished reply is no longer read by a second reader, who adds 6 to 9 seconds. With 8 here none of the replies that weigh a life had one, and 9 of 13 lives
+#: were served well against 11 with one (2026-12-26), so it is only left out for somebody who has already waited very long.
+TIME_FOR_A_SECOND_READER = 30.0
 
 
 @dataclass(frozen=True)
