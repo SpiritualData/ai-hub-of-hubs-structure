@@ -74,6 +74,7 @@ SPECIFIED NOW (judge this, and only what is new or changed in it)
 
 Reply with JSON only: {{"faults": [{{"kind": "...", "words": "<copied from what is specified now>", "why": "<a few words, for said_again: where it is said already>", "misleads": <true when somebody who works by this text would do something the person did not want or would believe something false about them, false when it is only a loose or needless word>}}, ...]}}"""
 MAY_BE_LOOSE = 2                   # texts worded loosely, without misleading anybody, that a specification may hold; it may hold nothing that misleads
+TOLERATED = "(tolerated) "         # such a fault is told with the case and does not fail it
 MAY_REPEAT = 0.25                  # the share of its texts that may say again what another says: a purpose, a vision and a problem each have to be there, and always overlap a little
 UNFINISHED = "It goes round again for, calls unfinished, or asks them to save or approve, something that is only to hold later (a rule from now on, a decision, a milestone that is reached or dropped), and that is not part of what was to be made now"
 
@@ -114,7 +115,7 @@ def judged(prompt):
 
 
 def faults_in(now, before, sessions, files):
-    """What is wrong with what was specified, one line for each fault that counts."""
+    """What is wrong with what was specified, one line for each fault; one that does not count says so."""
     from hubofhubs.intelligence.critical_thinking.what_work_settles.settle import plain
     text = text_of(now)
     if text == text_of(before):
@@ -124,7 +125,7 @@ def faults_in(now, before, sessions, files):
     again, wrong = [f for f in named if f.get("kind") == "said_again"], [f for f in named if f.get("kind") in ("contradiction", "made_up", "passing")]
     loose = [f for f in wrong if f["kind"] == "made_up" and f.get("misleads") is False]
     counted = [f for f in wrong if f not in loose] + (loose if len(loose) > MAY_BE_LOOSE else []) + (again if len(again) > max(2, MAY_REPEAT * texts_of(now)) else [])
-    return [f"{f['kind']}: {f['words'][:120]!r} ({f.get('why')})" for f in counted]
+    return [("" if f in counted else TOLERATED) + f"{f['kind']}: {f['words'][:120]!r} ({f.get('why')})" for f in counted + [f for f in again + loose if f not in counted]]
 
 
 def texts_of(tables):
@@ -269,7 +270,7 @@ def score_case(fn, case):
         found = problems_with(folder, case, sessions, before)
         told = "\n\n".join(f"[{s['door']}, {s['seconds']} s] {s['words']}\n--> {s['said']}\n{s['error']}" for s in sessions)
         (top / "told.txt").write_text(f"{told}\n\nPROBLEMS\n{chr(10).join(found) or 'none'}\n\nSPECIFIED\n{text_of(specified(folder))}\n", encoding="utf-8")
-        return dict(ok=not found, got=sessions[-1]["said"][:60], note="; ".join(found)[:400], kind=case["kind"])
+        return dict(ok=all(one.startswith(TOLERATED) for one in found), got=sessions[-1]["said"][:60], note="; ".join(found)[:400], kind=case["kind"])
     finally:
         if not kept:
             shutil.rmtree(top, ignore_errors=True)

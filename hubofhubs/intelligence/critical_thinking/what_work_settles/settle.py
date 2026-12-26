@@ -129,6 +129,10 @@ class Writing:
         except Refused as why:
             self.refused.append(f"{kind or 'an item'} {label(item)!r}: {why}")
             return
+        except Exception:      # noqa: BLE001  the place failed on this one: what was written before it is there and has to be told
+            log.warning("one thing could not be written", exc_info=True)
+            self.refused.append(f"{kind or 'an item'} {label(item)!r}: the place it goes to failed")
+            return
         if line:
             self.kept.append(line)
         self.tables = self.writer.read(self.subject)
