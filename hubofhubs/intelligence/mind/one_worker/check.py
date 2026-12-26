@@ -25,15 +25,15 @@ REPLY_GIVEN = "THE REPLY"
 
 
 def check_reply(record: RequestRecord, text: str, operations: Sequence[Operation], judge: ClaimJudging, ask: Callable[[str], str],
-                private_roots: Sequence[str] = ()) -> List[Finding]:
-    """What is wrong with ``text`` as the reply to this record, empty when nothing is."""
+                private_roots: Sequence[str] = (), liked: str = "", brief: bool = False) -> List[Finding]:
+    """What is wrong with ``text`` as the reply to this record, empty when nothing is. ``liked`` is how this reader asked to be answered, and ``brief`` holds the reply to the length a person reads at once."""
     if not text.strip():
         return [Finding(REQUEST, "There is no reply.")]
     evidence = record.view() + (f"\nnow {record.asked.now}" if record.asked.now else "")
     found = unseen_sources(text, evidence) + wrong_dates(record, text, evidence) + wrong_form(text, private_roots) + unlinked_pages(record, text) + untold_changes(record, text)
-    passed = passed_before(record)
-    doubts = [finding for finding in wrong_figures(record, text, evidence) + judged(record, text, operations, judge, ask, passed) if finding.words not in passed]
-    return found + looked_at_again(doubts, text, evidence_for(record, operations), judge, ask)
+    passed, asked_of_whole = passed_before(record), about_the_whole(text, liked, brief)
+    doubts = [finding for finding in wrong_figures(record, text, evidence) + judged(record, text, operations, judge, ask, asked_of_whole, passed) if finding.words not in passed]
+    return found + looked_at_again(doubts, text, evidence_for(record, operations), judge, ask, asked_of_whole)
 
 
 def passed_before(record: RequestRecord) -> Set[str]:
@@ -140,7 +140,8 @@ def has_nothing_to_judge(record: RequestRecord, sentences: Sequence[str], text: 
     return all(s.endswith("?") for s in sentences) or (bool(text.strip()) and text.strip() in said)
 
 
-def judged(record: RequestRecord, text: str, operations: Sequence[Operation], judge: ClaimJudging, ask: Callable[[str], str], passed: Set[str] = frozenset()) -> List[Finding]:
+def judged(record: RequestRecord, text: str, operations: Sequence[Operation], judge: ClaimJudging, ask: Callable[[str], str], asked_of_whole: Mapping[str, str],
+           passed: Set[str] = frozenset()) -> List[Finding]:
     """Two model calls side by side: each sentence against the record, and the reply as a whole against what was asked. In one call the questions about the whole were passed over one
     time in four, since the sentences took the attention (44 of 60 faulty replies found, against 60 of 60 apart, and no sound one doubted either way). A sentence that ``passed`` in an
     earlier version is not judged again. Judging the sentences in groups of three, side by side, saves up to two seconds and is wrong more often (measured on the reply cases)."""
@@ -149,12 +150,12 @@ def judged(record: RequestRecord, text: str, operations: Sequence[Operation], ju
         return []
     sentences = [sentence for sentence in sentences if sentence not in passed]
     task, evidence = brief_text("one_worker_check_task"), evidence_for(record, operations)
-    whole = [brief_text(brief) for brief in ABOUT_THE_WHOLE.values()]
+    whole = list(asked_of_whole.values())
     with ScopedThreadPoolExecutor(max_workers=2) as pool:
         of_sentences = pool.submit(verdicts_for, sentences, task, evidence, judge, ask)
         of_whole = pool.submit(verdicts_for, whole, task, f"{evidence}\n\n{REPLY_GIVEN}\n{text}", judge, ask)
         verdicts = {**of_sentences.result(), **{len(sentences) + place: verdict for place, verdict in of_whole.result().items()}}
-    return [finding for index in range(len(sentences) + len(whole)) for finding in found_on(index, sentences, verdicts.get(index))]
+    return [finding for index in range(len(sentences) + len(whole)) for finding in found_on(index, sentences, verdicts.get(index), list(asked_of_whole))]
 
 
 def evidence_for(record: RequestRecord, operations: Sequence[Operation]) -> str:
@@ -176,18 +177,41 @@ USUAL_AS_TARGET = "It treats how much they usually do as a target they reached o
 UNAGREED_HOUR = "It moves something agreed with somebody else as if the new day were settled. Say in half a sentence that the day only holds the place until the other side answers, and that the message goes out first."
 NOT_MADE_SMALL = "It leaves somebody who is overwhelmed, ill or worn out with a task and does not make it small. Name the smallest form of it that counts, and keep the rest of the reply to a line or two with no list of days."
 NOT_ENOUGH = "It says that they have done enough or that nothing more is needed, and then still offers or suggests something more. Leave that out, say what they did and what the rest is good for, and end there."
+TOO_LONG = "It is too long to be taken in at once. Cut it to 100 words at most, beside a message for somebody else: keep what answers them, what meets how they feel, and the one act. Leave out second advice, side figures, warnings and whatever the card already shows."
+NOT_AS_LIKED = "It does not keep to how they asked to be answered. Cut it down to that: keep the one idea that answers them, and leave out every other."
+OUT_OF_ORDER = "Something in it, or in what it proposes, stands on a day before the thing that has to come first, or does not fit what the reply says or what they were told before. Put what comes first on its day, let the rest wait for it, and say the same in both places."
 #: What is asked about the reply as a whole, after its sentences: the finding and the brief of its claim. Each is a claim of its own, since one buried in another is often passed over.
 ABOUT_THE_WHOLE = {LEFT_OUT: "one_worker_check_whole", NO_OFFER: "one_worker_check_offer", ARGUED_AGAIN: "one_worker_check_once", SAID_TWICE: "one_worker_check_said_once", NO_DAYS: "one_worker_check_when",
                    NOT_READY: "one_worker_check_ready", WRONG_LANGUAGE: "one_worker_check_language", OVERLOOKED: "one_worker_check_overlooked", PASSED_OVER: "one_worker_check_felt", ONLY_OFFERED: "one_worker_check_written_out",
                    CLASH_UNTOLD: "one_worker_check_clash", USUAL_AS_TARGET: "one_worker_check_usual", UNAGREED_HOUR: "one_worker_check_unagreed", NOT_MADE_SMALL: "one_worker_check_small",
-                   NOT_ENOUGH: "one_worker_check_enough"}
+                   NOT_ENOUGH: "one_worker_check_enough", OUT_OF_ORDER: "one_worker_check_order"}
 
 
-def looked_at_again(doubts: Sequence[Finding], text: str, evidence: str, judge: ClaimJudging, ask: Callable[[str], str]) -> List[Finding]:
+FOR_SOMEBODY_ELSE = re.compile("\u201c[^\u201d]{25,}\u201d|\"[^\"\\n]{25,}\"")
+WORDS_READ_AT_ONCE = 130      # up to here about eight in ten replies served the person well, beyond it four in ten (90 talks rated on 2026-12-26)
+
+
+def words_in(text: str) -> int:
+    """The words a person reads, an address behind a link not counted."""
+    return len(re.findall(r"[^ \n]*[^\W_][^ \n]*", PAGE_LINK.sub(lambda found: found.group(0)[:found.start(1) - found.start() - 2], text)))
+
+
+def about_the_whole(text: str, liked: str = "", brief: bool = False) -> Dict[str, str]:
+    """The finding and the claim of each question about the reply as a whole. How they like replies is asked only of those who said it, and the length only of a long one; the words are counted by code,
+    since a model counts them badly."""
+    claims = {why: brief_text(brief) for why, brief in ABOUT_THE_WHOLE.items()}
+    if liked.strip():
+        claims[NOT_AS_LIKED] = f"{brief_text('one_worker_check_liked')} How they like replies: {' '.join(liked.split())} The reply has {words_in(text)} words."
+    elif brief and words_in(FOR_SOMEBODY_ELSE.sub("", text)) > WORDS_READ_AT_ONCE:
+        claims[TOO_LONG] = brief_text("one_worker_check_length")
+    return claims
+
+
+def looked_at_again(doubts: Sequence[Finding], text: str, evidence: str, judge: ClaimJudging, ask: Callable[[str], str], asked_of_whole: Mapping[str, str]) -> List[Finding]:
     """The doubts that stay when what was doubted is read once more, alone: each doubted sentence, and the reply as a whole where a part seemed left out. A reply wrongly doubted
     costs a rewrite, which often loses what was right in it: a sum worked out from the record, or the conclusion that helps the person. What gets no answer stays doubted."""
     claims = {sentence: sentence for sentence in sentences_of(text) if any(finding.words == sentence for finding in doubts)}
-    claims.update({why: f"{brief_text(brief)} The reply: {' '.join(text.split())}" for why, brief in ABOUT_THE_WHOLE.items() if any(finding.why == why for finding in doubts)})
+    claims.update({why: f"{claim} The reply: {' '.join(text.split())}" for why, claim in asked_of_whole.items() if any(finding.why == why for finding in doubts)})
     if not claims:
         return list(doubts)
     again = judge.judge(brief_text("one_worker_check_again"), list(claims.values()), evidence, ask)
@@ -217,9 +241,9 @@ def verdicts_for(claims: Sequence[str], task: str, evidence: str, judge: ClaimJu
     return verdicts
 
 
-def found_on(index: int, sentences: Sequence[str], verdict: Optional[Mapping[str, Any]]) -> List[Finding]:
+def found_on(index: int, sentences: Sequence[str], verdict: Optional[Mapping[str, Any]], asked_of_whole: Sequence[str]) -> List[Finding]:
     """What one verdict says is wrong. The places after the last sentence are the questions about the reply as a whole."""
-    whole = list(ABOUT_THE_WHOLE)[index - len(sentences)] if index >= len(sentences) else ""
+    whole = asked_of_whole[index - len(sentences)] if index >= len(sentences) else ""
     if verdict is None:
         return [Finding(TRUTH, "Whether part of the request was left out could not be checked.") if whole
                 else Finding(TRUTH, f"This could not be checked against the record: {sentences[index]}", sentences[index])]

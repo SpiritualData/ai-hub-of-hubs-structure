@@ -20,6 +20,7 @@ class Reader:
     """Who reads the reply: the voice and preferences to write in, and the folders of the machine that a reply never shows."""
     voice: str = ""
     preferences: Tuple[str, ...] = ()
+    liked: str = ""      # how they said, in their own words, that they want to be answered: followed, and checked before a reply goes out
     private_roots: Tuple[str, ...] = ()
     whole_life: bool = False      # what stands around their days is in the request: the reply weighs it, and is told how as the last thing before it answers
 
@@ -33,7 +34,7 @@ def one_worker_parts(turn: Turn, ask: Callable[[str], str], reader: Reader = Rea
         judge = FormedJudge()
     conversation = Conversation(turn, reader)
     return Parts(conversation.decide, conversation.write,
-                 lambda record, text: check_reply(record, text, conversation.operations, reading, ask, reader.private_roots),
+                 lambda record, text: check_reply(record, text, conversation.operations, reading, ask, reader.private_roots, reader.liked, reader.whole_life),
                  lambda said, changes, standards: not_asked_for(said, changes, judge, ask, standards))
 
 

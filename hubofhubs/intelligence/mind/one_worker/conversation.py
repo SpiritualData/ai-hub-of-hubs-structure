@@ -125,7 +125,7 @@ class Conversation:
 
 def liked_text(reader: "Reader") -> str:
     """How this reader likes replies, empty when nothing is known of it."""
-    liked = "\n".join(f"- {line}" for line in ((reader.voice,) if reader.voice else ()) + tuple(reader.preferences))
+    liked = "\n".join(f"- {line}" for line in (reader.voice, *reader.preferences, reader.liked) if line)
     return "HOW THEY LIKE REPLIES\n" + liked if liked else ""
 
 

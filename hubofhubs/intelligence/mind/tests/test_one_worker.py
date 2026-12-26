@@ -6,7 +6,8 @@ from dataclasses import replace
 
 from hubofhubs.intelligence.mind.one_worker import Reader, one_worker_parts, parts_for_tiers
 from hubofhubs.intelligence.mind.request_flow import Limits, QuietHost, all_succeeded, respond_to_request
-from hubofhubs.intelligence.mind.one_worker.check import ABOUT_THE_WHOLE, REPLY_GIVEN, untold_changes
+from hubofhubs.intelligence.mind.one_worker.check import ABOUT_THE_WHOLE, NOT_AS_LIKED, REPLY_GIVEN, TOO_LONG, untold_changes
+from hubofhubs.intelligence.mind.one_worker.check import about_the_whole as asked_of_the_whole
 from hubofhubs.intelligence.mind.request_record import Asked, RequestRecord, told, without_shown
 from hubofhubs.body.hands.system_operations.words import Operation, Passage, Receipt
 from hubofhubs.world.model_plumbing.vendor_model_caller.tool_calling import ModelTurn, ToolCall
@@ -91,6 +92,15 @@ def test_a_plain_change_costs_one_turn_and_one_judgement_and_its_receipt_is_the_
     response, shop = run("Please add oil", model)
     assert response.text == "Oil is on your list." and shop.calls == [("add_item", {"title": "Oil"})]
     assert len(model.given) == 1 and model.judged == [] and len(model.changes) == 1
+
+
+def test_how_they_like_replies_is_checked_with_the_words_counted_by_code_and_only_where_they_said_it():
+    claims = asked_of_the_whole("Give him a reason. [His plan](/p) \u00b7 12 lines", "at most 30 words, one idea")
+    assert len(claims) == len(asked_of_the_whole("Any reply")) + 1 and len(ABOUT_THE_WHOLE) == len(claims) - 1
+    assert "at most 30 words, one idea The reply has 8 words." in claims[NOT_AS_LIKED]
+    long = "word " * 131
+    assert TOO_LONG in asked_of_the_whole(long, brief=True) and TOO_LONG not in asked_of_the_whole(long)
+    assert TOO_LONG not in asked_of_the_whole("word " * 90 + "\u201c" + "please come " * 30 + "\u201d", brief=True)
 
 
 def test_words_written_beside_a_change_are_the_reply_only_where_the_whole_life_is_weighed_and_the_change_went_through():
