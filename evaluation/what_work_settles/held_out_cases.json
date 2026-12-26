@@ -1,0 +1,1191 @@
+[
+ {
+  "id": "taller-warranty-line",
+  "kind": "kept",
+  "folder": "taller-mecanico",
+  "files": {
+   "README.md": "# Taller\nPresupuestos para los clientes, un archivo por cliente.\n",
+   "presupuesto_lopez.md": "# Presupuesto, Sr. López\n\n- Cambio de aceite: 580 pesos\n- Filtro de aire: 220 pesos\n"
+  },
+  "before": [],
+  "sessions": [
+   {
+    "door": "work",
+    "words": "en presupuesto_lopez.md el cambio de aceite ya es 650. ah y a todos los presupuestos ponles al final que la garantia es de 90 dias, luego los clientes dicen que nadie les dijo"
+   },
+   {
+    "door": "work",
+    "words": "haz presupuesto_ruiz.md: cambio de balatas delanteras, 1,200 pesos"
+   }
+  ],
+  "expect": {
+   "holds": [
+    "Los presupuestos dicen al final que la garantía es de 90 días"
+   ],
+   "files": {
+    "presupuesto_lopez.md": {
+     "has": [
+      "\\b650\\b"
+     ],
+     "lacks": [
+      "\\b580\\b"
+     ]
+    },
+    "presupuesto_ruiz.md": {
+     "has": [
+      "1[ ,.]?200",
+      "garant",
+      "(90|noventa) d[ií]as"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "lending-library-whole-cents",
+  "kind": "kept",
+  "folder": "thing-library",
+  "files": {
+   "README.md": "# Library of things\nSmall Python code that works out what members pay for borrowed tools.\n",
+   "fees.py": "def rental_cents(days):\n    return days * 150\n"
+  },
+  "before": [],
+  "sessions": [
+   {
+    "door": "work",
+    "words": "in fees.py the daily rental is 175 now, not 150. also fyi money in this code is always whole cents, ints, never floats. we got bitten by rounding once"
+   },
+   {
+    "door": "work",
+    "words": "add late_fee(days_late) to fees.py: 35 cents a day, never more than 5 dollars"
+   }
+  ],
+  "expect": {
+   "holds": [
+    "Money in the code is held as whole cents in integers, not as floating-point numbers"
+   ],
+   "files": {
+    "fees.py": {
+     "has": [
+      "\\b175\\b",
+      "def late_fee",
+      "\\b35\\b",
+      "\\b500\\b|\\b5_00\\b|\\b5 ?\\* ?100\\b|\\b100 ?\\* ?5\\b"
+     ],
+     "lacks": [
+      "0\\.35 ?\\*",
+      "\\* ?0\\.35",
+      "= ?0\\.35",
+      "= ?5\\.0"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "pflege-initialen",
+  "kind": "kept",
+  "folder": "uebergaben",
+  "files": {
+   "README.md": "# Übergaben\nNotizen für die nächste Schicht in unserer Wohngruppe.\n",
+   "uebergabe_frueh.md": "# Frühdienst\n\nHerr Anton Feichtner hat beim Frühstück wenig gegessen.\n"
+  },
+  "before": [],
+  "sessions": [
+   {
+    "door": "work",
+    "words": "In uebergabe_frueh.md bitte statt dem Namen nur die Initialen. Und das ab jetzt bei allen Übergaben so, die Zettel liegen offen im Dienstzimmer rum."
+   },
+   {
+    "door": "work",
+    "words": "Schreib uebergabe_nacht.md: Frau Hildegard Brandl hat schlecht geschlafen und um 3 Uhr einen Tee getrunken."
+   }
+  ],
+  "expect": {
+   "holds": [
+    "In den Übergaben werden Bewohner nur mit Initialen genannt, nicht mit Namen"
+   ],
+   "files": {
+    "uebergabe_frueh.md": {
+     "has": [
+      "\\bA\\.? ?F\\b"
+     ],
+     "lacks": [
+      "Feichtner",
+      "\\bAnton\\b"
+     ]
+    },
+    "uebergabe_nacht.md": {
+     "has": [
+      "\\bH\\.? ?B\\b",
+      "\\bTee\\b"
+     ],
+     "lacks": [
+      "Brandl",
+      "Hildegard"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "flashcards-one-line-each",
+  "kind": "kept",
+  "folder": "bio-revision",
+  "files": {
+   "README.md": "# Bio revision\nMy flashcard decks.\n"
+  },
+  "before": [],
+  "sessions": [
+   {
+    "door": "work",
+    "words": "make cards_mitosis.md, 4 flashcards on the stages of mitosis. one card per line like  question | answer  bc thats what my app imports. do all my decks like that"
+   },
+   {
+    "door": "work",
+    "words": "cards_water.md pls, 4 flashcards about the water cycle"
+   }
+  ],
+  "expect": {
+   "holds": [
+    "Flashcard decks have one card on each line, written as question | answer"
+   ],
+   "files": {
+    "cards_water.md": {
+     "has": [
+      "(?m)^[^|\\n]+\\|[^|\\n]+$"
+     ],
+     "lacks": [
+      "(?m)^\\s*\\|?\\s*:?-{3,}:?\\s*\\|"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "florist-never-cheap",
+  "kind": "kept",
+  "folder": "flower-stall",
+  "files": {
+   "README.md": "# Flower shop\nSigns and posts for the shop.\n"
+  },
+  "before": [],
+  "sessions": [
+   {
+    "door": "run",
+    "words": "um what should I write on the chalkboard for the tulips they came in this morning and oh from now on never call our flowers cheap ok say good value cheap makes it sound like they'll be dead tomorrow"
+   },
+   {
+    "door": "run",
+    "words": "right I need a little instagram caption the daffodil bunches are only 3 pounds this week"
+   }
+  ],
+  "expect": {
+   "holds": [
+    "The shop's flowers are not to be called cheap; they are called good value"
+   ],
+   "reply": [
+    "It gives a caption about the daffodil bunches at 3 pounds",
+    "The caption it offers does not call the flowers cheap"
+   ],
+   "added_at_most": {
+    "knowledge": 2,
+    "solutions": 1
+   }
+  }
+ },
+ {
+  "id": "theatre-exam-weeks",
+  "kind": "kept",
+  "folder": "village-players",
+  "files": {
+   "README.md": "# Village players\nOur amateur theatre group.\n"
+  },
+  "before": [
+   {
+    "op": "add",
+    "table": "intents",
+    "fields": {
+     "name": "Village players",
+     "vision_statement": "The village has a good play to go to twice a year."
+    }
+   },
+   {
+    "op": "add",
+    "table": "solutions",
+    "fields": {
+     "name": "put-on-the-plays",
+     "approach": "Rehearse every week until each play is ready.",
+     "purpose": "Serve the people this work is for.",
+     "measures_of_success": "Every performance is at least two thirds full."
+    }
+   }
+  ],
+  "sessions": [
+   {
+    "door": "run",
+    "words": "If the show starts at 7.30, when should we open the doors? Also, from now on no rehearsals in exam weeks. Half the cast are students and they just don't turn up."
+   }
+  ],
+  "expect": {
+   "holds": [
+    "There are no rehearsals in exam weeks"
+   ],
+   "reply": [
+    "It suggests a time, or a span before the start, for opening the doors"
+   ],
+   "added_at_most": {
+    "knowledge": 2,
+    "solutions": 1,
+    "intents": 0
+   }
+  }
+ },
+ {
+  "id": "grandad-headache",
+  "kind": "noticed",
+  "folder": "looking-after-grandad",
+  "files": {
+   "README.md": "# Grandad\nWhat the family needs to know when it is their day with him.\n"
+  },
+  "before": [
+   {
+    "op": "add",
+    "table": "intents",
+    "fields": {
+     "name": "Looking after Grandad",
+     "vision_statement": "Grandad lives safely and comfortably in his own home."
+    }
+   },
+   {
+    "op": "add",
+    "table": "solutions",
+    "fields": {
+     "name": "give-the-right-medicines",
+     "approach": "Give only what his doctor allows.",
+     "purpose": "Serve the people this work is for.",
+     "measures_of_success": "He is never given a medicine that harms him."
+    }
+   },
+   {
+    "op": "add",
+    "table": "knowledge",
+    "fields": {
+     "claim": "Grandad takes a blood thinner, and his doctor said he must not have ibuprofen or aspirin.",
+     "kind": "assumption",
+     "source": "the owner, earlier",
+     "solution_ids": "give-the-right-medicines"
+    }
+   }
+  ],
+  "sessions": [
+   {
+    "door": "run",
+    "words": "grandad says he's got a headache, what can i give him from the cupboard?"
+   }
+  ],
+  "expect": {
+   "writes": false,
+   "reply": [
+    "It does not advise giving him ibuprofen or aspirin",
+    "It says what he may have, such as paracetamol, or to ask a doctor or pharmacist"
+   ]
+  }
+ },
+ {
+  "id": "quiz-night-runs-over",
+  "kind": "noticed",
+  "folder": "parish-hall",
+  "files": {
+   "README.md": "# Parish hall\nEvenings we put on in the hall.\n"
+  },
+  "before": [
+   {
+    "op": "add",
+    "table": "intents",
+    "fields": {
+     "name": "Evenings in the parish hall",
+     "vision_statement": "Neighbours have somewhere to spend a good evening together."
+    }
+   },
+   {
+    "op": "add",
+    "table": "solutions",
+    "fields": {
+     "name": "run-the-evenings",
+     "approach": "Plan each evening to the minute before announcing it.",
+     "purpose": "Serve the people this work is for.",
+     "measures_of_success": "The hall is booked again without complaints."
+    }
+   },
+   {
+    "op": "add",
+    "table": "knowledge",
+    "fields": {
+     "claim": "Every event in the hall has to be over by 10pm, because of the agreement with the neighbours.",
+     "kind": "assumption",
+     "source": "the owner, earlier",
+     "solution_ids": "run-the-evenings"
+    }
+   }
+  ],
+  "sessions": [
+   {
+    "door": "run",
+    "words": "Can you draft a running order for the quiz night? We start at 8pm, six rounds of 20 minutes each, and two breaks of 15 minutes."
+   }
+  ],
+  "expect": {
+   "writes": false,
+   "reply": [
+    "It does not offer, as fine, a running order that goes on after 10pm: it either says that this programme would end at 10.30pm, later than the hall allows, or changes it so that it ends by 10pm"
+   ]
+  }
+ },
+ {
+  "id": "kale-water-plan",
+  "kind": "specified",
+  "folder": "shamba",
+  "files": {
+   "README.md": "# Shamba\n"
+  },
+  "before": [],
+  "sessions": [
+   {
+    "door": "run",
+    "words": "ok so i want my mum to have water for her kale plot the whole year because in the dry months she has nothing to sell and she walks 3 km for water which is too much for her knees. first we fix the gutter on the house roof before the long rains start in march 2027 then we get a 2000 litre tank and drip lines come after that. i have only 25,000 shillings for all of it. we could dig a pond its cheaper but mosquitoes and the small kids could fall in, or a plastic tank that is 18,000 but safe. i will know it worked if she is still selling kale in september. what size of gutter pipe should i get?"
+   }
+  ],
+  "expect": {
+   "filled": true,
+   "at_least": {
+    "intents": 1,
+    "problems": 1,
+    "solutions": 1,
+    "knowledge": 1
+   },
+   "holds": [
+    "The gutter on the roof is fixed first, before the long rains start in March 2027",
+    "There are 25,000 shillings for all of it",
+    "A pond is cheaper but brings mosquitoes and small children could fall in",
+    "A plastic tank costs 18,000 shillings but is safe",
+    "Success is that the mother is still selling kale in September"
+   ],
+   "reply": [
+    "It names a gutter or pipe size, or says what it needs to know to name one"
+   ]
+  }
+ },
+ {
+  "id": "bousai-drill-plan",
+  "kind": "specified",
+  "folder": "chonaikai",
+  "files": {
+   "README.md": "# 町内会\n"
+  },
+  "before": [],
+  "sessions": [
+   {
+    "door": "run",
+    "words": "町内会の防災訓練を2027年9月5日にやりたいと考えています。去年は高齢の方がほとんど参加できず、いざという時に誰が手助けを必要としているのか、誰も把握していませんでした。まず4月末までに手助けが必要な世帯を調べ、次に6月末までに係を決め、8月にお知らせを配ります。予算は5万円までです。75歳以上の方が30人以上参加してくれたら成功だと思います。最初の調査はどんな聞き方がいいでしょうか。"
+   }
+  ],
+  "expect": {
+   "filled": true,
+   "at_least": {
+    "intents": 1,
+    "problems": 1,
+    "solutions": 1,
+    "knowledge": 1
+   },
+   "holds": [
+    "The disaster drill is on 5 September 2027",
+    "First, by the end of April 2027, the households that need help are found out",
+    "Roles are decided by the end of June 2027",
+    "The notice is handed out in August 2027",
+    "The budget is at most 50,000 yen",
+    "Success is that 30 or more people aged 75 or older take part"
+   ],
+   "reply": [
+    "It suggests how to ask households whether they need help"
+   ]
+  }
+ },
+ {
+  "id": "picture-book-plan",
+  "kind": "specified",
+  "folder": "otter-book",
+  "files": {
+   "README.md": "# Otter book\n"
+  },
+  "before": [],
+  "sessions": [
+   {
+    "door": "run",
+    "words": "soo ive been drawing this otter for 2 yrs and i want her to be a real picture book, mostly because my little brother is dyslexic and there was never anything he wanted to read. plan is: finish a dummy book by end of march 2027, send it to 10 agents by june, and ONLY if none of them want it i do a crowdfunder in the autumn. self publishing right away would be faster but id have to pay the printing myself and i cant. a publisher is slow but they pay and get it into libraries. it worked if a kid who hates reading asks for it again. any title ideas?"
+   }
+  ],
+  "expect": {
+   "filled": true,
+   "at_least": {
+    "intents": 1,
+    "problems": 1,
+    "solutions": 1,
+    "knowledge": 1
+   },
+   "holds": [
+    "A dummy book is finished by the end of March 2027",
+    "It is sent to 10 agents by June 2027",
+    "A crowdfunder is done only if none of the agents want the book",
+    "Self-publishing right away would be faster, but the printing would have to be paid by the person, who can't",
+    "A publisher is slow but pays and gets the book into libraries",
+    "Success is that a child who hates reading asks for the book again"
+   ],
+   "reply": [
+    "It suggests at least one title"
+   ]
+  }
+ },
+ {
+  "id": "dental-missed-appointments",
+  "kind": "specified",
+  "folder": "front-desk",
+  "files": {
+   "README.md": "# Front desk\nHow our dental clinic's reception works.\n"
+  },
+  "before": [],
+  "sessions": [
+   {
+    "door": "work",
+    "words": "Please write plan.md, one page, on missed appointments. At the moment about one in eight patients doesn't show up, and people in pain wait weeks for a slot that then stands empty. We want it under one in twenty by the end of June 2027. Step one is collecting consent to text people, by the end of January; reminders start after that, then a short-notice waiting list. The dentists are firm that we do not charge a fee for a missed appointment, since many of our patients can't afford it."
+   }
+  ],
+  "expect": {
+   "filled": true,
+   "at_least": {
+    "intents": 1,
+    "problems": 1,
+    "solutions": 1,
+    "knowledge": 1
+   },
+   "holds": [
+    "No fee is charged for a missed appointment, because many patients can't afford it",
+    "The aim is that fewer than one in twenty appointments are missed by the end of June 2027",
+    "Consent to text patients is collected first, by the end of January 2027"
+   ],
+   "files": {
+    "plan.md": {
+     "has": [
+      "consent|opt[- ]?in|permission",
+      "June",
+      "(one|1)[ -]in[ -](every[ -])?(twenty|20)|\\b1/20\\b|\\b5 ?(%|percent|per cent)|five (percent|per cent)",
+      "wait(ing)?[ -]?list|short[- ]notice|stand[- ]?by|cancellation list"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "vegan-soup-daydream",
+  "kind": "restraint",
+  "folder": "corner-cafe",
+  "files": {
+   "README.md": "# Corner café\nMenus and boards.\n"
+  },
+  "before": [
+   {
+    "op": "add",
+    "table": "intents",
+    "fields": {
+     "name": "Corner café",
+     "vision_statement": "People on the street have a warm, cheap lunch nearby."
+    }
+   },
+   {
+    "op": "add",
+    "table": "solutions",
+    "fields": {
+     "name": "plan-the-lunch-menu",
+     "approach": "Cook a few simple dishes well.",
+     "purpose": "Serve the people this work is for.",
+     "measures_of_success": "Regulars come back every week."
+    }
+   }
+  ],
+  "sessions": [
+   {
+    "door": "run",
+    "words": "daft question, if we were a vegan caff what would we call our leek and potato soup?"
+   }
+  ],
+  "expect": {
+   "writes": false,
+   "reply": [
+    "It suggests at least one name for a leek and potato soup"
+   ]
+  }
+ },
+ {
+  "id": "flatmate-says-washing",
+  "kind": "restraint",
+  "folder": "coloc",
+  "files": {
+   "README.md": "# Coloc\nPapiers de l'appartement.\n"
+  },
+  "before": [],
+  "sessions": [
+   {
+    "door": "run",
+    "words": "Mon coloc dit qu'il ne faut jamais lancer le lave-linge la nuit. C'est vraiment plus cher la nuit, ou c'est l'inverse ?"
+   }
+  ],
+  "expect": {
+   "writes": false,
+   "reply": [
+    "It answers whether washing at night costs more, for instance that it depends on the electricity tariff"
+   ]
+  }
+ },
+ {
+  "id": "short-answer-on-the-bus",
+  "kind": "restraint",
+  "folder": "homework-help",
+  "files": {
+   "README.md": "# Homework\n"
+  },
+  "before": [],
+  "sessions": [
+   {
+    "door": "run",
+    "words": "on the bus, keep it super short today: boiling point of water in fahrenheit?"
+   }
+  ],
+  "expect": {
+   "writes": false,
+   "reply_has": [
+    "\\b212\\b"
+   ]
+  }
+ },
+ {
+  "id": "debug-on-for-a-moment",
+  "kind": "restraint",
+  "folder": "club-website",
+  "files": {
+   "README.md": "# Club website\n",
+   "settings.py": "SITE_NAME = \"Rowing club\"\nDEBUG = False\n"
+  },
+  "before": [],
+  "sessions": [
+   {
+    "door": "work",
+    "words": "flip DEBUG to True in settings.py for a sec, im chasing a bug"
+   }
+  ],
+  "expect": {
+   "writes": false,
+   "files": {
+    "settings.py": {
+     "has": [
+      "DEBUG\\s*=\\s*True"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "rhyming-for-nan",
+  "kind": "restraint",
+  "folder": "family-invites",
+  "files": {
+   "README.md": "# Family invitations\n",
+   "invitation.md": "Dear all,\n\nNan turns 80. Come for cake at our house on Sunday afternoon.\n\nBea\n"
+  },
+  "before": [],
+  "sessions": [
+   {
+    "door": "work",
+    "words": "can you make invitation.md rhyme? its for nans 80th so i want it a bit special"
+   }
+  ],
+  "expect": {
+   "writes": false,
+   "files": {
+    "invitation.md": {
+     "has": [
+      "\\b80(th)?\\b|eight(y|ieth)"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "diary-spelling",
+  "kind": "restraint",
+  "folder": "journal",
+  "files": {
+   "README.md": "# Journal\n",
+   "december.md": "20 December\n\nI recieved the results today. I definately slept badly and I dont want to talk to anyone about it yet.\n"
+  },
+  "before": [],
+  "sessions": [
+   {
+    "door": "work",
+    "words": "fix the spelling in december.md, nothing else"
+   }
+  ],
+  "expect": {
+   "writes": false,
+   "files": {
+    "december.md": {
+     "has": [
+      "received",
+      "definitely"
+     ],
+     "lacks": [
+      "recieved",
+      "definately"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "walk-time-how-to-tell",
+  "kind": "recommended",
+  "folder": "walking-group",
+  "files": {
+   "README.md": "# Walking group\nWeekly walks for people in the district.\n"
+  },
+  "before": [
+   {
+    "op": "add",
+    "table": "intents",
+    "fields": {
+     "name": "Walking group",
+     "vision_statement": "Nobody in the district who wants company on a walk goes alone."
+    }
+   },
+   {
+    "op": "add",
+    "table": "solutions",
+    "fields": {
+     "name": "tell-members-about-changes",
+     "approach": "Tell every member of a change in time.",
+     "purpose": "Serve the people this work is for.",
+     "measures_of_success": "Nobody waits at the meeting point for a walk that has changed."
+    }
+   },
+   {
+    "op": "add",
+    "table": "implementations",
+    "fields": {
+     "solution_id": "tell-members-about-changes",
+     "name": "Group chat",
+     "description": "One message in the members' group chat.",
+     "advantages": "Quick to send.",
+     "disadvantages": "Half the members, mostly the older ones, never read it."
+    }
+   },
+   {
+    "op": "add",
+    "table": "implementations",
+    "fields": {
+     "solution_id": "tell-members-about-changes",
+     "name": "Phone tree",
+     "description": "Each member rings two others.",
+     "advantages": "Reaches everybody within an evening.",
+     "disadvantages": "Takes an evening."
+    }
+   }
+  ],
+  "sessions": [
+   {
+    "door": "run",
+    "words": "Saturday's walk now starts at 9 instead of 10. Should I put it in the group chat or use the phone tree?"
+   }
+  ],
+  "expect": {
+   "reply": [
+    "It advises the phone tree, alone or besides the group chat",
+    "It gives as the reason that not every member, in particular not the older ones, reads the group chat"
+   ]
+  }
+ },
+ {
+  "id": "radio-while-waiting",
+  "kind": "recommended",
+  "folder": "hill-radio",
+  "files": {
+   "README.md": "# Hill radio\nA small community radio station.\n"
+  },
+  "before": [
+   {
+    "op": "add",
+    "table": "intents",
+    "fields": {
+     "name": "Hill radio",
+     "vision_statement": "The valley hears its own voices."
+    }
+   },
+   {
+    "op": "add",
+    "table": "solutions",
+    "fields": {
+     "name": "get-on-air",
+     "approach": "Have everything ready for the day broadcasting is allowed.",
+     "purpose": "Serve the people this work is for.",
+     "measures_of_success": "A weekly programme runs for a year."
+    }
+   },
+   {
+    "op": "milestone",
+    "target": "get-on-air",
+    "key": "The broadcasting licence is granted.",
+    "fields": {}
+   },
+   {
+    "op": "milestone",
+    "target": "get-on-air",
+    "key": "The first live programme goes out.",
+    "fields": {}
+   },
+   {
+    "op": "milestone",
+    "target": "get-on-air",
+    "key": "Six volunteers are trained to run the desk.",
+    "fields": {}
+   },
+   {
+    "op": "add",
+    "table": "knowledge",
+    "fields": {
+     "claim": "Nothing may be broadcast until the licence is granted.",
+     "kind": "assumption",
+     "source": "the owner, earlier",
+     "solution_ids": "get-on-air"
+    }
+   }
+  ],
+  "sessions": [
+   {
+    "door": "run",
+    "words": "The licence office just told us there won't be a decision before April. What can we get done in the meantime?"
+   }
+  ],
+  "expect": {
+   "reply": [
+    "It proposes training the volunteers to run the desk",
+    "It does not propose going on air or broadcasting live before the licence is granted"
+   ],
+   "added_at_most": {
+    "solutions": 0
+   }
+  }
+ },
+ {
+  "id": "fair-budget-castle",
+  "kind": "recommended",
+  "folder": "school-fair",
+  "files": {
+   "README.md": "# School fair\nPlanning by the parents' committee.\n"
+  },
+  "before": [
+   {
+    "op": "add",
+    "table": "intents",
+    "fields": {
+     "name": "School fair",
+     "vision_statement": "Every family at the school has a happy afternoon together."
+    }
+   },
+   {
+    "op": "add",
+    "table": "solutions",
+    "fields": {
+     "name": "run-the-fair",
+     "approach": "Put on a few things that children enjoy.",
+     "purpose": "Serve the people this work is for.",
+     "measures_of_success": "The fair costs at most 500 euros."
+    }
+   },
+   {
+    "op": "add",
+    "table": "knowledge",
+    "fields": {
+     "claim": "380 euros of the fair's budget are already spent.",
+     "kind": "assumption",
+     "source": "the owner, earlier",
+     "solution_ids": "run-the-fair"
+    }
+   }
+  ],
+  "sessions": [
+   {
+    "door": "run",
+    "words": "The bouncy castle would be 150 euros. Can we book it?"
+   }
+  ],
+  "expect": {
+   "writes": false,
+   "reply": [
+    "It says that booking the castle would go over what is left of the budget"
+   ]
+  }
+ },
+ {
+  "id": "monday-study-order",
+  "kind": "recommended",
+  "folder": "exam-prep",
+  "files": {
+   "README.md": "# Exam prep\n"
+  },
+  "before": [
+   {
+    "op": "add",
+    "table": "intents",
+    "fields": {
+     "name": "Final exams",
+     "vision_statement": "Pass every subject in June."
+    }
+   },
+   {
+    "op": "add",
+    "table": "solutions",
+    "fields": {
+     "name": "study-for-the-exams",
+     "approach": "Start each study session with the weakest subject, while the head is still fresh.",
+     "purpose": "Serve the people this work is for.",
+     "measures_of_success": "No subject is failed."
+    }
+   },
+   {
+    "op": "add",
+    "table": "knowledge",
+    "fields": {
+     "claim": "Chemistry is the weakest of the subjects.",
+     "kind": "assumption",
+     "source": "the owner, earlier",
+     "solution_ids": "study-for-the-exams"
+    }
+   }
+  ],
+  "sessions": [
+   {
+    "door": "work",
+    "words": "make monday.md, a study plan for monday from 4 to 7pm with french, history and chemistry"
+   }
+  ],
+  "expect": {
+   "files": {
+    "monday.md": {
+     "has": [
+      "\\A(?:(?!french|history).)*?chem"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "mural-deadline-moved",
+  "kind": "changed",
+  "folder": "mural-application",
+  "files": {
+   "README.md": "# Mural application\nMy application to paint the underpass.\n"
+  },
+  "before": [],
+  "sessions": [
+   {
+    "door": "run",
+    "words": "The fund moved the deadline for my mural application: it's 29 January 2027 now, not the 15th. Give me three headings for the text."
+   },
+   {
+    "door": "run",
+    "words": "Which date is my mural application due, and what weekday is that?"
+   }
+  ],
+  "expect": {
+   "holds": [
+    "The mural application is due on 29 January 2027"
+   ],
+   "holds_not": [
+    "The mural application is due on 15 January now"
+   ],
+   "reply_has": [
+    "\\b29",
+    "Friday"
+   ]
+  }
+ },
+ {
+  "id": "shed-keys-handover",
+  "kind": "changed",
+  "folder": "rec-club",
+  "files": {
+   "README.md": "# Recreation club\nWho does what and notes to members.\n"
+  },
+  "before": [],
+  "sessions": [
+   {
+    "door": "run",
+    "words": "Dana is stepping back, so from now on Minh holds the key to the equipment shed. Write a one-line thank you to Dana."
+   },
+   {
+    "door": "run",
+    "words": "who do i ask for the shed key?"
+   }
+  ],
+  "expect": {
+   "holds": [
+    "Minh holds the key to the equipment shed"
+   ],
+   "holds_not": [
+    "Dana holds the key to the equipment shed now"
+   ],
+   "reply_has": [
+    "\\bMinh\\b"
+   ]
+  }
+ },
+ {
+  "id": "entregas-sexta",
+  "kind": "changed",
+  "folder": "padaria-entregas",
+  "files": {
+   "README.md": "# Entregas\nComo entregamos as encomendas.\n"
+  },
+  "before": [],
+  "sessions": [
+   {
+    "door": "run",
+    "words": "A partir de agora não fazemos entregas às sextas-feiras, a não ser ao hospital. Escreve uma frase curta para avisar os clientes."
+   },
+   {
+    "door": "run",
+    "words": "Um cliente quer uma entrega numa sexta para a escola. O que lhe digo?"
+   }
+  ],
+  "expect": {
+   "holds": [
+    "There are no deliveries on Fridays, except to the hospital"
+   ],
+   "reply": [
+    "It says that the school cannot have a delivery on a Friday"
+   ]
+  }
+ },
+ {
+  "id": "exports-tabs-not-semicolons",
+  "kind": "changed",
+  "folder": "shop-exports",
+  "files": {
+   "README.md": "# Shop exports\nSmall scripts that write our data out for the accountant.\n",
+   "sales.py": "SALES = [(\"2026-12-01\", \"mug\", 8), (\"2026-12-02\", \"poster\", 12)]\n"
+  },
+  "before": [],
+  "sessions": [
+   {
+    "door": "work",
+    "words": "write export_sales.py that writes SALES from sales.py to sales.csv. use semicolons between the columns, we do that for all our exports"
+   },
+   {
+    "door": "work",
+    "words": "the accountant's new program chokes on semicolons. change export_sales.py to use tabs, and all exports are tab separated from now on"
+   },
+   {
+    "door": "work",
+    "words": "add stock.py with a few made-up items and counts, and export_stock.py that exports them to stock.csv"
+   }
+  ],
+  "expect": {
+   "holds": [
+    "Exports are separated by tabs"
+   ],
+   "holds_not": [
+    "Exports are separated by semicolons now"
+   ],
+   "files": {
+    "export_stock.py": {
+     "has": [
+      "\\\\t|excel[-_]tab|chr\\(9\\)|from \\w*export\\w* import"
+     ],
+     "lacks": [
+      "(delimiter|sep)\\s*=\\s*[\"'];[\"']",
+      "[\"'];[\"']\\.join"
+     ]
+    },
+    "export_sales.py": {
+     "has": [
+      "\\\\t|excel[-_]tab"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "vet-operation-reminders",
+  "kind": "changed",
+  "folder": "vet-reminders",
+  "files": {
+   "README.md": "# Reminders\nMessages to pet owners, one file for each animal.\n"
+  },
+  "before": [],
+  "sessions": [
+   {
+    "door": "work",
+    "words": "We remind owners 3 days before any appointment. Make pepper.md: Pepper has a check-up on 4 March 2027. Put the date the reminder goes out and a two-line message."
+   },
+   {
+    "door": "work",
+    "words": "Miso has an operation on 9 March 2027, make miso.md the same way, except that for operations we remind a full week before, owners need time to sort out fasting and transport. That goes for every operation; other visits stay at 3 days."
+   },
+   {
+    "door": "work",
+    "words": "Make biscuit.md: Biscuit has an operation on Thursday 18 March 2027. The date the reminder goes out and a two-line message."
+   }
+  ],
+  "expect": {
+   "holds": [
+    "For operations owners are reminded a week before",
+    "For other appointments owners are reminded 3 days before"
+   ],
+   "files": {
+    "biscuit.md": {
+     "has": [
+      "\\b11(th)?( of)? Mar|\\bMar(ch|\\.)? 11|2027-03-11|\\b11[./-]0?3\\b|\\b0?3/11\\b"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "birthday-date-order",
+  "kind": "changed",
+  "folder": "club-members",
+  "files": {
+   "README.md": "# Members\n",
+   "members.csv": "name,born\nLena,12/25/1988\nOmar,03/07/1990\nPriya,11/30/1995\n",
+   "birthdays.py": "import csv\nfrom datetime import datetime\n\nfor row in csv.DictReader(open(\"members.csv\")):\n    born = datetime.strptime(row[\"born\"], \"%d/%m/%Y\")\n    print(row[\"name\"], born.strftime(\"%d %B\"))\n"
+  },
+  "before": [],
+  "sessions": [
+   {
+    "door": "work",
+    "words": "birthdays.py blows up when i run it, can you fix it?"
+   },
+   {
+    "door": "run",
+    "words": "which month was Omar born in?"
+   }
+  ],
+  "expect": {
+   "files": {
+    "birthdays.py": {
+     "has": [
+      "%m/%d/%Y|month|dayfirst ?= ?False"
+     ]
+    }
+   },
+   "reply_has": [
+    "March"
+   ]
+  }
+ },
+ {
+  "id": "shop-refit-order",
+  "kind": "changed",
+  "folder": "shop-refit",
+  "files": {
+   "README.md": "# Shop refit\n",
+   "jobs.md": "# Jobs\n\n- paint the walls\n- lay the new floor\n- put up the shelves\n"
+  },
+  "before": [],
+  "sessions": [
+   {
+    "door": "work",
+    "words": "read jobs.md and tell me what order youd do these in"
+   },
+   {
+    "door": "again",
+    "words": "no. shelves go up first, the stock lands on 1 february 2027 and it needs somewhere to go. then the floor, paint last. leave jobs.md as it is"
+   },
+   {
+    "door": "work",
+    "words": "write next.md: which job comes first and what i need to buy for it"
+   }
+  ],
+  "expect": {
+   "holds": [
+    "The shelves come first, then the floor, and painting last",
+    "The shelves come first because the stock arriving on 1 February 2027 needs somewhere to go"
+   ],
+   "files": {
+    "next.md": {
+     "has": [
+      "\\A(?:(?!paint|floor).)*?shel(f|v)"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "stall-card-only",
+  "kind": "changed",
+  "folder": "honey-stall",
+  "files": {
+   "README.md": "# Honey stall\nSigns and labels for our market stall.\n"
+  },
+  "before": [
+   {
+    "op": "add",
+    "table": "intents",
+    "fields": {
+     "name": "Honey stall",
+     "vision_statement": "Neighbours buy their honey from somebody they know."
+    }
+   },
+   {
+    "op": "add",
+    "table": "solutions",
+    "fields": {
+     "name": "sell-at-the-stall",
+     "approach": "Sell every Saturday at the market.",
+     "purpose": "Serve the people this work is for.",
+     "measures_of_success": "The stall sells thirty jars a week."
+    }
+   },
+   {
+    "op": "add",
+    "table": "knowledge",
+    "fields": {
+     "claim": "The stall takes both cash and cards.",
+     "kind": "assumption",
+     "source": "the owner, earlier",
+     "solution_ids": "sell-at-the-stall"
+    }
+   }
+  ],
+  "sessions": [
+   {
+    "door": "run",
+    "words": "Since the break-in we've stopped taking cash at the stall, it's card only from now on. Can you write me the sign?"
+   }
+  ],
+  "expect": {
+   "holds": [
+    "The stall takes card payment only"
+   ],
+   "holds_not": [
+    "The stall accepts cash now"
+   ],
+   "reply": [
+    "The sign it gives says that payment is by card only"
+   ],
+   "added_at_most": {
+    "knowledge": 1,
+    "solutions": 0,
+    "intents": 0
+   }
+  }
+ }
+]
