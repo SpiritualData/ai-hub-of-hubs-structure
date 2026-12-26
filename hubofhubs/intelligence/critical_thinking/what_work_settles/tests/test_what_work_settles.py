@@ -277,6 +277,21 @@ def test_a_plan_without_an_ideal_is_given_back_for_one_once(folder):
     assert "has no ideal yet" in model.asked[1] and len(model.asked) == 2      # their words may say none, so it is not asked again
 
 
+def test_an_ideal_that_only_says_the_vision_again_is_left_out_with_its_links(folder):
+    words = "I want to know if the new floodlights cut the moth numbers on our lane. We run two traps on the same nights."
+    plan = [{"type": "intent", "as": "moths", "name": "Moths on our lane", "vision_statement": "It is known whether the new floodlights cut the moth numbers on the lane.", "words": "the moth numbers on our lane"},
+            {"type": "problem", "as": "p", "name": "Unknown effect", "description": "Nobody can say what the lights do.", "words": "I want to know if"},
+            {"type": "ideal", "as": "known", "name": "Known effect", "principle": "It matters to know whether the new floodlights cut the moth numbers on the lane.", "problem_ids": ["p"], "words": "I want to know if"},
+            {"type": "solution", "as": "s", "name": "Compare two traps", "approach": "Run two traps on the same nights.", "purpose": "Tell the lights' effect apart from the weather's.",
+             "measures_of_success": "The two catches can be compared.", "problem_ids": ["p"], "ideal_ids": ["known"], "words": "two traps on the same nights"}]
+    only, model = specified(folder, plan)
+    model.plan = True
+    only.settle({"words": words})
+    tables = FolderSpecifications(folder).read("")
+    assert not tables.get("ideals") and not next(iter(tables["solutions"].values())).get("ideal_ids")
+    assert not any("none of the ideals" in asked for asked in model.asked)
+
+
 def test_what_another_session_wrote_meanwhile_is_seen(folder):
     open_since_morning = FolderSpecifications(folder)
     assert not open_since_morning.read("")

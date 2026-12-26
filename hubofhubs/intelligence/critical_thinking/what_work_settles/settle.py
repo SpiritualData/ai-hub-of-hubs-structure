@@ -38,6 +38,7 @@ NEEDED = {"solution": ("name", "approach", "purpose", "measures_of_success")}
 LEADING = {"name", "vision_statement", "approach", "purpose", "principle", "measures_of_success"}
 OPTIONAL = {"opportunities", "background", "who_has_it", "significance", "context", "constraints", "workarounds", "state_description", "description", "advantages", "disadvantages"}
 SAID_ALREADY = 0.8                # the share of its telling words that one other text has, from which an optional field only repeats it
+VISION_AGAIN = 0.7                # the same for an ideal and the vision: "it matters to know whether" before the vision's own words adds nothing by which to choose
 LINKS = {"problem_ids": "problems", "ideal_ids": "ideals"}
 KNOWLEDGE_KINDS = ("assumption", "best guess", "evidence", "theory", "perspective", "lesson")
 #: The order things are written in, so that what others name is there first.
@@ -119,7 +120,7 @@ class Writing:
 
     def places(self, given: Any, *tables: str) -> List[str]:
         names = given if isinstance(given, (list, tuple)) else [given]
-        return list(dict.fromkeys(self.place(name, *tables) for name in names if one_line(name)))
+        return list(dict.fromkeys(self.place(name, *tables) for name in names if one_line(name) and self.ids.get(one_line(name)) != ""))
 
     # ---- one item ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -156,7 +157,11 @@ class Writing:
         for column, table in LINKS.items():
             if item.get(column):
                 fields[column] = ";".join(self.places(item[column], table))
+        fields = {name: value for name, value in fields.items() if value}
         fields = self.without_repeats(kind, fields)
+        if kind == "ideal" and self.only_the_vision(fields):
+            self.ids[one_line(item.get("as")) or fields["name"]] = self.ids[fields["name"]] = ""      # what names it later finds nothing to link to, and that is no fault
+            return ""
         if kind == "alternative":
             fields["solution_id"] = self.place(item.get("about"), "solutions")
         elif kind != "intent" and item.get("about"):
@@ -182,6 +187,12 @@ class Writing:
             if said and any(len(said & text) >= SAID_ALREADY * len(said) for text in (others, *there)):
                 del kept[name]
         return kept
+
+    def only_the_vision(self, fields: Mapping[str, str]) -> bool:
+        """Whether an ideal says no more than the vision of the intent, by which nothing could be told to be better than another."""
+        said = telling(fields["principle"])
+        visions = [telling(one_line(row.get("vision_statement"))) for row in live(self.tables.get("intents", {})).values()]
+        return any(vision and len(said & vision) >= VISION_AGAIN * len(said) for vision in visions)
 
     def write_milestone(self, item: Mapping[str, Any], words: str, whose: str) -> str:
         sentence = tidy(item.get("sentence"))
@@ -216,6 +227,8 @@ class Writing:
         if name in LINKS:      # one more link, said by both sides
             there = sorted(linked(self.tables[self.table_of(target)][target], name))
             value = ";".join(dict.fromkeys([*there, *self.places(item.get("value"), LINKS[name])]))
+            if not value:
+                return ""
         answer = self.carry_out({"kind": {"intents": "intent_edit", "problems": "problem_edit", "ideals": "ideal_edit", "solutions": "spec_edit", "implementations": "implementation_edit"}[self.table_of(target)],
                                  "target": target, "field": name, "value": value}, words)
         return f"Changed: {value}" if answer.get("before") != value and name not in LINKS else ""

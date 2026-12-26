@@ -74,3 +74,7 @@ def test_goal_completion_is_not_met_while_a_name_is_not_placed():
 
 def test_everyday_country_and_time_zone_abbreviations_are_not_names_to_ask_about():
     assert names_in("How much does it cost in the US, and what is the time in EST or PST?", {}) == []
+
+
+def test_an_ordinary_word_in_capitals_is_emphasis_and_no_name():
+    assert names_in("ONE line only, and NOT a list. Do it NOW, for the KPTR.", {}) == ["KPTR"]
