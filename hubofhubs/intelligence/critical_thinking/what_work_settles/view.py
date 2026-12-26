@@ -1,6 +1,7 @@
 """Specifications as text a model reads: all of them while they are few, and the ones a request concerns when they are many. Rules only; no model is called here."""
 from __future__ import annotations
 
+import re
 from typing import Any, Dict, List, Mapping, Sequence, Set, Tuple
 
 Rows = Mapping[str, Mapping[str, Any]]
@@ -76,25 +77,45 @@ def concerned(tables: Tables, request: str) -> List[str]:
 
 
 def view_of(tables: Tables, request: str, room: int = ALL_OF_IT) -> str:
-    """What the specifications hold for a request: everything while it fits in ``room``, else the solutions it concerns with what is linked to them, what is known in general, and the names of the rest."""
+    """What the specifications hold for a request: everything while it fits in ``room``. Else the solutions it concerns with what is linked to them, in at most half of the room, then what is known, that
+    of these solutions and what shares the request's words first and the newest before the older, and the names of the other solutions."""
     whole = written(tables)
     if len(whole) <= room:
         return whole
-    solutions = live(tables.get("solutions") or {})
+    solutions, everything = live(tables.get("solutions") or {}), live(tables.get("knowledge") or {})
     chosen = [sid for sid in concerned(tables, request) if sid in solutions]
-    intents = set(live(tables.get("intents") or {}))
-    knowledge = {ident for ident, row in (tables.get("knowledge") or {}).items() if linked(row, "solution_ids") & (set(chosen) | intents) and one_line(row.get("status")) not in RETIRED}
     while True:
         rows = [solutions[sid] for sid in chosen]
-        only = {"intents": intents, "solutions": set(chosen), "knowledge": knowledge,
+        only = {"intents": set(live(tables.get("intents") or {})), "solutions": set(chosen),
                 "problems": set().union(*(linked(row, "problem_ids") for row in rows)), "ideals": set().union(*(linked(row, "ideal_ids") for row in rows)),
                 "implementations": {ident for ident, row in (tables.get("implementations") or {}).items() if row.get("solution_id") in chosen}}
         text = written(tables, only)
-        if len(text) <= room or len(chosen) <= 1:
+        if len(text) <= room // 2 or len(chosen) <= 1:
             break
         chosen = chosen[:-1]
-        knowledge = {ident for ident in knowledge if linked(tables["knowledge"][ident], "solution_ids") & (set(chosen) | intents)}
-    return cut(text, room) + "\n\n" + others(solutions, chosen)
+    text = cut(text, room // 2)
+    holds = {ident: row for ident, row in everything.items() if one_line(row.get("status")) not in RETIRED}
+    return "\n\n".join(part for part in (text, known(holds, set(chosen), request, room - len(text)), others(solutions, chosen)) if part)
+
+
+def known(rows: Rows, chosen: Set[str], request: str, room: int) -> str:
+    """What is known, as much as fits: first what is about the chosen solutions, then what shares most words with the request, then the newest. It is said how much is left out."""
+    asked = telling(request)
+    ranked = sorted(enumerate(rows.items()), key=lambda at: (bool(linked(at[1][1], "solution_ids") & chosen), len(asked & telling(one_line(at[1][1].get("claim")))), at[0]), reverse=True)
+    lines, left = [], room
+    for _, (ident, row) in ranked:
+        line = told("knowledge", ident, row)
+        if len(line) >= left:
+            break
+        lines.append(line)
+        left -= len(line) + 1
+    out = len(ranked) - len(lines)
+    return (HEADINGS["knowledge"] + "\n" + "\n".join(lines) + (f"\n({out} more are not shown here)" if out else "")) if lines else ""
+
+
+def telling(text: str) -> Set[str]:
+    """The longer words of a text by how they begin, so that a plural or a tense still matches."""
+    return {word[:5] for word in re.findall(r"\w{4,}", text.lower())}
 
 
 def cut(text: str, room: int) -> str:

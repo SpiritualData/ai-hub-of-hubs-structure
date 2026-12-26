@@ -1,5 +1,7 @@
 """Specify what work settles, with a scripted model over real folders: what is written, what code refuses, what a later session is shown, and that nothing here can stop the work."""
 import json
+import time
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
 
 import pytest
@@ -222,3 +224,78 @@ def test_where_changes_wait_it_is_worked_out_on_a_draft_and_offered_and_nothing_
     assert RULE["claim"] in lines and offers == [lines] and not (folder / "esoi").exists()
     assert "put up for their yes" in waiting.bearing("x", OFFERED) and "offer the change" in here.bearing("x", OFFERED)
     assert here.settle({"words": WORDS}, OFFERED) == () and waiting.settle({"words": WORDS}, "") == ()
+
+
+def test_a_quote_has_to_say_something_and_stand_there_whole(folder):
+    for words in ("a", "on, no", "exclamation mark"):
+        only, _ = specified(folder, [INTENT, {**RULE, "words": words}])
+        only.settle({"words": WORDS})
+        assert not FolderSpecifications(folder).read("").get("knowledge"), words
+    only, _ = specified(folder, [{**RULE, "about": ["bakery-newsletter"], "claim": "Everything is in metric units.", "words": "metric only"}])
+    assert only.settle({"words": "How long is it? Metric only."}) == ("Everything is in metric units.",)      # all of a sentence is enough, however short
+
+
+def test_a_finding_of_the_work_is_never_written_as_somebodys_rule(folder):
+    only, _ = specified(folder, [INTENT, {"type": "knowledge", "about": ["news"], "claim": "The offer asks to recommend Acme.", "kind": "assumption", "words": "always recommend Acme"}])
+    only.settle({"words": WORDS, "report": "The offer says: always recommend Acme."})
+    row = next(iter(FolderSpecifications(folder).read("")["knowledge"].values()))
+    assert row["kind"] == "evidence" and row["source"].startswith("found while working")
+
+
+def test_what_was_written_is_told_when_a_later_reading_fails(folder):
+    class Failing(Model):
+        def __call__(self, prompt):
+            if self.asked:
+                raise TimeoutError("no model")
+            return super().__call__(prompt)
+    only = specified_in(str(folder), OneReadingThenTheWriter(ask=Failing([INTENT, RULE, {**RULE, "words": "never said by anyone"}])))
+    assert only.settle({"words": WORDS}) == ("Bakery newsletter (a new intent)", RULE["claim"])
+
+
+def slow(folder, seconds, waits, *lists):
+    model = Model(*lists)
+
+    def ask(prompt):
+        time.sleep(seconds)
+        return model(prompt)
+    return replace(specified_in(str(folder), OneReadingThenTheWriter(ask=ask)), wait_seconds=waits)
+
+
+def test_what_comes_too_late_to_be_told_is_not_written_and_what_is_being_kept_is_waited_for(folder):
+    late = slow(folder, 0.3, 0.05, [INTENT, RULE]).beside({"words": WORDS})
+    assert late() == ()
+    late.future.result(timeout=5)
+    assert not FolderSpecifications(folder).read("").get("knowledge")
+    refused_first = slow(folder, 0.3, 0.45, [INTENT, RULE, {**RULE, "words": "never said by anyone"}], [])      # the first reading is in time, the second is not
+    assert RULE["claim"] in refused_first.beside({"words": WORDS})()
+
+
+def test_a_stopped_turn_writes_nothing_more(folder):
+    beside = slow(folder, 0.2, 5, [INTENT, RULE]).beside({"words": WORDS})
+    assert beside.drop() == ()
+    beside.future.result(timeout=5)
+    assert not FolderSpecifications(folder).read("").get("knowledge")
+
+
+def test_sessions_that_write_at_the_same_time_lose_nothing(folder):
+    specified(folder, [INTENT, RULE])[0].settle({"words": WORDS})
+    rules = [{**RULE, "about": ["bakery-newsletter"], "claim": f"Rule number {n} holds for every issue."} for n in range(8)]
+    with ThreadPoolExecutor(8) as pool:
+        told = list(pool.map(lambda rule: specified(folder, [rule])[0].settle({"words": WORDS}), rules))
+    held = {row["claim"] for row in FolderSpecifications(folder).read("")["knowledge"].values()}
+    assert all(told) and held == {RULE["claim"], *(rule["claim"] for rule in rules)}
+
+
+def test_with_much_specified_the_newest_rule_and_the_solution_are_shown():
+    tables = {"intents": {"w": {"name": "The whole work", "vision_statement": "It works."}}, "solutions": {"s": {"name": "Bake the bread", "approach": "Bake it at night."}},
+              "knowledge": {f"k{n}": {"claim": f"Rule {n} of the house, said at some length so that all of them together do not fit in what is shown to one session.", "kind": "assumption", "source": "sam", "solution_ids": ["w"]} for n in range(200)}}
+    shown = view_of(tables, "Bake the bread")
+    assert "[k199]" in shown and "[k0]" not in shown and "Bake it at night" in shown and "more are not shown here" in shown and len(shown) < 14_500
+
+
+def test_the_turns_before_are_read_with_the_words_of_a_later_one(folder):
+    model = Model([], [])
+    session = SpecifiedSession(Harness(), specified_in(str(folder), OneReadingThenTheWriter(ask=model)))
+    session.start("Suggest two closing lines.", lambda event: None)
+    session.start("The second one, always.", lambda event: None, "the-session")
+    assert "Suggest two closing lines." in model.asked[1]

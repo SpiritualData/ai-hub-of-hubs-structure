@@ -93,7 +93,7 @@ class Specified(Protocol):
     """The specifications of the work this request belongs to (``specify-what-work-settles`` bound to one place). Neither ever raises."""
 
     def bearing(self, request: str, settles: str = "settled_now") -> str: ...            # what they hold that bears on the request, and who sees to what it settles
-    def beside(self, said: Mapping[str, Any], settles: str = "settled_now") -> Callable[[], Tuple[str, ...]]: ...      # specify what was settled, or put it up for their yes, while the reply is made
+    def beside(self, said: Mapping[str, Any], settles: str = "settled_now") -> Callable[[], Tuple[str, ...]]: ...      # specify what was settled, or put it up for their yes, while the reply is made: called, it gives the lines; its ``drop`` writes nothing more
 
 
 class QuietHost:
@@ -141,6 +141,8 @@ def respond_to_request(asked: Asked, system: SystemOperating, parts: Parts, limi
     else:
         stopped = OUT_OF_ROUNDS
     if stopped == STOPPED_BY_PERSON:
+        if settles:
+            kept.drop()      # what is not written yet is not written any more
         return Response("", record, stopped)
     if stopped:
         record = record.received((Receipt(GO_ON, REFUSED, why=f"{stopped}, so what is not in this record was not done"),))

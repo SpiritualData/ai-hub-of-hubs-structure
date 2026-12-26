@@ -30,6 +30,10 @@ def build_cached_system(system: Optional[str], layers: List[Dict[str, Any]]) -> 
     return system_array, blocks_to_prompt([b for b in (layers or []) if not b.get("cache")])
 
 
+#: What a model that always thinks is asked instead of no thinking.
+LEAST_THINKING: Dict[str, Any] = {"thinking": {"type": "adaptive"}, "extra_body": {"output_config": {"effort": "low"}}}
+
+
 def thinking_kwargs(create, enabled: bool = False) -> Dict[str, Any]:
     """Request kwargs that turn extended thinking off for one ``messages.create``. Reasoning models spend ``max_tokens`` on a
     thinking block before any text, so a bounded call can return no text and take several times longer. Empty when ``enabled`` or
@@ -55,6 +59,7 @@ class AnthropicProvider(ModelProviderBase):
         self.max_answer_tokens = max_answer_tokens
         self.max_plan_tokens = max_plan_tokens
         self.thinking = thinking
+        self.always_think: set = set()     # the models that said they can't be called with thinking off
         self.client = None
         self.listing = ModelListCache(cache_seconds)
 
@@ -70,7 +75,14 @@ class AnthropicProvider(ModelProviderBase):
         """One ``messages.create`` with thinking off (unless enabled), counting the call and its tokens."""
         client = self.get_client()
         self.call_count += 1
-        resp = client.messages.create(**kwargs, **thinking_kwargs(client.messages.create, self.thinking))
+        model = str(kwargs.get("model") or "")
+        try:
+            resp = client.messages.create(**kwargs, **(LEAST_THINKING if model in self.always_think else thinking_kwargs(client.messages.create, self.thinking)))
+        except Exception as error:  # noqa: BLE001  the SDK is an optional extra, so its error types are not named here
+            if model in self.always_think or "thinking.type.disabled" not in str(error):
+                raise
+            self.always_think.add(model)
+            resp = client.messages.create(**kwargs, **LEAST_THINKING)
         usage = getattr(resp, "usage", None)
         if usage is not None:
             self.tokens_in += getattr(usage, "input_tokens", 0) or 0

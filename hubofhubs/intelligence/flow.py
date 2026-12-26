@@ -84,7 +84,7 @@ class IntelligenceComposition:
         ready = done(prepared)
         if specified is not None:
             ready = {**dict(ready or {}), "specified": specified.bearing(request)}
-            kept = specified.beside({"words": request, "person": person, "today": now})
+            kept = specified.beside({"words": request, "person": person, "today": now})      # a turn that is stopped drops what is not written yet
         considered_step = (support(self.critical, "think-critically-about-a-request", method="consider", request=request, briefs=briefs, own_passes=own_passes, ask=ask)
                            if briefs.get("solutions") else skipped("think-critically-about-a-request", "the request concerns no solution of the consumer's records"
                                                                    if records is not None else "no ESOI specifications were given"))
@@ -156,7 +156,7 @@ class IntelligenceComposition:
             notes = []
         else:      # an answer exists but part of it could not be looked up: one line, with how to enable it
             notes = [f"{r['unavailable']} could not run here, so this answer is weaker. To enable it, {r.get('how', 'see `ahohs --help`')}." for r in missing]
-        lines = () if stopped == "cancelled" else kept()
+        lines = kept.drop() if stopped == "cancelled" and specified is not None else kept()
         text = "\n\n".join(part for part in (text, kept_line(lines)) if part.strip())
         return {"answer": text, "kept": list(lines), "results": results, "attempts": attempt, "stopped": stopped, "escalation": escalation, "steps": listing(log),
                 "reason": reason, "notes": list(dict.fromkeys(notes)),

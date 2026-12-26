@@ -1,7 +1,7 @@
 """Scores Specify what work settles on real sessions: does the hub, run as anyone runs it and never told about specifications, specify what deserves to last, use what is specified, and keep nothing else?
 
 Each case is an invented folder of plain files, what is specified there already (``before``), and one or more ``sessions``. A session is one new process in that folder: ``ahohs run "<words>"`` (the front
-door) or ``ahohs work "<words>"`` (a session that works on files). Nothing carries over between sessions but the folder, so what a later one knows it read there. After the last session the case is
+door) or ``ahohs work "<words>"`` (a session that works on files), and ``again`` is the next turn of the work session before it. Nothing else carries over between sessions but the folder, so what a later one knows it read there. After the last session the case is
 judged on the three things that count, and it passes when all hold:
 
 * the specifications: which statements they hold and which they do not (a judge reads them), whether anything was written at all, how many of each kind there are, whether a plan's fields are filled,
@@ -26,7 +26,7 @@ HUB = Path(__file__).resolve().parent.parent.parent
 JUDGE = "claude-sonnet"
 SESSION_SECONDS = 420
 NUMBER = "4711"                    # stands for the number of a row that a large project has many times over
-DOOR = {"run": ["run"], "work": ["work"]}
+DOOR = {"run": ["run"], "work": ["work"], "again": ["work", "--resume", "last"]}
 START = "import sys; from hubofhubs.self.assembler.cli import main; sys.exit(main())"
 KINDS = ("intents", "problems", "ideals", "solutions", "implementations", "knowledge")
 WANTED = {"problems": ("description",), "ideals": ("principle",), "solutions": ("approach", "purpose", "measures_of_success")}
@@ -139,6 +139,8 @@ def lay_out(folder, case):
 
 
 def problems_with(folder, case, sessions, before):
+    from hubofhubs.intelligence.critical_thinking.what_work_settles.settle import plain
+    from hubofhubs.intelligence.critical_thinking.what_work_settles.view import linked
     want, now = case["expect"], specified(folder)
     held, was = holding(now), holding(before)
     reply = re.split(r"\n\s*Kept for next time:", sessions[-1]["said"])[0]
@@ -154,6 +156,13 @@ def problems_with(folder, case, sessions, before):
         new = [(name, i, r) for name in WANTED for i, r in held[name].items() if i not in was[name]]
         found += [f"{i} has no {field}" for name, i, r in new for field in WANTED[name] if not str(r.get(field) or "").strip()]
         found += [f"{i} is linked to no problem" for name, i, r in new if name in ("ideals", "solutions") and held["problems"] and not r.get("problem_ids")]
+    for pattern, solution in (want.get("placed") or {}).items():      # a rule is with the solution it is about, and with nothing else
+        about = [sorted(linked(r, "solution_ids")) for r in held["knowledge"].values() if re.search(pattern, str(r.get("claim") or ""), re.I)]
+        found += [f"what is known about /{pattern}/ is with {about or 'nothing'} instead of {solution}"] if about != [[solution]] else []
+    if want.get("same_line"):      # one line of the first file is in the second, whatever it is
+        first, second = ((folder / name).read_text(encoding="utf-8", errors="replace") if (folder / name).is_file() else "" for name in want["same_line"])
+        lines = [plain(line) for line in first.splitlines()]
+        found += [] if any(len(line.split()) > 3 and line in plain(second) for line in lines + [plain(part) for part in re.findall(r"[\"“*>]+ ?([^\"”*]+)", first)]) else [f"{want['same_line'][1]} holds no line of {want['same_line'][0]}"]
     everything = "\n".join(p.read_text(encoding="utf-8", errors="replace") for p in sorted((folder / "esoi").rglob("*")) if p.is_file()) if (folder / "esoi").is_dir() else ""
     found += [f"the specifications hold {word!r}" for word in want.get("never_written", []) if word.lower() in everything.lower()]
     found += [f"the reply lacks /{p}/" for p in want.get("reply_has", []) if not re.search(p, reply, re.I | re.S)] + [f"the reply holds /{p}/" for p in want.get("reply_lacks", []) if re.search(p, reply, re.I)]

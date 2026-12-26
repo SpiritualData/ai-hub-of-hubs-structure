@@ -5,7 +5,8 @@ logged, and the work goes on as it would without."""
 from __future__ import annotations
 
 import logging
-from concurrent.futures import Future, ThreadPoolExecutor
+import threading
+from concurrent.futures import Future, ThreadPoolExecutor, TimeoutError as TooLate
 from dataclasses import dataclass, replace
 from typing import Any, Callable, Mapping, Sequence, Tuple
 
@@ -14,7 +15,7 @@ from hubofhubs.world.tools.delegated_agent_sessions.run_context import RunContex
 from hubofhubs.world.model_plumbing.solution_prompts.brief import brief_text
 
 log = logging.getLogger("hubofhubs.what_work_settles")
-WAIT_SECONDS = 45.0
+WAIT_SECONDS = 45.0               # how long something that is being kept is waited for, so that nothing is kept without a word
 STEP_ID = "specify-what-work-settles"
 KEPT, OFFERED = "settled_now", "settled_offered"      # what becomes of what this work settles, by the brief part that tells the worker: kept beside it, or offered for their yes; empty where nothing is
 OFFERED_BESIDE = "settled_offered_beside"               # the same where the offer is made beside the work and the worker need not see to it
@@ -28,7 +29,7 @@ class Specified:
     subject: str = ""
     reads_only: bool = False
     draft: Any = None              # where changes wait for their yes: makes a RecordsSource that writes nothing, whose ``offer(lines)`` puts what it holds up for that yes and says whether it could
-    wait_seconds: float = WAIT_SECONDS      # how long a finished reply waits for what is kept beside it to be said; what comes later is still written
+    wait_seconds: float = WAIT_SECONDS      # how long a finished reply waits to know whether there is anything to keep; when there is, it waits until that is written
 
     def bearing(self, request: str, settles: str = KEPT) -> str:
         """What is specified that bears on the request and, by ``settles``, whether the worker has to see to what this work settles."""
@@ -56,18 +57,38 @@ class Specified:
             log.info("not specified: %s", line)
         return tuple(answer.get("kept") or ())
 
-    def beside(self, said: Mapping[str, Any], settles: str = KEPT) -> Callable[[], Tuple[str, ...]]:
+    def beside(self, said: Mapping[str, Any], settles: str = KEPT) -> "Beside":
         """Settle while the reply is being made, so that it costs the person no waiting; the answer gives the lines once they are there."""
+        return Beside(self, said, settles)
+
+
+class Beside:
+    """One settling beside a reply. Called, it gives its lines: a request that settles nothing is waited for shortly, and what is being kept until it is there to be told. ``drop`` is for a turn the
+    person stopped: what is not being written yet is not written any more, and what was is told."""
+
+    def __init__(self, specified: Specified, said: Mapping[str, Any], settles: str):
+        self.specified, self.noticed, self.dropped = specified, threading.Event(), threading.Event()
         pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix=STEP_ID)
-        future: Future = pool.submit(self.settle, said, settles)
+        self.future: Future = pool.submit(specified.settle, {**said, "noticed": self.noticed.set, "dropped": self.dropped.is_set}, settles)
         pool.shutdown(wait=False)
 
-        def lines() -> Tuple[str, ...]:
-            try:
-                return future.result(timeout=self.wait_seconds)
-            except Exception:      # noqa: BLE001  too late to be said beside this reply; it is still written
-                return ()
-        return lines
+    def __call__(self) -> Tuple[str, ...]:
+        try:
+            return self.future.result(timeout=self.specified.wait_seconds)
+        except TooLate:
+            if not self.noticed.is_set():      # nothing to tell by now: what would still come is not written unseen
+                self.dropped.set()
+                if not self.noticed.is_set():
+                    return ()
+        try:
+            return self.future.result(timeout=WAIT_SECONDS)
+        except TooLate:
+            log.warning("what was settled is still being written, and is not told beside this reply")
+            return ()
+
+    def drop(self) -> Tuple[str, ...]:
+        self.dropped.set()
+        return self() if self.noticed.is_set() else ()
 
 
 def specified_in(folder: str, specifying: Any = None) -> Specified:
@@ -94,11 +115,11 @@ class SpecifiedSession:
     """``Harness`` over another harness: a session starts from what is specified in its folder, and what it settles is specified before it ends."""
 
     def __init__(self, harness: Any, specified: Specified):
-        self.harness, self.specified = harness, specified
+        self.harness, self.specified, self.turns = harness, specified, []      # the turns of this conversation, so that "yes, always that one" can be understood
         self.name, self.capabilities = harness.name, harness.capabilities
 
     def __getattr__(self, name: str) -> Any:
-        if name in ("harness", "specified"):
+        if name in ("harness", "specified", "turns"):
             raise AttributeError(name)
         return getattr(self.harness, name)
 
@@ -122,7 +143,10 @@ class SpecifiedSession:
         result = self.harness.start(goal + ("\n\n" + bearing if bearing else ""), shown, resume_session_id)
         attach(self.harness, RunContext())      # the next turn has words of its own
         final = ended[-1] if ended else result
-        kept = self.specified.settle({"words": words, "report": final.report}) if final.outcome != "stopped" else ()
+        if not resume_session_id:
+            self.turns = []
+        kept = self.specified.settle({"words": words, "report": final.report, "conversation": tuple(self.turns)}) if final.outcome != "stopped" else ()
+        self.turns += [{"by": "person", "text": words}, {"by": "assistant", "text": final.report}]
         if kept:
             final = replace(final, report="\n\n".join(text for text in (final.report, kept_line(kept)) if text))
         if ended:

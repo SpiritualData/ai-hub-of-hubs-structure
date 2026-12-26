@@ -5,10 +5,13 @@ the first specification written starts the project (ESOI's own ``init``) at the 
 milestones and intents are written as well as knowledge, each through ESOI's writers, so ``esoi check`` holds for what an AI wrote by itself."""
 from __future__ import annotations
 
+import contextlib
+import hashlib
 import re
+import tempfile
 from dataclasses import replace
 from pathlib import Path
-from typing import Any, Dict, List, Mapping, Optional
+from typing import Any, Dict, Iterator, List, Mapping, Optional
 
 from hubofhubs.intelligence.critical_thinking.esoi_application.repo_records import RepoRecords
 from hubofhubs.intelligence.subconscious.relevant_solutions.network import forget
@@ -37,6 +40,19 @@ def place_for(folder: Path) -> Path:
 def may_start(folder: Path) -> bool:
     """A project is not started in a home folder or at the root of a disk: no one piece of work is what those are about."""
     return folder != Path.home().resolve() and folder.parent != folder
+
+
+@contextlib.contextmanager
+def one_writer(root: str) -> Iterator[None]:
+    """One writer at a time for the project at ``root``, also between processes: each reads a file and writes it whole, so two at once would lose what the other wrote."""
+    try:
+        import fcntl
+    except ImportError:      # a system without it writes unguarded
+        yield
+        return
+    with open(Path(tempfile.gettempdir()) / f"specifications-{hashlib.sha1(root.encode('utf-8')).hexdigest()[:16]}.lock", "a", encoding="utf-8") as held:
+        fcntl.flock(held, fcntl.LOCK_EX)
+        yield
 
 
 class FolderSpecifications(RepoRecords):
@@ -80,6 +96,12 @@ class FolderSpecifications(RepoRecords):
         return tables
 
     def apply(self, edit: Mapping[str, Any]) -> Mapping[str, Any]:
+        with one_writer(self.root):
+            forget(self.root)      # what another writer changed since this one last read
+            self.exists = self.exists or (Path(self.root) / MARK).is_file()
+            return self.written(edit)
+
+    def written(self, edit: Mapping[str, Any]) -> Mapping[str, Any]:
         op, table = edit.get("op"), str(edit.get("table") or "")
         if op == "add" and not self.exists:
             if table != "intents":

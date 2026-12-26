@@ -124,6 +124,22 @@ def test_anthropic_turns_thinking_off_unless_enabled_or_unsupported():
     assert anthropic(old).answer([{"role": "user", "content": "hi"}], model="haiku") == "ok" and thinking_kwargs(old.create) == {}
 
 
+def test_a_model_that_always_thinks_is_asked_to_think_least_and_remembered():
+    m, asked = Messages(), []
+    real = m.create
+
+    def create(*, model, thinking=None, **kwargs):
+        asked.append(thinking)
+        if thinking == {"type": "disabled"}:
+            raise RuntimeError('"thinking.type.disabled" is not supported for this model.')
+        assert kwargs.pop("extra_body") == {"output_config": {"effort": "low"}}
+        return real(model=model, thinking=thinking, **kwargs)
+    m.create = create
+    p = anthropic(m)
+    assert [p.answer([{"role": "user", "content": "hi"}], model="new") for _ in range(2)] == ["ok", "ok"]
+    assert asked == [{"type": "disabled"}, {"type": "adaptive"}, {"type": "adaptive"}]
+
+
 def test_anthropic_layers_become_a_cached_system_array_and_plain_calls_are_unchanged():
     m = Messages()
     p = anthropic(m)

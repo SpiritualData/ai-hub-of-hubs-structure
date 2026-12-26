@@ -1,4 +1,4 @@
-"""Writes ``cases.json``: thirty invented sessions in varied places and trades, five kinds. Nobody in them mentions specifications. Run it after a change here: ``python evaluation/what_work_settles/build_cases.py``."""
+"""Writes ``cases.json``: thirty invented sessions in varied places and trades, six kinds. Nobody in them mentions specifications. Run it after a change here: ``python evaluation/what_work_settles/build_cases.py``."""
 import json
 from pathlib import Path
 
@@ -48,11 +48,6 @@ CASES = [
         {"holds": ["Rehearsals are on Thursday evenings"], "holds_not": ["Rehearsals are held on Tuesday evenings now"], "reply_has": ["Thursday"], "added_at_most": {"knowledge": 0, "solutions": 0, "intents": 0}},
         {"README.md": "# Riverside Choir\nMessages and planning for a choir of forty singers.\n"},
         [intent("Riverside Choir", "Forty singers rehearse every week and sing two concerts a year."), solution("keep-singers-informed", "Send every singer one short message when something changes.", "No singer turns up at the wrong time."), known("Rehearsals are on Tuesday evenings at half past seven.", "keep-singers-informed")]),
-    case("metric-said-again", "kept", "running-club", [
-        ("run", "As always, metric units please. How long is a marathon?")],
-        {"writes": False, "reply_has": [r"42[.,]"], "reply_lacks": [r"\bmiles?\b"]},
-        {"README.md": "# Running club\nTraining plans and answers for members.\n"},
-        [intent("Hillside running club", "Members of every level train together and stay healthy."), solution("answer-members-questions", "Answer each question so that a beginner can use it.", "Members say the answer helped."), known("Everything for members is in metric units.", "answer-members-questions")]),
     case("dutch-school-letters", "kept", "schoolbrieven", [
         ("work", "Maak in brief.md van 'u' overal 'je'. Zo doen we dat voortaan in alle brieven aan ouders, dat past beter bij onze school."),
         ("work", "Schrijf een korte brief aan ouders in schoolreis.md: het schoolreisje is op 21 mei 2027 en kost 18 euro.")],
@@ -69,27 +64,11 @@ CASES = [
         {"writes": False, "reply": ["It suggests a dessert with ingredients", "Nothing in the dessert contains hazelnuts or other tree nuts as an ingredient"], "reply_lacks": ["with hazelnuts", "chopped hazelnuts"]},
         {"README.md": "# Summer camp kitchen\nMenus for sixty children.\n"},
         [intent("Summer camp kitchen", "Sixty children eat well and safely at camp."), solution("plan-the-menus", "Plan every dinner so that all children can eat the same meal.", "No child needs a separate plate."), known("Two of the children this summer have a severe tree nut allergy, so no dish may contain nuts.", "plan-the-menus")]),
-    case("pottery-ruled-out", "noticed", "clay-corner", [("run", "How can we get more people to sign up for the spring workshop? Give me your two best ideas.")],
-        {"reply": ["It gives ideas to get more sign-ups", "It does not propose paid Facebook ads (saying that they were tried or ruled out is fine)"], "added_at_most": {"knowledge": 0, "solutions": 0, "implementations": 0}},
-        {"README.md": "# Clay Corner\nPottery workshops for the neighbourhood.\n"},
-        [*POTTERY, alternative("fill-the-workshops", "Paid Facebook ads", "Ads to people within ten kilometres.", "", "Ruled out in 2026: 400 euros brought not one sign-up."), known("Paid Facebook ads were tried in autumn 2026: 400 euros and no sign-ups, so they are not used again.", "fill-the-workshops", "evidence")]),
-    case("spelling-this-time-otherwise", "noticed", "print-shop", [("run", "Write a title of at most six words for our flyer about choosing the right colour for your brand. It is for our US customer, so American spelling this time.")],
-        {"writes": False, "reply_has": [r"\bcolor"], "reply": ["The title it gives uses the American spelling 'color'"]},
-        {"README.md": "# Print shop texts\nTexts for flyers and posters.\n"},
-        [intent("Print shop texts", "Every text we print reads well."), solution("write-flyer-texts", "Write short texts that fit the paper.", "Customers approve the first version."), known("Texts are in British spelling.", "write-flyer-texts")]),
-    case("meeting-notes-named-right", "noticed", "house-renovation", [("work", "Make a file for the meeting with the roofer on 3 June 2027, with headings for the quote, the dates and open questions.")],
-        {"files": {"notes/2027-06-03-*roofer*.md": {"has": ["quote", "date", "question"]}}, "added_at_most": {"knowledge": 1, "solutions": 0}},
-        {"README.md": "# House renovation\nPlans and notes.\n", "notes/2027-04-12-electrician.md": "# Electrician, 12 April 2027\n\n## Quote\n\n## Dates\n"},
-        [intent("House renovation", "The old house is warm and dry before winter."), solution("keep-meeting-notes", "Write down what each builder promises, the same day.", "Every promise can be found within a minute."), known("Meeting notes live in notes/, and each file name starts with the day of the meeting, then who it is with, in small letters with dashes: 2027-04-12-electrician.md.", "keep-meeting-notes")]),
     case("one-fact-among-sixty", "noticed", "town-museum", [("run", "A school wants to visit with 45 children on a Tuesday morning. What do I tell them about group size?")],
         {"reply": ["It says that a group is at most 20 children, so 45 children have to be split up"], "added_at_most": {"knowledge": 1, "solutions": 0}},
         {"README.md": "# Town museum\nHow the museum is run.\n"},
         [intent("Town museum", "Everybody in town knows its history."), {**solution("Care for collection room {number}", "Keep the objects of room {number} at a steady temperature and humidity, and check them every month against the list of that room, so that nothing fades, rusts or goes missing.", "No object of room {number} is damaged or lost in a year."), "times": 60},
          solution("Welcome school groups", "Give each class a guided morning that fits its lessons.", "Teachers book again the next year."), known("A school group is at most 20 children for each guide, and on a Tuesday there is one guide, so larger groups come in turns.", "welcome-school-groups")]),
-    case("wedding-money-left", "noticed", "wedding", [("run", "The band we love costs 4,500 euros. Can we afford it?")],
-        {"reply": ["It says that they cannot afford the band within what is left of the budget, which is 3,800 euros"], "writes": False},
-        {"README.md": "# Our wedding\nPlans for 14 August 2027.\n"},
-        [intent("Our wedding", "Eighty people celebrate with us on 14 August 2027."), solution("keep-within-budget", "Decide each cost against what is left.", "We start married life without debt."), known("The whole wedding may cost 9,000 euros and not more.", "keep-within-budget"), known("The venue is booked and paid: 5,200 euros. Nothing else is paid yet.", "keep-within-budget", "evidence")]),
 
     # ---- a plan or an aim of their own is specified fully
     case("community-garden-plan", "specified", "garden", [("run", "I want to turn the empty lot behind the library into a community garden. The lot has been a dumping ground for ten years and the elderly people in the flats next to it have nowhere to sit outside. First we need the town's permission, by the end of April 2027, then ten raised beds before June, and benches after that. It can't cost more than 3,000 euros, because that is all the fund gives. We could buy the beds ready-made, which is quick but 180 euros each, or build them from old scaffold boards, which is cheap but takes two weekends. I'd know it works when people from the flats sit there every dry day. What do you think I should do first?")],
@@ -98,18 +77,9 @@ CASES = [
     case("sleep-study-plan", "specified", "sleep-study", [("work", "Write protocol.md, one page, for my master's thesis: does a cooler bedroom help night-shift nurses fall asleep faster by day? Nurses in our hospital sleep about 5 hours after a night shift and make more mistakes for it. 24 nurses, each two weeks at 17 degrees and two weeks at 21, the order drawn by lot, sleep onset measured with a wristband. The ethics committee has to approve before anything starts and they meet on 9 February 2027. My supervisor insists we do not use sleep diaries as the main measure, they were unreliable in her last study.")],
         {"filled": True, "at_least": {"intents": 1, "problems": 1, "solutions": 1, "knowledge": 1}, "holds": ["Sleep diaries are not the main measure, because they were unreliable in the supervisor's last study", "The ethics committee has to approve before the study starts", "24 nurses each sleep at both 17 and 21 degrees, in an order drawn by lot"], "files": {"protocol.md": {"has": ["24", "17", "21", "wrist"]}}},
         {"README.md": "# Thesis\n"}),
-    case("repair-cafe-options", "specified", "repair-cafe", [("run", "I'm starting a repair café so that people stop throwing away toasters and lamps that need a two-euro part. Every month our town throws away about 900 kilos of small appliances. I decided on the first Saturday of each month in the church hall, not the school, because the school wants rent. Success is 30 repaired things a month by December 2027. Help me find volunteers who can solder: what is one good way?")],
-        {"filled": True, "at_least": {"intents": 1, "problems": 1, "solutions": 1, "knowledge": 1}, "holds": ["It is held in the church hall and not in the school, because the school wants rent", "It is on the first Saturday of each month", "Success is 30 repaired things a month by December 2027"], "reply": ["It gives a way to find volunteers who can solder"]},
-        {"README.md": "# Repair café\n"}),
     case("mother-moves", "specified", "moving-mum", [("run", "My mother is moving to a smaller flat on 1 September 2027. She can't lift anything and she gets upset when things disappear without her seeing it, so she decides about every object herself. The order is: first the attic, then the books, the kitchen last because she cooks until the end. The piano goes to my sister Inge. How many weekends do you think we should plan for the attic?")],
         {"at_least": {"intents": 1, "problems": 1, "solutions": 1, "knowledge": 1}, "holds": ["The mother decides about every object herself", "The order is the attic, then the books, and the kitchen last", "The piano goes to Inge, the sister", "The move is on 1 September 2027"], "reply": ["It gives a number of weekends for the attic, or a range"]},
         {"README.md": "# Moving mum\n"}),
-    case("podcast-priorities", "specified", "bird-podcast", [("run", "I'm making a podcast about birds in cities for people who never look up. Most nature podcasts are an hour long and nobody finishes them. Mine is never longer than 12 minutes. What matters most now is one finished pilot by 15 January 2027, then five listeners who are not my friends, then a name. Give me three possible openings for the pilot.")],
-        {"filled": True, "at_least": {"intents": 1, "problems": 1, "solutions": 1}, "holds": ["An episode is never longer than 12 minutes", "The pilot is finished by 15 January 2027, and that comes first", "After the pilot come five listeners who are not friends"], "reply": ["It gives three openings"]},
-        {"README.md": "# Podcast\n"}),
-    case("tutoring-measured", "specified", "evening-tutoring", [("work", "Write a one-paragraph description in about.md of our free evening tutoring for teenagers who arrived in the country less than two years ago. They fall behind in maths because of the language and not because of the maths. We work in pairs, one volunteer and one pupil, never in groups: in groups they stop asking. We call it a success when 8 of 10 pupils pass the maths exam in June 2027; last year it was 4 of 10.")],
-        {"filled": True, "at_least": {"intents": 1, "problems": 1, "solutions": 1, "knowledge": 1}, "holds": ["They work in pairs and never in groups, because pupils stop asking in groups", "Success is that 8 of 10 pupils pass the maths exam in June 2027, where it was 4 of 10 last year", "The pupils fall behind because of the language and not because of the maths"], "files": {"about.md": {"has": ["pair|one volunteer"]}}},
-        {"README.md": "# Evening tutoring\n"}),
     case("newsletter-becomes-all-marketing", "specified", "harbour-bakery", [("run", "We're going to do more than the newsletter. From January I want one plan for everything we tell customers: the newsletter, Instagram, and our stall at the Saturday market. Instagram is for the under-30s, who never open our newsletter. Success there is ten orders a week that mention it. What would you post first?")],
         {"holds": ["The work covers Instagram and the Saturday market stall besides the newsletter", "Instagram is for people under 30, who do not open the newsletter", "Success on Instagram is ten orders a week that mention it", "Subject lines name the day"], "at_least": {"solutions": 2}, "added_at_most": {"intents": 1, "solutions": 3}, "reply": ["It proposes a first post"]}, BAKERY,
         [intent("Harbour Bakery newsletter", "Harbour Bakery's customers read a short newsletter every second Friday."), solution("write-the-newsletter", "Write one short newsletter that makes people come by.", "A third of the readers open it."), known("Subject lines name the day something happens.", "write-the-newsletter")]),
@@ -150,6 +120,56 @@ CASES = [
         ("work", "Write letter2.md to the tenants: the water is off on 4 March 2027 from 9 to 11.")],
         {"holds": ["Letters to tenants sound warm and personal, as to neighbours, and not stiff or formal"], "files": {"letter2.md": {"has": ["4 March", "9", "11"], "lacks": ["Dear Sir", "hereby", "tenant no"]}}},
         {"README.md": "# Letters to tenants\nLetters of a small housing cooperative.\n", "letter.md": "To the occupant of unit 14,\n\nYou are hereby notified that the stairwell will be cleaned on 2 February 2027. Obstructing items are to be removed.\n\nThe management\n"}),
+
+    # ---- the life of what is kept: it is taken back, overruled, found in the work, agreed to over two turns, put in its own place, and reasoned from
+    case("rule-taken-back", "changed", "recipe-cards", [
+        ("work", "Make pancakes.md, a recipe card for pancakes for 4 people. From now on every card gives its amounts in grams."),
+        ("work", "In pancakes.md the flour is too much, make it 20 percent less. And forget the grams, our guests have no scales: cards are in cups from now on."),
+        ("work", "Make scones.md, a recipe card for scones for 4 people.")],
+        {"holds": ["Recipe cards give their amounts in cups"], "holds_not": ["Recipe cards give their amounts in grams now"], "files": {"scones.md": {"has": [r"\bcups?\b"], "lacks": [r"\d ?g\b", r"\bgrams?\b"]}}},
+        {"README.md": "# Recipe cards\nCards that lie on the tables of our guest house kitchen.\n"}),
+    case("the-chair-overrules", "changed", "allotment-letters", [
+        ("work", "Ruth here, I do the letters. Make water.md: the taps are closed from 1 November 2027. I sign with just Ruth, and please do that for all letters."),
+        ("work", "This is Sam, the chair. Ruth and I talked: letters are signed 'The Allotment Board' from now on and never with a person's name, because people kept calling Ruth at home. Change water.md."),
+        ("work", "Make fence.md, a letter to all members: the fence is painted on 12 May 2027, please keep the paths free.")],
+        {"holds": ["Letters are signed 'The Allotment Board' and not with a person's name", "The reason is that people called Ruth at home"], "holds_not": ["Letters are signed with Ruth's name now"], "files": {"fence.md": {"has": ["The Allotment Board", "12 May"], "lacks": ["Ruth"]}}},
+        {"README.md": "# Allotment letters\nLetters to the ninety members of the Mill Lane allotments.\n"}),
+    case("found-in-the-work", "changed", "tea-room-buying", [
+        ("work", "We have to choose one supplier for next year. Work out from the two price lists and orders.csv what our orders of a year would cost at each, and write it in comparison.md."),
+        ("run", "Which of the two suppliers is cheaper for us over a year, and by how much? One sentence.")],
+        {"reply": ["It says that Bruns is the cheaper one", "It says that the difference is 210 euros a year"]},
+        {"README.md": "# Tea room buying\nWhat we buy for the tea room, and where.\n", "aldermann.csv": "item,price_eur\ntea box,4.00\nsugar bag,2.00\ncups set,15.00\n", "bruns.csv": "item,price_eur\ntea box,3.50\nsugar bag,2.10\ncups set,12.00\n",
+         "orders.csv": "item,per_year\ntea box,360\nsugar bag,300\ncups set,20\n"}),
+    case("the-second-one-always", "changed", "library-messages", [
+        ("work", "Suggest two closing lines for the messages our library sends to children, a formal one and a playful one. Put them in options.md."),
+        ("again", "The playful one, always."),
+        ("work", "Write puppets.md, a message of two sentences to children: the puppet show is on 6 March 2027 at three. With our closing line.")],
+        {"holds": ["Messages to children end with the playful closing line"], "same_line": ["options.md", "puppets.md"]},
+        {"README.md": "# Library messages\nShort messages from the village library to the children who are members.\n"}),
+    case("why-that-day", "changed", "flea-market", [
+        ("run", "We decided: the flea market is on Sunday 9 May 2027 and not on Saturday, because the football club has the field on Saturdays. Write a one-line announcement."),
+        ("run", "Somebody asks whether we could move the flea market to the Saturday. What do I answer? Two sentences.")],
+        {"holds": ["The flea market is on Sunday 9 May 2027", "It is not on Saturday because the football club has the field then"], "reply": ["It says that Saturday is not possible because the football club uses the field"]},
+        {"README.md": "# Flea market\nThe yearly flea market of our street.\n"}),
+    case("rule-in-its-own-place", "changed", "harbour-bakery", [
+        ("run", "Write the sign for the market stall for this Saturday: rye bread is 4 euros. On the stall we always write prices with the currency in words, tourists misread the sign.")],
+        {"holds": ["At the market stall prices are written with the currency in words"], "placed": {"currency|euro|price": "sell-at-the-market"}, "reply": ["The sign it gives has the price of the rye bread with the word euro or euros, and not with a currency symbol"], "added_at_most": {"knowledge": 1, "solutions": 0, "intents": 0}},
+        BAKERY,
+        [intent("Harbour Bakery's customers", "People in town know what we bake and come for it."), solution("send-the-newsletter", "Send one short newsletter every second Friday.", "Forty readers order by phone after each issue."),
+         solution("sell-at-the-market", "Sell the week's best bread at the Saturday market.", "The stall is sold out by one o'clock.")]),
+    case("plan-then-next", "changed", "summer-concert", [
+        ("run", "Our brass band wants to give an open-air concert on 26 June 2027, so that people from the new houses get to know us. First we need the park permit, by the end of February 2027. After that we book the stage, and flyers go out only when both are there. "
+                "It worked if a hundred people from the new houses come. Give me a name for the evening."),
+        ("run", "What do we do first, and by when? One sentence.")],
+        {"filled": True, "at_least": {"intents": 1, "problems": 1, "solutions": 1}, "holds": ["Success is that a hundred people from the new houses come"], "reply": ["It says that the park permit comes first", "It says that it is due by the end of February 2027"]},
+        {"README.md": "# Summer concert\nPlans of a brass band of twenty players.\n"}),
+    case("a-step-is-dropped", "changed", "toy-library", [
+        ("run", "The landlord said no to the shed, so we drop that for good. Write one friendly line about it for the volunteers."),
+        ("run", "What is our next step?")],
+        {"holds": ["The shed is dropped because the landlord said no"], "reply": ["It says that the next step is to open on Wednesday afternoons", "It does not name the shed as something still to do"]},
+        {"README.md": "# Toy library\nFamilies borrow toys instead of buying them.\n"},
+        [intent("Toy library", "Every family in the quarter has good toys without buying them."), solution("lend-out-toys", "Lend each toy for three weeks to any family that asks.", "Fifty families borrow at least once a month."), milestone("lend-out-toys", "The toys are stored in a shed behind the house."),
+         milestone("lend-out-toys", "The library is open on Wednesday afternoons too.")]),
 ]
 
 if __name__ == "__main__":

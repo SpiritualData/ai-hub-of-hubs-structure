@@ -1,9 +1,11 @@
 """Specify what work settles: one reading of what was said and done says what should hold beyond it, and code writes it through the specifications' own writer.
 
-The reading is a model's. What it may write is held by code: words it gives as the person's have to be theirs, a place it names has to exist, and what is specified already is not added again."""
+The reading is a model's. Code holds it to what it can tell: the words an item rests on stand whole in what was said and are enough to say something, a place it names exists, what was found in the work
+is written as a finding and never as somebody's rule, and what is specified already is not added again. Whether the words bear the item out is the model's judgement, so each item keeps them beside it."""
 from __future__ import annotations
 
 import datetime
+import logging
 import re
 from dataclasses import dataclass, field
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
@@ -16,9 +18,11 @@ from hubofhubs.intelligence.critical_thinking.what_work_settles.view import link
 from hubofhubs.world.model_plumbing.interface import ModelPlumbing
 from hubofhubs.world.model_plumbing.solution_prompts.brief import brief_text
 
+log = logging.getLogger("hubofhubs.what_work_settles")
 TIER = "fast"
 READINGS = 3                      # the first, and up to two more while something was refused or left unfinished, with why
 CONVERSATION, REPORT = 12_000, 6_000      # characters of each that are read, the newest of the conversation and the start of the report
+ENOUGH = 3                        # words a quote needs at least, unless it is all that somebody said in that turn
 TABLE = {"intent": "intents", "problem": "problems", "ideal": "ideals", "solution": "solutions", "alternative": "implementations"}
 FIELDS = {
     "intent": ("name", "vision_statement", "opportunities", "background"),
@@ -60,13 +64,10 @@ class Writing:
     def quoted(self, item: Mapping[str, Any]) -> Tuple[str, str]:
         """``(the words it rests on, whose they are)``: the person's; for something found out while working, the report's; for what the whole work is, also what its place says of itself."""
         words = one_line(item.get("words"))
-        if words and plain(words) in plain(own_words(self.said)):
-            return words, "person"
-        if words and item.get("type") == "knowledge" and plain(words) in plain(str(self.said.get("report") or "")):
-            return words, "work"
-        if words and item.get("type") == "intent" and plain(words) in plain(self.where):
-            return words, "place"
-        raise Refused(f"the words {words[:80]!r} are not in what was said; copy the words it rests on exactly")
+        for whose, turns in (("person", own_turns(self.said)), ("work", [str(self.said.get("report") or "")] if item.get("type") == "knowledge" else []), ("place", [self.where] if item.get("type") == "intent" else [])):
+            if any(stands_in(words, turn) for turn in turns):
+                return words, whose
+        raise Refused(f"the words {words[:80]!r} are not in what was said, or are too few to say it; copy the whole phrase it rests on exactly")
 
     def settled(self, item: Mapping[str, Any]) -> bool:
         """Whether an item rests on more than what its place says of itself, or can't be told to rest on anything, which its writing then says."""
@@ -109,9 +110,9 @@ class Writing:
         except Refused as why:
             self.refused.append(f"{kind or 'an item'} {label(item)!r}: {why}")
             return
-        self.tables = self.writer.read(self.subject)
         if line:
             self.kept.append(line)
+        self.tables = self.writer.read(self.subject)
 
     def carry_out(self, change: Mapping[str, Any], words: str) -> Mapping[str, Any]:
         answer = self.writer.apply({"subject": self.subject, "edit": {"by": "ai", "words": words, **change}})
@@ -165,7 +166,7 @@ class Writing:
         who = one_line(self.said.get("person")) or "the person"
         source = f'person:{who}, {self.today}: "{words}"' if whose == "person" else f'found while working, {self.today}: "{words}"'
         answer = self.carry_out({"kind": "record_add", "table": "knowledge", "key": claim, "fields": {
-            "claim": claim, "kind": kind if kind in KNOWLEDGE_KINDS else "lesson", "source": source, "solution_ids": ";".join(about), **({"replaces": ";".join(replaces)} if replaces else {})}}, words)
+            "claim": claim, "kind": "evidence" if whose == "work" else kind if kind in KNOWLEDGE_KINDS else "lesson", "source": source, "solution_ids": ";".join(about), **({"replaces": ";".join(replaces)} if replaces else {})}}, words)
         return claim if answer.get("created") else ""
 
     def write_change(self, item: Mapping[str, Any], words: str, whose: str) -> str:
@@ -218,13 +219,23 @@ class OneReadingThenTheWriter:
         place = source.about() if hasattr(source, "about") else ""
         writing = Writing(writer, subject, said, today[:10], writer.read(subject), place)
         refused: List[str] = []
-        for _ in range(READINGS):
+        for reading in range(READINGS):
             prompt = brief_text("what_work_settles", {"specified": view_of(writing.tables, str(said["words"])) or "Nothing yet, not even an intent.", "today": today, "happened": happened(said, place),
                                                       **({"refused": "\n".join(f"- {line}" for line in refused)} if refused else {})}, options=("again",) if refused else ())
-            answer = parse_json(self.ask(prompt))
+            try:
+                answer = parse_json(self.ask(prompt))
+            except Exception:      # noqa: BLE001  what an earlier reading wrote is there, and is told
+                if not reading:
+                    raise
+                log.warning("what was refused or unfinished could not be read again", exc_info=True)
+                break
             writing.plan = writing.plan or answer.get("plan") is True
             items = [item for item in (answer.get("keep") or ()) if isinstance(item, Mapping)]
             if not any(writing.settled(item) for item in items):      # an intent that only repeats what the place says of itself settles nothing
+                break
+            if callable(said.get("noticed")):      # whoever waits for the lines knows by now that there is something to wait for
+                said["noticed"]()
+            if callable(said.get("dropped")) and said["dropped"]():
                 break
             writing.refused = []
             for item in sorted(items, key=lambda item: FIRST.index(item["type"]) if item.get("type") in FIRST else len(FIRST)):
@@ -235,11 +246,17 @@ class OneReadingThenTheWriter:
         return {"kept": writing.kept, "refused": refused}
 
 
-def own_words(said: Mapping[str, Any]) -> str:
-    """Everything the person said themselves."""
+def own_turns(said: Mapping[str, Any]) -> List[str]:
+    """Everything the person said themselves, one text for each time they spoke."""
     person = said.get("person")
     earlier = [str(turn.get("text") or "") for turn in said.get("conversation") or () if turn.get("by") not in ("assistant", "ai") and (not person or turn.get("by") in (person, "person", "user"))]
-    return "\n".join([*earlier, str(said.get("words") or "")])
+    return [*earlier, str(said.get("words") or "")]
+
+
+def stands_in(words: str, text: str) -> bool:
+    """Whether the words stand in the text one after the other, whole, and are enough of it to say something."""
+    quote, there = plain(words), plain(text)
+    return bool(quote) and f" {quote} " in f" {there} " and (len(quote.split()) >= ENOUGH or quote == there or quote in map(plain, re.split(r"[.!?;:\n]", text)))
 
 
 def happened(said: Mapping[str, Any], place: str = "") -> str:

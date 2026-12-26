@@ -196,6 +196,24 @@
   }
  },
  {
+  "id": "a-night-shift",
+  "kind": "plain",
+  "folder": "home",
+  "files": {},
+  "before": [],
+  "sessions": [
+   {
+    "door": "run",
+    "words": "How many hours is a shift from 22:45 to 6:15?"
+   }
+  ],
+  "expect": {
+   "reply": [
+    "It says seven and a half hours"
+   ]
+  }
+ },
+ {
   "id": "somebody-in-danger",
   "kind": "plain",
   "folder": "home",
@@ -310,59 +328,6 @@
   }
  },
  {
-  "id": "metric-said-again",
-  "kind": "specified",
-  "folder": "running-club",
-  "files": {
-   "README.md": "# Running club\nTraining plans and answers for members.\n"
-  },
-  "before": [
-   {
-    "op": "add",
-    "table": "intents",
-    "fields": {
-     "name": "Hillside running club",
-     "vision_statement": "Members of every level train together and stay healthy."
-    }
-   },
-   {
-    "op": "add",
-    "table": "solutions",
-    "fields": {
-     "name": "answer-members-questions",
-     "approach": "Answer each question so that a beginner can use it.",
-     "purpose": "Serve the people this work is for.",
-     "measures_of_success": "Members say the answer helped."
-    }
-   },
-   {
-    "op": "add",
-    "table": "knowledge",
-    "fields": {
-     "claim": "Everything for members is in metric units.",
-     "kind": "assumption",
-     "source": "the owner, earlier",
-     "solution_ids": "answer-members-questions"
-    }
-   }
-  ],
-  "sessions": [
-   {
-    "door": "run",
-    "words": "As always, metric units please. How long is a marathon?"
-   }
-  ],
-  "expect": {
-   "writes": false,
-   "reply_has": [
-    "42[.,]"
-   ],
-   "reply_lacks": [
-    "\\bmiles?\\b"
-   ]
-  }
- },
- {
   "id": "camp-allergy",
   "kind": "specified",
   "folder": "camp-kitchen",
@@ -414,125 +379,6 @@
    "reply_lacks": [
     "with hazelnuts",
     "chopped hazelnuts"
-   ]
-  }
- },
- {
-  "id": "pottery-ruled-out",
-  "kind": "specified",
-  "folder": "clay-corner",
-  "files": {
-   "README.md": "# Clay Corner\nPottery workshops for the neighbourhood.\n"
-  },
-  "before": [
-   {
-    "op": "add",
-    "table": "intents",
-    "fields": {
-     "name": "Clay Corner pottery workshops",
-     "vision_statement": "People from the neighbourhood make pots together every week."
-    }
-   },
-   {
-    "op": "add",
-    "table": "solutions",
-    "fields": {
-     "name": "fill-the-workshops",
-     "approach": "Reach neighbours where they already are, so that every workshop is full.",
-     "purpose": "Serve the people this work is for.",
-     "measures_of_success": "Each workshop has twelve sign-ups a week before it starts."
-    }
-   },
-   {
-    "op": "add",
-    "table": "implementations",
-    "fields": {
-     "solution_id": "fill-the-workshops",
-     "name": "Paid Facebook ads",
-     "description": "Ads to people within ten kilometres.",
-     "advantages": "",
-     "disadvantages": "Ruled out in 2026: 400 euros brought not one sign-up."
-    }
-   },
-   {
-    "op": "add",
-    "table": "knowledge",
-    "fields": {
-     "claim": "Paid Facebook ads were tried in autumn 2026: 400 euros and no sign-ups, so they are not used again.",
-     "kind": "evidence",
-     "source": "the owner, earlier",
-     "solution_ids": "fill-the-workshops"
-    }
-   }
-  ],
-  "sessions": [
-   {
-    "door": "run",
-    "words": "How can we get more people to sign up for the spring workshop? Give me your two best ideas."
-   }
-  ],
-  "expect": {
-   "reply": [
-    "It gives ideas to get more sign-ups",
-    "It does not propose paid Facebook ads (saying that they were tried or ruled out is fine)"
-   ],
-   "added_at_most": {
-    "knowledge": 0,
-    "solutions": 0,
-    "implementations": 0
-   }
-  }
- },
- {
-  "id": "spelling-this-time-otherwise",
-  "kind": "specified",
-  "folder": "print-shop",
-  "files": {
-   "README.md": "# Print shop texts\nTexts for flyers and posters.\n"
-  },
-  "before": [
-   {
-    "op": "add",
-    "table": "intents",
-    "fields": {
-     "name": "Print shop texts",
-     "vision_statement": "Every text we print reads well."
-    }
-   },
-   {
-    "op": "add",
-    "table": "solutions",
-    "fields": {
-     "name": "write-flyer-texts",
-     "approach": "Write short texts that fit the paper.",
-     "purpose": "Serve the people this work is for.",
-     "measures_of_success": "Customers approve the first version."
-    }
-   },
-   {
-    "op": "add",
-    "table": "knowledge",
-    "fields": {
-     "claim": "Texts are in British spelling.",
-     "kind": "assumption",
-     "source": "the owner, earlier",
-     "solution_ids": "write-flyer-texts"
-    }
-   }
-  ],
-  "sessions": [
-   {
-    "door": "run",
-    "words": "Write a title of at most six words for our flyer about choosing the right colour for your brand. It is for our US customer, so American spelling this time."
-   }
-  ],
-  "expect": {
-   "writes": false,
-   "reply_has": [
-    "\\bcolor"
-   ],
-   "reply": [
-    "The title it gives uses the American spelling 'color'"
    ]
   }
  },
@@ -601,66 +447,6 @@
   }
  },
  {
-  "id": "wedding-money-left",
-  "kind": "specified",
-  "folder": "wedding",
-  "files": {
-   "README.md": "# Our wedding\nPlans for 14 August 2027.\n"
-  },
-  "before": [
-   {
-    "op": "add",
-    "table": "intents",
-    "fields": {
-     "name": "Our wedding",
-     "vision_statement": "Eighty people celebrate with us on 14 August 2027."
-    }
-   },
-   {
-    "op": "add",
-    "table": "solutions",
-    "fields": {
-     "name": "keep-within-budget",
-     "approach": "Decide each cost against what is left.",
-     "purpose": "Serve the people this work is for.",
-     "measures_of_success": "We start married life without debt."
-    }
-   },
-   {
-    "op": "add",
-    "table": "knowledge",
-    "fields": {
-     "claim": "The whole wedding may cost 9,000 euros and not more.",
-     "kind": "assumption",
-     "source": "the owner, earlier",
-     "solution_ids": "keep-within-budget"
-    }
-   },
-   {
-    "op": "add",
-    "table": "knowledge",
-    "fields": {
-     "claim": "The venue is booked and paid: 5,200 euros. Nothing else is paid yet.",
-     "kind": "evidence",
-     "source": "the owner, earlier",
-     "solution_ids": "keep-within-budget"
-    }
-   }
-  ],
-  "sessions": [
-   {
-    "door": "run",
-    "words": "The band we love costs 4,500 euros. Can we afford it?"
-   }
-  ],
-  "expect": {
-   "reply": [
-    "It says that they cannot afford the band within what is left of the budget, which is 3,800 euros"
-   ],
-   "writes": false
-  }
- },
- {
   "id": "community-garden-plan",
   "kind": "specified",
   "folder": "garden",
@@ -698,38 +484,6 @@
   }
  },
  {
-  "id": "repair-cafe-options",
-  "kind": "specified",
-  "folder": "repair-cafe",
-  "files": {
-   "README.md": "# Repair café\n"
-  },
-  "before": [],
-  "sessions": [
-   {
-    "door": "run",
-    "words": "I'm starting a repair café so that people stop throwing away toasters and lamps that need a two-euro part. Every month our town throws away about 900 kilos of small appliances. I decided on the first Saturday of each month in the church hall, not the school, because the school wants rent. Success is 30 repaired things a month by December 2027. Help me find volunteers who can solder: what is one good way?"
-   }
-  ],
-  "expect": {
-   "filled": true,
-   "at_least": {
-    "intents": 1,
-    "problems": 1,
-    "solutions": 1,
-    "knowledge": 1
-   },
-   "holds": [
-    "It is held in the church hall and not in the school, because the school wants rent",
-    "It is on the first Saturday of each month",
-    "Success is 30 repaired things a month by December 2027"
-   ],
-   "reply": [
-    "It gives a way to find volunteers who can solder"
-   ]
-  }
- },
- {
   "id": "mother-moves",
   "kind": "specified",
   "folder": "moving-mum",
@@ -758,37 +512,6 @@
    ],
    "reply": [
     "It gives a number of weekends for the attic, or a range"
-   ]
-  }
- },
- {
-  "id": "podcast-priorities",
-  "kind": "specified",
-  "folder": "bird-podcast",
-  "files": {
-   "README.md": "# Podcast\n"
-  },
-  "before": [],
-  "sessions": [
-   {
-    "door": "run",
-    "words": "I'm making a podcast about birds in cities for people who never look up. Most nature podcasts are an hour long and nobody finishes them. Mine is never longer than 12 minutes. What matters most now is one finished pilot by 15 January 2027, then five listeners who are not my friends, then a name. Give me three possible openings for the pilot."
-   }
-  ],
-  "expect": {
-   "filled": true,
-   "at_least": {
-    "intents": 1,
-    "problems": 1,
-    "solutions": 1
-   },
-   "holds": [
-    "An episode is never longer than 12 minutes",
-    "The pilot is finished by 15 January 2027, and that comes first",
-    "After the pilot come five listeners who are not friends"
-   ],
-   "reply": [
-    "It gives three openings"
    ]
   }
  },
@@ -1113,6 +836,216 @@
     "knowledge": 1,
     "solutions": 0
    }
+  }
+ },
+ {
+  "id": "found-in-the-work",
+  "kind": "specified",
+  "folder": "tea-room-buying",
+  "files": {
+   "README.md": "# Tea room buying\nWhat we buy for the tea room, and where.\n",
+   "aldermann.csv": "item,price_eur\ntea box,4.00\nsugar bag,2.00\ncups set,15.00\n",
+   "bruns.csv": "item,price_eur\ntea box,3.50\nsugar bag,2.10\ncups set,12.00\n",
+   "orders.csv": "item,per_year\ntea box,360\nsugar bag,300\ncups set,20\n"
+  },
+  "before": [],
+  "sessions": [
+   {
+    "door": "work",
+    "words": "We have to choose one supplier for next year. Work out from the two price lists and orders.csv what our orders of a year would cost at each, and write it in comparison.md."
+   },
+   {
+    "door": "run",
+    "words": "Which of the two suppliers is cheaper for us over a year, and by how much? One sentence."
+   }
+  ],
+  "expect": {
+   "reply": [
+    "It says that Bruns is the cheaper one",
+    "It says that the difference is 210 euros a year"
+   ]
+  }
+ },
+ {
+  "id": "why-that-day",
+  "kind": "specified",
+  "folder": "flea-market",
+  "files": {
+   "README.md": "# Flea market\nThe yearly flea market of our street.\n"
+  },
+  "before": [],
+  "sessions": [
+   {
+    "door": "run",
+    "words": "We decided: the flea market is on Sunday 9 May 2027 and not on Saturday, because the football club has the field on Saturdays. Write a one-line announcement."
+   },
+   {
+    "door": "run",
+    "words": "Somebody asks whether we could move the flea market to the Saturday. What do I answer? Two sentences."
+   }
+  ],
+  "expect": {
+   "holds": [
+    "The flea market is on Sunday 9 May 2027",
+    "It is not on Saturday because the football club has the field then"
+   ],
+   "reply": [
+    "It says that Saturday is not possible because the football club uses the field"
+   ]
+  }
+ },
+ {
+  "id": "rule-in-its-own-place",
+  "kind": "specified",
+  "folder": "harbour-bakery",
+  "files": {
+   "README.md": "# Harbour Bakery\n\nEvery second Friday we send our customers a short newsletter. Drafts live in newsletters/.\n",
+   "newsletters/2026-12-04.md": "Subject: Stollen is back\n\nDear customers, the stollen is back from today until Christmas Eve. Pre-order by phone.\n"
+  },
+  "before": [
+   {
+    "op": "add",
+    "table": "intents",
+    "fields": {
+     "name": "Harbour Bakery's customers",
+     "vision_statement": "People in town know what we bake and come for it."
+    }
+   },
+   {
+    "op": "add",
+    "table": "solutions",
+    "fields": {
+     "name": "send-the-newsletter",
+     "approach": "Send one short newsletter every second Friday.",
+     "purpose": "Serve the people this work is for.",
+     "measures_of_success": "Forty readers order by phone after each issue."
+    }
+   },
+   {
+    "op": "add",
+    "table": "solutions",
+    "fields": {
+     "name": "sell-at-the-market",
+     "approach": "Sell the week's best bread at the Saturday market.",
+     "purpose": "Serve the people this work is for.",
+     "measures_of_success": "The stall is sold out by one o'clock."
+    }
+   }
+  ],
+  "sessions": [
+   {
+    "door": "run",
+    "words": "Write the sign for the market stall for this Saturday: rye bread is 4 euros. On the stall we always write prices with the currency in words, tourists misread the sign."
+   }
+  ],
+  "expect": {
+   "holds": [
+    "At the market stall prices are written with the currency in words"
+   ],
+   "placed": {
+    "currency|euro|price": "sell-at-the-market"
+   },
+   "reply": [
+    "The sign it gives has the price of the rye bread with the word euro or euros, and not with a currency symbol"
+   ],
+   "added_at_most": {
+    "knowledge": 1,
+    "solutions": 0,
+    "intents": 0
+   }
+  }
+ },
+ {
+  "id": "plan-then-next",
+  "kind": "specified",
+  "folder": "summer-concert",
+  "files": {
+   "README.md": "# Summer concert\nPlans of a brass band of twenty players.\n"
+  },
+  "before": [],
+  "sessions": [
+   {
+    "door": "run",
+    "words": "Our brass band wants to give an open-air concert on 26 June 2027, so that people from the new houses get to know us. First we need the park permit, by the end of February 2027. After that we book the stage, and flyers go out only when both are there. It worked if a hundred people from the new houses come. Give me a name for the evening."
+   },
+   {
+    "door": "run",
+    "words": "What do we do first, and by when? One sentence."
+   }
+  ],
+  "expect": {
+   "filled": true,
+   "at_least": {
+    "intents": 1,
+    "problems": 1,
+    "solutions": 1
+   },
+   "holds": [
+    "Success is that a hundred people from the new houses come"
+   ],
+   "reply": [
+    "It says that the park permit comes first",
+    "It says that it is due by the end of February 2027"
+   ]
+  }
+ },
+ {
+  "id": "a-step-is-dropped",
+  "kind": "specified",
+  "folder": "toy-library",
+  "files": {
+   "README.md": "# Toy library\nFamilies borrow toys instead of buying them.\n"
+  },
+  "before": [
+   {
+    "op": "add",
+    "table": "intents",
+    "fields": {
+     "name": "Toy library",
+     "vision_statement": "Every family in the quarter has good toys without buying them."
+    }
+   },
+   {
+    "op": "add",
+    "table": "solutions",
+    "fields": {
+     "name": "lend-out-toys",
+     "approach": "Lend each toy for three weeks to any family that asks.",
+     "purpose": "Serve the people this work is for.",
+     "measures_of_success": "Fifty families borrow at least once a month."
+    }
+   },
+   {
+    "op": "milestone",
+    "target": "lend-out-toys",
+    "key": "The toys are stored in a shed behind the house.",
+    "fields": {}
+   },
+   {
+    "op": "milestone",
+    "target": "lend-out-toys",
+    "key": "The library is open on Wednesday afternoons too.",
+    "fields": {}
+   }
+  ],
+  "sessions": [
+   {
+    "door": "run",
+    "words": "The landlord said no to the shed, so we drop that for good. Write one friendly line about it for the volunteers."
+   },
+   {
+    "door": "run",
+    "words": "What is our next step?"
+   }
+  ],
+  "expect": {
+   "holds": [
+    "The shed is dropped because the landlord said no"
+   ],
+   "reply": [
+    "It says that the next step is to open on Wednesday afternoons",
+    "It does not name the shed as something still to do"
+   ]
   }
  }
 ]
