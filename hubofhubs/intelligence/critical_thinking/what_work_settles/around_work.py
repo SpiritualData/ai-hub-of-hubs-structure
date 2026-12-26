@@ -96,11 +96,11 @@ def specified_in(folder: str, specifying: Any = None) -> Specified:
     """The specifications of a folder, read and written by ``specifying``, by default the first implementation with the hub's own model caller."""
     from hubofhubs.intelligence.critical_thinking.esoi_application.folder_specifications import FolderSpecifications
     if specifying is None:
-        from hubofhubs.intelligence.critical_thinking.what_work_settles.settle import TIER, OneReadingThenTheWriter
+        from hubofhubs.intelligence.critical_thinking.what_work_settles.settle import OneReadingThenTheWriter
 
-        def ask(prompt: str) -> str:
+        def ask(prompt: str, tier: str) -> str:
             import hubofhubs
-            return str(hubofhubs.run("send-model-calls-through-one-path", {"prompt": prompt, "tier": TIER}))
+            return str(hubofhubs.run("send-model-calls-through-one-path", {"prompt": prompt, "tier": tier}))
         specifying = OneReadingThenTheWriter(ask=ask)
     return Specified(specifying, FolderSpecifications(folder))
 

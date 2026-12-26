@@ -22,7 +22,7 @@ Part of [Critical Thinking](../README.md)
 - **Uses:** [Send model calls through one path](../../../world/SPECS.md#send-model-calls-through-one-path), [Apply changes to ESOI specifications](../esoi_application/README.md), [Brief a worker session](../../../world/model_plumbing/solution_prompts/README.md), [Find relevant solutions](../../subconscious/relevant_solutions/README.md)
 - **Used by:** [Think critically about a request](../../SPECS.md#think-critically-about-a-request)
 - **Entry call:** `hubofhubs.run("specify-what-work-settles", ...)`
-- **Selected implementation:** **[One Reading, Then the Writer](SPECS.md#specify-what-work-settlesone_reading_then_the_writer):** Before the work, no model is called: everything specified is shown while it is short, and otherwise the solutions that ESOI's search finds for the request, whole with their priorities and what success is, then what is known of them and what is newest, and of every further solution its next open milestone, so that what comes first is told also when the request doesn't mention it. After it, one call to a small model names what should hold, with the words each thing rests on; code checks the words and the places and writes through Apply changes to ESOI specifications, and gives back, at most twice, what it refused and what a plan still lacks, with why. At the front door the reading runs beside the reply.
+- **Selected implementation:** **[One Reading, Then the Writer](SPECS.md#specify-what-work-settlesone_reading_then_the_writer):** Before the work, no model is called: everything specified is shown while it is short, and otherwise the solutions that ESOI's search finds for the request, whole with their priorities and what success is, then what is known of them and what is newest, and of every further solution its next open milestone, so that what comes first is told also when the request doesn't mention it. After it, one call to a small model names what should hold, with the words each thing rests on; code checks the words and the places and writes through Apply changes to ESOI specifications, and gives back, at most twice, what it refused and what a plan still lacks, with why. A whole plan is read by a middle model instead, since its many texts have to agree with each other. At the front door the reading runs beside the reply.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-specify-what-work-settles):** Ensures that ESOI is applied in real work without being asked for: what deserves to last is specified well and in its place, what is specified guides later work, and nothing else is kept.
   - **Formula:** [(measurement-harness, 0.3333), (labelled-answer-check, 0.3333), (when-metrics-are-run, 0.3333)]
   - **Measured by:**
@@ -33,11 +33,11 @@ Part of [Critical Thinking](../README.md)
 
 ### Top implementations of Specify what work settles
 
-| Implementation | Result | In use |
-|---|---|---|
-| One Reading, Then the Writer (`one_reading_then_the_writer`) | not measured | selected |
+| # | Implementation | Result | Cost per pass | In use |
+|---|---|---|---|---|
+| 1 | One Reading, Then the Writer (`one_reading_then_the_writer`) | score 0.87 (26 of 30 cases), may not be adopted | $0.0092 | selected |
 
-*No implementation has a recorded result yet, so the choice is not backed by a measurement.*
+`one_reading_then_the_writer` may not be adopted, whatever its result: its pass rate is below the stage's minimum of 0.9. It is in use all the same.
 
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-specify-what-work-settles)**. Ensures that ESOI is applied in real work without being asked for: what deserves to last is specified well and in its place, what is specified guides later work, and nothing else is kept.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
@@ -46,11 +46,11 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[One Reading, Then the Writer](SPECS.md#specify-what-work-settlesone_reading_then_the_writer)** | `specify-what-work-settles:one_reading_then_the_writer` | Before the work, no model is called: everything specified is shown while it is short, and otherwise the solutions that ESOI's search finds for the request, whole with their priorities and what success is, then what is known of them and what is newest, and of every further solution its next open milestone, so that what comes first is told also when the request doesn't mention it. After it, one call to a small model names what should hold, with the words each thing rests on; code checks the words and the places and writes through Apply changes to ESOI specifications, and gives back, at most twice, what it refused and what a plan still lacks, with why. At the front door the reading runs beside the reply. | [`settle.py`](settle.py) | selected | [Send model calls through one path](../../../world/SPECS.md#send-model-calls-through-one-path), [Apply changes to ESOI specifications](../esoi_application/README.md), [Brief a worker session](../../../world/model_plumbing/solution_prompts/README.md), [Find relevant solutions](../../subconscious/relevant_solutions/README.md) |
+| **[One Reading, Then the Writer](SPECS.md#specify-what-work-settlesone_reading_then_the_writer)** | `specify-what-work-settles:one_reading_then_the_writer` | Before the work, no model is called: everything specified is shown while it is short, and otherwise the solutions that ESOI's search finds for the request, whole with their priorities and what success is, then what is known of them and what is newest, and of every further solution its next open milestone, so that what comes first is told also when the request doesn't mention it. After it, one call to a small model names what should hold, with the words each thing rests on; code checks the words and the places and writes through Apply changes to ESOI specifications, and gives back, at most twice, what it refused and what a plan still lacks, with why. A whole plan is read by a middle model instead, since its many texts have to agree with each other. At the front door the reading runs beside the reply. | [`settle.py`](settle.py) | selected | [Send model calls through one path](../../../world/SPECS.md#send-model-calls-through-one-path), [Apply changes to ESOI specifications](../esoi_application/README.md), [Brief a worker session](../../../world/model_plumbing/solution_prompts/README.md), [Find relevant solutions](../../subconscious/relevant_solutions/README.md) |
 
 ## Metrics
 
-- **[Measure implementations on real cases](SPECS.md#metric-for-specify-what-work-settles):** Ensures that ESOI is applied in real work without being asked for: what deserves to last is specified well and in its place, what is specified guides later work, and nothing else is kept. (no result recorded)
+- **[Measure implementations on real cases](SPECS.md#metric-for-specify-what-work-settles):** Ensures that ESOI is applied in real work without being asked for: what deserves to last is specified well and in its place, what is specified guides later work, and nothing else is kept. (leader `one_reading_then_the_writer`, 26 of 30 cases)
 
 ## Where to go next
 

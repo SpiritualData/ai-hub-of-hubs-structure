@@ -23,10 +23,11 @@ class Model:
     plan = False
 
     def __init__(self, *lists):
-        self.lists, self.asked = list(lists), []
+        self.lists, self.asked, self.tiers = list(lists), [], []
 
-    def __call__(self, prompt):
+    def __call__(self, prompt, tier):
         self.asked.append(prompt)
+        self.tiers.append(tier)
         return json.dumps({"plan": self.plan, "keep": self.lists.pop(0) if self.lists else []})
 
 
@@ -151,20 +152,40 @@ def test_a_problem_nothing_takes_on_is_given_back_until_a_solution_does(folder):
 
 
 def test_a_plan_with_no_solution_is_given_back(folder):
-    only, model = specified(folder, [INTENT, RULE])
+    only, model = specified(folder, [INTENT, RULE], [INTENT, RULE])
     model.plan = True
     only.settle({"words": WORDS})
-    assert "it has no solution yet" in model.asked[1]
+    assert "it has no solution yet" in model.asked[2]
+
+
+def test_a_plan_is_read_by_a_stronger_model_and_by_the_small_one_where_that_fails(folder):
+    looser = {**RULE, "claim": "No exclamation marks."}
+    only, model = specified(folder, [INTENT, looser], [INTENT, RULE])
+    model.plan = True
+    assert only.settle({"words": WORDS})[1] == RULE["claim"]      # the small model's own list is not written beside it
+    assert model.tiers[:2] == ["fast", "balanced"] and model.asked[0] == model.asked[1]
+
+
+def test_a_plan_is_kept_as_first_read_when_the_stronger_model_gives_nothing(folder):
+    class Alone(Model):
+        plan = True
+
+        def __call__(self, prompt, tier):
+            if tier != "fast":
+                raise TimeoutError("no such model here")
+            return super().__call__(prompt, tier)
+    only = specified_in(str(folder), OneReadingThenTheWriter(ask=Alone([INTENT, RULE])))
+    assert only.settle({"words": WORDS}) == ("Bakery newsletter (a new intent)", RULE["claim"])
 
 
 def test_a_plan_without_an_ideal_is_given_back_for_one_once(folder):
     problem = {"type": "problem", "as": "p", "name": "Nobody opens it", "description": "Customers do not open the newsletter.", "words": "Nobody opens it"}
     solution = {"type": "solution", "as": "s", "name": "Write it better", "approach": "Write one good thing.", "purpose": "Serve readers.", "measures_of_success": "A third open it.", "problem_ids": ["p"],
                 "words": "a third to open it"}
-    only, model = specified(folder, [INTENT, problem, solution], [], [])
+    only, model = specified(folder, [INTENT, problem, solution], [INTENT, problem, solution], [], [])
     model.plan = True
     only.settle({"words": "Nobody opens it. I want a third to open it."})
-    assert "has no ideal yet" in model.asked[1] and len(model.asked) == 2      # their words may say none, so it is not asked again
+    assert "has no ideal yet" in model.asked[2] and len(model.asked) == 3      # their words may say none, so it is not asked again
 
 
 def test_what_another_session_wrote_meanwhile_is_seen(folder):
@@ -268,10 +289,10 @@ def test_a_finding_of_the_work_is_never_written_as_somebodys_rule(folder):
 
 def test_what_was_written_is_told_when_a_later_reading_fails(folder):
     class Failing(Model):
-        def __call__(self, prompt):
+        def __call__(self, prompt, tier):
             if self.asked:
                 raise TimeoutError("no model")
-            return super().__call__(prompt)
+            return super().__call__(prompt, tier)
     only = specified_in(str(folder), OneReadingThenTheWriter(ask=Failing([INTENT, RULE, {**RULE, "words": "never said by anyone"}])))
     assert only.settle({"words": WORDS}) == ("Bakery newsletter (a new intent)", RULE["claim"])
 
@@ -279,9 +300,9 @@ def test_what_was_written_is_told_when_a_later_reading_fails(folder):
 def slow(folder, seconds, waits, *lists):
     model = Model(*lists)
 
-    def ask(prompt):
+    def ask(prompt, tier):
         time.sleep(seconds)
-        return model(prompt)
+        return model(prompt, tier)
     return replace(specified_in(str(folder), OneReadingThenTheWriter(ask=ask)), wait_seconds=waits)
 
 

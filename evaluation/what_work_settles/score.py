@@ -157,7 +157,7 @@ def holding(tables):
 def text_of(tables):
     """What is specified as a session reads it, without the words each thing rests on: a claim has to say itself what it is there for."""
     from hubofhubs.intelligence.critical_thinking.what_work_settles.view import written
-    return written({name: {i: {**r, "source": "given"} if name == "knowledge" else r for i, r in rows.items()} for name, rows in tables.items()})
+    return written({name: {i: {**r, "source": "what was said", "kind": ""} if name == "knowledge" else r for i, r in rows.items()} for name, rows in tables.items()})
 
 
 def sound(folder):

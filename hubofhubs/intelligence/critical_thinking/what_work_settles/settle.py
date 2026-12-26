@@ -20,6 +20,7 @@ from hubofhubs.world.model_plumbing.solution_prompts.brief import brief_text
 
 log = logging.getLogger("hubofhubs.what_work_settles")
 TIER = "fast"
+PLAN_TIER = "balanced"             # a plan is written once and worked by for months: its many texts have to agree, and the small model says the same thing in three of them
 READINGS = 3                      # the first, and up to two more while something was refused or left unfinished, with why
 CONVERSATION, REPORT = 12_000, 6_000      # characters of each that are read, the newest of the conversation and the start of the report
 ENOUGH = 3                        # words a quote needs at least, unless it is all that somebody said in that turn
@@ -225,20 +226,28 @@ class Writing:
 
 @implementation("specify-what-work-settles", "one_reading_then_the_writer")
 class OneReadingThenTheWriter:
-    """One call to a small model reads what was said and done beside what is specified, and names what should hold beyond this request, each with the words it rests on. Code checks those words and
-    places and writes through ``apply-changes-to-esoi-specifications``; what was refused is given back once with why. Before the work no model is called: the specifications that bear on the request
+    """One call to a small model reads what was said and done beside what is specified, and names what should hold beyond this request, each with the words it rests on; when that is a whole plan, a
+    stronger model reads it instead. Code checks those words and places and writes through ``apply-changes-to-esoi-specifications``; what was refused is given back once with why. Before the work no model is called: the specifications that bear on the request
     are found by ESOI's own search."""
     REQUIRES = ()     # the seat it is handed
 
-    def __init__(self, plumbing: Lazy[ModelPlumbing] = None, ask: Optional[Callable[[str], str]] = None):
+    def __init__(self, plumbing: Lazy[ModelPlumbing] = None, ask: Optional[Callable[[str, str], str]] = None):
         self.plumbing, self.given = plumbing, ask
 
-    def ask(self, prompt: str) -> str:
-        return self.given(prompt) if self.given is not None else self.plumbing.ask(prompt, TIER)
+    def ask(self, prompt: str, tier: str = TIER) -> str:
+        return self.given(prompt, tier) if self.given is not None else self.plumbing.ask(prompt, tier)
 
     def bearing(self, source: Any, request: str) -> str:
         found = view_of(source.read(""), request)
         return brief_text("specified_already", {"specified": found}) if found else ""
+
+    def plan_read(self, prompt: str, first: Mapping[str, Any]) -> Mapping[str, Any]:
+        """The same reading by a stronger model, and the first one's where that gives none."""
+        try:
+            return parse_json(self.ask(prompt, PLAN_TIER))
+        except Exception:      # noqa: BLE001  a looser plan is better than none
+            log.warning("the plan could not be read by the stronger model", exc_info=True)
+            return first
 
     def settle(self, source: Any, said: Mapping[str, Any]) -> Mapping[str, Sequence[str]]:
         if not one_line(said.get("words")):
@@ -253,7 +262,11 @@ class OneReadingThenTheWriter:
             prompt = brief_text("what_work_settles", {"specified": view_of(writing.tables, str(said["words"])) or "Nothing yet, not even an intent.", "today": today, "happened": happened(said, place),
                                                       **({"refused": "\n".join(f"- {line}" for line in refused)} if refused else {})}, options=("again",) if refused else ())
             try:
-                answer = parse_json(self.ask(prompt))
+                answer = parse_json(self.ask(prompt, PLAN_TIER if writing.plan else TIER))
+                if answer.get("plan") is True and not writing.plan and any(isinstance(item, Mapping) and writing.settled(item) for item in answer.get("keep") or ()):
+                    if callable(said.get("noticed")):
+                        said["noticed"]()
+                    writing.plan, answer = True, self.plan_read(prompt, answer)
             except Exception:      # noqa: BLE001  what an earlier reading wrote is there, and is told
                 if not reading:
                     raise

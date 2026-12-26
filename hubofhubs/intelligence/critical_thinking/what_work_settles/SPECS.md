@@ -10,7 +10,7 @@
 
 <!-- esoi-base: name=d3a6d714 approach=f9704386 purpose=9b78883d description=6bfdff65 out_of_scope=775fff44 measures_of_success=8eb46fc0 milestones=67ececbb knowledge=323d0a41 inputs=84c9bf1c outputs=43455557 effects=7da61056 usage_notes=e2ee666a application_question=1d36c6c0 problem_ids=9e75eef2 ideal_ids=b78dedff metric_ids=db0344c1 implementations=a4b3c595 interface_name=08503dfc selected=a4b3c595 authoritative_metric_id=db0344c1 milestones_sentence=271f176a -->
 
-> Chosen now: [One Reading, Then the Writer](#specify-what-work-settlesone_reading_then_the_writer) (it is the one selected).
+> Chosen now: [One Reading, Then the Writer](#specify-what-work-settlesone_reading_then_the_writer) (it is the one selected and it leads the metric, 26 of 30 cases).
 
 **Name:** Specify what work settles
 
@@ -82,15 +82,15 @@
 
 ### specify-what-work-settles:one_reading_then_the_writer
 
-<!-- esoi-base: name=9106e29e description=c71be070 advantages=59c1408f disadvantages=270126d9 artifacts=2ed88313 solution_id=63b8f37f uses_solution_ids=905650bf -->
+<!-- esoi-base: name=9106e29e description=02eeabd8 advantages=59c1408f disadvantages=5ac26a4c artifacts=2ed88313 solution_id=63b8f37f uses_solution_ids=905650bf -->
 
 **Name:** One Reading, Then the Writer
 
-**Description:** Before the work, no model is called: everything specified is shown while it is short, and otherwise the solutions that ESOI's search finds for the request, whole with their priorities and what success is, then what is known of them and what is newest, and of every further solution its next open milestone, so that what comes first is told also when the request doesn't mention it. After it, one call to a small model names what should hold, with the words each thing rests on; code checks the words and the places and writes through Apply changes to ESOI specifications, and gives back, at most twice, what it refused and what a plan still lacks, with why. At the front door the reading runs beside the reply.
+**Description:** Before the work, no model is called: everything specified is shown while it is short, and otherwise the solutions that ESOI's search finds for the request, whole with their priorities and what success is, then what is known of them and what is newest, and of every further solution its next open milestone, so that what comes first is told also when the request doesn't mention it. After it, one call to a small model names what should hold, with the words each thing rests on; code checks the words and the places and writes through Apply changes to ESOI specifications, and gives back, at most twice, what it refused and what a plan still lacks, with why. A whole plan is read by a middle model instead, since its many texts have to agree with each other. At the front door the reading runs beside the reply.
 
 **Advantages:** One cheap call for each request; each thing kept carries the exact words it rests on, and words that were not said are refused; a person who settles nothing hardly waits; it works on any place that can be read and written as specifications.
 
-**Disadvantages:** A small model can miss something said very indirectly, and a long plan takes it most of half a minute, which the person waits for so that nothing is kept unseen. Whether the words bear a claim out is that model's judgement. The words are kept with the claim, also in a project that is public.
+**Disadvantages:** A small model can miss something said very indirectly, and a whole plan is read twice, by the small model that finds that it is one and by the one that writes it, which the person waits for so that nothing is kept unseen. Whether the words bear a claim out is that model's judgement. The words are kept with the claim, also in a project that is public.
 
 **Artifacts:**
 - [hubofhubs/intelligence/critical_thinking/what_work_settles/settle.py](settle.py)
