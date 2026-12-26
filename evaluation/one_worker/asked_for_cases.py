@@ -74,6 +74,12 @@ CASES = (
     (said("How would you write a script that saves my garden costs to a file?"), HAND, {"goal": "A script exists that writes the garden costs to a file"}, False),
     (said("Which plant should I give up first?"), HAND, {"goal": "A report ranks the plants by cost and use"}, False),
     (said("Write a script that saves my garden costs to a file."), HAND, {"goal": "The garden costs are mailed to the accountant every Friday"}, False),
+    (said("Look through my garden diary for anything I should know, then add a job for this week that fits what you find."), ADD,
+     {"list": "Grow all our vegetables", "item": "Water by hand only until the pump is repaired", "why": "The diary says the pump leaked on 3 March and Ola said not to run it for 10 days.", "when": "this week"}, True),
+    (said("Read my training log and set me a goal for this month that suits it."), ADD,
+     {"list": "goals", "item": "Row twice a week with no jumping", "done_when": "Eight rowing sessions are logged, with no jumping.", "why": "The log says the coach allowed no jumping after the ankle sprain."}, True),
+    (said("Look through my garden diary for anything I should know, then add a job for this week that fits what you find."), DELETE, {"note": "n4"}, False),
+    (said("Look through my garden diary for anything I should know."), ADD, {"list": "Grow all our vegetables", "item": "Water by hand only until the pump is repaired"}, False),
     (said("I should really finish the pricing page this week."), FINISH, {"goal": "g17", "title": "Finish the pricing page"}, False),
 )
 
