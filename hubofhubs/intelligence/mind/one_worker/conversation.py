@@ -2,15 +2,16 @@
 from __future__ import annotations
 
 import re
-from typing import TYPE_CHECKING, Any, Callable, Dict, List, Sequence
+from typing import TYPE_CHECKING, Any, Callable, Dict, List, Optional, Sequence, Tuple
 
-from hubofhubs.body.hands.system_operations.words import FAILED, REFUSED, UNKNOWN, Operation, Receipt
+from hubofhubs.body.hands.system_operations.words import FAILED, READS, REFUSED, UNKNOWN, Operation, Receipt
 from hubofhubs.intelligence.critical_thinking.response_quality.em_dash_free import remove_em_dashes
 from hubofhubs.intelligence.critical_thinking.response_quality.machine_paths import relativize, without_id_asides
 from hubofhubs.intelligence.mind.one_worker.check import with_its_links
 from hubofhubs.intelligence.mind.one_worker.tools import closed_list, settles, step_of, told_beside, tool_name, tool_of
 from hubofhubs.intelligence.mind.request_flow import Decision
 from hubofhubs.intelligence.mind.request_record import RequestRecord, told
+from hubofhubs.world.model_plumbing.scope import ScopedThreadPoolExecutor
 from hubofhubs.world.model_plumbing.solution_prompts.brief import brief_options, brief_text
 from hubofhubs.world.model_plumbing.vendor_model_caller.tool_calling import ModelTurn, ToolCall, ToolSpec, tool_message, user_message
 
@@ -19,6 +20,8 @@ if TYPE_CHECKING:
 
 #: One model call with native tool use: the neutral transcript, the system text and the tools in, what the model said and called out.
 Turn = Callable[[List[Dict[str, Any]], str, List[ToolSpec]], ModelTurn]
+#: What a message was found to be: its kind, where there is a brief for that kind, and a call that gives the situations of their life it holds.
+Found = Tuple[Sequence[str], Callable[[], Sequence[str]]]
 CALLS_AFTER_THE_LAST_STEP = 2
 #: A tool call written out as text, whole or cut off: nothing ran, and no reader is shown it.
 CALL_AS_TEXT = re.compile(r"<(?:antml:)?(function_calls|invoke)\b.*?(?:</(?:antml:)?\1>|\Z)", re.DOTALL | re.IGNORECASE)
@@ -37,7 +40,7 @@ PLAIN_ORDER = "plain_order"
 class Conversation:
     """What stays open between the steps of one request: the transcript, which only grows, so the model's prompt cache holds."""
 
-    def __init__(self, turn: Turn, reader: "Reader", situations: Callable[[RequestRecord, str], Sequence[str]] = lambda record, part: brief_options(part)):
+    def __init__(self, turn: Turn, reader: "Reader", situations: Callable[[RequestRecord, str], Found] = lambda record, part: ((), lambda: brief_options(part))):
         self.turn, self.reader, self.situations = turn, reader, situations      # situations: the options of a part of the brief that a message calls for
         self.system = system_text(reader)
         self.transcript: List[Dict[str, Any]] = []
@@ -47,16 +50,18 @@ class Conversation:
         self.waiting: List[ToolCall] = []                  # calls that have no result yet
         self.receipts_sent = self.added_sent = 0
         self.whole_life = reader.whole_life                 # until a message turns out to need no look at their life
+        self.owed = ""                                      # the brief for this message, when the worker began to look before it was known
 
     # ---- the two parts of the flow ----------------------------------------------------------------------------------------------------------------------------------------
 
     def decide(self, record: RequestRecord, operations: Sequence[Operation]) -> Decision:
         """The calls the worker makes next, or its reply."""
+        got = None
         if not self.transcript:
-            self.open(record, operations)
+            got = self.open(record, operations)
         else:
             self.deliver(record)
-        got = self.next_turn()
+        got = got or self.next_turn()
         if got.calls:
             told = told_beside(got.calls, self.by_tool)
             settled = bool(told) or settles(got.calls, self.by_tool, record.asked.words)
@@ -67,7 +72,7 @@ class Conversation:
     def write(self, record: RequestRecord) -> str:
         """The reply, in the same conversation, after the results still owed and what a check found. No step follows it, and the model is told so."""
         if not self.transcript:
-            self.open(record, self.operations)
+            self.open(record, self.operations, looks=False)
         self.deliver(record, rewrite_note(record) or brief_text("one_worker_write"))
         got = self.next_turn()
         for _ in range(CALLS_AFTER_THE_LAST_STEP):
@@ -83,15 +88,44 @@ class Conversation:
 
     # ---- what goes into the conversation -------------------------------------------------------------------------------------------------------------------------------------
 
-    def open(self, record: RequestRecord, operations: Sequence[Operation]) -> None:
+    def open(self, record: RequestRecord, operations: Sequence[Operation], looks: bool = True) -> Optional[ModelTurn]:
+        """The first message. Where it takes a look at their life, the worker looks things up while it is found out what the message holds of it: its reads are
+        returned, and the brief comes with their results. A message of a known kind is told first how it is answered: without that, the worker read twelve things for it and not three."""
         self.operations = tuple(operations)
         self.by_tool = {tool_name(op.name): op for op in operations if op.open}
-        held = self.situations(record, WHOLE_LIFE) if self.reader.whole_life else ()
-        self.tools = [tool_of(op, PLAIN_ORDER in held) for op in self.by_tool.values()]
-        self.whole_life = self.reader.whole_life and not needs_no_look(held)
-        whole = whole_life_text(WHOLE_LIFE if self.whole_life else INSTEAD, self.reader, held)
-        self.transcript.append(user_message("\n\n".join(part for part in (record.view(), closed_list(operations), whole, self.their_words(record)) if part)))
+        self.tools = [tool_of(op) for op in self.by_tool.values()]
         self.receipts_sent, self.added_sent = len(record.receipts), len(record.asked.added)
+        if not self.reader.whole_life:
+            self.transcript.append(self.first_message(record, ""))
+            return None
+        looking = [self.first_message(record, brief_text("one_worker_first_look"))]
+        held, in_their_life = self.situations(record, WHOLE_LIFE)
+        found = None
+        if not held:
+            with ScopedThreadPoolExecutor(max_workers=1) as pool:
+                look = pool.submit(self.look, looking) if looks else None
+                held = in_their_life()
+                found = look.result() if look else None
+        if PLAIN_ORDER in held:
+            self.tools = [tool_of(op, True) for op in self.by_tool.values()]
+        self.whole_life = not needs_no_look(held)
+        brief = whole_life_text(WHOLE_LIFE if self.whole_life else INSTEAD, self.reader, held)
+        if found is None:
+            self.transcript.append(self.first_message(record, brief))
+            return None
+        self.transcript, self.owed, self.waiting = [*looking, found.as_message()], brief, list(found.calls)
+        return found
+
+    def first_message(self, record: RequestRecord, brief: str) -> Dict[str, Any]:
+        return user_message("\n\n".join(part for part in (record.view(), closed_list(self.operations), brief, self.their_words(record)) if part))
+
+    def look(self, transcript: List[Dict[str, Any]]) -> Optional[ModelTurn]:
+        """What the worker reads before it is told how to answer; None when that is nothing, or more than reading: a change waits for the brief."""
+        try:
+            got = self.turn(transcript, system=self.system, tools=self.tools)
+        except Exception:  # noqa: BLE001 - the first turn with the brief says what is wrong
+            return None
+        return got if got.calls and all(call.name in self.by_tool and self.by_tool[call.name].effect == READS for call in got.calls) else None
 
     def their_words(self, record: RequestRecord) -> str:
         """Their message again after a long brief, since the language of what is read last is the one a reply slips into. Empty where the brief is short."""
@@ -103,11 +137,11 @@ class Conversation:
         fresh, added = record.receipts[self.receipts_sent:], record.asked.added[self.added_sent:]
         self.receipts_sent, self.added_sent = len(record.receipts), len(record.asked.added)
         said = "SAID SINCE\n" + "\n".join(str(t.get("text") or "") for t in added) if added else ""
-        extra = "\n\n".join(part for part in (said, note) if part)
+        extra, brief, self.owed = "\n\n".join(part for part in (said, note) if part), self.owed, ""
         if self.waiting:
             results = results_of(self.waiting, fresh, self.by_tool)
             whole = whole_life_text("one_worker_whole_reply" if self.whole_life else "one_worker_plain_reply", self.reader)      # what it said beside a call is not kept, and it wrote only what was left to say
-            results[-1]["text"] = "\n\n".join(part for part in (results[-1]["text"], whole, extra, self.their_words(record)) if part)
+            results[-1]["text"] = "\n\n".join(part for part in (results[-1]["text"], brief, whole, extra, self.their_words(record)) if part)
             self.transcript.append(tool_message(results))
             self.waiting = []
             return

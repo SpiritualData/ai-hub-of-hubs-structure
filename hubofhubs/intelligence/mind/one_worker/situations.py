@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import logging
 import re
+from functools import partial
 from typing import Callable, List, Optional, Tuple
 
 from hubofhubs.intelligence.mind.request_record import RequestRecord
@@ -26,15 +27,18 @@ LOGGER = logging.getLogger(__name__)
 TURNS_BEFORE, TURN_CHARS = 2, 600
 
 
-def situations(record: RequestRecord, ask: Callable[[str], str], part: str, instead: str = "") -> Tuple[str, ...]:
-    """The options of ``part`` that the newest message calls for, or, where it is of such a kind, the one of the brief ``instead`` that takes its place.
-    All of ``part`` when no answer came, since too much guidance harms less than the missing piece of it. The two are asked side by side and apart: the kind goes by the
-    person's words alone, and beside all that is known of them a small model read money and pain into "what should I do next" one time in three."""
+def situations(record: RequestRecord, ask: Callable[[str], str], part: str, instead: str = "") -> Tuple[Tuple[str, ...], Callable[[], Tuple[str, ...]]]:
+    """The kind of the newest message, where it is one of those the brief ``instead`` has a part for, and a call that gives the options of ``part`` it calls for: all of them when no answer
+    came, since too much guidance harms less than the missing piece of it. The two are asked side by side and apart: the kind goes by the person's words alone, and beside all that is known
+    of them a small model read money and pain into "what should I do next" one time in three. A message whose kind is found does not wait for what it holds of their life."""
     if not instead:
-        return in_their_life(record, ask, part)
-    with ScopedThreadPoolExecutor(max_workers=2) as pool:
+        return (), partial(in_their_life, record, ask, part)
+    pool = ScopedThreadPoolExecutor(max_workers=2)
+    try:
         life, kind = pool.submit(in_their_life, record, ask, part), pool.submit(kind_of, record, ask, instead)
-        return kind.result() or life.result()
+        return kind.result(), life.result
+    finally:
+        pool.shutdown(wait=False)
 
 
 def in_their_life(record: RequestRecord, ask: Callable[[str], str], part: str) -> Tuple[str, ...]:

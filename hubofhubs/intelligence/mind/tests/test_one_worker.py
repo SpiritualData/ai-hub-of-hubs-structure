@@ -10,7 +10,10 @@ from hubofhubs.intelligence.mind.one_worker.check import ABOUT_THE_WHOLE, HANGS_
 from hubofhubs.intelligence.mind.one_worker.check import about_the_whole as asked_of_the_whole
 from hubofhubs.intelligence.mind.request_record import Asked, RequestRecord, told, without_shown
 from hubofhubs.body.hands.system_operations.words import Operation, Passage, Receipt
+from hubofhubs.world.model_plumbing.solution_prompts.brief import brief_text
 from hubofhubs.world.model_plumbing.vendor_model_caller.tool_calling import ModelTurn, ToolCall
+
+FIRST_LOOK = brief_text("one_worker_first_look")
 
 OPERATIONS = (
     Operation("read_notes", "The notes that match are read."),
@@ -55,10 +58,14 @@ class Model:
 
     def __init__(self, *turns, fails=(), forbidden=(), misses=()):
         self.turns, self.given, self.systems, self.tools, self.judged, self.fails = list(turns), [], [], [], [], list(fails)
+        self.looked, self.looks = [], ModelTurn(text="ready")      # looks: what it reads before it is told how to answer
         self.situated, self.holds = [], "[]"      # holds: what the message is found to hold
         self.changes, self.forbidden, self.misses = [], forbidden, list(misses)      # misses: the questions about the whole reply that fail, for each reply
 
     def turn(self, transcript, system, tools):
+        if FIRST_LOOK in str(transcript[-1].get("text")):
+            self.looked.append(transcript[-1]["text"])
+            return self.looks
         self.given.append([dict(m) for m in transcript])
         self.systems.append(system)
         self.tools.append(tools)

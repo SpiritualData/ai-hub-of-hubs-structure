@@ -10,7 +10,7 @@ from hubofhubs.intelligence.critical_thinking.decision_check.interface import Cl
 from hubofhubs.intelligence.critical_thinking.decision_check.failures_named import FailuresNamed
 from hubofhubs.intelligence.mind.one_worker.asked_for import not_asked_for
 from hubofhubs.intelligence.mind.one_worker.check import about_the_world_alone, check_reply
-from hubofhubs.intelligence.mind.one_worker.conversation import INSTEAD, Conversation, Turn, needs_no_look
+from hubofhubs.intelligence.mind.one_worker.conversation import INSTEAD, Found, Conversation, Turn, needs_no_look
 from hubofhubs.intelligence.mind.one_worker.situations import situations
 from hubofhubs.intelligence.mind.request_flow import Parts
 from hubofhubs.intelligence.mind.request_record import Finding, RequestRecord
@@ -37,9 +37,14 @@ def one_worker_parts(turn: Turn, ask: Callable[[str], str], reader: Reader = Rea
         judge = FormedJudge()
     held: List[str] = []      # the situations found in the message, which also tell the check what it can ask
 
-    def found(record: RequestRecord, part: str) -> Tuple[str, ...]:
-        held[:] = situations(record, ask, part, INSTEAD)
-        return tuple(held)
+    def found(record: RequestRecord, part: str) -> Found:
+        kind, life = situations(record, ask, part, INSTEAD)
+        held[:] = kind
+
+        def in_life() -> Tuple[str, ...]:
+            held[:] = life()
+            return tuple(held)
+        return kind, in_life
     conversation = Conversation(turn, reader, found)
 
     def second(prompt: str) -> str:      # the worker's own model, in a conversation of its own: it has not written the reply it reads

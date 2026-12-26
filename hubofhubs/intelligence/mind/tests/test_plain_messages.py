@@ -1,7 +1,12 @@
 """A message that needs no look at somebody's whole life: a word of thanks, a plain order, a plain question."""
+from threading import Event
+from time import monotonic
+
 from hubofhubs.intelligence.mind.one_worker import Reader
 from hubofhubs.intelligence.mind.one_worker.check import HOW_IT_STANDS, OF_A_PLAIN_ONE, OVERLOOKED
 from hubofhubs.intelligence.mind.one_worker.check import about_the_whole as asked_of_the_whole
+from hubofhubs.intelligence.mind.one_worker.situations import situations
+from hubofhubs.intelligence.mind.request_record import Asked, RequestRecord
 from hubofhubs.intelligence.mind.tests.test_one_worker import Model, Shop, calls, run, says, shown
 from hubofhubs.body.hands.system_operations.words import Receipt
 from hubofhubs.world.model_plumbing.vendor_model_caller.tool_calling import ModelTurn
@@ -55,3 +60,36 @@ def test_the_kind_of_a_message_is_read_from_the_talk_alone_and_what_it_holds_of_
     run("How many?", model, reader=Reader(whole_life=True), conversation=({"by": "p1", "text": "I keep a list"},))
     kind, life = sorted(model.situated, key=lambda prompt: "<known>" in prompt)
     assert len(model.situated) == 2 and "<known>" not in kind and "I keep a list" in kind and "<known>" in life
+
+
+def test_a_message_whose_kind_is_found_does_not_wait_for_what_it_holds_of_their_life():
+    slow, record = Event(), RequestRecord(Asked("How many?", person="p1", now="2026-12-26 10:00"))
+
+    def ask(prompt):
+        if "<known>" in prompt:
+            slow.wait(5)
+        return '["plain_question"]'
+    began = monotonic()
+    found, _ = situations(record, ask, "one_worker_whole_life", "one_worker_instead")
+    waited = monotonic() - began
+    slow.set()
+    assert found == ("plain_question",) and waited < 2
+
+
+def test_the_worker_looks_things_up_while_what_the_message_holds_of_their_life_is_read_and_gets_its_brief_with_the_results():
+    model = Model(says("Rest today."), says("Nothing."))      # the second answer is the second reader's
+    model.holds, model.looks = '["body"]', calls(("find_list", {}))
+    response, shop = run("My knee hurts", model, reader=Reader(whole_life=True))
+    assert response.text == "Rest today." and [name for name, _ in shop.calls] == ["find_list"] and len(model.looked) == 1
+    assert "Go through today, tomorrow" in str(model.given[0]) and "Go through today, tomorrow" not in model.looked[0]
+    plain = Model(says("There are 3."))
+    plain.holds = '["plain_question"]'
+    run("How many?", plain, reader=Reader(whole_life=True))
+    assert plain.looked == []
+
+
+def test_a_change_waits_until_the_worker_has_its_brief():
+    model = Model(says("Shall I add oil?"), says("Nothing."))
+    model.holds, model.looks = '["body"]', calls(("add_item", {"title": "Oil", "their_words": "add oil"}))
+    _, shop = run("My knee hurts, add oil", model, reader=Reader(whole_life=True))
+    assert model.looked and shop.calls == []
