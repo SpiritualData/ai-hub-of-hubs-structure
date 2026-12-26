@@ -178,7 +178,8 @@ SHOWN_BESIDE = ("They see this beside your reply, and what is asked next, so rep
 
 
 #: What a change may leave out of step: it is looked at, and only what does not fit any more is offered.
-RAISES = ("Look at this before you reply: {} Name each one that no longer fits, say what it would become, and offer to change it. Change none of them yourself. If all of them still fit, say nothing about "
+RAISES = ("Look at this before you reply: {} Name each one that no longer fits, say what it would become, and offer to change it. Change none of them yourself, except what is only proposed and still waits for their yes: "
+          "correct that where it waits, never by proposing it again, and say what it holds now. If all of them still fit, say nothing about "
           "them.")
 
 
