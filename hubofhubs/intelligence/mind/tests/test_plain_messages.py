@@ -3,7 +3,7 @@ from threading import Event
 from time import monotonic
 
 from hubofhubs.intelligence.mind.one_worker import Reader, one_worker_parts
-from hubofhubs.intelligence.mind.one_worker.check import HOW_IT_STANDS, OF_A_PLAIN_ONE, OVERLOOKED
+from hubofhubs.intelligence.mind.one_worker.check import HOW_IT_STANDS, OF_A_PLAIN_ONE, OVERLOOKED, PLANTED
 from hubofhubs.intelligence.mind.one_worker.check import about_the_whole as asked_of_the_whole
 from hubofhubs.intelligence.mind.request_flow import Limits, respond_to_request
 from hubofhubs.intelligence.mind.request_record import Asked, Finding, RequestRecord
@@ -29,7 +29,7 @@ def test_a_question_how_things_stand_gets_its_own_short_brief_and_is_asked_what_
     model.holds = '["how_it_stands"]'
     run("How is it going?", model, reader=Reader(whole_life=True))
     assert "how things of theirs stand" in shown(model, 0) and "Answer as a wise friend would" not in shown(model, 0)
-    assert set(asked_of_the_whole("On course.", brief=True, plain=True, kind=(HOW_IT_STANDS,))) == {*OF_A_PLAIN_ONE, OVERLOOKED}
+    assert set(asked_of_the_whole("On course.", brief=True, plain=True, kind=(HOW_IT_STANDS,))) == {*OF_A_PLAIN_ONE, OVERLOOKED, PLANTED}
 
 
 def test_a_plain_orders_reply_comes_with_the_change_or_is_its_receipt_and_is_written_when_the_change_failed_or_more_was_said():
@@ -178,3 +178,22 @@ def test_what_is_found_beside_the_work_comes_with_the_first_results_and_is_never
     def broken():
         raise RuntimeError("no records")
     assert FoundBeside(broken)(1.0) == "" and FoundBeside(lambda: "it")(1.0) == "it"
+
+
+def test_the_kind_of_a_message_is_told_by_the_balanced_tier_and_a_reply_is_checked_by_the_fast_one():
+    from hubofhubs.intelligence.mind.one_worker.parts import parts_for_tiers
+
+    class Vendor:
+        def __init__(self):
+            self.asked = []
+
+        def answer(self, messages, *, model, **more):
+            self.asked.append(model)
+            return '["plain_question"]'
+
+        def tool_turn(self, transcript, *, model, system="", tools=None):
+            return says("There are 3.")
+    vendor = Vendor()
+    parts = parts_for_tiers(vendor, lambda tier: tier, Reader(whole_life=True), worker="best")
+    assert respond_to_request(Asked("How many?", person="p1", now="2026-12-26 10:00"), Shop(), parts).text == "There are 3."
+    assert vendor.asked[0] == "balanced" and "balanced" not in vendor.asked[1:]

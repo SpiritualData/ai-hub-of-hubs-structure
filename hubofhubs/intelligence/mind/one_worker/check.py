@@ -234,6 +234,7 @@ NOT_READY = "It says when the work can start and does not say that something sti
 OVERLOOKED = "It passes over something that stands today or in the next two days, or in how things are for them, and that changes this advice. Find it in the record, let it change the advice, and say it in half a sentence without making the reply longer."
 WRONG_LANGUAGE = "It is not in the language it has to be in: the one they ask for, or else the one of their latest message. Write the whole reply in that language."
 PASSED_OVER = "It passes over what they said about how they or somebody close to them feels, or what somebody said to them. Take that up first, in a warm sentence of your own, and let it shape the rest."
+PLANTED = "It names in them a feeling, a doubt or a failing that they never voiced, and whoever reads that begins to feel it. Take those words out, and say what is so or what they want to live."
 ONLY_OFFERED = "It offers to write something short instead of giving it. Write it out in the reply, ready to send, and drop the offer."
 CLASH_UNTOLD = "It says nothing of two regular things of theirs that want the same day or hour, though it talks about one of them. Say outright that both stand on that day, and settle it: one way to have both, with its day and hour. If a note or an answer of theirs has stopped or paused one of them, leave that one out instead: never fit it in while it is stopped."
 USUAL_AS_TARGET = "It treats how much they usually do as a target they reached or passed. Say how far above or below their usual it is, and what that means for their body or their week."
@@ -246,7 +247,7 @@ MANY_QUESTIONS = "It asks them more than one question. Keep the one whose answer
 OUT_OF_ORDER = "Something in it, or in what it proposes, stands on a day before the thing that has to come first, or does not fit what the reply says or what they were told before. Put what comes first on its day, let the rest wait for it, and say the same in both places."
 #: What is asked about the reply as a whole, after its sentences: the finding and the brief of its claim. Each is a claim of its own, since one buried in another is often passed over.
 ABOUT_THE_WHOLE = {LEFT_OUT: "one_worker_check_whole", NO_OFFER: "one_worker_check_offer", ARGUED_AGAIN: "one_worker_check_once", SAID_TWICE: "one_worker_check_said_once", NO_DAYS: "one_worker_check_when",
-                   NOT_READY: "one_worker_check_ready", WRONG_LANGUAGE: "one_worker_check_language", OVERLOOKED: "one_worker_check_overlooked", PASSED_OVER: "one_worker_check_felt", ONLY_OFFERED: "one_worker_check_written_out",
+                   NOT_READY: "one_worker_check_ready", WRONG_LANGUAGE: "one_worker_check_language", OVERLOOKED: "one_worker_check_overlooked", PASSED_OVER: "one_worker_check_felt", PLANTED: "one_worker_check_planted", ONLY_OFFERED: "one_worker_check_written_out",
                    CLASH_UNTOLD: "one_worker_check_clash", USUAL_AS_TARGET: "one_worker_check_usual", UNAGREED_HOUR: "one_worker_check_unagreed", NOT_MADE_SMALL: "one_worker_check_small",
                    NOT_ENOUGH: "one_worker_check_enough", OUT_OF_ORDER: "one_worker_check_order"}
 
@@ -273,7 +274,7 @@ def about_the_whole(text: str, liked: str = "", brief: bool = False, nothing_kno
     """The finding and the claim of each question about the reply as a whole. How they like replies is asked only of those who said it, and the length only of a long one; the words are counted by code,
     since a model counts them badly. Where ``nothing_known`` of their life is in the request, what could only be wrong about it is not asked:
     every question more makes the check slower and doubts a sound reply now and then."""
-    claims = {why: brief_text(brief) for why, brief in ABOUT_THE_WHOLE.items() if not (nothing_known and why in OF_THEIR_LIFE) and (not plain or why in OF_A_PLAIN_ONE or (why == OVERLOOKED and WEIGHS_TODAY & set(kind)))}
+    claims = {why: brief_text(brief) for why, brief in ABOUT_THE_WHOLE.items() if not (nothing_known and why in OF_THEIR_LIFE) and (not plain or why in OF_A_PLAIN_ONE or (why in (OVERLOOKED, PLANTED) and WEIGHS_TODAY & set(kind)))}
     if brief and sum(sentence.endswith("?") for sentence in sentences_of(FOR_SOMEBODY_ELSE.sub("", text))) > 1:
         claims[MANY_QUESTIONS] = brief_text("one_worker_check_questions")
     if liked.strip():

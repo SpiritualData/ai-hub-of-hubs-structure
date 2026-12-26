@@ -20,8 +20,8 @@ from hubofhubs.world.model_plumbing.via_vendor import ViaVendor
 
 
 #: Seconds after which a finished reply is no longer read by a second reader, who adds 6 to 9 seconds. With 8 here none of the replies that weigh a life had one, and 9 of 13 lives
-#: were served well against 11 with one (2026-12-26), so it is only left out for somebody who has already waited very long.
-TIME_FOR_A_SECOND_READER = 30.0
+#: were served well against 11 with one; with 40 and up to three changes it was 8 (2026-12-26). So one reader, one change, and none for somebody who has already waited long.
+TIME_FOR_A_SECOND_READER = 20.0
 
 
 @dataclass(frozen=True)
@@ -34,9 +34,10 @@ class Reader:
     whole_life: bool = False      # what stands around their days is in the request: the reply weighs it, and is told how as the last thing before it answers
 
 
-def one_worker_parts(turn: Turn, ask: Callable[[str], str], reader: Reader = Reader(), judge: Optional[ClaimJudging] = None) -> Parts:
-    """The parts for ONE request: ``turn`` is the worker's model with native tool calls, ``ask`` the model of the check. Make new ones for every request,
+def one_worker_parts(turn: Turn, ask: Callable[[str], str], reader: Reader = Reader(), judge: Optional[ClaimJudging] = None, tells: Optional[Callable[[str], str]] = None) -> Parts:
+    """The parts for ONE request: ``turn`` is the worker's model with native tool calls, ``ask`` the model of the check, and ``tells`` the one that tells the kind of a message (the check's when none is given). Make new ones for every request,
     since they hold its conversation."""
+    tells = tells or ask
     reading = FailuresNamed() if judge is None else judge
     if judge is None:
         from hubofhubs.intelligence.critical_thinking.decision_check.checks import FormedJudge
@@ -48,11 +49,11 @@ def one_worker_parts(turn: Turn, ask: Callable[[str], str], reader: Reader = Rea
     def expects(asked: Asked) -> None:      # the kind of a message goes by what was said alone
         if reader.whole_life:
             pool = ScopedThreadPoolExecutor(max_workers=1)
-            began[:] = [pool.submit(kind_of, RequestRecord(asked), ask, INSTEAD).result]
+            began[:] = [pool.submit(kind_of, RequestRecord(asked), tells, INSTEAD).result]
             pool.shutdown(wait=False)
 
     def found(record: RequestRecord) -> Tuple[str, ...]:
-        held[:] = began.pop()() if began else kind_of(record, ask, INSTEAD)
+        held[:] = began.pop()() if began else kind_of(record, tells, INSTEAD)
         return tuple(held)
     conversation = Conversation(turn, reader, found)
 
@@ -67,8 +68,11 @@ def one_worker_parts(turn: Turn, ask: Callable[[str], str], reader: Reader = Rea
                  lambda said, changes, standards: not_asked_for(said, changes, judge, ask, standards), expects)
 
 
-def parts_for_tiers(vendor: Any, resolve_tier: Callable[[str], str], reader: Reader = Reader(), worker: str = "fast", checker: str = "fast") -> Parts:
-    """The parts for one request on a vendor's model caller that has ``tool_turn``, with the model of each tier looked up by ``resolve_tier``."""
-    asking = ViaVendor(vendor, chooser=None, tiers={checker: resolve_tier(checker)})      # every tier named is given, so no chooser is asked
+def parts_for_tiers(vendor: Any, resolve_tier: Callable[[str], str], reader: Reader = Reader(), worker: str = "fast", checker: str = "fast", teller: str = "balanced") -> Parts:
+    """The parts for one request on a vendor's model caller that has ``tool_turn``, with the model of each tier looked up by ``resolve_tier``.
+
+    ``teller`` tells the kind of a message, which decides whether somebody's life is weighed at all: on 50 messages read twice the fast tier gave 7 a short brief that
+    they are too weighty for, or a kind that changed between two readings, and the balanced one 2, in 0.9 seconds against 1.6 (2026-12-26)."""
+    asking = ViaVendor(vendor, chooser=None, tiers={tier: resolve_tier(tier) for tier in (checker, teller)})      # every tier named is given, so no chooser is asked
     return one_worker_parts(partial(vendor.tool_turn, model=resolve_tier(worker)),
-                            partial(asking.ask, tier=checker), reader)
+                            partial(asking.ask, tier=checker), reader, tells=partial(asking.ask, tier=teller))
