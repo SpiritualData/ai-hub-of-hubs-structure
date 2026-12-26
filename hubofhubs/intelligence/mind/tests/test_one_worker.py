@@ -55,6 +55,7 @@ class Model:
 
     def __init__(self, *turns, fails=(), forbidden=(), misses=()):
         self.turns, self.given, self.systems, self.tools, self.judged, self.fails = list(turns), [], [], [], [], list(fails)
+        self.situated, self.holds = [], "[]"      # holds: what the message is found to hold
         self.changes, self.forbidden, self.misses = [], forbidden, list(misses)      # misses: the questions about the whole reply that fail, for each reply
 
     def turn(self, transcript, system, tools):
@@ -68,6 +69,9 @@ class Model:
         if "The person asks for this, or agrees to it" in prompt:
             self.changes.append(prompt)
             failing = self.forbidden
+        elif "THEIR NEWEST MESSAGE" in prompt:
+            self.situated.append(prompt)
+            return self.holds
         elif about_the_whole(prompt):
             failing = self.misses.pop(0) if self.misses else ()
         else:
@@ -121,6 +125,18 @@ def test_their_message_is_the_last_thing_read_before_a_reply_that_weighs_the_who
     plain = Model(says("Oil."))
     run("What do I buy today?", plain)
     assert "once more" not in shown(plain, 0)
+
+
+def test_a_reply_is_told_how_to_help_in_the_situations_the_message_holds_and_in_all_when_that_is_not_known():
+    body, grief = "When a body hurts", "When they grieve"
+    for holds, wanted in (('["body"]', (True, False)), ("[]", (False, False)), ("I can't say", (True, True)), ('["body", "weather"]', (True, False))):
+        model = Model(says("Rest today."))
+        model.holds = holds
+        run("My knee hurts", model, reader=Reader(whole_life=True), conversation=({"by": "p1", "text": "I ran yesterday"},))
+        assert (body in shown(model, 0), grief in shown(model, 0)) == wanted and "I ran yesterday" in model.situated[0]
+    plain = Model(says("Oil."))
+    run("What do I buy today?", plain)
+    assert plain.situated == []
 
 
 def test_a_change_after_a_read_that_only_found_its_place_is_its_own_reply_and_is_not_judged():

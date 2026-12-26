@@ -11,7 +11,7 @@ from hubofhubs.intelligence.mind.one_worker.check import with_its_links
 from hubofhubs.intelligence.mind.one_worker.tools import closed_list, settles, step_of, tool_name, tool_of
 from hubofhubs.intelligence.mind.request_flow import Decision
 from hubofhubs.intelligence.mind.request_record import RequestRecord, told
-from hubofhubs.world.model_plumbing.solution_prompts.brief import brief_text
+from hubofhubs.world.model_plumbing.solution_prompts.brief import brief_options, brief_text
 from hubofhubs.world.model_plumbing.vendor_model_caller.tool_calling import ModelTurn, ToolCall, ToolSpec, tool_message, user_message
 
 if TYPE_CHECKING:
@@ -26,13 +26,15 @@ CALL_AS_TEXT = re.compile(r"<(?:antml:)?(function_calls|invoke)\b.*?(?:</(?:antm
 
 #: Characters of a message that is said again; a longer one was read with care at the top.
 WORDS_AGAIN = 1500
+#: The part of the brief for a reader whose whole life is in view; its options are the situations a message may hold.
+WHOLE_LIFE = "one_worker_whole_life"
 
 
 class Conversation:
     """What stays open between the steps of one request: the transcript, which only grows, so the model's prompt cache holds."""
 
-    def __init__(self, turn: Turn, reader: "Reader"):
-        self.turn, self.reader = turn, reader
+    def __init__(self, turn: Turn, reader: "Reader", situations: Callable[[RequestRecord, str], Sequence[str]] = lambda record, part: brief_options(part)):
+        self.turn, self.reader, self.situations = turn, reader, situations      # situations: the options of a part of the brief that a message calls for
         self.system = system_text(reader)
         self.transcript: List[Dict[str, Any]] = []
         self.operations: Sequence[Operation] = ()
@@ -79,7 +81,8 @@ class Conversation:
         self.operations = tuple(operations)
         self.by_tool = {tool_name(op.name): op for op in operations if op.open}
         self.tools = [tool_of(op) for op in self.by_tool.values()]
-        self.transcript.append(user_message("\n\n".join(part for part in (record.view(), closed_list(operations), whole_life_text("one_worker_whole_life", self.reader), self.their_words(record)) if part)))
+        whole = whole_life_text(WHOLE_LIFE, self.reader, self.situations(record, WHOLE_LIFE)) if self.reader.whole_life else ""
+        self.transcript.append(user_message("\n\n".join(part for part in (record.view(), closed_list(operations), whole, self.their_words(record)) if part)))
         self.receipts_sent, self.added_sent = len(record.receipts), len(record.asked.added)
 
     def their_words(self, record: RequestRecord) -> str:
@@ -134,9 +137,9 @@ def system_text(reader: "Reader") -> str:
     return "\n\n".join(part for part in (brief_text("one_worker_rules"), liked_text(reader)) if part)
 
 
-def whole_life_text(purpose: str, reader: "Reader") -> str:
+def whole_life_text(purpose: str, reader: "Reader", options: Sequence[str] = ()) -> str:
     """The brief ``purpose`` for a reader whose whole life is in view, with how they like replies after it: what is said last is what a long prompt is held to. Empty for any other reader."""
-    return "\n\n".join(part for part in (brief_text(purpose), liked_text(reader)) if part) if reader.whole_life else ""
+    return "\n\n".join(part for part in (brief_text(purpose, options=options), liked_text(reader)) if part) if reader.whole_life else ""
 
 
 def rewrite_note(record: RequestRecord) -> str:

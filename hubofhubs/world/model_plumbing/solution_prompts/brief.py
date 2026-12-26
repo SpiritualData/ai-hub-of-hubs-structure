@@ -169,6 +169,12 @@ def brief_text(part: str, values: Optional[Mapping[str, Any]] = None, options: S
     return render_brief(records, BRIEF_SOLUTION, part, values, options).text
 
 
+def brief_options(part: str, records: Any = None) -> Tuple[str, ...]:
+    """The options the lines of a part of the brief know, in the order of its lines."""
+    parts, _ = lines_of(records, BRIEF_SOLUTION)
+    return tuple(dict.fromkeys(o for line in parts.get(part, ()) for o in line.needs + line.barred))
+
+
 def check_records(records: Any = None, solution_id: str = BRIEF_SOLUTION) -> List[str]:
     """What is wrong with the recorded lines of a brief solution, without a model: a placeholder that is not a declared input, a declared input no line uses, a
     part with no line free of options, and two rows with one id. Empty means the records are sound."""

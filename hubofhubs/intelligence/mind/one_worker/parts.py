@@ -11,6 +11,7 @@ from hubofhubs.intelligence.critical_thinking.decision_check.failures_named impo
 from hubofhubs.intelligence.mind.one_worker.asked_for import not_asked_for
 from hubofhubs.intelligence.mind.one_worker.check import check_reply
 from hubofhubs.intelligence.mind.one_worker.conversation import Conversation, Turn
+from hubofhubs.intelligence.mind.one_worker.situations import situations
 from hubofhubs.intelligence.mind.request_flow import Parts
 from hubofhubs.world.model_plumbing.via_vendor import ViaVendor
 
@@ -32,7 +33,7 @@ def one_worker_parts(turn: Turn, ask: Callable[[str], str], reader: Reader = Rea
     if judge is None:
         from hubofhubs.intelligence.critical_thinking.decision_check.checks import FormedJudge
         judge = FormedJudge()
-    conversation = Conversation(turn, reader)
+    conversation = Conversation(turn, reader, lambda record, part: situations(record, ask, part))
     return Parts(conversation.decide, conversation.write,
                  lambda record, text: check_reply(record, text, conversation.operations, reading, ask, reader.private_roots, reader.liked, reader.whole_life),
                  lambda said, changes, standards: not_asked_for(said, changes, judge, ask, standards))
