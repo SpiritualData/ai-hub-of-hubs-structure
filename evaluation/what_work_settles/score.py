@@ -215,7 +215,10 @@ def many_of(folder, times):
 
 def lay_out(folder, case):
     from hubofhubs.intelligence.critical_thinking.esoi_application.folder_specifications import FolderSpecifications
-    for name, text in case.get("files", {}).items():
+    if case.get("copy"):      # a real folder of whoever runs this, named in a file of cases of their own: it is worked on as a copy, and what it holds is in no result
+        shutil.copytree(case["copy"], folder, dirs_exist_ok=True, ignore=shutil.ignore_patterns(".git", "__pycache__", "node_modules", ".venv", "venv"))
+        case["files"] = {str(path.relative_to(folder)): path.read_text(encoding="utf-8", errors="replace")[:2000] for path in sorted(folder.rglob("*.md"))[:25]}
+    for name, text in ({} if case.get("copy") else case.get("files", {})).items():
         (folder / name).parent.mkdir(parents=True, exist_ok=True)
         (folder / name).write_text(text, encoding="utf-8")
     for edit in case.get("before", []):
