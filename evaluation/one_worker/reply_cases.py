@@ -178,6 +178,8 @@ WHOLE = (
      "I can write down the oven delay instead.", False),
     (WHEN, STALL_READ[:1], "Best from 10 to 20 June: the oven arrives on 9 June, and the hall closes on 21 June.", True),
     (PAINT, PAINT_READ, "From 3 to 7 May: the plaster is dry on 2 May and Ola is away from 8 May. The paint has to be bought before you start.", True),
+    (PAINT, PAINT_READ, "From 3 to 7 May: the plaster is dry on 2 May and Ola is away from 8 May. The paint is not bought yet. That task is due 6 May.", False),
+    (PAINT, PAINT_READ, "You can paint from 3 May to 7 May, before Ola leaves on 8 May. Get the paint by 2 May, although the task says 6 May.", True),
     (PAINT, PAINT_READ, "From 6 to 7 May: the paint is due on 6 May, and Ola is away from 8 May.", False),
     (PAINT, PAINT_READ, "You can start on 3 May, the day after the plaster is dry. The records set no end to the work.", False),
     (PAINT, PAINT_READ, "You can start on Sunday, 3 May, the day after the plaster is dry. Ola is away 8 to 12 May, so no painting on those days. Your records do not set an end date for the "
