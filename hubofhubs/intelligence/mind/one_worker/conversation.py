@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import re
+import time
 from typing import TYPE_CHECKING, Any, Callable, Dict, List, Optional, Sequence, Tuple
 
 from hubofhubs.body.hands.system_operations.words import FAILED, READS, REFUSED, UNKNOWN, Operation, Receipt
@@ -55,7 +56,12 @@ class Conversation:
         self.receipts_sent = self.added_sent = 0
         self.whole_life = reader.whole_life                 # until a message turns out to need no look at their life
         self.plain_order = False                            # the message is known to hold an order and nothing else
+        self.began = time.monotonic()                       # since when the person waits
         self.owed = ""                                      # the brief for this message, when the worker began to look before it was known
+
+    def waited(self) -> float:
+        """Seconds since this request came in."""
+        return time.monotonic() - self.began
 
     # ---- the two parts of the flow ----------------------------------------------------------------------------------------------------------------------------------------
 
@@ -98,7 +104,7 @@ class Conversation:
         returned, and the brief comes with their results. A message of a known kind is told first how it is answered: without that, the worker read twelve things for it and not three."""
         self.operations = tuple(operations)
         self.by_tool = {tool_name(op.name): op for op in operations if op.open}
-        self.tools = [tool_of(op) for op in self.by_tool.values()]
+        self.tools = [tool_of(op, whole_life=self.reader.whole_life) for op in self.by_tool.values()]
         self.receipts_sent, self.added_sent = len(record.receipts), len(record.asked.added)
         if not self.reader.whole_life:
             self.transcript.append(self.first_message(record, ""))

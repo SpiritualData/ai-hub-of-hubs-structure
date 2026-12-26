@@ -52,6 +52,7 @@ class Finding:
     about: str
     why: str
     words: str = ""
+    swaps: Tuple[Tuple[str, str], ...] = ()      # what mends it, when that is known to the word: words of the reply, each with what stands in their place
 
     def __post_init__(self) -> None:
         if self.about not in FINDINGS:

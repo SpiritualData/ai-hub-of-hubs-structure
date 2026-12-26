@@ -31,19 +31,23 @@ def tool_name(operation: str) -> str:
     return re.sub(r"[^A-Za-z0-9_-]", "_", operation)[:48]
 
 
-def tool_of(operation: Operation, plain_order: bool = False) -> ToolSpec:
-    """One open operation as a tool; a change also asks for the person's words, and for the reply where the message is a ``plain_order``."""
+#: The same where the reply weighs their life: written with the changes it is about, it saves the person one turn of the model, about three seconds.
+WHOLE_REPLY = {TOLD: {"type": "string", "description": "Your whole reply, for when this has gone through, written as you were told to answer, in the language of their message. They see what you propose under it, so it says why and not what. With several changes in one turn it stands on the last one, for all of them, and is empty on the others. Empty also when you still have something to look up."}}
+
+
+def tool_of(operation: Operation, plain_order: bool = False, whole_life: bool = False) -> ToolSpec:
+    """One open operation as a tool; a change also asks for the person's words, and for the reply where the message is a ``plain_order`` or the reply weighs their ``whole_life``."""
     described = [operation.does, f"For: {operation.serves}" if operation.serves else "", f"Not for: {operation.not_for}" if operation.not_for else ""]
     schema = dict(operation.inputs)
     schema["type"] = "object"
     schema["properties"] = dict(schema.get("properties") or {name: {} for name in schema.get("required") or ()})
     if operation.effect != READS:
-        added = {**CHANGE_INPUTS, **(PROPOSAL if operation.proposable and not plain_order else {}), **(REPLY_BESIDE if plain_order else {})}
+        added = {**CHANGE_INPUTS, **(PROPOSAL if operation.proposable and not plain_order else {}), **(REPLY_BESIDE if plain_order else WHOLE_REPLY if whole_life else {})}
         taken = [name for name in added if name in schema["properties"]]
         if taken:      # left as it is, the operation would never be given its own input
             raise ValueError(f"{operation.name}: rename its input {', '.join(taken)}, every change already has one of that name")
         schema["properties"].update(added)
-        schema["required"] = list(schema.get("required") or ()) + ([] if operation.proposable and not plain_order else [THEIR_WORDS]) + [ELSE_SAID] + ([TOLD] if plain_order else [])
+        schema["required"] = list(schema.get("required") or ()) + ([] if operation.proposable and not plain_order else [THEIR_WORDS]) + [ELSE_SAID] + ([TOLD] if plain_order or whole_life else [])
     return ToolSpec(tool_name(operation.name), " ".join(part for part in described if part), schema)
 
 

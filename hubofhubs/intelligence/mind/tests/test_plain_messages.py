@@ -6,8 +6,8 @@ from hubofhubs.intelligence.mind.one_worker import Reader, one_worker_parts
 from hubofhubs.intelligence.mind.one_worker.check import HOW_IT_STANDS, OF_A_PLAIN_ONE, OVERLOOKED
 from hubofhubs.intelligence.mind.one_worker.check import about_the_whole as asked_of_the_whole
 from hubofhubs.intelligence.mind.one_worker.situations import situations
-from hubofhubs.intelligence.mind.request_flow import respond_to_request
-from hubofhubs.intelligence.mind.request_record import Asked, RequestRecord
+from hubofhubs.intelligence.mind.request_flow import Limits, respond_to_request
+from hubofhubs.intelligence.mind.request_record import Asked, Finding, RequestRecord
 from hubofhubs.intelligence.mind.tests.test_one_worker import Model, Shop, calls, run, says, shown
 from hubofhubs.body.hands.system_operations.words import Operation, Passage, Receipt
 from hubofhubs.world.model_plumbing.vendor_model_caller.tool_calling import ModelTurn
@@ -47,13 +47,13 @@ def test_a_plain_orders_reply_comes_with_the_change_or_is_its_receipt_and_is_wri
     assert failed.text == more.text == "I could not add it."
 
 
-def test_only_a_plain_order_asks_its_tools_for_the_reply():
+def test_only_a_plain_order_asks_its_tools_for_a_word_beside_the_receipt():
     for holds, asked in (('["plain_order"]', True), ('["body"]', False)):
         model = Model(says("Yes."))
         model.holds = holds
         run("add oil", model, reader=Reader(whole_life=True))
         tools = [t for t in model.tools[0] if t.name == "add_item"]
-        assert ("told_when_done" in tools[0].schema["properties"]) is asked
+        assert ("Empty as a rule" in tools[0].schema["properties"]["told_when_done"]["description"]) is asked
 
 
 def test_the_kind_of_a_message_is_read_from_the_talk_alone_and_what_it_holds_of_their_life_with_what_is_known():
@@ -132,3 +132,37 @@ def test_the_reason_beside_a_plain_order_needs_no_reply_and_a_question_beside_it
     done, _ = run("We ran out last week when my sister came, add oil", reason, reader=Reader(whole_life=True))
     answered, _ = run("Add oil, is it Monday?", asked, reader=Reader(whole_life=True))
     assert len(reason.given) == 1 and "Oil" in done.text and answered.text == "It is Monday."
+
+
+def test_what_a_second_reader_adds_to_a_right_reply_is_put_in_without_writing_it_again_and_stays_out_when_it_does_not_hold():
+    from hubofhubs.intelligence.mind.one_worker.check import read_as_they_would, swaps_in
+    from hubofhubs.intelligence.mind.request_flow import Decision, Parts, write_reply
+    answer = "OUT: Run on Sunday.\nIN: Run on Sunday at 9, before the rain.\nOUT: Good luck.\nIN:"
+    assert swaps_in(answer, "Run on Sunday. Good luck.") == (("Run on Sunday.", "Run on Sunday at 9, before the rain."), ("Good luck.", ""))
+    assert swaps_in(answer, "Run on Monday.") == () and swaps_in("Say who waits.", "Run on Sunday.") == ()
+
+    def reply(holds):
+        written = []
+
+        def check(record, text):
+            return read_as_they_would("", text, lambda prompt: answer) if not record.versions else [] if holds else [Finding("truth", "No rain is known of.")]
+        parts = Parts(lambda record, operations: Decision(), lambda record: written.append(1) or "Run on Sunday. Good luck.", check, lambda *given: ())
+        return write_reply(RequestRecord(Asked("When?")), parts, Limits()).reply(), written
+    good, once = reply(True)
+    assert good.text == "Run on Sunday at 9, before the rain." and not good.findings and len(once) == 1
+    kept, once = reply(False)
+    assert kept.text == "Run on Sunday. Good luck." and not kept.findings and len(once) == 1
+
+
+def test_a_reply_written_with_several_proposals_is_the_reply_and_whoever_waited_long_gets_no_second_reader(monkeypatch):
+    from hubofhubs.intelligence.mind.one_worker import parts
+    from hubofhubs.intelligence.mind.one_worker.tools import tool_of
+    read = Operation("read_day", "Reads a day.")
+    assert "told_when_done" in tool_of(Operation("add", "Adds.", effect="adds"), whole_life=True).schema["required"] and "told_when_done" not in tool_of(read, whole_life=True).schema["properties"]
+    asked = []
+    for limit in (99.0, 0.0):
+        monkeypatch.setattr(parts, "TIME_FOR_A_SECOND_READER", limit)
+        model = Model(says("Rest today."), says("Nothing."), says("Rest today."))
+        run("Plan my day", model, reader=Reader(whole_life=True))
+        asked.append(len(model.given))
+    assert asked[0] == asked[1] + 1

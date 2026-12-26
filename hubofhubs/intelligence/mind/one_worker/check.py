@@ -4,7 +4,7 @@ from __future__ import annotations
 import re
 from datetime import date
 from functools import partial
-from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Set
+from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Set, Tuple
 
 from hubofhubs.body.hands.system_operations.words import DONE, READS, Operation, Receipt
 from hubofhubs.intelligence.critical_thinking.decision_check.interface import ClaimJudging
@@ -50,10 +50,20 @@ def read_as_they_would(evidence: str, text: str, second: Callable[[str], str]) -
     """What somebody who knows their life and did not write the reply would change in it for them, as one finding; none when that is nothing, or when nobody could be asked.
     Questions with a yes or a no find what a rule names; what a good reply still lacks for this one person stands in no rule."""
     try:
-        said = " ".join(second(f"{evidence}\n\n{REPLY_GIVEN}\n{text}\n\n{brief_text('one_worker_second_reader')}").split())
+        answer = second(f"{evidence}\n\n{REPLY_GIVEN}\n{text}\n\n{brief_text('one_worker_second_reader')}\n\n{brief_text('one_worker_second_reader_swaps')}")
     except Exception:  # noqa: BLE001 - the reply stands without it
         return []
-    return [Finding(REQUEST, WOULD_HELP_MORE + said)] if said and not NOTHING_MORE.fullmatch(said) else []
+    said = " ".join(answer.split())
+    return [Finding(REQUEST, WOULD_HELP_MORE + said, swaps=swaps_in(answer, text))] if said and not NOTHING_MORE.fullmatch(said) else []
+
+
+SWAP = re.compile(r"^\W*OUT:[ \t]*(.*?)\s*^\W*IN:[ \t]*(.*?)\s*(?=^\W*OUT:|\Z)", re.MULTILINE | re.DOTALL)
+
+
+def swaps_in(answer: str, text: str) -> Tuple[Tuple[str, str], ...]:
+    """The words of ``text`` that ``answer`` wants out, each with what stands in their place. Empty when one of them is not in it exactly once: then the writer has to see to it."""
+    swaps = tuple((out.strip(), into.strip()) for out, into in SWAP.findall(answer))
+    return swaps if all(out and text.count(out) == 1 for out, _ in swaps) else ()
 
 
 def passed_before(record: RequestRecord) -> Set[str]:

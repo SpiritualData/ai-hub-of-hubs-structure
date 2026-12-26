@@ -4,13 +4,14 @@ Everything the AI can do for a request is an operation of the connected system: 
 handing work to another worker. So there is one kind of step and one door every step goes through (``DOOR``), and each rule about what may happen is stated there, once."""
 from __future__ import annotations
 
+import re
 import time
 from dataclasses import dataclass, field, replace
 from typing import Any, Callable, Mapping, Optional, Protocol, Sequence, Tuple
 
 from hubofhubs.body.hands.system_operations.interface import SystemOperating
 from hubofhubs.body.hands.system_operations.words import ALREADY_SO, DONE, FAILED, HANDED_ON, NEEDS_A_YES, READS, REFUSED, UNKNOWN, WAITING, Operation, Receipt
-from hubofhubs.intelligence.mind.request_record import FORM, Asked, Finding, RequestRecord, without_shown
+from hubofhubs.intelligence.mind.request_record import FORM, Asked, Finding, RequestRecord, Version, without_shown
 from hubofhubs.world.model_plumbing.scope import ScopedThreadPoolExecutor
 
 STOPPED_BY_PERSON, OUT_OF_TIME, OUT_OF_ROUNDS = "stopped by the person", "out of time", "out of rounds"
@@ -137,7 +138,7 @@ def respond_to_request(asked: Asked, system: SystemOperating, parts: Parts, limi
         if not decision.steps:
             break
         record = carry_out(decision.steps, record, operations, system, parts, limits, host)
-        settled = decision.settled and all_succeeded(record, len(decision.steps)) and not is_a_plan(record, len(decision.steps))
+        settled = decision.settled and all_succeeded(record, len(decision.steps)) and (bool(decision.reply) or not is_a_plan(record, len(decision.steps)))
         stopped = why_stop(host, until, settled)
         if stopped or settled:
             break
@@ -166,7 +167,22 @@ def write_reply(record: RequestRecord, parts: Parts, limits: Limits, ready: str 
         record = record.version(text, tuple(parts.check(record, text)))
         if not record.versions[-1].findings:
             break
+        better = with_swaps(record.versions[-1])
+        if better:      # nothing is wrong and what would help is known to the word, so nobody writes it all again; where the new words don't hold, the reply stands as it was
+            record = record.version(better, tuple(parts.check(record, better)))
+            return record.version(text, ()) if record.versions[-1].findings else record
     return record
+
+
+def with_swaps(version: Version) -> str:
+    """The reply with every finding mended by the words it gives, empty when one of them gives none."""
+    text = version.text
+    for finding in version.findings:
+        for out, into in finding.swaps:
+            text = text.replace(out, into, 1)
+        if not finding.swaps:
+            return ""
+    return re.sub(r"\n{3,}", "\n\n", text).strip()
 
 
 def why_stop(host: Host, until: float, settled: bool) -> str:

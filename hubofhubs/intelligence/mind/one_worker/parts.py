@@ -19,6 +19,10 @@ from hubofhubs.world.model_plumbing.vendor_model_caller.tool_calling import user
 from hubofhubs.world.model_plumbing.via_vendor import ViaVendor
 
 
+#: Seconds after which a finished reply is no longer read by a second reader. What that one adds takes 6 to 9 seconds more, and whoever has waited this long is helped more by the reply.
+TIME_FOR_A_SECOND_READER = 8.0
+
+
 @dataclass(frozen=True)
 class Reader:
     """Who reads the reply: the voice and preferences to write in, and the folders of the machine that a reply never shows."""
@@ -62,7 +66,7 @@ def one_worker_parts(turn: Turn, ask: Callable[[str], str], reader: Reader = Rea
     def check(record: RequestRecord, text: str) -> List[Finding]:
         plain = needs_no_look(held)
         weighs = reader.whole_life and not plain
-        return check_reply(record, text, conversation.operations, reading, ask, reader.private_roots, reader.liked, weighs, held, plain, second if weighs and not about_the_world_alone(held) else None)      # a second reader knows their life, and such an answer holds none of it
+        return check_reply(record, text, conversation.operations, reading, ask, reader.private_roots, reader.liked, weighs, held, plain, second if weighs and not about_the_world_alone(held) and conversation.waited() < TIME_FOR_A_SECOND_READER else None)      # a second reader knows their life, and such an answer holds none of it
     return Parts(conversation.decide, conversation.write, check,
                  lambda said, changes, standards: not_asked_for(said, changes, judge, ask, standards), expects)
 
