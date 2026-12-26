@@ -39,6 +39,10 @@ ABOUT_THE_APP = "about_the_app"
 ASKED_CHARS = 400
 
 
+#: Seconds after which the person has waited a while: another round of looking things up takes 5 to 12 more, before the reply is even begun.
+A_WHILE = 9.0
+
+
 class Conversation:
     """What stays open between the steps of one request: the transcript, which only grows, so the model's prompt cache holds."""
 
@@ -68,7 +72,7 @@ class Conversation:
         if not self.transcript:
             got = self.open(record, operations)
         else:
-            self.deliver(record)
+            self.deliver(record, brief_text("one_worker_long_wait") if self.reader.waits and self.waited() > A_WHILE else "")
         got = got or self.next_turn()
         if got.calls:
             told = told_beside(got.calls, self.by_tool)

@@ -32,6 +32,7 @@ class Reader:
     liked: str = ""      # how they said, in their own words, that they want to be answered: followed, and checked before a reply goes out
     private_roots: Tuple[str, ...] = ()
     whole_life: bool = False      # what stands around their days is in the request: the reply weighs it, and is told how as the last thing before it answers
+    waits: bool = False           # somebody looks at the screen until the reply is there, so after a while only what it would be wrong without is still looked up
 
 
 def one_worker_parts(turn: Turn, ask: Callable[[str], str], reader: Reader = Reader(), judge: Optional[ClaimJudging] = None, tells: Optional[Callable[[str], str]] = None) -> Parts:

@@ -66,6 +66,7 @@ class Limits:
     seconds: float = 90.0
     steps_at_once: int = 8
     rewrites: int = 1
+    reads_over_for: float = float("inf")      # seconds after which a reply that was written again goes out unread: no further version follows it, so reading it only keeps the person waiting
 
 
 @dataclass(frozen=True)
@@ -98,7 +99,7 @@ class Host(Protocol):
 
 
 #: The receipt of what was found beside the work, and how many seconds after the request came in it is still waited for.
-FOUND_BESIDE, FOUND_WITHIN = "what_they_said_before", 8.0
+FOUND_BESIDE, FOUND_WITHIN = "what_they_said_before", 5.0
 
 
 class FoundBeside:
@@ -192,19 +193,22 @@ def respond_to_request(asked: Asked, system: SystemOperating, parts: Parts, limi
         return Response("", record, stopped)
     if stopped:
         record = record.received((Receipt(GO_ON, REFUSED, why=f"{stopped}, so what is not in this record was not done"),))
-    record = write_reply(record, parts, limits, reply_beside(record, decision) or what_receipts_say(record, decision, operations), host)
+    record = write_reply(record, parts, limits, reply_beside(record, decision) or what_receipts_say(record, decision, operations), host, began)
     lines, text = kept(), record.reply().text
     if lines and settles == "settled_now":      # the reply was written before it was known what would be kept
         text = specified.fitting(text, lines)
     return Response(text, record, stopped, **({"offered": lines} if settles == "settled_offered" else {"kept": lines}))
 
 
-def write_reply(record: RequestRecord, parts: Parts, limits: Limits, ready: str = "", host: Host = QuietHost()) -> RequestRecord:
+def write_reply(record: RequestRecord, parts: Parts, limits: Limits, ready: str = "", host: Host = QuietHost(), began: Optional[float] = None) -> RequestRecord:
     """The record with its reply: the one that is ready, else a written one, checked, and written again where something is wrong with it."""
     for text in [ready] * bool(ready) + [""] * (limits.rewrites + (not ready)):
         if not text:
             host.busy(ANSWERING)
+        again = bool(record.versions)
         text = without_shown(record.receipts, text or parts.write(record))
+        if again and began is not None and time.monotonic() - began > limits.reads_over_for:
+            return record.version(text, ())
         host.busy(CHECKING)
         record = record.version(text, tuple(parts.check(record, text)))
         if not record.versions[-1].findings:
