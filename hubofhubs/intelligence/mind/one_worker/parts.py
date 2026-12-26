@@ -9,7 +9,7 @@ from typing import Any, Callable, List, Optional, Tuple
 from hubofhubs.intelligence.critical_thinking.decision_check.interface import ClaimJudging
 from hubofhubs.intelligence.critical_thinking.decision_check.failures_named import FailuresNamed
 from hubofhubs.intelligence.mind.one_worker.asked_for import not_asked_for
-from hubofhubs.intelligence.mind.one_worker.check import check_reply
+from hubofhubs.intelligence.mind.one_worker.check import about_the_world_alone, check_reply
 from hubofhubs.intelligence.mind.one_worker.conversation import INSTEAD, Conversation, Turn, needs_no_look
 from hubofhubs.intelligence.mind.one_worker.situations import situations
 from hubofhubs.intelligence.mind.request_flow import Parts
@@ -48,7 +48,7 @@ def one_worker_parts(turn: Turn, ask: Callable[[str], str], reader: Reader = Rea
     def check(record: RequestRecord, text: str) -> List[Finding]:
         plain = needs_no_look(held)
         weighs = reader.whole_life and not plain
-        return check_reply(record, text, conversation.operations, reading, ask, reader.private_roots, reader.liked, weighs, held, plain, second if weighs else None)
+        return check_reply(record, text, conversation.operations, reading, ask, reader.private_roots, reader.liked, weighs, held, plain, second if weighs and not about_the_world_alone(held) else None)      # a second reader knows their life, and such an answer holds none of it
     return Parts(conversation.decide, conversation.write, check,
                  lambda said, changes, standards: not_asked_for(said, changes, judge, ask, standards))
 

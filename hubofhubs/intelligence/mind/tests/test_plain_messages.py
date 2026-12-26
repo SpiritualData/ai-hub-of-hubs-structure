@@ -48,3 +48,10 @@ def test_only_a_plain_order_asks_its_tools_for_the_reply():
         run("add oil", model, reader=Reader(whole_life=True))
         tools = [t for t in model.tools[0] if t.name == "add_item"]
         assert ("told_when_done" in tools[0].schema["properties"]) is asked
+
+
+def test_the_kind_of_a_message_is_read_from_the_talk_alone_and_what_it_holds_of_their_life_with_what_is_known():
+    model = Model(says("There are 3."))
+    run("How many?", model, reader=Reader(whole_life=True), conversation=({"by": "p1", "text": "I keep a list"},))
+    kind, life = sorted(model.situated, key=lambda prompt: "<known>" in prompt)
+    assert len(model.situated) == 2 and "<known>" not in kind and "I keep a list" in kind and "<known>" in life
