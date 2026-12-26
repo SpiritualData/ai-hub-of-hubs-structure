@@ -10,7 +10,7 @@ from hubofhubs.intelligence.critical_thinking.decision_check.interface import Cl
 from hubofhubs.intelligence.critical_thinking.decision_check.failures_named import FailuresNamed
 from hubofhubs.intelligence.mind.one_worker.asked_for import not_asked_for
 from hubofhubs.intelligence.mind.one_worker.check import check_reply
-from hubofhubs.intelligence.mind.one_worker.conversation import Conversation, Turn
+from hubofhubs.intelligence.mind.one_worker.conversation import INSTEAD, Conversation, Turn, needs_no_look
 from hubofhubs.intelligence.mind.one_worker.situations import situations
 from hubofhubs.intelligence.mind.request_flow import Parts
 from hubofhubs.intelligence.mind.request_record import RequestRecord
@@ -37,11 +37,11 @@ def one_worker_parts(turn: Turn, ask: Callable[[str], str], reader: Reader = Rea
     held: List[str] = []      # the situations found in the message, which also tell the check what it can ask
 
     def found(record: RequestRecord, part: str) -> Tuple[str, ...]:
-        held[:] = situations(record, ask, part)
+        held[:] = situations(record, ask, part, INSTEAD)
         return tuple(held)
     conversation = Conversation(turn, reader, found)
     return Parts(conversation.decide, conversation.write,
-                 lambda record, text: check_reply(record, text, conversation.operations, reading, ask, reader.private_roots, reader.liked, reader.whole_life, held),
+                 lambda record, text: check_reply(record, text, conversation.operations, reading, ask, reader.private_roots, reader.liked, reader.whole_life and not needs_no_look(held), held),
                  lambda said, changes, standards: not_asked_for(said, changes, judge, ask, standards))
 
 

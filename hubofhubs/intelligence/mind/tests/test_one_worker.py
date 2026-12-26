@@ -146,6 +146,19 @@ def test_a_reply_is_told_how_to_help_in_the_situations_the_message_holds_and_in_
     assert plain.situated == []
 
 
+def test_a_plain_thanks_gets_the_short_brief_and_never_the_look_at_their_whole_life():
+    friendly, days = "They only thank you", "Go through today, tomorrow"
+    for holds, wanted in (('["only_thanks"]', (True, False)), ('["only_thanks", "body"]', (False, True)), ("[]", (False, True)), ("I can't say", (False, True))):
+        model = Model(says("You're welcome!"))
+        model.holds = holds
+        run("ok thx", model, reader=Reader(whole_life=True))
+        assert (friendly in shown(model, 0), days in shown(model, 0)) == wanted
+    accepting = Model(says("Done."))
+    accepting.holds = '["only_thanks"]'
+    run("ok", accepting, reader=Reader(whole_life=True), conversation=({"by": "assistant", "text": "Shall I add oil to your list?"},))
+    assert friendly not in shown(accepting, 0) and days in shown(accepting, 0)
+
+
 def test_a_change_after_a_read_that_only_found_its_place_is_its_own_reply_and_is_not_judged():
     model = Model(calls(("find_list", {})), calls(("add_item", {"title": "Oil", "their_words": "add oil", "else_said": ""})))
     response, _ = run("Please add oil", model)

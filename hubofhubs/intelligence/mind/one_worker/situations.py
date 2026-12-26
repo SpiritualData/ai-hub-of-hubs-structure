@@ -13,13 +13,16 @@ from hubofhubs.world.model_plumbing.solution_prompts.brief import brief_options,
 
 #: Characters of what is known that are shown before the message: "is the trip going well" is about money only to somebody who knows that they save for it.
 KNOWN_CHARS = 16_000
+#: What was said last ended in a question or an offer, so that a bare "ok" is the answer to it and never only a word of thanks. The small model misses this, and code does not.
+ENDS_ASKING = re.compile(r"[?\uff1f\u061f][^?\uff1f\u061f]{0,80}\Z")
 #: The list a reply holds, also an empty one.
 NAMES = re.compile(r"\[[^\[\]]*\]")
 LOGGER = logging.getLogger(__name__)
 
 
-def situations(record: RequestRecord, ask: Callable[[str], str], part: str) -> Tuple[str, ...]:
-    """The options of ``part`` that the newest message calls for. All of them when no answer came, since too much guidance harms less than the missing piece of it."""
+def situations(record: RequestRecord, ask: Callable[[str], str], part: str, instead: str = "") -> Tuple[str, ...]:
+    """The options of ``part`` that the newest message calls for, or, only where none of them holds, those of the brief ``instead`` that takes its place.
+    All of ``part`` when no answer came, since too much guidance harms less than the missing piece of it."""
     known = brief_options(part)
     said = f"<known>\n{record.view()[:KNOWN_CHARS]}\n</known>\n\n<newest_message>\n{record.asked.words}\n</newest_message>"
     try:
@@ -31,4 +34,8 @@ def situations(record: RequestRecord, ask: Callable[[str], str], part: str) -> T
     if not isinstance(named, list) or not all(isinstance(name, str) for name in named):
         return known
     LOGGER.info("situations of the message: %s", named)
-    return tuple(option for option in known if option in named)
+    held = tuple(option for option in known if option in named)
+    before = str(record.asked.conversation[-1].get("text") or "") if record.asked.conversation else ""
+    if held or not instead or ENDS_ASKING.search(before.strip()):
+        return held
+    return tuple(option for option in brief_options(instead) if option in named)

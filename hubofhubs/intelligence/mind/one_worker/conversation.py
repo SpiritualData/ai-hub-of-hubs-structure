@@ -28,6 +28,8 @@ CALL_AS_TEXT = re.compile(r"<(?:antml:)?(function_calls|invoke)\b.*?(?:</(?:antm
 WORDS_AGAIN = 1500
 #: The part of the brief for a reader whose whole life is in view; its options are the situations a message may hold.
 WHOLE_LIFE = "one_worker_whole_life"
+#: The part that takes its place where a message needs no look at their life, one option for each kind of such a message.
+INSTEAD = "one_worker_instead"
 
 
 class Conversation:
@@ -42,6 +44,7 @@ class Conversation:
         self.tools: List[ToolSpec] = []
         self.waiting: List[ToolCall] = []                  # calls that have no result yet
         self.receipts_sent = self.added_sent = 0
+        self.whole_life = reader.whole_life                 # until a message turns out to need no look at their life
 
     # ---- the two parts of the flow ----------------------------------------------------------------------------------------------------------------------------------------
 
@@ -54,7 +57,7 @@ class Conversation:
         got = self.next_turn()
         if got.calls:
             settled = settles(got.calls, self.by_tool, record.asked.words)
-            beside = self.clean(got.text) if settled and self.reader.whole_life else ""      # written with the calls, so that it costs no turn of its own
+            beside = self.clean(got.text) if settled and self.whole_life else ""      # written with the calls, so that it costs no turn of its own
             return Decision(tuple(step_of(call, self.by_tool) for call in got.calls), reply=beside, settled=settled)
         return Decision(reply=self.clean(got.text))
 
@@ -81,7 +84,9 @@ class Conversation:
         self.operations = tuple(operations)
         self.by_tool = {tool_name(op.name): op for op in operations if op.open}
         self.tools = [tool_of(op) for op in self.by_tool.values()]
-        whole = whole_life_text(WHOLE_LIFE, self.reader, self.situations(record, WHOLE_LIFE)) if self.reader.whole_life else ""
+        held = self.situations(record, WHOLE_LIFE) if self.reader.whole_life else ()
+        self.whole_life = self.reader.whole_life and not needs_no_look(held)
+        whole = whole_life_text(WHOLE_LIFE if self.whole_life else INSTEAD, self.reader, held)
         self.transcript.append(user_message("\n\n".join(part for part in (record.view(), closed_list(operations), whole, self.their_words(record)) if part)))
         self.receipts_sent, self.added_sent = len(record.receipts), len(record.asked.added)
 
@@ -98,7 +103,7 @@ class Conversation:
         extra = "\n\n".join(part for part in (said, note) if part)
         if self.waiting:
             results = results_of(self.waiting, fresh, self.by_tool)
-            whole = whole_life_text("one_worker_whole_reply", self.reader)      # what it said beside a call is not kept, and it wrote only what was left to say
+            whole = whole_life_text("one_worker_whole_reply", self.reader) if self.whole_life else ""      # what it said beside a call is not kept, and it wrote only what was left to say
             results[-1]["text"] = "\n\n".join(part for part in (results[-1]["text"], whole, extra, self.their_words(record)) if part)
             self.transcript.append(tool_message(results))
             self.waiting = []
@@ -140,6 +145,11 @@ def system_text(reader: "Reader") -> str:
 def whole_life_text(purpose: str, reader: "Reader", options: Sequence[str] = ()) -> str:
     """The brief ``purpose`` for a reader whose whole life is in view, with how they like replies after it: what is said last is what a long prompt is held to. Empty for any other reader."""
     return "\n\n".join(part for part in (brief_text(purpose, options=options), liked_text(reader)) if part) if reader.whole_life else ""
+
+
+def needs_no_look(situations: Sequence[str]) -> bool:
+    """Whether every situation found in a message is one of ``INSTEAD``."""
+    return bool(situations) and set(situations) <= set(brief_options(INSTEAD))
 
 
 def rewrite_note(record: RequestRecord) -> str:
