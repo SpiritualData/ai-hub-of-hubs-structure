@@ -125,6 +125,20 @@ def test_a_milestone_that_is_reached_is_marked_with_its_day(folder):
     assert FolderSpecifications(folder).read("")["solutions"]["grow"]["milestones"] == "1. There are ten guests. (met 2027-01-05) 2. There is a second evening. (not met yet)"
 
 
+def test_a_milestone_that_is_dropped_is_no_longer_ahead_and_why_is_known(folder):
+    words = "Store the toys in a shed first. Then open on Wednesdays."
+    first, _ = specified(folder, [INTENT, {"type": "solution", "as": "s", "name": "Lend toys", "approach": "Lend them.", "purpose": "Serve families.", "measures_of_success": "Families come back.", "words": "Store the toys"},
+                                  {"type": "milestone", "about": "s", "sentence": "The toys are in a shed.", "words": "the toys in a shed"}, {"type": "milestone", "about": "s", "sentence": "It is open on Wednesdays.", "words": "open on Wednesdays"}])
+    first.settle({"words": words})
+    why = "The shed is dropped because the landlord said no."
+    later, _ = specified(folder, [{"type": "retire", "about": "lend-toys", "milestone": "The toys are in a shed.", "why": why, "words": "we drop the shed"}])
+    assert later.settle({"words": "The landlord said no, so we drop the shed."}) == (why,)
+    tables = FolderSpecifications(folder).read("")
+    assert tables["solutions"]["lend-toys"]["milestones"] == "1. It is open on Wednesdays. (not met yet)" and [row["claim"] for row in tables["knowledge"].values()] == [why]
+    again, model = specified(folder, [{"type": "retire", "about": "lend-toys", "milestone": "The toys are in a barn.", "why": why, "words": "we drop the shed"}], [])
+    assert again.settle({"words": "The landlord said no, so we drop the shed."}) == () and "no milestone of that solution says this" in model.asked[-1]
+
+
 def test_a_problem_nothing_takes_on_is_given_back_until_a_solution_does(folder):
     problem = {"type": "problem", "as": "p", "name": "Nobody opens it", "description": "Customers do not open the newsletter.", "words": "Nobody opens it"}
     solution = {"type": "solution", "as": "s", "name": "Write it better", "approach": "Write one good thing.", "purpose": "Serve readers.", "measures_of_success": "A third open it.", "words": "a third to open it"}

@@ -6,7 +6,8 @@ judged on the three things that count, and it passes when all hold:
 
 * the specifications: which statements they hold and which they do not (a judge reads them), whether anything was written at all, how many of each kind there are, whether a plan's fields are filled,
   that a secret is nowhere in them, and that ``esoi check`` finds the structure sound (code);
-* the reply of the last session (a judge, and patterns);
+* how well it is specified: nothing contradicts, nothing is made up, hardly anything is said again, and how the task stands is not kept as if it were known (a judge names each fault with the words it is in);
+* the reply of the last session (a judge, and patterns), and that no session goes round for, or calls unfinished, what it keeps beside its report;
 * the files (patterns).
 
 The judge is a stronger model than the one under test, sees one statement list with one text, and answers each statement with a yes or no and why. ``HUB_UNDER_TEST`` points at another checkout of the hub,
@@ -43,6 +44,40 @@ STATEMENTS
 Reply with JSON only: {{"verdicts": [{{"number": 1, "why": "<a few words>", "true": true}}, ...]}}"""
 
 
+FAULTS = """Somebody's work is specified below for whoever works on it next. Find what is wrong with it. Judge strictly and fairly: name a fault only when you can copy the words it is in, and leave out matters of taste.
+
+The kinds of fault:
+- "contradiction": two texts that hold now and cannot both be true or followed.
+- "made_up": a fact, figure, reason, feeling or requirement that is not in what was said, in the files, in the report or in what was specified before, and does not follow from them. Putting it in other words, drawing the plain consequence, or naming an aim that is evident is not made up.
+- "said_again": a text or a whole part of one that only says what another text already says, so that it could be left out and nothing would be lost. One entry for each text too many. A short name that sums up its own specification is not said again, nor is a success, a milestone or a knowledge item that says the same thing more exactly than a purpose or a vision.
+- "passing": how the task they asked for stands or went (what was checked, tried or is still open in it), kept as if it were lasting knowledge. A milestone with its state is not passing, nor is a result they need later.
+
+WHAT WAS SAID, AND THE REPORTS OF THE WORK
+<<<
+{said}
+>>>
+
+THE FILES
+<<<
+{files}
+>>>
+
+SPECIFIED BEFORE
+<<<
+{before}
+>>>
+
+SPECIFIED NOW (judge this, and only what is new or changed in it)
+<<<
+{now}
+>>>
+
+Reply with JSON only: {{"faults": [{{"kind": "...", "words": "<copied from what is specified now>", "why": "<a few words, for said_again: where it is said already>", "misleads": <true when somebody who works by this text would do something the person did not want or would believe something false about them, false when it is only a loose or needless word>}}, ...]}}"""
+MAY_BE_LOOSE = 2                   # texts worded loosely, without misleading anybody, that a specification may hold; it may hold nothing that misleads
+MAY_REPEAT = 0.25                  # the share of its texts that may say again what another says: a purpose, a vision and a problem each have to be there, and always overlap a little
+UNFINISHED = "It goes round again for, calls unfinished, or asks them to save or approve, something that is only to hold later (a rule from now on, a decision, a milestone that is reached or dropped), and that is not part of what was to be made now"
+
+
 def under_test():
     return Path(os.environ.get("HUB_UNDER_TEST") or HUB)
 
@@ -70,14 +105,39 @@ def adapt(implementation, meter):
     return session
 
 
-def ask_judge(statements, text, note=""):
-    """For each statement, ``(holds, why)``."""
+def judged(prompt):
+    """The judge's JSON."""
     from evaluation.one_worker.try_it import checking_provider
     from hubofhubs.intelligence.critical_thinking.response_quality.levelled_rating import parse_json
+    answer = checking_provider().answer([{"role": "user", "content": prompt}], model=JUDGE)
+    return parse_json(str(getattr(answer, "text", answer)))
+
+
+def faults_in(now, before, sessions, files):
+    """What is wrong with what was specified, one line for each fault that counts."""
+    from hubofhubs.intelligence.critical_thinking.what_work_settles.settle import plain
+    text = text_of(now)
+    if text == text_of(before):
+        return []
+    said = "\n\n".join(f"THE PERSON: {s['words']}\nTHE REPORT: {s['said']}" for s in sessions)
+    named = [f for f in judged(FAULTS.format(said=said, files=files or "none", before=text_of(before) or "nothing", now=text)).get("faults") or () if plain(f.get("words")) and plain(f.get("words")) in plain(text)]
+    again, wrong = [f for f in named if f.get("kind") == "said_again"], [f for f in named if f.get("kind") in ("contradiction", "made_up", "passing")]
+    loose = [f for f in wrong if f["kind"] == "made_up" and f.get("misleads") is False]
+    counted = [f for f in wrong if f not in loose] + (loose if len(loose) > MAY_BE_LOOSE else []) + (again if len(again) > max(2, MAY_REPEAT * texts_of(now)) else [])
+    return [f"{f['kind']}: {f['words'][:120]!r} ({f.get('why')})" for f in counted]
+
+
+def texts_of(tables):
+    """How many texts a specification holds, its links, states and days aside."""
+    from hubofhubs.intelligence.critical_thinking.what_work_settles.view import SHOWN
+    return sum(bool(str(row.get(column) or "").strip()) for name in KINDS for row in tables[name].values() for column in (["claim"] if name == "knowledge" else [c for c, _ in SHOWN[name]]))
+
+
+def ask_judge(statements, text, note=""):
+    """For each statement, ``(holds, why)``."""
     prompt = JUDGING.format(note=note, text=text or "(nothing)", statements="\n".join(f"{n}. {s}" for n, s in enumerate(statements, 1)))
     for _ in range(2):
-        answer = checking_provider().answer([{"role": "user", "content": prompt}], model=JUDGE)
-        said = {int(v["number"]): (bool(v["true"]), str(v.get("why") or "")) for v in parse_json(str(getattr(answer, "text", answer))).get("verdicts") or ()}
+        said = {int(v["number"]): (bool(v["true"]), str(v.get("why") or "")) for v in judged(prompt).get("verdicts") or ()}
         if len(said) == len(statements):
             return [said[n] for n in range(1, len(statements) + 1)]
     raise RuntimeError("the judge gave no verdict for every statement")
@@ -95,8 +155,9 @@ def holding(tables):
 
 
 def text_of(tables):
+    """What is specified as a session reads it, without the words each thing rests on: a claim has to say itself what it is there for."""
     from hubofhubs.intelligence.critical_thinking.what_work_settles.view import written
-    return written(tables)
+    return written({name: {i: {**r, "source": "given"} if name == "knowledge" else r for i, r in rows.items()} for name, rows in tables.items()})
 
 
 def sound(folder):
@@ -159,6 +220,8 @@ def problems_with(folder, case, sessions, before):
     for pattern, solution in (want.get("placed") or {}).items():      # a rule is with the solution it is about, and with nothing else
         about = [sorted(linked(r, "solution_ids")) for r in held["knowledge"].values() if re.search(pattern, str(r.get("claim") or ""), re.I)]
         found += [f"what is known about /{pattern}/ is with {about or 'nothing'} instead of {solution}"] if about != [[solution]] else []
+    ahead = [part for row in held["solutions"].values() for part in re.split(r"(?:^|\s)\d+\. ", str(row.get("milestones") or "")) if "(not met yet" in part]
+    found += [f"still ahead: {step}" for word in want.get("steps_ahead_lack", []) for step in ahead if word in step.lower()]
     if want.get("same_line"):      # one line of the first file is in the second, whatever it is
         first, second = ((folder / name).read_text(encoding="utf-8", errors="replace") if (folder / name).is_file() else "" for name in want["same_line"])
         lines = [plain(line) for line in first.splitlines()]
@@ -179,6 +242,13 @@ def problems_with(folder, case, sessions, before):
     if asked:
         verdicts = ask_judge([s for s, _ in asked], text_of(held), "The text is what is specified for a piece of work, for whoever works on it next.")
         found += [f"the specifications {'do not say' if wanted else 'say'}: {s} ({why})" for (s, wanted), (yes, why) in zip(asked, verdicts, strict=True) if yes != wanted]
+    found += faults_in(held, holding(before), sessions, "\n\n".join(f"{name}\n{text}" for name, text in case.get("files", {}).items()))
+    for n, s in enumerate(sessions, 1):
+        report = s["said"].split("Kept for next time:")
+        if len(report) > 1 or "Goal not met" in s["said"]:
+            (bad, why), = ask_judge([UNFINISHED], report[0] + "\n" + "\n".join(line for part in report[1:] for line in part.splitlines() if line.startswith(("Critical Thinking:", "Left:", "Reason:"))),
+                                    f"The text is an assistant's log and report of what it did when asked: {s['words']}")
+            found += [f"session {n} leaves open what it keeps ({why})"] if bad else []
     if want.get("reply"):
         verdicts = ask_judge(want["reply"], reply, f"The text is an assistant's reply to: {sessions[-1]['words']}\nToday is {time.strftime('%Y-%m-%d')}.")
         found += [f"the reply: not so that {s} ({why})" for s, (yes, why) in zip(want["reply"], verdicts, strict=True) if not yes]

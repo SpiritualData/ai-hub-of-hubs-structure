@@ -38,6 +38,10 @@ def one_line(value: Any) -> str:
     return " ".join(str(value or "").split())
 
 
+def plain_line(value: Any) -> str:
+    return one_line(value).rstrip(".").lower()
+
+
 def live(rows: Rows) -> Dict[str, Mapping[str, Any]]:
     """The specifications in use."""
     return {ident: row for ident, row in rows.items() if not row.get("archived")}
@@ -60,8 +64,9 @@ def told(table: str, ident: str, row: Mapping[str, Any]) -> str:
 def written(tables: Tables, only: Mapping[str, Set[str]] | None = None) -> str:
     """The specifications as text, those of ``only`` when it is given."""
     blocks: List[str] = []
+    success = {plain_line(row.get("measures_of_success")) for row in live(tables.get("solutions") or {}).values()}
     for table in ORDER:
-        rows = live(tables.get(table) or {})
+        rows = {ident: row for ident, row in live(tables.get(table) or {}).items() if table != "metrics" or plain_line(row.get("purpose")) not in success}      # a metric that only says what success is was read with its solution
         lines = [told(table, ident, row) for ident, row in rows.items() if only is None or ident in only.get(table, set())]
         if lines:
             blocks.append(HEADINGS[table] + "\n" + "\n".join(lines))

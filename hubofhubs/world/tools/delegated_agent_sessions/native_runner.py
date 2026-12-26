@@ -163,6 +163,7 @@ class NativeToolLoopRunner(StreamJsonGoalRunner):
         self.check_answer = bool(check_answer)  # the answer check after the session (one fast-tier call; a resume on a fail)
         self.run_context: Any = None           # the ``RunContext`` a wrapper attached for the run about to start (the person's words, the saved notes), or None
         self.run_notes = ""                    # the saved-notes block of this run, carried by the helpers' brief
+        self.apart = ""                        # what of the request is seen to beside this session (``answer_check``)
         self.original_input = ""           # the person's first message of the session, verbatim (``answer_check``, the stop decision's goal, the helpers' brief)
         self.answer_asker: Any = None           # the answer check's model call (None: built from the hub's Claude CLI provider on the answer check role's tier); tests inject one
         self.channel: Any = None               # the channel to the running helpers of the latest run (messages in, a stop), set when helpers are offered
@@ -366,6 +367,7 @@ class NativeToolLoopRunner(StreamJsonGoalRunner):
         if resume_session_id is None or not self.original_input:
             self.original_input = (given.original if given is not None and given.original else "") or brief or goal    # the person's first message, verbatim: the reference of the stop decision, the helpers' brief and the answer check
         self.run_notes = given.notes if given is not None else ""
+        self.apart = given.apart if given is not None else ""
         self.local.hub_resumes = 0
         self.prepare(goal, brief, preamble, root, key)
         before = snapshot(root)
@@ -574,7 +576,7 @@ class NativeToolLoopRunner(StreamJsonGoalRunner):
             taken["again"] = again
             return again.output or ""
 
-        record = answer_check.run_round(original, str(result.output), ask, resume, allowed=allowed, emit=tell)
+        record = answer_check.run_round(original, str(result.output), ask, resume, allowed=allowed, emit=tell, apart=self.apart)
         if "again" in taken and record["answer"] != result.output:
             result = taken["again"]
         result.answer_check = record                         # type: ignore[attr-defined]

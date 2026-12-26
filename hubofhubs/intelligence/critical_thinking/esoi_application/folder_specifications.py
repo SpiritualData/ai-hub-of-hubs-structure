@@ -13,6 +13,7 @@ from dataclasses import replace
 from pathlib import Path
 from typing import Any, Dict, Iterator, List, Mapping, Optional
 
+from hubofhubs.intelligence.critical_thinking.esoi_application.apply import NO_SUCH_MILESTONE
 from hubofhubs.intelligence.critical_thinking.esoi_application.repo_records import RepoRecords
 from hubofhubs.intelligence.subconscious.relevant_solutions.network import forget
 
@@ -158,9 +159,12 @@ class FolderSpecifications(RepoRecords):
         if ident in taken:
             return {"status": "unchanged", "target": ident}
         lead = specs_edit.TEXT_FIELD[kind]
-        _, error = specs_edit.add(config, intent, kind, str(fields.pop(lead, "") or fields[LEAD[table]]), by="ai", apply=True, ident=ident, name=name)
+        given = str(fields.pop(lead, "") or "")
+        _, error = specs_edit.add(config, intent, kind, given or str(fields[LEAD[table]]), by="ai", apply=True, ident=ident, name=name)
         if error:
             return {"status": "refused", "reason": error}
+        if not given:      # ESOI starts a specification from its text; here that is in the field it belongs to, so it is not said a second time
+            rowedit.set_fields(self.config(), ident, {lead: ""}, by="ai")
         success = str(fields.get("measures_of_success") or "").strip() if table == "solutions" else ""
         self.fill(ident, fields)
         if success:      # what success is, is what the solution's metric measures
@@ -201,7 +205,7 @@ class FolderSpecifications(RepoRecords):
         return {"status": "applied"}
 
     def add_milestone(self, solution: str, sentence: str, fields: Dict[str, Any]) -> Mapping[str, Any]:
-        """One more priority, last in the order, or of one that is there: the day it was reached or is due."""
+        """One more priority, last in the order, or of one that is there: the day it was reached, is due or was ``dropped``, which keeps it as what was once planned."""
         from esoi.structure.intent_registry import milestones, rowedit
         config = self.config()
         found = rowedit.locate(config, solution)
@@ -211,6 +215,11 @@ class FolderSpecifications(RepoRecords):
         if not structured and str(found.row.get("milestones") or "").strip():
             entries = [milestones.Milestone(key_of(str(old["text"]), []), str(old["text"]), met=str(old.get("met_on") or "")) for old in milestones.legacy(found.row)]
         same = next((entry for entry in entries if words(entry.sentence) == words(sentence)), None)
+        if fields.get("dropped"):
+            if same is None:
+                return {"status": "refused", "reason": NO_SUCH_MILESTONE}
+            rowedit.write_changes(config, found, milestones.columns_of([replace(entry, archived=str(fields["dropped"])) if entry is same else entry for entry in entries]), "ai")
+            return {"status": "applied", "before": same.sentence}
         if same is not None:
             told = {name: str(value) for name, value in fields.items() if name in ("met", "target") and value and getattr(same, name) != str(value)}
             if not told:

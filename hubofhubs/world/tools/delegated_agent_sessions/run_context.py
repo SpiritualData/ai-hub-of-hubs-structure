@@ -13,9 +13,11 @@ from typing import Any
 
 @dataclass(frozen=True)
 class RunContext:
-    """``original``: the person's first message of the session, verbatim ("" on a resumed turn: the runner keeps the first one). ``notes``: the saved-notes block the helpers carry ("" when none)."""
+    """``original``: the person's first message of the session, verbatim ("" on a resumed turn: the runner keeps the first one). ``notes``: the saved-notes block the helpers carry ("" when none).
+    ``apart``: what of the request is seen to beside the session, for the answer check, which would otherwise ask the session for it ("" when nothing is)."""
     original: str = ""
     notes: str = ""
+    apart: str = ""
 
 
 def runner_of(harness: Any, depth: int = 8) -> Any:

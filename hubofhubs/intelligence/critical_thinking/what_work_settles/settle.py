@@ -14,7 +14,7 @@ from esoi import Lazy, implementation
 
 from hubofhubs.intelligence.critical_thinking.esoi_application.apply import RecordFieldEdit
 from hubofhubs.intelligence.critical_thinking.response_quality.levelled_rating import parse_json
-from hubofhubs.intelligence.critical_thinking.what_work_settles.view import linked, live, one_line, view_of
+from hubofhubs.intelligence.critical_thinking.what_work_settles.view import linked, live, one_line, telling, view_of
 from hubofhubs.world.model_plumbing.interface import ModelPlumbing
 from hubofhubs.world.model_plumbing.solution_prompts.brief import brief_text
 
@@ -33,6 +33,10 @@ FIELDS = {
 }
 #: What a new one can't do without: its name and what it says in one line, and for a solution also whom it serves and how success is told, since nothing can be chosen or finished by it otherwise.
 NEEDED = {"solution": ("name", "approach", "purpose", "measures_of_success")}
+#: What says something only when no other text says it already.
+LEADING = {"name", "vision_statement", "approach", "purpose", "principle", "measures_of_success"}
+OPTIONAL = {"opportunities", "background", "who_has_it", "significance", "context", "constraints", "workarounds", "state_description", "description", "advantages", "disadvantages"}
+SAID_ALREADY = 0.8                # the share of its telling words that one other text has, from which an optional field only repeats it
 LINKS = {"problem_ids": "problems", "ideal_ids": "ideals"}
 KNOWLEDGE_KINDS = ("assumption", "best guess", "evidence", "theory", "perspective", "lesson")
 #: The order things are written in, so that what others name is there first.
@@ -129,6 +133,7 @@ class Writing:
         for column, table in LINKS.items():
             if item.get(column):
                 fields[column] = ";".join(self.places(item[column], table))
+        fields = self.without_repeats(kind, fields)
         if kind == "alternative":
             fields["solution_id"] = self.place(item.get("about"), "solutions")
         elif kind != "intent" and item.get("about"):
@@ -144,6 +149,16 @@ class Writing:
         if answer.get("created"):
             self.new.append(str(answer["target"]))
         return f"{fields['name']} ({'a new ' + kind})" if answer.get("created") else ""
+
+    def without_repeats(self, kind: str, fields: Mapping[str, str]) -> Dict[str, str]:
+        """The fields without an optional one that says nothing which the item's other fields, or one specification that is there, do not say already: each text is read again in every session."""
+        kept = dict(fields)
+        there = [telling(" ".join(one_line(value) for name, value in row.items() if name in OPTIONAL or name in LEADING)) for table in ("intents", "problems", "ideals", "solutions") for row in live(self.tables.get(table, {})).values()]
+        for name in [name for name in fields if name in OPTIONAL and name not in NEEDED.get(kind, FIELDS[kind][:2])]:
+            said, others = telling(fields[name]), telling(" ".join(str(value) for other, value in kept.items() if other != name and other not in LINKS))
+            if said and any(len(said & text) >= SAID_ALREADY * len(said) for text in (others, *there)):
+                del kept[name]
+        return kept
 
     def write_milestone(self, item: Mapping[str, Any], words: str, whose: str) -> str:
         sentence = tidy(item.get("sentence"))
@@ -180,6 +195,11 @@ class Writing:
         return f"{self.name_of(target)}, {name.replace('_', ' ')}: {value}" if answer.get("before") != value and name not in LINKS else ""
 
     def write_retire(self, item: Mapping[str, Any], words: str, whose: str) -> str:
+        """What no longer holds. A milestone that is dropped is named by its sentence, and why it was dropped is kept as what is known, so that nobody plans it again."""
+        if one_line(item.get("milestone")):
+            target, sentence = self.place(item.get("about"), "solutions"), one_line(item["milestone"])
+            self.carry_out({"kind": "milestone_add", "target": target, "key": sentence, "fields": {"dropped": self.today}}, words)
+            return self.write_knowledge({"about": target, "claim": item.get("why") or f"No longer planned: {sentence}", "kind": "assumption"}, words, whose) or f"No longer planned: {sentence}"
         target = self.place(item.get("about"), "knowledge", *TABLE.values())
         name = self.name_of(target)
         self.carry_out({"kind": "record_retire", "target": target, "why": tidy(item.get("why")) or words}, words)

@@ -18,6 +18,7 @@ log = logging.getLogger("hubofhubs.what_work_settles")
 WAIT_SECONDS = 45.0               # how long something that is being kept is waited for, so that nothing is kept without a word
 STEP_ID = "specify-what-work-settles"
 KEPT, OFFERED = "settled_now", "settled_offered"      # what becomes of what this work settles, by the brief part that tells the worker: kept beside it, or offered for their yes; empty where nothing is
+APART = "settled_apart"                                 # the same for the check of the answer, which would otherwise ask the session to see to it
 OFFERED_BESIDE = "settled_offered_beside"               # the same where the offer is made beside the work and the worker need not see to it
 
 
@@ -129,7 +130,7 @@ class SpecifiedSession:
         words = (given.original if given is not None else "") or goal      # a wrapper outside this one may have added to the goal
         bearing = self.specified.bearing(words)
         notes = "\n\n".join(text for text in (given.notes if given is not None else "", bearing) if text)
-        attach(self.harness, RunContext(original="" if resume_session_id else words, notes=notes))
+        attach(self.harness, RunContext(original="" if resume_session_id else words, notes=notes, apart="" if self.specified.reads_only else brief_text(APART)))
         ended = []
 
         def shown(event: SessionEvent) -> None:

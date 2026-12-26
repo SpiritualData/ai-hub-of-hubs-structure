@@ -14,7 +14,7 @@ def verdict(outcome):
 
 def run(outcomes, allow_rounds, monkeypatch):
     judged, resumed, told = list(outcomes), [], []
-    monkeypatch.setattr(answer_check, "judge", lambda original, answer, ask: verdict(judged.pop(0)))
+    monkeypatch.setattr(answer_check, "judge", lambda original, answer, ask, *apart: verdict(judged.pop(0)))
     rounds = {"n": 0}
 
     def allowed():
@@ -76,7 +76,7 @@ def test_no_opinion_leaves_the_run_as_it_was():
 
 
 def test_a_cancel_is_a_stop_not_a_met_goal(monkeypatch):
-    monkeypatch.setattr(answer_check, "judge", lambda original, answer, ask: verdict(1))
+    monkeypatch.setattr(answer_check, "judge", lambda original, answer, ask, *apart: verdict(1))
     record = answer_check.run_round("do it", "answer", lambda *a: "", lambda m: "x", allowed=lambda: "cancelled")
     result = answer_check.settle(SimpleNamespace(met=True, end_reason="", cancelled=False), record)
     assert result.met is False and result.cancelled is True

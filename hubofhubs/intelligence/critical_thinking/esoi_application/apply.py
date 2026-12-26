@@ -18,6 +18,7 @@ WORK_EDIT = "milestone_work"
 STRUCTURAL = ("description", "purpose", "approach", "formula", "out_of_scope", "name")     # the fields whose text shapes the structure; readings and settings are not rated
 STRUCTURAL_TABLES = ("problems", "ideals", "solutions", "implementations", "metrics")
 EM_DASH = "—"
+NO_SUCH_MILESTONE = "no milestone of that solution says this; give its sentence exactly as it stands"
 
 
 class TableRecords:
@@ -56,8 +57,13 @@ class TableRecords:
                 return {"status": "unchanged"}
             rows[target] = dict(edit["fields"])
             return {"status": "applied"}
-        row = rows[target]     # a milestone: one more sentence in the solution's milestones text, once
+        row = rows[target]     # a milestone: one more sentence in the solution's milestones text, once, or one that is dropped
         lines = [line for line in str(row.get("milestones") or "").split("\n") if line.strip()]
+        if dict(edit.get("fields") or {}).get("dropped"):
+            if edit["key"] not in lines:
+                return {"status": "refused", "reason": NO_SUCH_MILESTONE}
+            row["milestones"] = "\n".join(line for line in lines if line != edit["key"])
+            return {"status": "applied", "before": edit["key"]}
         if edit["key"] in lines:
             return {"status": "unchanged"}
         row["milestones"] = "\n".join(lines + [edit["key"]])

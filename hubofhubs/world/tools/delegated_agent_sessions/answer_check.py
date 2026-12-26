@@ -35,7 +35,7 @@ ANSWER:
 {answer}
 >>>
 
-Do this:
+{apart}Do this:
 1. Split the request into the parts it asks for, each a short phrase (for example "use a helper", "find something about X", "give your own opinion on what it finds"). Keep them in the order asked. A request that asks one thing has one part.
 2. For each part say whether the answer itself does it. A part is met only when the answer contains the doing (the finding, the opinion, the explanation), not a promise, a plan or a list of questions for the person. A part that asks the answer to find something is met when the answer gives it, or says plainly and specifically what was looked at and that nothing relevant was found; a vague or invented finding is unmet. A part about HOW the work was done (use a helper, search the web, read a file) cannot be seen in the answer: count it met unless the answer says it was not done, and judge only the parts that ask for something in the answer itself.
 3. Name the subject the request is about, in a few words ("subject"). Say whether the answer is about that subject ("about_subject"): an answer built on material about something else, or that spends its length on another topic, is not.
@@ -96,13 +96,13 @@ def parse_verdict(raw: Any) -> Optional[Dict[str, Any]]:
             "passed": all(p["met"] for p in parts) and about and not invents}
 
 
-def judge(original_input: str, answer: str, ask: Callable[[str, str], str]) -> Optional[Dict[str, Any]]:
+def judge(original_input: str, answer: str, ask: Callable[[str, str], str], apart: str = "") -> Optional[Dict[str, Any]]:
     """One call: the verdict on ``answer`` against ``original_input`` (see ``parse_verdict``), or None when there is nothing to judge or the call or its reply failed.
-    ``ask(system, prompt)`` returns the reply text."""
+    ``ask(system, prompt)`` returns the reply text. ``apart`` says which parts are seen to beside the session, so that they are not asked of it."""
     if not str(original_input or "").strip() or not str(answer or "").strip():
         return None
     try:
-        reply = ask(SYSTEM, PROMPT.format(request=clip(original_input, INPUT_LIMIT), answer=clip(answer, ANSWER_LIMIT)))
+        reply = ask(SYSTEM, PROMPT.format(request=clip(original_input, INPUT_LIMIT), answer=clip(answer, ANSWER_LIMIT), apart=f"SEEN TO APART FROM THE ANSWER:\n{apart}\n\n" if apart else ""))
     except Exception:  # noqa: BLE001 -- a failed call is no opinion
         return None
     return parse_verdict(reply)
@@ -178,7 +178,7 @@ def answer_ask(model_of: Callable[[str], Optional[str]], requested: str = "", ti
 
 
 def run_round(original_input: str, answer: str, ask: Optional[Callable[[str, str], str]], resume: Callable[[str], Any], *, allowed: Callable[[], str] = lambda: "",
-          emit: Optional[Callable[[str, str, Mapping[str, Any]], None]] = None) -> Dict[str, Any]:
+          emit: Optional[Callable[[str, str, Mapping[str, Any]], None]] = None, apart: str = "") -> Dict[str, Any]:
     """The answer check's rounds. Judges ``answer`` against ``original_input``; on a fail asks ``allowed()`` (an empty string: the runner's resume limit and ceilings allow another
     resume, else the reason it does not) and, when allowed, calls ``resume(steer)``, which resumes the session to do what is missing and returns the new answer text (None when it
     failed), and judges that again. ``emit(phase, text, data)`` tells a watcher. Returns the record: ``verdict`` (the first), ``resumed``, ``skipped`` (why no further resume),
@@ -188,7 +188,7 @@ def run_round(original_input: str, answer: str, ask: Optional[Callable[[str, str
     if ask is None:
         record["skipped"] = "no model for the check"
         return record
-    verdict = judge(original_input, answer, ask)
+    verdict = judge(original_input, answer, ask, apart)
     record["verdict"] = record["final"] = verdict
     if verdict is None:
         record["skipped"] = "the check gave no readable verdict"
@@ -218,7 +218,7 @@ def run_round(original_input: str, answer: str, ask: Optional[Callable[[str, str
         if not (new and str(new).strip()):
             return stop("round_failed", "Critical Thinking: a further round could not be run, so the answer stands as it is.")
         record["answer"] = str(new)
-        after = judge(original_input, str(new), ask)
+        after = judge(original_input, str(new), ask, apart)
         record["after"] = record["final"] = after
         if after is None:
             return record

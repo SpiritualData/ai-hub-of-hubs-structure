@@ -34,6 +34,14 @@ def test_the_check_is_given_only_the_original_input_and_the_answer():
     assert "garden" not in system
 
 
+def test_what_is_seen_to_beside_the_session_is_told_to_the_check():
+    seen = []
+    record = check.run_round(ASKED, "The answer text.", lambda system, prompt: seen.append(prompt) or GOOD, resume=None, apart="The rule is kept beside the answer.")
+    assert record["final"]["passed"] and "SEEN TO APART FROM THE ANSWER:\nThe rule is kept beside the answer." in seen[0]
+    check.judge(ASKED, "The answer text.", lambda system, prompt: seen.append(prompt) or GOOD)
+    assert "SEEN TO APART" not in seen[1]
+
+
 def test_nothing_to_judge_or_a_failing_call_is_no_opinion():
     assert check.judge("", "answer", lambda s, p: GOOD) is None and check.judge(ASKED, " ", lambda s, p: GOOD) is None
     assert check.judge(ASKED, "answer", lambda s, p: 1 / 0) is None
