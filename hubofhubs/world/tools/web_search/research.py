@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import concurrent.futures
 import logging
+import threading
 
 from typing import Any, Callable, Dict, List, Optional, Sequence, Union
 from urllib.parse import urlparse
@@ -56,6 +57,8 @@ DEFAULT_PAGE_TTL = 604800
 SNIPPET_MAX_CHARS = 240
 SUMMARY_MAX_CHARS = 400
 MIN_EXTRACTED_CHARS = 200
+#: The longest a person waits for the second reader of a page that could not be read directly.
+FALLBACK_SECONDS = 12.0
 
 DAILY_LIMIT_MESSAGE = (
     "Web search daily limit reached for this deployment; answer from what you know and say "
@@ -66,6 +69,23 @@ DAILY_LIMIT_MESSAGE = (
 DAILY_LIMIT_FALLBACK_MESSAGE = (
     "Page needs a rendering fetch, but the web daily limit is reached for this deployment."
 )
+
+
+def within(seconds: float, work: Callable[[str], Optional[str]], url: str) -> Optional[str]:
+    """``work(url)``, or a ``TimeoutError`` once ``seconds`` have passed. Its thread is left to end by itself."""
+    done: concurrent.futures.Future = concurrent.futures.Future()
+
+    def run() -> None:
+        try:
+            done.set_result(work(url))
+        except Exception as exc:  # noqa: BLE001 (raised again where the result is read)
+            done.set_exception(exc)
+
+    threading.Thread(target=run, name="page-second-reader", daemon=True).start()
+    try:
+        return done.result(timeout=seconds)
+    except concurrent.futures.TimeoutError as exc:
+        raise TimeoutError(f"the page was not read within {seconds:g} seconds") from exc
 
 
 # WebResearchAdapter
@@ -348,7 +368,7 @@ class WebResearchAdapter:
                     self._limiter.record()
                     fallback_text = ""
                     try:
-                        fallback_text = self._url_fetch_fallback(url) or ""
+                        fallback_text = within(FALLBACK_SECONDS, self._url_fetch_fallback, url) or ""
                     except Exception as exc:  # noqa: BLE001
                         logger.debug("url_fetch_fallback failed for %r: %s", url, exc)
                         cause = cause or str(exc)

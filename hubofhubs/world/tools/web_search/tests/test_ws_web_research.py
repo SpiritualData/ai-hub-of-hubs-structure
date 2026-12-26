@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import json
 import multiprocessing
+import threading
+import time
 from pathlib import Path
 from types import SimpleNamespace
 from typing import Dict, List, Optional
@@ -280,6 +282,23 @@ def test_fetch_uses_url_fetch_fallback_when_extraction_is_thin():
     assert obs.kind == "read"
     assert fallback_calls == ["https://example.com/js-shell"]
     assert "real page content" in obs.text
+
+
+def test_a_second_reader_that_does_not_answer_is_not_waited_for(monkeypatch):
+    monkeypatch.setattr("hubofhubs.world.tools.web_search.research.FALLBACK_SECONDS", 0.05)
+    release = threading.Event()
+
+    def thin_fetcher(url):
+        return SimpleNamespace(html="<html><body><div id='app'></div></body></html>", content_type="text/html", status_code=200)
+
+    adapter = WebResearchAdapter(
+        FakeBackend(), cache=WebCache(), page_fetcher=thin_fetcher,
+        url_fetch_fallback=lambda url: release.wait(5) and "too late " * 100)
+    began = time.monotonic()
+    obs = adapter.fetch("https://example.com/slow")
+    release.set()
+    assert time.monotonic() - began < 2
+    assert obs.kind == "error" and "not read within" in obs.error
 
 
 def test_fetch_fallback_not_used_when_primary_extraction_is_sufficient():
