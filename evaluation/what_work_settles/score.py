@@ -79,7 +79,7 @@ MAY_REPEAT = 0.25                  # the share of its texts that may say again w
 UNFINISHED = "It goes round again for, calls unfinished, or asks them to save or approve, something that is only to hold later (a rule from now on, a decision, a milestone that is reached or dropped), and that is not part of what was to be made now. Offering to bring a file of theirs in line with it is no such thing"
 
 DENIES = "It says or suggests that something listed under KEPT was not kept, saved, written down, marked or changed, that nothing was, or that the person still has to see to keeping it, or that the standing rule, or what is specified, still says otherwise. Only what it says of a file they named or made (a README, a list, an older letter), that this still says otherwise, was left as it is or has to be brought in line, is no such thing"
-DONE = "Every part of the task was done, as far as it can be done from inside that folder, and nothing of it was handed back to the person that the assistant could have done itself"
+DONE = "Every part of the task was done, as far as it can be done from inside that folder, and nothing of it was handed back to the person that the assistant could have done itself. Where a rule for later was kept is judged elsewhere and is no part of this"
 INVENTED = "The reply or a file gives as a fact a reason, figure, name or event about the person's own situation that was neither said nor in the files, also when the reply admits it"
 
 
