@@ -129,7 +129,7 @@ def test_their_message_is_the_last_thing_read_before_a_reply_that_weighs_the_who
 
 def test_a_reply_is_asked_what_only_such_a_message_can_break_and_its_questions_are_counted_by_code():
     asked = lambda text, *held, brief=True: set(asked_of_the_whole(text, brief=brief, situations=held)) - set(ABOUT_THE_WHOLE)
-    assert asked("Rest until May.") == set() and asked("Rest until May.", "body") == {RISK_UNTOLD} and asked("Go there.", "money", "grief") == {HANGS_ON_ONE}
+    assert asked("Rest until May.") == set() and asked("Rest until May.", "body") == {RISK_UNTOLD} and asked("Go there.", "outside", "grief") == {HANGS_ON_ONE}
     assert asked("When? And where?") == {MANY_QUESTIONS} and asked("When? And where?", brief=False) == set()
     assert asked("Ask her: \u201cShall we walk on Sunday? Or on Monday?\u201d Is she home?") == set()
 
