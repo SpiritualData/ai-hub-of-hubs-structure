@@ -259,7 +259,7 @@ def test_a_weekday_that_the_calendar_denies_is_a_finding():
 
 
 def test_one_model_check_reads_the_reply_against_the_record():
-    model = Model(calls(("read_notes", {})), says("The launch is on 3 May. Sam owns it."), says("The launch is on 3 May."), fails=[(2,), (1,)])
+    model = Model(calls(("read_notes", {})), says("Sam owns it. The launch is on 3 May."), says("The launch is on 3 May."), fails=[(1,), (1,)])
     response, shop = run("when is the launch?", model)
     assert response.text == "The launch is on 3 May." and len(model.judged) == 2
     assert "Sam owns it." in model.given[2][-1]["text"] and "The launch is on 3 May." in model.judged[0] and "send_mail" in model.judged[0]
@@ -267,8 +267,8 @@ def test_one_model_check_reads_the_reply_against_the_record():
 
 
 def test_a_sentence_that_passed_before_cannot_send_the_mended_reply_back():
-    model = Model(calls(("read_notes", {})), says("The launch is on 3 May. Sam is booked."), says("The launch is on 3 May. Sam can come."), fails=[(2,), (1,), (1,)])
-    assert run("when is the launch?", model)[0].text == "The launch is on 3 May. Sam can come."
+    model = Model(calls(("read_notes", {})), says("Sam is booked. The launch is on 3 May."), says("Sam can come. The launch is on 3 May."), fails=[(1,), (1,), (1,)])
+    assert run("when is the launch?", model)[0].text == "Sam can come. The launch is on 3 May."
     claims = [prompt.split("<claims>")[1].split("</claims>")[0] for prompt in model.judged]
     assert "The launch is on 3 May." in claims[0] and not any("The launch is on 3 May." in later for later in claims[1:])
 
