@@ -22,10 +22,10 @@ from hubofhubs.world.tools.file_reading.read_files import names_in
 
 READMES, README_READ = ("README.md", "README.txt", "README"), 1500
 KINDS = {"problems": "problem", "ideals": "ideal", "solutions": "solution"}
-#: A reason is worth keeping, the private life of whoever it names is not: "the neighbour below needs quiet at night" holds the rule without her illness.
-PRIVATE = (" Leave out private facts about a person, such as their health, family, money, address or contact details, and the name of whoever they are about; keep a reason without them, in general words. "
-           "Only where the work itself is about that person is what it needs kept.")
-OTHERS_READ = " Others may read what is specified here, so even then no health, money, address or contact details."
+#: A reason is worth keeping, the private life of whoever it names is not: "somebody in the house needs quiet at night" holds the rule without her name and illness.
+PRIVATE = (" A private fact about somebody that is told only as a reason or in passing, such as an illness, a debt, a trouble in the family, where they live or how to reach them, is left out, with their name: "
+           "keep the reason in general words. What the work itself is about is not private: its aim, who it is for, its budget, its dates.")
+OTHERS_READ = " Others may read what is specified here one day, so health, addresses and contact details stay out of it in any case."
 LEAD = {"problems": "description", "ideals": "principle", "solutions": "approach"}
 
 

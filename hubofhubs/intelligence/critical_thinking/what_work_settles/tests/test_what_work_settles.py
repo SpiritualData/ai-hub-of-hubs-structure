@@ -132,7 +132,7 @@ def test_where_others_may_read_it_nobodys_words_are_copied(folder):
     only.settle({"words": WORDS, "person": "sam"})
     row = next(iter(FolderSpecifications(folder).read("")["knowledge"].values()))
     assert row["claim"] == RULE["claim"] and row["source"].startswith("person:sam, ") and "exclamation" not in row["source"]
-    assert "Others may read what is specified here" in model.asked[0] and "Leave out private facts about a person" in model.asked[0]
+    assert "Others may read what is specified here" in model.asked[0] and "A private fact about somebody that is told only as a reason" in model.asked[0]
 
 
 def test_a_rule_of_theirs_is_shown_as_said_by_them_and_a_finding_as_what_it_is(folder):

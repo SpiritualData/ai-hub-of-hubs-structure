@@ -93,3 +93,10 @@ def test_a_pulled_block_is_not_the_sessions_text(tmp_path):
     assert unsupported(root, ["SYNC.md"]) == []
     root = make(tmp_path, {"SYNC.md": pulled + "My line: see .eas/workflows/e2e-android.yml\n"})
     assert unsupported(root, ["SYNC.md"]) == [f"SYNC.md: names the file .eas/workflows/e2e-android.yml, which {NOT_IN_FOLDER}"]
+
+
+def test_a_figure_the_person_gave_is_no_unsourced_figure(tmp_path):
+    from hubofhubs.world.tools.delegated_agent_sessions.code_check import unsupported
+    (tmp_path / "notice.md").write_text("The boiler is serviced on Tuesday 12 January, 9:00 to 11:00. The water is 58 degrees.\n", encoding="utf-8")
+    found = unsupported(str(tmp_path), ["notice.md"], goal="Write notice.md: the boiler is serviced on Tuesday 12 January, 9 to 11.")
+    assert len(found) == 1 and "58" in found[0]

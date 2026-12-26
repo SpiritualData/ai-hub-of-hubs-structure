@@ -11,12 +11,12 @@ import json
 import subprocess
 from typing import Any, Dict, Mapping, Sequence
 
+from hubofhubs.world.model_plumbing.solution_prompts.brief import brief_text
 from hubofhubs.world.model_plumbing.vendor_model_caller.claude_cli import ClaudeCliProvider
 from hubofhubs.world.model_plumbing.via_vendor import ViaVendor
 
 PAID = False
 MODEL, TIMEOUT_SECONDS, DATA_LIMIT = "claude-haiku", 120, 60_000
-RULES = "Do not use em dashes anywhere in your answer: use two sentences, a comma, a colon or parentheses. Answer with the text asked for and nothing else."
 
 
 class NoModelAnswer(RuntimeError):
@@ -40,7 +40,7 @@ def answered(prompt: str) -> str:
 
 def ask(prompt: str, data: Any = None) -> str:
     """The answer to one ``ask_model`` step: its prompt, then its data as JSON."""
-    return answered(f"{prompt}\n\nData (JSON):\n{json.dumps(data, ensure_ascii=False, default=str)[:DATA_LIMIT]}\n\n{RULES}")
+    return answered(brief_text("esoi_step", {"request": prompt, "given": json.dumps(data, ensure_ascii=False, default=str)[:DATA_LIMIT]}))
 
 
 def classify(text: str, candidates: Sequence[Mapping[str, Any]]) -> Dict[str, Any]:
@@ -49,5 +49,5 @@ def classify(text: str, candidates: Sequence[Mapping[str, Any]]) -> Dict[str, An
     if not given:
         return {"choice": None}
     listed = "\n".join(f"- {one['id']}: {one.get('name', '')} ({str(one.get('purpose', ''))[:100]})" for one in given)
-    said = answered(f"A person said: {text!r}\n\nWhich one of these do they mean?\n{listed}\n\nAnswer with exactly one id from the list, or the word none. {RULES}").strip("`'\". \n").lower()
+    said = answered(brief_text("esoi_which", {"said": repr(text), "listed": listed})).strip("`'\". \n").lower()
     return {"choice": next((str(one["id"]) for one in given if str(one["id"]).lower() == said), None)}

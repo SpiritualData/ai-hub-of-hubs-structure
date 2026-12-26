@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- A private fact that is told only as a reason, such as an illness or a debt, stays out of what is kept, with the name of whoever it is about; and in any git repository nobody's words are copied into it, also before it is connected to another.
+- A reply keeps to the language of the request, offers to note nothing where keeping is switched off, and no longer says that the check found nothing left to fix.
+- Figures that a person gave in the request count as a source: a notice with their own date and hours is no longer sent back for "a figure in no source file".
 - ESOI calls no model itself any more; the hub answers for it: `ESOI_ASK_MODEL=hubofhubs.world.model_plumbing.answers_for_esoi:ask` for the `ask_model` steps of a flow, and `ESOI_CLASSIFIER=hubofhubs.world.model_plumbing.answers_for_esoi:classify` for a person's own words. Both run on a Claude Code subscription, answer within 120 seconds or say why not in one line, and take only an id from the list.
 - What is kept can be named in any script: with names in Japanese, Russian, Arabic or Greek a second problem or ideal was taken for the first, and a solution refused. Words quoted from a language without spaces are found again too.
 - A second reader is left out only for somebody who has waited 30 seconds, no longer 8: without one, 9 of 13 whole lives were served well, with one 11 to 13. What has its last day today is kept, made small or let go with what it costs.

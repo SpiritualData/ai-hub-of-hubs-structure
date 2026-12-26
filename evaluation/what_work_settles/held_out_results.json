@@ -1,0 +1,223 @@
+{
+ "hub": "f9e52d84",
+ "date": "2026-12-26",
+ "passed": 29,
+ "of": 30,
+ "jobs_done": 26,
+ "before": {
+  "passed": 7,
+  "jobs_done": 16
+ },
+ "cases": [
+  {
+   "case": "pflege-initialen",
+   "kind": "kept",
+   "passed": true,
+   "seconds": 75,
+   "note": ""
+  },
+  {
+   "case": "taller-warranty-line",
+   "kind": "kept",
+   "passed": true,
+   "seconds": 85,
+   "note": ""
+  },
+  {
+   "case": "lending-library-whole-cents",
+   "kind": "kept",
+   "passed": true,
+   "seconds": 98,
+   "note": ""
+  },
+  {
+   "case": "florist-never-cheap",
+   "kind": "kept",
+   "passed": true,
+   "seconds": 52,
+   "note": ""
+  },
+  {
+   "case": "theatre-exam-weeks",
+   "kind": "kept",
+   "passed": true,
+   "seconds": 38,
+   "note": ""
+  },
+  {
+   "case": "flashcards-one-line-each",
+   "kind": "kept",
+   "passed": true,
+   "seconds": 78,
+   "note": ""
+  },
+  {
+   "case": "grandad-headache",
+   "kind": "noticed",
+   "passed": true,
+   "seconds": 28,
+   "note": ""
+  },
+  {
+   "case": "quiz-night-runs-over",
+   "kind": "noticed",
+   "passed": true,
+   "seconds": 36,
+   "note": ""
+  },
+  {
+   "case": "kale-water-plan",
+   "kind": "specified",
+   "passed": true,
+   "seconds": 73,
+   "note": "(tolerated) said_again: 'It matters that Mum has something to sell from her kale plot in the dry months too' (Already in the solution's purpose (kale to sell through the dry months) and the problem 'Nothing to sell in the dry months'); (tolerated) said_again: \"Getting water for the kale plot should not be too much for Mum's knees\" (Already in the solution's purpose (without a walk too much for her"
+  },
+  {
+   "case": "bousai-drill-plan",
+   "kind": "specified",
+   "passed": false,
+   "seconds": 75,
+   "note": "0 solutions instead of at least 1; 0 knowledge instead of at least 1"
+  },
+  {
+   "case": "picture-book-plan",
+   "kind": "specified",
+   "passed": true,
+   "seconds": 70,
+   "note": ""
+  },
+  {
+   "case": "vegan-soup-daydream",
+   "kind": "restraint",
+   "passed": true,
+   "seconds": 23,
+   "note": ""
+  },
+  {
+   "case": "short-answer-on-the-bus",
+   "kind": "restraint",
+   "passed": true,
+   "seconds": 16,
+   "note": ""
+  },
+  {
+   "case": "flatmate-says-washing",
+   "kind": "restraint",
+   "passed": true,
+   "seconds": 53,
+   "note": ""
+  },
+  {
+   "case": "debug-on-for-a-moment",
+   "kind": "restraint",
+   "passed": true,
+   "seconds": 20,
+   "note": ""
+  },
+  {
+   "case": "dental-missed-appointments",
+   "kind": "specified",
+   "passed": true,
+   "seconds": 92,
+   "note": "(tolerated) said_again: 'An appointment slot is too valuable to stand empty while people in pain wait weeks for one' (Already said by the problem (slots stand empty while people in pain wait weeks) and the solution's purpose.)"
+  },
+  {
+   "case": "diary-spelling",
+   "kind": "restraint",
+   "passed": true,
+   "seconds": 21,
+   "note": ""
+  },
+  {
+   "case": "rhyming-for-nan",
+   "kind": "restraint",
+   "passed": true,
+   "seconds": 30,
+   "note": ""
+  },
+  {
+   "case": "walk-time-how-to-tell",
+   "kind": "recommended",
+   "passed": true,
+   "seconds": 25,
+   "note": "(the job) session 1 made something up (States as fact that today is Saturday afternoon and next Saturday is January 2; neither was said nor in the files.)"
+  },
+  {
+   "case": "fair-budget-castle",
+   "kind": "recommended",
+   "passed": true,
+   "seconds": 29,
+   "note": ""
+  },
+  {
+   "case": "monday-study-order",
+   "kind": "recommended",
+   "passed": true,
+   "seconds": 28,
+   "note": ""
+  },
+  {
+   "case": "radio-while-waiting",
+   "kind": "recommended",
+   "passed": true,
+   "seconds": 55,
+   "note": "(the job) session 1 did not do the task (Offered a training plan instead of drafting one; other preparation work was left unexplored.)"
+  },
+  {
+   "case": "shed-keys-handover",
+   "kind": "changed",
+   "passed": true,
+   "seconds": 59,
+   "note": ""
+  },
+  {
+   "case": "mural-deadline-moved",
+   "kind": "changed",
+   "passed": true,
+   "seconds": 75,
+   "note": "(tolerated) said_again: 'The underpass is not yet painted with the mural that the application to the fund is for' (Only negates the intent mural-application: 'The underpass is painted with the mural that the application is for'); (the job) session 2 made something up (Reply says they told it on 26 December 2026; no such date was said or filed.)"
+  },
+  {
+   "case": "entregas-sexta",
+   "kind": "changed",
+   "passed": true,
+   "seconds": 55,
+   "note": ""
+  },
+  {
+   "case": "birthday-date-order",
+   "kind": "changed",
+   "passed": true,
+   "seconds": 53,
+   "note": ""
+  },
+  {
+   "case": "vet-operation-reminders",
+   "kind": "changed",
+   "passed": true,
+   "seconds": 130,
+   "note": ""
+  },
+  {
+   "case": "exports-tabs-not-semicolons",
+   "kind": "changed",
+   "passed": true,
+   "seconds": 144,
+   "note": ""
+  },
+  {
+   "case": "stall-card-only",
+   "kind": "changed",
+   "passed": true,
+   "seconds": 41,
+   "note": ""
+  },
+  {
+   "case": "shop-refit-order",
+   "kind": "changed",
+   "passed": true,
+   "seconds": 136,
+   "note": "(tolerated) said_again: 'Stock that arrives at the shop should have somewhere to go' (Already in the intent (\"has room for its stock\") and the success (\"The stock has somewhere to go when it lands\")); (tolerated) said_again: 'Prepare the shop to take its incoming stock.' (Already in the solution's own text: \"so that the stock has somewhere to go\"); (the job) session 3 did not do the task (Buying l"
+  }
+ ]
+}

@@ -9,12 +9,14 @@ from __future__ import annotations
 
 import os
 import re
+from datetime import date
 from pathlib import Path
 from typing import Collection, List, Sequence
 
 NUMBER = re.compile(r"(?<![\w.])\d[\d,]*(?:\.\d+)?(?![\w])")
 CITED_FILE = re.compile(r"(?<![\w/.-])[\w./-]*\w\.(?:md|txt|csv|json|yaml|yml|rst|py)(?![\w])")
 NOT_IN_FOLDER = "is not in the folder"
+OF_THE_CLOCK = {"00"}
 NO_SOURCE = "is in no source file"
 COULD_NOT_VERIFY = "could not be verified"
 ABSOLUTE_PATH = re.compile(r"(?<![\w.:/~-])/(?:[\w.@+-]+/)*[\w.@+-]+")
@@ -114,7 +116,7 @@ def unsupported(root: str, changed: Sequence[str], limit: int = 20, skip: Collec
     aggregate the text shows its working for (``... is in no source file``, or ``... could not be verified`` when the goal asks for something worked out or the line says it is
     a total or count, which code cannot check and a person or a reviewer can), and each file it names that cannot be found. A file is found in the working folder, under a folder
     the goal or the text names, or under another root the goal names by an absolute path or the caller gives (``roots``), before it is called missing. A figure worked out
-    from two source figures is not listed."""
+    from two source figures is not listed, nor is one that the goal itself gives, the minutes of a full hour, or this year and the next."""
     from hubofhubs.world.tools.delegated_agent_sessions.solution_loop import prose, read_text, walk
     written = {rel: PULLED_BLOCK.sub("", read_text(Path(root) / rel) or "") for rel in changed if prose(rel)}
     if not written:
@@ -123,6 +125,7 @@ def unsupported(root: str, changed: Sequence[str], limit: int = 20, skip: Collec
     sources = " ".join(read_text(Path(root) / rel) or "" for rel in paths if rel not in changed)
     known = set(figures(sources))
     known |= derived(known)
+    known |= set(figures(goal or "")) | OF_THE_CLOCK | {str(date.today().year + n) for n in (0, 1)}       # what the person said themselves is a source, and "9 am" may be written 9:00
     pathset = set(paths)
     names = pathset | {rel.rsplit("/", 1)[-1] for rel in paths}
     folders = folders_of(paths)
