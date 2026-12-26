@@ -9,7 +9,7 @@ from hubofhubs.intelligence.mind.one_worker.situations import situations
 from hubofhubs.intelligence.mind.request_flow import respond_to_request
 from hubofhubs.intelligence.mind.request_record import Asked, RequestRecord
 from hubofhubs.intelligence.mind.tests.test_one_worker import Model, Shop, calls, run, says, shown
-from hubofhubs.body.hands.system_operations.words import Receipt
+from hubofhubs.body.hands.system_operations.words import Operation, Passage, Receipt
 from hubofhubs.world.model_plumbing.vendor_model_caller.tool_calling import ModelTurn
 
 
@@ -108,3 +108,15 @@ def test_the_kind_of_a_message_can_be_asked_before_the_rest_of_the_request_is_th
     silent = Model()
     one_worker_parts(silent.turn, silent.ask).expects(asked)
     assert silent.situated == []
+
+
+def test_a_question_about_the_app_reads_its_documentation_with_no_model_call_for_that():
+    class WithDocumentation(Shop):
+        def offered(self, request="", person="", subject=""):
+            return (*super().offered(), Operation("read_help", "How the list works.", inputs={"type": "object", "properties": {"question": {"type": "string"}}, "required": ["question"]}, explains_itself=True))
+
+    model, shop = Model(says("A list is seen by you alone.")), WithDocumentation(read_help=Receipt("read_help", "done", passages=(Passage("A list is private.", open_to_all=True),)))
+    model.holds = '["about_the_app"]'
+    response, _ = run("Who sees it?", model, shop=shop, reader=Reader(whole_life=True), conversation=({"by": "p1", "text": "I made a list"}, {"by": "assistant", "text": "Good."}))
+    assert response.text == "A list is seen by you alone." and shop.calls == [("read_help", {"question": "I made a list Who sees it?"})]
+    assert len(model.given) == 1 and "A list is private." in shown(model) and "They ask about this app" in shown(model)

@@ -36,6 +36,8 @@ class Operation:
     only_shows: bool = False                    # it only puts something before the person, who confirms or drops it there: nothing changes by it, so nobody has to have asked for it
     proposable: bool = False                    # a change the AI may put before the person unasked: the system shows it with its values and makes it only after their yes (its ``hold``)
 
+    explains_itself: bool = False               # a read of the system's own documentation for a question, given in its first required input
+
     def __post_init__(self) -> None:
         if self.effect not in EFFECTS:
             raise ValueError(f"{self.name}: effect {self.effect!r} is not one of {', '.join(EFFECTS)}")

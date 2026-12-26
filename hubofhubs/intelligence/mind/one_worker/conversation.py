@@ -35,6 +35,10 @@ WHOLE_LIFE = "one_worker_whole_life"
 INSTEAD = "one_worker_instead"
 #: The one of them whose changes bring their reply with them.
 PLAIN_ORDER = "plain_order"
+#: The one of them that the system's own documentation answers.
+ABOUT_THE_APP = "about_the_app"
+#: Characters of a message, and of the one before it, that the documentation is searched for.
+ASKED_CHARS = 400
 
 
 class Conversation:
@@ -106,6 +110,8 @@ class Conversation:
                 look = pool.submit(self.look, looking) if looks and brief_options(WHOLE_LIFE) else None      # a brief without options is known at once
                 held = in_their_life()
                 found = look.result() if look else None
+        if looks and ABOUT_THE_APP in held:
+            found = self.documentation(record)
         if PLAIN_ORDER in held:
             self.tools = [tool_of(op, True) for op in self.by_tool.values()]
         self.whole_life = not needs_no_look(held)
@@ -115,6 +121,16 @@ class Conversation:
             return None
         self.transcript, self.owed, self.waiting = [*looking, found.as_message()], brief, list(found.calls)
         return found
+
+    def documentation(self, record: RequestRecord) -> Optional[ModelTurn]:
+        """The read of the system's own documentation for the person's words, which needs no model to ask for it: a call of the model for that took two seconds of every such reply.
+        What they said before is searched with it, since a short message often goes on from there. None where no such read is open."""
+        tool = next((name for name, op in self.by_tool.items() if op.explains_itself), None)
+        if tool is None:
+            return None
+        before = next((str(turn.get("text") or "") for turn in reversed(record.asked.conversation) if turn.get("by") not in ("assistant", "ai")), "")
+        question = " ".join(part.strip() for part in (before[-ASKED_CHARS:], record.asked.words[:ASKED_CHARS]) if part.strip())
+        return ModelTurn(calls=[ToolCall(id="documentation", name=tool, args={self.by_tool[tool].inputs["required"][0]: question})])
 
     def first_message(self, record: RequestRecord, brief: str) -> Dict[str, Any]:
         return user_message("\n\n".join(part for part in (record.view(), closed_list(self.operations), brief, self.their_words(record)) if part))
