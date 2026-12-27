@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- The second reader of a weighty reply can be another model than its writer (`parts_for_tiers(second=)`).
+- `offer-one-thing-unasked` also gives `look_up`: up to two general questions to the public web that its thoughts rest on, so that a host can read them before anybody asks.
+- Words that were found to have no place in a reply stay out when the reply is written again for another reason.
 - What an AI may settle by itself of the questions it raises: what costs money, goes outside, gives access, concerns somebody else or can't plainly be undone waits for the person, however sure the AI is; the rest is settled at once or stands after three days. What the person said about such questions goes first (`confirm_answer/stakes.py`).
 - A private fact that is told only as a reason, such as an illness or a debt, stays out of what is kept, with the name of whoever it is about; and in any git repository nobody's words are copied into it, also before it is connected to another.
 - A reply keeps to the language of the request, offers to note nothing where keeping is switched off, and no longer says that the check found nothing left to fix.

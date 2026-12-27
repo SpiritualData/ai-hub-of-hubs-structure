@@ -216,4 +216,5 @@ def test_a_feeling_nobody_voiced_goes_out_where_it_stands_and_stays_out_when_ano
         parts = Parts(lambda record, operations: Decision(), lambda record: written.append(1) or reply, check, lambda *given: ())
         return write_reply(record, parts, Limits()).reply().text, len(written), len(checked)
     assert ended() == ("Run on Thursday.", 1, 1)
+    assert ended(Finding("request", "It leaves something out.")) == ("Run on Thursday.", 2, 2)      # written again with the same words in it: they stay out
     assert ended(Finding("request", "It would help more.", swaps=(("Run on Thursday.", "Run on Friday."),))) == ("Run on Thursday.", 1, 2)

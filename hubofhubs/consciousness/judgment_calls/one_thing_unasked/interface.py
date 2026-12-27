@@ -16,6 +16,6 @@ class OfferingUnasked(typing.Protocol):
 
     Returns ``say`` (what to do and when), ``why`` (why this and why now), ``offer`` (the words of a button: the part the AI does), ``ask`` (the same as they would say it to the AI) ``quiet``,
     which is empty when something is offered and says why when nothing is, and ``noticed``: what they have likely not seen in all of it, the weightiest first, for any talk that
-    follows. Without a model call it is quiet and noticed nothing."""
+    follows, with ``look_up``: up to two questions about the world, with nothing of theirs in them, whose published answer those thoughts rest on. Without a model call it is quiet and noticed nothing."""
 
     def offer(self, around: str, now: str, ask: Optional[Callable[[str], str]] = None, earlier: Sequence[Mapping[str, Any]] = (), language: str = "") -> Mapping[str, Any]: ...

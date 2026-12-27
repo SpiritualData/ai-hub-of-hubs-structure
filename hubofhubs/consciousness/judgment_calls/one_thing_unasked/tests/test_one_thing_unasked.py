@@ -14,7 +14,7 @@ def offered(reply, around="Mon (today): 15:00 Meet the landlord", **more):
 
 def test_a_whole_offer_is_given_as_it_is():
     said, asked = offered(json.dumps(WHOLE))
-    assert said == {**WHOLE, "noticed": [], "quiet": ""} and "15:00 Meet the landlord" in asked[0] and "Monday, 08:10" in asked[0]
+    assert said == {**WHOLE, "noticed": [], "look_up": [], "quiet": ""} and "15:00 Meet the landlord" in asked[0] and "Monday, 08:10" in asked[0]
 
 
 def test_part_of_an_offer_or_none_is_quiet():
@@ -36,6 +36,11 @@ def test_what_they_did_with_earlier_offers_is_told():
 def test_what_was_noticed_is_given_also_when_nothing_is_offered():
     said, _ = offered(json.dumps({"noticed": ["You sold more each month.", "x" * 901, 3], "quiet": "a free day"}))
     assert said["noticed"] == ["You sold more each month.", "3"] and said["quiet"]
+
+
+def test_at_most_two_questions_to_the_web_come_with_what_was_noticed():
+    said, _ = offered(json.dumps({**WHOLE, "look_up": ["How much may a runner add in a week?", "", "What is the tax?", "A third?"]}))
+    assert said["look_up"] == ["How much may a runner add in a week?", "What is the tax?"]
 
 
 def test_an_answer_that_cannot_be_read_is_asked_for_once_more():

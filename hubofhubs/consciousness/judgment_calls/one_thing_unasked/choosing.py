@@ -5,7 +5,7 @@ model is given are recorded lines of the hub's own brief (part ``one_thing_unask
 from __future__ import annotations
 
 import logging
-from typing import Any, Callable, Dict, Mapping, Optional, Sequence
+from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence
 
 from hubofhubs.intelligence.critical_thinking.response_quality.em_dash_free import remove_em_dashes
 from hubofhubs.world.model_plumbing.solution_prompts.brief import brief_text
@@ -16,16 +16,23 @@ from esoi import implementation
 logger = logging.getLogger("hubofhubs.consciousness.judgment_calls.one_thing_unasked")
 
 TOOK, PASSED, SHOWN = "took", "passed", "shown"
-QUIET: Dict[str, Any] = {"noticed": [], "say": "", "why": "", "offer": "", "ask": "", "quiet": "nothing is worth raising now"}
+QUIET: Dict[str, Any] = {"noticed": [], "look_up": [], "say": "", "why": "", "offer": "", "ask": "", "quiet": "nothing is worth raising now"}
 LONGEST = {"say": 240, "why": 360, "offer": 40, "ask": 300}      # well above what the brief asks for: a good offer is never lost for a few words
 EARLIER_READ = 12
 NOTICED, NOTICED_CHARS = 8, 900
+LOOK_UPS, LOOK_UP_CHARS = 2, 160
 
 
 def earlier_lines(earlier: Sequence[Mapping[str, Any]]) -> str:
     """How they took what was offered before, the newest last."""
     said = {TOOK: "they took it up", PASSED: "they put it aside", SHOWN: "they saw it and did nothing with it"}
     return "\n".join(f"- {row.get('at', '')}: {row.get('say', '')} ({said[row['outcome']]})" for row in list(earlier)[-EARLIER_READ:] if row.get("say") and row.get("outcome") in said)
+
+
+def texts_of(got: Mapping[str, Any], key: str, longest: int) -> List[str]:
+    """The texts of one list of the answer, each on one line; what is empty or too long is left out."""
+    listed = got.get(key)
+    return [text for one in (listed if isinstance(listed, list) else []) if (text := remove_em_dashes(" ".join(str(one or "").split()))) and len(text) <= longest]
 
 
 @implementation("offer-one-thing-unasked", "one_call_over_their_days")
@@ -42,9 +49,8 @@ class OneCallOverTheirDays:
         if not got:      # most often a quotation mark inside a text: without a second try both the offer and all that was noticed would be lost, and nobody would know
             logger.warning("offer-one-thing-unasked: the answer was not readable JSON and is asked for once more")
             got = extract_json_object(ask(f"{prompt}\n\n{brief_text('one_thing_unasked_unreadable')}") or "") or {}
-        listed = got.get("noticed") if isinstance(got.get("noticed"), list) else []
-        noticed = [text for one in listed if (text := remove_em_dashes(" ".join(str(one or "").split()))) and len(text) <= NOTICED_CHARS][:NOTICED]
+        noticed, look_up = texts_of(got, "noticed", NOTICED_CHARS)[:NOTICED], texts_of(got, "look_up", LOOK_UP_CHARS)[:LOOK_UPS]
         said = {key: remove_em_dashes(" ".join(str(got.get(key) or "").split())) for key in LONGEST}
         if got.get("quiet") or not all(said.values()) or any(len(said[key]) > limit for key, limit in LONGEST.items()):
-            return {**QUIET, "noticed": noticed, "quiet": str(got.get("quiet") or QUIET["quiet"])}
-        return {**said, "noticed": noticed, "quiet": ""}
+            return {**QUIET, "noticed": noticed, "look_up": look_up, "quiet": str(got.get("quiet") or QUIET["quiet"])}
+        return {**said, "noticed": noticed, "look_up": look_up, "quiet": ""}

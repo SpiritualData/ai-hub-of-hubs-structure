@@ -35,8 +35,10 @@ class Reader:
     waits: bool = False           # somebody looks at the screen until the reply is there, so after a while only what it would be wrong without is still looked up
 
 
-def one_worker_parts(turn: Turn, ask: Callable[[str], str], reader: Reader = Reader(), judge: Optional[ClaimJudging] = None, tells: Optional[Callable[[str], str]] = None) -> Parts:
-    """The parts for ONE request: ``turn`` is the worker's model with native tool calls, ``ask`` the model of the check, and ``tells`` the one that tells the kind of a message (the check's when none is given). Make new ones for every request,
+def one_worker_parts(turn: Turn, ask: Callable[[str], str], reader: Reader = Reader(), judge: Optional[ClaimJudging] = None, tells: Optional[Callable[[str], str]] = None,
+                     reads_over: Optional[Turn] = None) -> Parts:
+    """The parts for ONE request: ``turn`` is the worker's model with native tool calls, ``ask`` the model of the check, and ``tells`` the one that tells the kind of a message (the check's when none is given),
+    and ``reads_over`` the second reader's (the worker's own when none is given). Make new ones for every request,
     since they hold its conversation."""
     tells = tells or ask
     reading = FailuresNamed() if judge is None else judge
@@ -58,8 +60,8 @@ def one_worker_parts(turn: Turn, ask: Callable[[str], str], reader: Reader = Rea
         return tuple(held)
     conversation = Conversation(turn, reader, found)
 
-    def second(prompt: str) -> str:      # the worker's own model, in a conversation of its own: it has not written the reply it reads
-        return turn([user_message(prompt)], system="", tools=[]).text or ""
+    def second(prompt: str) -> str:      # in a conversation of its own: it has not written the reply it reads
+        return (reads_over or turn)([user_message(prompt)], system="", tools=[]).text or ""
 
     def check(record: RequestRecord, text: str) -> List[Finding]:
         plain = needs_no_look(held)
@@ -69,11 +71,12 @@ def one_worker_parts(turn: Turn, ask: Callable[[str], str], reader: Reader = Rea
                  lambda said, changes, standards: not_asked_for(said, changes, judge, ask, standards), expects)
 
 
-def parts_for_tiers(vendor: Any, resolve_tier: Callable[[str], str], reader: Reader = Reader(), worker: str = "fast", checker: str = "fast", teller: str = "balanced") -> Parts:
+def parts_for_tiers(vendor: Any, resolve_tier: Callable[[str], str], reader: Reader = Reader(), worker: str = "fast", checker: str = "fast", teller: str = "balanced", second: str = "") -> Parts:
     """The parts for one request on a vendor's model caller that has ``tool_turn``, with the model of each tier looked up by ``resolve_tier``.
 
     ``teller`` tells the kind of a message, which decides whether somebody's life is weighed at all: on 50 messages read twice the fast tier gave 7 a short brief that
     they are too weighty for, or a kind that changed between two readings, and the balanced one 2, in 0.9 seconds against 1.6 (2026-12-26)."""
     asking = ViaVendor(vendor, chooser=None, tiers={tier: resolve_tier(tier) for tier in (checker, teller)})      # every tier named is given, so no chooser is asked
     return one_worker_parts(partial(vendor.tool_turn, model=resolve_tier(worker)),
-                            partial(asking.ask, tier=checker), reader, tells=partial(asking.ask, tier=teller))
+                            partial(asking.ask, tier=checker), reader, tells=partial(asking.ask, tier=teller),
+                            reads_over=partial(vendor.tool_turn, model=resolve_tier(second)) if second else None)

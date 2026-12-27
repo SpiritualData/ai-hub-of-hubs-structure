@@ -207,6 +207,7 @@ def write_reply(record: RequestRecord, parts: Parts, limits: Limits, ready: str 
             host.busy(ANSWERING)
         again = bool(record.versions)
         text = without_shown(record.receipts, text or parts.write(record))
+        text = still_out(record, text) if again else text
         if again and began is not None and time.monotonic() - began > limits.reads_over_for:
             return record.version(text, ())
         host.busy(CHECKING)
@@ -253,6 +254,14 @@ def without_side_remarks(version: Version) -> str:
             return ""
         text = text.replace(said, "", 1)
     return re.sub(r"(?<=\S)[ \t]{2,}", " ", re.sub(r"[ \t]+$", "", text, flags=re.M))
+
+
+def still_out(record: RequestRecord, text: str) -> str:
+    """A reply written again, without the words that were found to have no place in the version before it: a writer who mends one fault often keeps the others, and the last version goes out unread."""
+    for finding in record.versions[-1].findings:
+        for out, into in finding.swaps if finding.sure else ():
+            text = text.replace(out, into) if text.count(out) == 1 and out not in into else text
+    return re.sub(r"\n{3,}", "\n\n", text).strip()
 
 
 def with_swaps(version: Version) -> str:
