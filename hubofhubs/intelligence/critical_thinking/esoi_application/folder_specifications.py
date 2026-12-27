@@ -24,7 +24,7 @@ READMES, README_READ = ("README.md", "README.txt", "README"), 1500
 KINDS = {"problems": "problem", "ideals": "ideal", "solutions": "solution"}
 #: A reason is worth keeping, the private life of whoever it names is not: "somebody in the house needs quiet at night" holds the rule without her name and illness.
 PRIVATE = (" A private fact about somebody that the work can do without, told only as the reason for one rule or in passing, such as an illness, a debt, a trouble in the family, where they live or how to reach them, is left out, "
-           "with their name: keep the reason in general words. What the work itself is about, or whoever does it has to know, is kept in full: its aim and why it matters to them, who it is for, its budget and dates, "
+           "with their name. Keep the reason itself, as true as it was said: what happened or is needed, with \"a neighbour\" or \"a colleague\" in place of the name, and no other reason in its stead. What the work itself is about, or whoever does it has to know, is kept in full: its aim and why it matters to them, who it is for, its budget and dates, "
            "and in the care of somebody their illness, allergies and medicines. Never write that something was left out.")
 OTHERS_READ = " Others may read what is specified here one day, so addresses, phone numbers and other contact details stay out of it in any case."
 LEAD = {"problems": "description", "ideals": "principle", "solutions": "approach"}
