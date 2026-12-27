@@ -25,8 +25,12 @@ def read_lines(said: str) -> Dict[str, str]:
 def read_stakes(question: str, draft: str, rules: Sequence[str], ask: Callable[[str], str], work: str = "") -> Dict[str, Any]:
     """``stakes`` (the five answers), ``if_wrong`` and ``told``: ``{"effect": "settle" | "wait", "rule": the person's own sentence}`` or ``{}`` when no rule of theirs names this kind of question."""
     known: List[str] = [r for r in (str(rule).strip() for rule in rules) if r]
-    listed = "\n".join(f"{n}. {rule}" for n, rule in enumerate(known, 1)) or "(none)"
-    found = read_lines(ask(brief_text("ask_stakes", {"request": work or "(not told)", "question": question, "drafted": draft, "rules": listed})))
+    given = {"question": question, "drafted": draft}
+    if work:
+        given["request"] = work
+    if known:
+        given["rules"] = "\n".join(f"{n}. {rule}" for n, rule in enumerate(known, 1))
+    found = read_lines(ask(brief_text("ask_stakes", given, tuple(name for name in ("request", "rules") if name in given))))
     stakes = {name: found.get(name) if found.get(name) in ("yes", "no") else "unclear" for name in SAFE_WHEN}
     number = found.get("rule", "")
     effect = found.get("rule_says", "")
