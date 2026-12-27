@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Somebody who says that what they want is not for them, or hopes that something large of theirs is on its way, is answered with their whole life in view, no longer with a quick word. A wish written at a place that says what it is about is no bare wish (`Asked.subject`).
 - The second reader of a weighty reply can be another model than its writer (`parts_for_tiers(second=)`).
 - `offer-one-thing-unasked` also gives `look_up`: up to two general questions to the public web that its thoughts rest on, so that a host can read them before anybody asks.
 - Words that were found to have no place in a reply stay out when the reply is written again for another reason.

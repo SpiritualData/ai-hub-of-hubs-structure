@@ -12,6 +12,8 @@ from hubofhubs.intelligence.mind.request_record import RequestRecord
 from hubofhubs.world.model_plumbing.solution_prompts.brief import brief_options, brief_text
 
 ONLY_THANKS = "only_thanks"
+#: A wish that names nothing it is about, unless they wrote it at a place that says what it is about.
+BARE_WISH = "bare_wish"
 #: What was said last ended in a question or an offer, so that a bare "ok" is the answer to it and never only a word of thanks. The small model misses this, and code does not.
 ENDS_ASKING = re.compile(r"[?\uff1f\u061f][^?\uff1f\u061f]{0,80}\Z")
 #: The list a reply holds, also an empty one.
@@ -30,7 +32,8 @@ def kind_of(record: RequestRecord, ask: Callable[[str], str], instead: str) -> T
     said = "<said_before>\n" + "\n".join(before) + f"\n</said_before>\n\n<newest_message>\n{record.asked.words}\n</newest_message>"
     named = named_in(f"{said}\n\n{brief_text('one_worker_kind')}", ask) or []
     last = str(record.asked.conversation[-1].get("text") or "").strip() if record.asked.conversation else ""
-    return tuple(option for option in brief_options(instead) if named == [option] and not (option == ONLY_THANKS and ENDS_ASKING.search(last)))
+    not_it = {ONLY_THANKS: ENDS_ASKING.search(last), BARE_WISH: record.asked.subject}
+    return tuple(option for option in brief_options(instead) if named == [option] and not not_it.get(option))
 
 
 def named_in(prompt: str, ask: Callable[[str], str]) -> Optional[List[str]]:

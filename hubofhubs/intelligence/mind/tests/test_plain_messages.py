@@ -5,6 +5,7 @@ from time import monotonic
 from hubofhubs.intelligence.mind.one_worker import Reader, one_worker_parts
 from hubofhubs.intelligence.mind.one_worker.check import HOW_IT_STANDS, OF_A_PLAIN_ONE, OVERLOOKED, planted_in
 from hubofhubs.intelligence.mind.one_worker.check import about_the_whole as asked_of_the_whole
+from hubofhubs.intelligence.mind.one_worker.kind import kind_of
 from hubofhubs.intelligence.mind.request_flow import Limits, respond_to_request
 from hubofhubs.intelligence.mind.request_record import Asked, Finding, RequestRecord
 from hubofhubs.intelligence.mind.tests.test_one_worker import Model, Shop, calls, run, says, shown
@@ -218,3 +219,9 @@ def test_a_feeling_nobody_voiced_goes_out_where_it_stands_and_stays_out_when_ano
     assert ended() == ("Run on Thursday.", 1, 1)
     assert ended(Finding("request", "It leaves something out.")) == ("Run on Thursday.", 2, 2)      # written again with the same words in it: they stay out
     assert ended(Finding("request", "It would help more.", swaps=(("Run on Thursday.", "Run on Friday."),))) == ("Run on Thursday.", 1, 2)
+
+
+def test_a_wish_written_at_a_place_that_says_what_it_is_about_is_no_bare_one():
+    def kinds(subject):
+        return kind_of(RequestRecord(asked=Asked(words="How do I make it stick?", subject=subject)), lambda prompt: '["bare_wish"]', "one_worker_instead")
+    assert kinds("") == ("bare_wish",) and kinds("Meditate daily") == ()
