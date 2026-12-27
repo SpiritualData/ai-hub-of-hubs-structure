@@ -337,7 +337,7 @@ def test_when_no_more_steps_are_taken_the_reply_is_still_written():
     model = Model(calls(("read_notes", {})), calls(("search_web", {})), says("I read the notes only: the launch is on 3 May."))
     response, shop = run("tell me all", model, limits=Limits(rounds=1))
     assert response.text.startswith("I read the notes") and len(shop.calls) == 1 and "no more" in shown(model).lower()
-    assert "Write the reply now" in model.given[1][-1]["results"][-1]["text"]
+    assert "Write the reply now" in model.given[1][-1]["text"]
 
 
 def test_words_added_while_it_runs_reach_the_worker():

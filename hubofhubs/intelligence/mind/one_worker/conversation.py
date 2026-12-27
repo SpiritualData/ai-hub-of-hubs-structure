@@ -156,8 +156,10 @@ class Conversation:
             extra = "\n\n".join(part for part in (beside, extra) if part)
             results = results_of(self.waiting, fresh, self.by_tool)
             whole = whole_life_text("one_worker_whole_reply" if self.whole_life else "one_worker_plain_reply", self.reader)      # what it said beside a call is not kept, and it wrote only what was left to say
-            results[-1]["text"] = "\n\n".join(part for part in (results[-1]["text"], whole, extra, self.their_words(record)) if part)
             self.transcript.append(tool_message(results))
+            now = "\n\n".join(part for part in (whole, extra, self.their_words(record)) if part)
+            if now:      # apart from the results: what stands inside a result is read as something found, and the same words weighed less there (17 seconds of thinking against 10)
+                self.transcript.append(user_message(now))
             self.waiting = []
             return
         whole = whole_life_text("one_worker_whole_reply", self.reader) if beside and self.transcript[-1].get("role") == "assistant" else ""      # a reply made without it

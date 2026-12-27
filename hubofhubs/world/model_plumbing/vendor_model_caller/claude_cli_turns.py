@@ -209,6 +209,10 @@ def tool_turn(provider: "cli.ClaudeCliProvider", transcript: Sequence[Mapping[st
         raise provider.usage_limit_error(paused)
     at = next((i for i in range(len(transcript) - 1, -1, -1) if transcript[i].get("role") == "assistant"), None)
     session = transcript[at].get("raw") if at is not None else None
+    since = list(transcript[at + 1:]) if at is not None else []
+    told_after = any(m.get("role") == "tool" for m in since) and since[-1].get("role") == "user"      # the program would keep such words for a turn of their own, after it has answered the results
+    if told_after and isinstance(session, Session):
+        stop(session.process)
     live = isinstance(session, Session) and session.process.poll() is None
     if not live:
         session = start(provider, model, system or cli._PURE_COMPLETION_SYSTEM, tools)

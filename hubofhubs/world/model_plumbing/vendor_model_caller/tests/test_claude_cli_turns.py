@@ -65,6 +65,20 @@ def test_calls_come_back_results_go_in_and_the_process_ends_with_the_conversatio
     assert process.wait(timeout=5) is not None
 
 
+def test_words_after_the_results_are_read_with_them_in_a_new_process(tmp_path):
+    binary = tmp_path / "claude"
+    binary.write_text(STAND_IN, encoding="utf-8")
+    binary.chmod(0o700)
+    provider = ClaudeCliProvider(claude_path=str(binary), timeout_seconds=20)
+    tools = [ToolSpec("read", "Reads.")]
+    transcript = [user_message("when?")]
+    first = provider.tool_turn(transcript, model="claude-haiku", system="s", tools=[ToolSpec("read", "Reads.", {"type": "object", "properties": {}})])
+    transcript += [first.as_message(), tool_message([{"id": "a", "name": "read", "text": "May"}, {"id": "b", "name": "read", "text": "June"}]), user_message("Begin at once.")]
+    second = provider.tool_turn(transcript, model="claude-haiku", system="s", tools=[ToolSpec("read", "Reads.", {"type": "object", "properties": {}})])
+    read = second.calls[0].args["q"]
+    assert first.raw.process.poll() is not None and "June" in read and read.endswith("Begin at once.")
+
+
 def test_no_process_starts_while_offline():
     provider = ClaudeCliProvider(environment={"ESOI_OFFLINE": "1"})
     try:

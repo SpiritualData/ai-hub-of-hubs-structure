@@ -230,9 +230,13 @@ def doubted(record: RequestRecord, text: str, operations: Sequence[Operation], j
         doubts = [doubt for doubt in doubts if doubt.words not in passed]
         if not doubts:
             return []
-        with ScopedThreadPoolExecutor(max_workers=1) as beside:      # beside the second look, so that a doubt which stays is mended by then
+        beside = ScopedThreadPoolExecutor(max_workers=1)      # beside the second look, so that a doubt which stays is mended by then
+        try:
             mends = beside.submit(mends_of, [doubt.words for doubt in doubts if doubt.words], text, evidence, ask)
-            return [mended(finding, mends.result()) for finding in looked_at_again(doubts, text, evidence, judge, ask, {})]
+            stay = looked_at_again(doubts, text, evidence, judge, ask, {})
+            return [mended(finding, mends.result()) for finding in stay]
+        finally:
+            beside.shutdown(wait=False)      # nobody waits for the mend of a doubt that was cleared
 
     def of_whole(group: Sequence[str], seen: str) -> List[Finding]:
         verdicts = verdicts_for([asked_of_whole[why] for why in group], task, f"{seen}\n\n{REPLY_GIVEN}\n{text}", judge, ask)
