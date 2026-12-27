@@ -57,6 +57,7 @@ class Model:
     def __init__(self, *turns, fails=(), forbidden=(), misses=()):
         self.turns, self.given, self.systems, self.tools, self.judged, self.fails = list(turns), [], [], [], [], list(fails)
         self.situated, self.holds = [], "[]"      # holds: the kind the message is found to be
+        self.mends = "nothing"      # what mends the doubted sentences, as OUT and IN lines
         self.changes, self.forbidden, self.misses = [], forbidden, list(misses)      # misses: the questions about the whole reply that fail, for each reply
 
     def turn(self, transcript, system, tools):
@@ -73,6 +74,8 @@ class Model:
         elif "<newest_message>" in prompt:
             self.situated.append(prompt)
             return self.holds
+        elif "<CLAIMS>" in prompt:
+            return self.mends
         elif about_the_whole(prompt):
             failing = self.misses.pop(0) if self.misses else ()
         else:
@@ -271,6 +274,19 @@ def test_a_sentence_that_passed_before_cannot_send_the_mended_reply_back():
     assert run("when is the launch?", model)[0].text == "Sam can come. The launch is on 3 May."
     claims = [prompt.split("<claims>")[1].split("</claims>")[0] for prompt in model.judged]
     assert "The launch is on 3 May." in claims[0] and not any("The launch is on 3 May." in later for later in claims[1:])
+
+
+def test_a_doubted_sentence_is_mended_in_its_place_and_nothing_else_is_written_again():
+    model = Model(calls(("read_notes", {})), says("The launch is on 3 May. Sam is booked."), fails=[(2,), (1,)])
+    model.mends = "OUT: Sam is booked.\nIN: Sam can come."
+    response, _ = run("when is the launch?", model)
+    assert response.text == "The launch is on 3 May. Sam can come." and len(model.given) == 2 and len(model.judged) == 2
+
+
+def test_a_mend_that_changes_nothing_leaves_the_sentence_to_the_writer():
+    model = Model(calls(("read_notes", {})), says("The launch is on 3 May. Sam is booked."), says("The launch is on 3 May."), fails=[(2,), (1,)])
+    model.mends = "OUT: Sam is booked.\nIN: Sam is booked."
+    assert run("when is the launch?", model)[0].text == "The launch is on 3 May."
 
 
 def test_a_doubted_sentence_is_read_once_more_alone_and_stands_when_it_follows_from_the_record():

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import re
+from dataclasses import replace
 from datetime import date
 from functools import partial
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Set, Tuple
@@ -226,7 +227,12 @@ def doubted(record: RequestRecord, text: str, operations: Sequence[Operation], j
     def of_sentences() -> List[Finding]:
         verdicts = verdicts_for(sentences, task, evidence, judge, ask)
         doubts = [*figures, *(finding for at, sentence in enumerate(sentences) for finding in found_on(sentence, verdicts.get(at)))]
-        return looked_at_again([doubt for doubt in doubts if doubt.words not in passed], text, evidence, judge, ask, {})
+        doubts = [doubt for doubt in doubts if doubt.words not in passed]
+        if not doubts:
+            return []
+        with ScopedThreadPoolExecutor(max_workers=1) as beside:      # beside the second look, so that a doubt which stays is mended by then
+            mends = beside.submit(mends_of, [doubt.words for doubt in doubts if doubt.words], text, evidence, ask)
+            return [mended(finding, mends.result()) for finding in looked_at_again(doubts, text, evidence, judge, ask, {})]
 
     def of_whole(group: Sequence[str], seen: str) -> List[Finding]:
         verdicts = verdicts_for([asked_of_whole[why] for why in group], task, f"{seen}\n\n{REPLY_GIVEN}\n{text}", judge, ask)
@@ -303,6 +309,25 @@ def about_the_whole(text: str, liked: str = "", brief: bool = False, nothing_kno
     elif brief and words_in(FOR_SOMEBODY_ELSE.sub("", text)) > WORDS_READ_AT_ONCE:
         claims[TOO_LONG] = brief_text("one_worker_check_length")
     return claims
+
+
+def mends_of(sentences: Sequence[str], text: str, evidence: str, ask: Callable[[str], str]) -> Tuple[Tuple[str, str], ...]:
+    """Each doubted sentence as it can stand by the record; empty when nobody could say, and then the writer sees to it. To have a whole reply written and checked again for one sentence
+    took a person 4 to 6 seconds more, and a rewrite often loses what was right in the rest."""
+    if not sentences:
+        return ()
+    claims = "\n".join(sentences)
+    asked = f"{evidence}\n\n<THE_REPLY>\n{text}\n</THE_REPLY>\n\n<CLAIMS>\n{claims}\n</CLAIMS>"
+    try:
+        return swaps_in(ask(f"{asked}\n\n{brief_text('one_worker_check_mend')}"), text)
+    except Exception:  # noqa: BLE001 - the reply is written again instead
+        return ()
+
+
+def mended(finding: Finding, mends: Sequence[Tuple[str, str]]) -> Finding:
+    """The finding with the words that mend its sentence, where they are known."""
+    swaps = tuple((out, into) for out, into in mends if out == finding.words != into)
+    return replace(finding, swaps=swaps, sure=True) if swaps else finding
 
 
 def looked_at_again(doubts: Sequence[Finding], text: str, evidence: str, judge: ClaimJudging, ask: Callable[[str], str], asked_of_whole: Mapping[str, str]) -> List[Finding]:
