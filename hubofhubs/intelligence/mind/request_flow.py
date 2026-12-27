@@ -219,9 +219,12 @@ def write_reply(record: RequestRecord, parts: Parts, limits: Limits, ready: str 
             if not record.versions[-1].findings:
                 break
         better = with_swaps(record.versions[-1])
-        if better:      # nothing is wrong and what would help is known to the word, so nobody writes it all again; where the new words don't hold, the reply stands as it was
+        if better:      # what mends it is known to the word, so nobody writes it all again; where new words don't hold, the reply stands with those alone that only go out
+            sure = with_swaps(replace(record.versions[-1], findings=tuple(f for f in record.versions[-1].findings if f.sure)))
+            if better == sure:
+                return record.version(sure, ())
             record = record.version(better, tuple(parts.check(record, better)))
-            return record.version(text, ()) if record.versions[-1].findings else record
+            return record.version(sure, ()) if record.versions[-1].findings else record
     return record
 
 

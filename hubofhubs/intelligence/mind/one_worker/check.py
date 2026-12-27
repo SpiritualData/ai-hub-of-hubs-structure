@@ -35,11 +35,13 @@ def check_reply(record: RequestRecord, text: str, operations: Sequence[Operation
     evidence = record.view() + (f"\nnow {record.asked.now}" if record.asked.now else "")
     found = unseen_sources(text, evidence) + wrong_dates(record, text, evidence) + wrong_form(text, private_roots) + unlinked_pages(record, text) + untold_changes(record, text)
     passed, asked_of_whole = passed_before(record), still_open(about_the_whole(text, liked, brief, nothing_of_theirs(record, brief), kind, plain), record)
-    if second is None or record.versions:
-        return found + doubted(record, text, operations, judge, ask, asked_of_whole, passed, wrong_figures(record, text, evidence))
-    with ScopedThreadPoolExecutor(max_workers=1) as pool:      # beside the check, so that it costs little time of its own
-        wished = pool.submit(read_as_they_would, evidence, text, second)
-        return found + doubted(record, text, operations, judge, ask, asked_of_whole, passed, wrong_figures(record, text, evidence)) + wished.result()
+    beside = [lambda: planted_in(record, text, ask)] if brief or WEIGHS_TODAY & set(kind) else []
+    if second is not None and not record.versions:
+        beside.append(lambda: read_as_they_would(evidence, text, second))
+    with ScopedThreadPoolExecutor(max_workers=2) as pool:      # beside the check, so that they cost little time of their own
+        read = [pool.submit(one) for one in beside]
+        found += doubted(record, text, operations, judge, ask, asked_of_whole, passed, wrong_figures(record, text, evidence))
+        return found + [finding for one in read for finding in one.result()]
 
 
 WOULD_HELP_MORE = "Nothing is wrong here, but this would help them more. Take it up where what you read bears it out, in place of what matters less and not on top of it: "
@@ -55,6 +57,16 @@ def read_as_they_would(evidence: str, text: str, second: Callable[[str], str]) -
         return []
     said = " ".join(answer.split())
     return [Finding(REQUEST, WOULD_HELP_MORE + said, swaps=swaps_in(answer, text))] if said and not NOTHING_MORE.fullmatch(said) else []
+
+
+def planted_in(record: RequestRecord, text: str, ask: Callable[[str], str]) -> List[Finding]:
+    """The words of the reply that name in them a feeling, a doubt or a failing they never voiced, as one finding that comes with the sentences without it; none when there are none, or nobody could be asked.
+    Asked as a yes or a no about the whole reply, a model found 2 to 6 of 8 of them, and each cost a reply written anew; asked for the sentence itself it found 7, each mended in place (2026-12-26)."""
+    try:
+        swaps = swaps_in(ask(f"THE REQUEST\n{record.asked.words}\n\n{REPLY_GIVEN}\n{text}\n\n{brief_text('one_worker_check_planted')}"), text)
+    except Exception:  # noqa: BLE001 - the reply stands without it
+        return []
+    return [Finding(REQUEST, PLANTED, swaps=swaps, sure=True)] if swaps else []
 
 
 SWAP = re.compile(r"^\W*OUT:[ \t]*(.*?)\s*^\W*IN:[ \t]*(.*?)\s*(?=^\W*OUT:|\Z)", re.MULTILINE | re.DOTALL)
@@ -247,7 +259,7 @@ MANY_QUESTIONS = "It asks them more than one question. Keep the one whose answer
 OUT_OF_ORDER = "Something in it, or in what it proposes, stands on a day before the thing that has to come first, or does not fit what the reply says or what they were told before. Put what comes first on its day, let the rest wait for it, and say the same in both places."
 #: What is asked about the reply as a whole, after its sentences: the finding and the brief of its claim. Each is a claim of its own, since one buried in another is often passed over.
 ABOUT_THE_WHOLE = {LEFT_OUT: "one_worker_check_whole", NO_OFFER: "one_worker_check_offer", ARGUED_AGAIN: "one_worker_check_once", SAID_TWICE: "one_worker_check_said_once", NO_DAYS: "one_worker_check_when",
-                   NOT_READY: "one_worker_check_ready", WRONG_LANGUAGE: "one_worker_check_language", OVERLOOKED: "one_worker_check_overlooked", PASSED_OVER: "one_worker_check_felt", PLANTED: "one_worker_check_planted", ONLY_OFFERED: "one_worker_check_written_out",
+                   NOT_READY: "one_worker_check_ready", WRONG_LANGUAGE: "one_worker_check_language", OVERLOOKED: "one_worker_check_overlooked", PASSED_OVER: "one_worker_check_felt", ONLY_OFFERED: "one_worker_check_written_out",
                    CLASH_UNTOLD: "one_worker_check_clash", USUAL_AS_TARGET: "one_worker_check_usual", UNAGREED_HOUR: "one_worker_check_unagreed", NOT_MADE_SMALL: "one_worker_check_small",
                    NOT_ENOUGH: "one_worker_check_enough", OUT_OF_ORDER: "one_worker_check_order"}
 
@@ -274,7 +286,7 @@ def about_the_whole(text: str, liked: str = "", brief: bool = False, nothing_kno
     """The finding and the claim of each question about the reply as a whole. How they like replies is asked only of those who said it, and the length only of a long one; the words are counted by code,
     since a model counts them badly. Where ``nothing_known`` of their life is in the request, what could only be wrong about it is not asked:
     every question more makes the check slower and doubts a sound reply now and then."""
-    claims = {why: brief_text(brief) for why, brief in ABOUT_THE_WHOLE.items() if not (nothing_known and why in OF_THEIR_LIFE) and (not plain or why in OF_A_PLAIN_ONE or (why in (OVERLOOKED, PLANTED) and WEIGHS_TODAY & set(kind)))}
+    claims = {why: brief_text(brief) for why, brief in ABOUT_THE_WHOLE.items() if not (nothing_known and why in OF_THEIR_LIFE) and (not plain or why in OF_A_PLAIN_ONE or (why == OVERLOOKED and WEIGHS_TODAY & set(kind)))}
     if brief and sum(sentence.endswith("?") for sentence in sentences_of(FOR_SOMEBODY_ELSE.sub("", text))) > 1:
         claims[MANY_QUESTIONS] = brief_text("one_worker_check_questions")
     if liked.strip():

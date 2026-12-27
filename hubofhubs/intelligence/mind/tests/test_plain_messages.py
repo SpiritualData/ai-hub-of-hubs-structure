@@ -3,7 +3,7 @@ from threading import Event
 from time import monotonic
 
 from hubofhubs.intelligence.mind.one_worker import Reader, one_worker_parts
-from hubofhubs.intelligence.mind.one_worker.check import HOW_IT_STANDS, OF_A_PLAIN_ONE, OVERLOOKED, PLANTED
+from hubofhubs.intelligence.mind.one_worker.check import HOW_IT_STANDS, OF_A_PLAIN_ONE, OVERLOOKED, planted_in
 from hubofhubs.intelligence.mind.one_worker.check import about_the_whole as asked_of_the_whole
 from hubofhubs.intelligence.mind.request_flow import Limits, respond_to_request
 from hubofhubs.intelligence.mind.request_record import Asked, Finding, RequestRecord
@@ -29,7 +29,7 @@ def test_a_question_how_things_stand_gets_its_own_short_brief_and_is_asked_what_
     model.holds = '["how_it_stands"]'
     run("How is it going?", model, reader=Reader(whole_life=True))
     assert "how things of theirs stand" in shown(model, 0) and "Answer as a wise friend would" not in shown(model, 0)
-    assert set(asked_of_the_whole("On course.", brief=True, plain=True, kind=(HOW_IT_STANDS,))) == {*OF_A_PLAIN_ONE, OVERLOOKED, PLANTED}
+    assert set(asked_of_the_whole("On course.", brief=True, plain=True, kind=(HOW_IT_STANDS,))) == {*OF_A_PLAIN_ONE, OVERLOOKED}
 
 
 def test_a_plain_orders_reply_comes_with_the_change_or_is_its_receipt_and_is_written_when_the_change_failed_or_more_was_said():
@@ -197,3 +197,22 @@ def test_the_kind_of_a_message_is_told_by_the_balanced_tier_and_a_reply_is_check
     parts = parts_for_tiers(vendor, lambda tier: tier, Reader(whole_life=True), worker="best")
     assert respond_to_request(Asked("How many?", person="p1", now="2026-12-26 10:00"), Shop(), parts).text == "There are 3."
     assert vendor.asked[0] == "balanced" and "balanced" not in vendor.asked[1:]
+
+
+def test_a_feeling_nobody_voiced_goes_out_where_it_stands_and_stays_out_when_another_change_does_not_hold():
+    from hubofhubs.intelligence.mind.request_flow import Decision, Parts, write_reply
+    reply = "That is hard to hear. Run on Thursday."
+    record = RequestRecord(Asked("How do I add a run?"))
+    found = planted_in(record, reply, lambda prompt: "OUT: That is hard to hear.\nIN:")
+    assert found[0].swaps == (("That is hard to hear.", ""),) and planted_in(record, reply, lambda prompt: "nothing") == []
+
+    def ended(*more):
+        written, checked = [], []
+
+        def check(record, text):
+            checked.append(text)
+            return [*found, *more] if not record.versions else [Finding("truth", "No such day.")]
+        parts = Parts(lambda record, operations: Decision(), lambda record: written.append(1) or reply, check, lambda *given: ())
+        return write_reply(record, parts, Limits()).reply().text, len(written), len(checked)
+    assert ended() == ("Run on Thursday.", 1, 1)
+    assert ended(Finding("request", "It would help more.", swaps=(("Run on Thursday.", "Run on Friday."),))) == ("Run on Thursday.", 1, 2)
