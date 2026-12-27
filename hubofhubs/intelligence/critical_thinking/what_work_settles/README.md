@@ -35,7 +35,7 @@ Part of [Critical Thinking](../README.md)
 
 | # | Implementation | Result | Cost per pass | In use |
 |---|---|---|---|---|
-| 1 | One Reading, Then the Writer (`one_reading_then_the_writer`) | score 0.96 (29 of 30 cases) | $0.0083 | selected |
+| 1 | One Reading, Then the Writer (`one_reading_then_the_writer`) | score 0.90 (27 of 30 cases) | $0.0077 | selected |
 
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-specify-what-work-settles)**. Ensures that ESOI is applied in real work without being asked for: what deserves to last is specified well and in its place, what is specified guides later work, and nothing else is kept.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
