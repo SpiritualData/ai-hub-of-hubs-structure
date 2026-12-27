@@ -192,7 +192,7 @@ def respond_to_request(asked: Asked, system: SystemOperating, parts: Parts, limi
             kept.drop()      # what is not written yet is not written any more
         return Response("", record, stopped)
     if stopped:
-        record = record.received((Receipt(GO_ON, REFUSED, why=f"{stopped}, so what is not in this record was not done"),))
+        record = record.received((Receipt(GO_ON, REFUSED, why=f"{stopped}, so what is not in this record was not done: the reply does not open by saying it is done, and says in plain words what is left"),))
     record = write_reply(record, parts, limits, reply_beside(record, decision) or what_receipts_say(record, decision, operations), host, began)
     lines, text = kept(), record.reply().text
     if lines and settles == "settled_now":      # the reply was written before it was known what would be kept

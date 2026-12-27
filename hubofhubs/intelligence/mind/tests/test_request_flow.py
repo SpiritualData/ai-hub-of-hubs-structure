@@ -136,7 +136,7 @@ def test_a_sentence_a_read_gives_is_held_back_from_others_unless_the_system_says
 
 def test_the_reply_is_told_that_the_work_ran_out_of_time():
     response, shop, wrote = run("read the plan", [Decision((Step("read_plan"),))], limits=Limits(seconds=0))
-    assert response.stopped == "out of time" and "what is not in this record was not done" in wrote[0]
+    assert response.stopped == "out of time" and "what is not in this record was not done" in wrote[0] and "does not open by saying it is done" in wrote[0]
 
 
 def test_what_is_closed_or_lacks_something_is_said_and_not_called():
