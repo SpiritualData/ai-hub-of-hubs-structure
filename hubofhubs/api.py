@@ -292,6 +292,9 @@ NAMES = {
     "hubofhubs.consciousness.judgment_calls.confirm_answer.judging": (
         "AskEveryAnswer", "CertaintyLine", "ExpectedLoss",
     ),
+    "hubofhubs.consciousness.judgment_calls.confirm_answer.stakes": (
+        "read_stakes",
+    ),
     "hubofhubs.consciousness.judgment_calls.confirm_answer.stated": (
         "SURE_LEVELS", "SURE_RULE",
     ),

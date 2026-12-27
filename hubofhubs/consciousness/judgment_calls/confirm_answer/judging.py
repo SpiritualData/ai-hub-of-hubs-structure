@@ -12,6 +12,7 @@ from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 from esoi import implementation
 
 from hubofhubs.consciousness.judgment_calls.confirm_answer.interface import AFTER, BEFORE, PROCEED
+from hubofhubs.consciousness.judgment_calls.confirm_answer.stakes import SETTLE, WAIT, held_by
 
 INTERRUPTION = 1.0                 # stopping a person once
 LINE_IN_A_LIST = 0.2               # one more line in a list the person reads when it suits them
@@ -22,6 +23,7 @@ UNSTATED = 0.5                     # an AI that does not say how sure it is may 
 PRIOR_CASES = 4.0                  # how many cases the stated number itself counts for
 SUREST = 0.95                      # what a stated certainty of 1 counts for: no answer an AI gives in a person's place is certain
 CERTAINTY_LINE = 0.75
+SETTLES_AFTER_DAYS = 3             # how long a question that needn't stop the work is shown with its drafted answer before that answer stands
 CALIBRATION = Path(__file__).resolve().parent / "calibration.csv"
 
 
@@ -78,6 +80,32 @@ class ExpectedLoss:
     def judge(self, answer: Mapping[str, Any], dependents: Sequence[Mapping[str, Any]] = ()) -> Mapping[str, Any]:
         if answer.get("source") == "stated":
             return verdict(PROCEED, [], 0.0, 0.0, "the person said it")
+        if answer.get("stakes") is not None:
+            return self.judge_question(answer, dependents)
+        return self.weigh(answer, dependents)
+
+    def judge_question(self, answer: Mapping[str, Any], dependents: Sequence[Mapping[str, Any]]) -> Mapping[str, Any]:
+        """For a question the AI raised itself and drafted an answer to. What the person said about such questions comes first; then whatever isn't plainly free, internal, undoable and theirs
+        alone waits, however sure the AI is; then the weighing, where a costly mistake is shown for some days and stops nothing, because it can be undone."""
+        told, everything = answer.get("told") or {}, [str(d.get("id") or "") for d in dependents]
+        weighed = self.weigh(answer, [d for d in dependents if harm_of(d) != NEVER])
+        never = [str(d.get("id") or "") for d in dependents if harm_of(d) == NEVER]
+        held = held_by(answer["stakes"])
+
+        def said(decision: str, reason: str, because: Sequence[str] = ()) -> Dict[str, Any]:
+            return dict(weighed, decision=decision, holds=everything if decision == BEFORE else [], reason=reason, waits_because=list(because),
+                        settles_after_days=SETTLES_AFTER_DAYS if decision == AFTER else None)
+        if told.get("effect") == WAIT:
+            return said(BEFORE, f"they want to be asked: {told.get('rule', '')}", ["told"])
+        if never:
+            return said(BEFORE, "a step that cannot be undone depends on it", ["can_be_undone"])
+        if told.get("effect") == SETTLE:
+            return said(PROCEED, f"they said it need not wait: {told.get('rule', '')}")
+        if held:
+            return said(BEFORE, "it isn't plainly free, internal, undoable and theirs alone", held)
+        return said(PROCEED if weighed["decision"] == PROCEED else AFTER, weighed["reason"])
+
+    def weigh(self, answer: Mapping[str, Any], dependents: Sequence[Mapping[str, Any]]) -> Dict[str, Any]:
         given = number(answer.get("chance_wrong"))
         wrong = given if given is not None else 1.0 - chance_kept(answer.get("sure"), self.table)
         harms = [(str(d.get("id") or ""), harm_of(d)) for d in dependents]

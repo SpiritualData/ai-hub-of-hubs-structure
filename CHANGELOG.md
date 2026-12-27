@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- What an AI may settle by itself of the questions it raises: what costs money, goes outside, gives access, concerns somebody else or can't plainly be undone waits for the person, however sure the AI is; the rest is settled at once or stands after three days. What the person said about such questions goes first (`confirm_answer/stakes.py`).
 - A private fact that is told only as a reason, such as an illness or a debt, stays out of what is kept, with the name of whoever it is about; and in any git repository nobody's words are copied into it, also before it is connected to another.
 - A reply keeps to the language of the request, offers to note nothing where keeping is switched off, and no longer says that the check found nothing left to fix.
 - Figures that a person gave in the request count as a source: a notice with their own date and hours is no longer sent back for "a figure in no source file".

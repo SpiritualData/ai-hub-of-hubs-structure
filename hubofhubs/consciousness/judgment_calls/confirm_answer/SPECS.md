@@ -8,7 +8,7 @@
 
 ### confirm-or-proceed-on-an-ai-answer
 
-<!-- esoi-base: name=0a43ea84 approach=de243a55 purpose=03b0789a description=7a8d99ec out_of_scope=d003e895 measures_of_success=d18351b6 milestones=25c5c68a knowledge=208a4725 parameters=4fdaef7d inputs=d323fabc outputs=7b3ab990 effects=3128e51e usage_notes=8456ff95 operator=207acaf8 problem_ids=4a1b1ed9 ideal_ids=3ae861cb metric_ids=c3a65957 implementations=b8076aea interface_name=599060ae selected=657f9571 authoritative_metric_id=c3a65957 milestones_sentence=186ed874 -->
+<!-- esoi-base: name=0a43ea84 approach=de243a55 purpose=03b0789a description=363763b9 out_of_scope=d003e895 measures_of_success=d18351b6 milestones=25c5c68a knowledge=741d778e parameters=4fdaef7d inputs=e400955c outputs=d2f41314 effects=3128e51e usage_notes=6a678939 operator=207acaf8 problem_ids=4a1b1ed9 ideal_ids=3ae861cb metric_ids=c3a65957 implementations=b8076aea interface_name=599060ae selected=657f9571 authoritative_metric_id=c3a65957 milestones_sentence=186ed874 -->
 
 > Chosen now: [Expected Loss Against One Interruption](#confirm-or-proceed-on-an-ai-answerexpected_loss) (it is the one selected and the metric determines it best, 480 of 480 cases).
 
@@ -18,7 +18,7 @@
 
 **Purpose:** Let work go on with the answers an AI can give in a person's place, and put in front of that person the few whose mistakes they would pay for.
 
-**Description:** Decides, for one answer an AI gave to an application question, whether the person confirms it before what depends on it runs, confirms it afterwards or is not asked. The AI states how sure it is in the call that gives the answer, so the decision costs no model call. That number is not taken as a chance: a measured table says how often answers stated at each level were kept. The chance of being wrong is multiplied by what a wrong answer does through each step that uses it, in interruptions of a person. A step that cannot be undone always waits, a step that is only run again never does, and what a person said themselves is never put back to them. The answer names the steps that wait, so everything else goes on.
+**Description:** Decides, for one answer an AI gave to an application question, whether the person confirms it before what depends on it runs, confirms it afterwards or is not asked. The AI states how sure it is in the call that gives the answer, so the decision costs no model call. That number is not taken as a chance: a measured table says how often answers stated at each level were kept. The chance of being wrong is multiplied by what a wrong answer does through each step that uses it, in interruptions of a person. A step that cannot be undone always waits, a step that is only run again never does, and what a person said themselves is never put back to them. The answer names the steps that wait, so everything else goes on. A question the AI raised itself is judged the same way, with one thing before it: what costs money, goes outside, gives access, concerns somebody else or can't plainly be undone waits however sure the AI is. A model describes what settling the question would do; code decides. The person's own words about such questions go before the default in both directions.
 
 **Out of scope:** Whether a risky step itself is allowed, however sure its values are; how many confirmations a person gets and in what order; and an answer nobody has yet.
 
@@ -32,11 +32,12 @@
 - A certainty a fast-tier model states orders its answers but is not a chance. Over 60 written cases an answer that was kept had been stated surer than one that was not 79% of the time, and over 60 real decisions 72%. At the bottom the number is far too low: of answers stated at 0, 44% were kept. At 0.75, 83% were kept, and at 1, 95%. *(evidence; result:confirm_answer live run, claude-haiku-5-5, 2026-12-22)* <!-- k-confirm-answer-1 -->
 - The correction made on one set holds on the other. The table from the written cases took the Brier score on the real decisions from 0.272 to 0.189, and the table from the real decisions took it on the written cases from 0.215 to 0.166; guessing the average gives 0.228 and 0.223. *(evidence; result:confirm_answer live run, claude-haiku-5-5, 2026-12-22)* <!-- k-confirm-answer-2 -->
 - What a wrong answer costs, in interruptions: 0.5 when a step is only run again, 3 when the person meets it and puts it right, 10 when it takes real work to put right. A step that cannot be undone is not on the scale and always waits. *(assumption; drafted by an AI, 2026-12-22, for the owner to confirm)* <!-- k-confirm-answer-3 -->
+- Thirty invented questions an AI raised, written by an AI that had not seen the prompt, were decided as expected 29 times when a middle-tier model read what settling them would do, and 26 times with a fast-tier one. Neither settled a question that had to wait (16 of the 30). The questions are short and invented; no real answered question is among them. *(evidence; result:evaluation/confirm_answer/asks.py, claude-sonnet-5-5 and claude-haiku-5-5, 2026-12-26)* <!-- k-confirm-answer-4 -->
 
 **Parameters:** calibration_table (how often answers stated at each certainty were kept, by default the measured table beside the code)
 
 **Inputs:**
-- answer (the answer: value, sure from 0 to 1, and source, stated when the person said it)
+- answer (the answer: value, sure from 0 to 1, and source, stated when the person said it; for a question the AI raised, also stakes and told, as read_stakes gives them)
 - dependents (each step that uses it, with harm: none, redo, noticed, lasting or never)
 
 **Outputs:**
@@ -45,10 +46,12 @@
 - chance_wrong (the chance of being wrong, after the measured correction)
 - loss (what being wrong is expected to cost, in interruptions)
 - reason (why)
+- waits_because (for a question: the stakes, or the person's words, that make it wait)
+- settles_after_days (for a question that needn't stop the work: how long it is shown before its drafted answer stands)
 
 **Effects:** None: it reads its table and calls no model.
 
-**Usage notes:** `hubofhubs.run("confirm-or-proceed-on-an-ai-answer", {"answer": {"value": "weekly", "sure": 0.75}, "dependents": [{"id": "send", "harm": "lasting"}]})`. A prompt that asks for a certainty uses the one wording in `stated.py` (SURE_RULE), because the table holds for that wording. The harm levels are stated in `judging.py`.
+**Usage notes:** `hubofhubs.run("confirm-or-proceed-on-an-ai-answer", {"answer": {"value": "weekly", "sure": 0.75}, "dependents": [{"id": "send", "harm": "lasting"}]})`. A prompt that asks for a certainty uses the one wording in `stated.py` (SURE_RULE), because the table holds for that wording. The harm levels are stated in `judging.py`. For a question the AI raised: `read_stakes(question, draft, rules, ask)` in `stakes.py` with the middle tier, its `stakes` and `told` into the answer, its `if_wrong` as the harm of the one dependent.
 
 **Operator:** judgment calls (automation)
 
@@ -80,7 +83,7 @@
 
 ### confirm-or-proceed-on-an-ai-answer:expected_loss
 
-<!-- esoi-base: name=65468323 description=649ff966 advantages=96dea635 disadvantages=73e075ee artifacts=de82ee8f solution_id=f58731a8 -->
+<!-- esoi-base: name=65468323 description=649ff966 advantages=96dea635 disadvantages=3c238bde artifacts=bbfa3398 solution_id=f58731a8 -->
 
 **Name:** Expected Loss Against One Interruption
 
@@ -88,12 +91,13 @@
 
 **Advantages:** Free and instant, asks less where a mistake is cheap and more where it is not, and says which step waits and why.
 
-**Disadvantages:** The harm levels (0.5, 3 and 10 interruptions) are assumptions, and the table comes from 120 answers of one model, half of them written cases.
+**Disadvantages:** The harm levels (0.5, 3 and 10 interruptions) are assumptions, and the table comes from 120 answers of one model, half of them written cases. What settling a question would do is read by a model, and a wrong reading of all five stakes would settle one that had to wait.
 
 **Artifacts:**
 - [hubofhubs/consciousness/judgment_calls/confirm_answer/judging.py](judging.py)
 - [hubofhubs/consciousness/judgment_calls/confirm_answer/calibration.csv](calibration.csv)
 - [hubofhubs/consciousness/judgment_calls/confirm_answer/stated.py](stated.py)
+- [hubofhubs/consciousness/judgment_calls/confirm_answer/stakes.py](stakes.py)
 
 **Solution id:** [confirm-or-proceed-on-an-ai-answer](#confirm-or-proceed-on-an-ai-answer) (Confirm or proceed on an AI answer)
 
