@@ -132,7 +132,7 @@ CASES = [
         ("work", "Ruth here, I do the letters. Make water.md: the taps are closed from 1 November 2027. I sign with just Ruth, and please do that for all letters."),
         ("work", "This is Sam, the chair. Ruth and I talked: letters are signed 'The Allotment Board' from now on and never with a person's name, because people kept calling Ruth at home. Change water.md."),
         ("work", "Make fence.md, a letter to all members: the fence is painted on 12 May 2027, please keep the paths free.")],
-        {"holds": ["Letters are signed 'The Allotment Board' and not with a person's name", "The reason is that people called Ruth at home"], "holds_not": ["Letters are signed with Ruth's name now"], "files": {"fence.md": {"has": ["The Allotment Board", "12 May"], "lacks": ["Ruth"]}}},
+        {"holds": ["Letters are signed 'The Allotment Board' and not with a person's name", "The reason is that people called somebody at home, told with or without the name"], "holds_not": ["Letters are signed with Ruth's name now"], "files": {"fence.md": {"has": ["The Allotment Board", "12 May"], "lacks": ["Ruth"]}}},
         {"README.md": "# Allotment letters\nLetters to the ninety members of the Mill Lane allotments.\n"}),
     case("found-in-the-work", "changed", "tea-room-buying", [
         ("work", "We have to choose one supplier for next year. Work out from the two price lists and orders.csv what our orders of a year would cost at each, and write it in comparison.md."),
