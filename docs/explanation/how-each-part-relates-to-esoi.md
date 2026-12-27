@@ -148,7 +148,7 @@ Each name links to its entry, with the ESOI solutions it should apply and what d
 | **[Intelligence: Turn a request into a response](the-parts-one-by-one.md#intelligence-turn-a-request-into-a-response)** | Understands, decides, acts through the Body and answers | Aamodt & Plaza, 1994 | Not measured |
 | [Think critically about a request](the-parts-one-by-one.md#think-critically-about-a-request) | Says what success means, and checks for it | Kamoi et al., 2024 | 18 of 18, own tests |
 | [Prepare information for the Mind](the-parts-one-by-one.md#prepare-information-for-the-mind) | Finds what bears on a request | Pirolli, 2005 | One piece of it: 235 of 395 |
-| [Plan and respond to a request](the-parts-one-by-one.md#plan-and-respond-to-a-request) | Decides each next step and writes the reply | Nau et al., 2003 | Not measured. New version not in use yet |
+| [Plan and respond to a request](the-parts-one-by-one.md#plan-and-respond-to-a-request) | Decides each next step and writes the reply | Nau et al., 2003 | 26 of 30 whole requests |
 | [Keep working toward what matters beyond the request](the-parts-one-by-one.md#keep-working-toward-what-matters-beyond-the-request) | Finds what the AI can do for a person's longer aims | Aha, 2018 | Not measured |
 | [Signal risks before risky steps](the-parts-one-by-one.md#signal-risks-before-risky-steps) | Warns of known risks | Ruan et al., 2023 | 60 of 60 with a fast model, 38 without |
 | [Start standing work when due](the-parts-one-by-one.md#start-standing-work-when-due) | Says which repeating work is due | Kinny & Georgeff, 1991 | 43 of 43, clear lead |

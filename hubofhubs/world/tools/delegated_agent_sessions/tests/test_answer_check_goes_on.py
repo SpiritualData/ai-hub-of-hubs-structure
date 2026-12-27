@@ -67,7 +67,7 @@ def test_giving_up_is_not_a_met_goal(monkeypatch):
 
 def test_what_only_the_person_can_give_is_tried_once_more_and_not_again(monkeypatch):
     waits = {"passed": False, "about_subject": True, "invents_task": False, "parts": [{"part": "set up the reminder", "met": False, "reason": "commands are refused", "only_they_can": True}]}
-    monkeypatch.setattr(answer_check, "judge", lambda original, answer, ask, apart="": waits)
+    monkeypatch.setattr(answer_check, "judge", lambda original, answer, ask, apart="", holds="": waits)
     resumed = []
     record = answer_check.run_round("Set up the reminder", "I could not.", lambda s, p: "", lambda steer: resumed.append(steer) or "I still could not.")
     assert len(resumed) == 1 and record["stopped"] == "needs_human"

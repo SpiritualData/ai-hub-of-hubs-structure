@@ -38,7 +38,7 @@ def check_write(brief: Any, value: str, ask: Callable[[str], str]) -> Tuple[str,
     refusal = "; ".join(f"{a.area} ({a.meaning}): {a.reason}" for a in found.answers)
     try:
         mended = mended_value(ask(brief_text("structure_mend", {"why": refusal, "brief": measure.stated(brief), "value": value})))
-        again_brief = replace(brief, change=brief.change.replace(value, mended))
+        again_brief = replace(brief, change=brief.change.replace(value, mended), exists=brief.exists.replace(value, mended))      # also the words that were searched for
         again = measure.rate(again_brief, ask) if mended else None
     except Exception:
         again = None

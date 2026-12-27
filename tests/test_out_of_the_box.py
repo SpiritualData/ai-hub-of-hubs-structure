@@ -14,7 +14,7 @@ import hubofhubs  # noqa: E402
 from evaluation.plain_install import fake_claude  # noqa: E402
 from evaluation.plain_install.score import RAW, score_case  # noqa: E402
 
-AT_MOST = 4      # model calls of a question that one tool answers: two turns of the worker, and the checks of its reply
+AT_MOST = 8      # model calls of a question that one tool answers: two turns of the worker, and the separate readings of its reply by the check
 CASES = json.loads((Path(__file__).resolve().parent.parent / "evaluation" / "plain_install" / "cases.json").read_text())
 
 
