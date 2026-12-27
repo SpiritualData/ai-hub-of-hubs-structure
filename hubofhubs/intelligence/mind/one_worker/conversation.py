@@ -40,7 +40,7 @@ ASKED_CHARS = 400
 
 
 #: Seconds after which the person has waited a while: another round of looking things up takes 5 to 12 more, before the reply is even begun.
-A_WHILE = 9.0
+A_WHILE = 5.0
 
 
 class Conversation:

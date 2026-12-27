@@ -396,6 +396,7 @@ def test_a_reply_that_rests_on_public_pages_links_one_of_them():
     read = RequestRecord(Asked("When is it?")).received((Receipt("web_search", "done", passages=(page,)),))
     private = RequestRecord(Asked("When is it?")).received((Receipt("read_notes", "done", passages=(Passage("https://example.org/mine"),)),))
     assert "https://example.org/race" in unlinked_pages(read, "It is on 4 October.")[0].why
+    assert unlinked_pages(read, "It is on 4 October.")[0].swaps == (("It is on 4 October.", "It is on 4 October.\n\n[example.org](https://example.org/race)"),)
     assert not unlinked_pages(read, "It is on [4 October](https://example.org/race).") and not unlinked_pages(read, "Which race do you mean?")
     assert not unlinked_pages(private, "It is on 4 October.")
 

@@ -22,6 +22,9 @@ from hubofhubs.world.model_plumbing.solution_prompts.brief import brief_text
 
 
 PAGES_NAMED = 6
+#: How many of the pages read are put under a reply that links none.
+PAGES_ADDED = 2
+SITE = re.compile(r"^https?://(www\.)?")
 REPLY_GIVEN = "THE REPLY"
 
 
@@ -63,7 +66,8 @@ def planted_in(record: RequestRecord, text: str, ask: Callable[[str], str]) -> L
     """The words of the reply that name in them a feeling, a doubt or a failing they never voiced, as one finding that comes with the sentences without it; none when there are none, or nobody could be asked.
     Asked as a yes or a no about the whole reply, a model found 2 to 6 of 8 of them, and each cost a reply written anew; asked for the sentence itself it found 7, each mended in place (2026-12-26)."""
     try:
-        swaps = swaps_in(ask(f"THE REQUEST\n{record.asked.words}\n\n{REPLY_GIVEN}\n{text}\n\n{brief_text('one_worker_check_planted')}"), text)
+        asked = f"<THE_REQUEST>\n{record.asked.words}\n</THE_REQUEST>\n\n<THE_REPLY>\n{text}\n</THE_REPLY>"
+        swaps = swaps_in(ask(f"{asked}\n\n{brief_text('one_worker_check_planted')}"), text)
     except Exception:  # noqa: BLE001 - the reply stands without it
         return []
     return [Finding(REQUEST, PLANTED, swaps=swaps, sure=True)] if swaps else []
@@ -121,7 +125,11 @@ def unlinked_pages(record: RequestRecord, text: str) -> List[Finding]:
     linked = {normalize_url_for_match(trim_url(url)) for url in extract_urls(text)}
     if not pages or linked & {normalize_url_for_match(url) for url in pages} or all(s.endswith("?") for s in sentences_of(text)):
         return []
-    return [Finding(FORM, "It gives no link to the page it rests on. Where one of these pages says it, link that page as [its title](its address): " + " ".join(pages[:PAGES_NAMED]))]
+    titled = {trim_url(found.group(1)): found.group(0) for r in record.receipts for p in r.passages if p.open_to_all for found in PAGE_LINK.finditer(p.text)}
+    links = [titled.get(page) or f"[{SITE.sub('', page).split('/')[0]}]({page})" for page in pages[:PAGES_ADDED]]
+    last = text.rstrip().split("\n")[-1]
+    swaps = ((last, f"{last}\n\n{', '.join(links)}"),) if text.count(last) == 1 else ()      # added under it: to have the whole reply written again for a link took somebody 5 seconds more
+    return [Finding(FORM, "It gives no link to the page it rests on. Where one of these pages says it, link that page as [its title](its address): " + " ".join(pages[:PAGES_NAMED]), swaps=swaps, sure=True)]
 
 
 PAGE_LINK = re.compile(r"\[[^\]\n]+\]\((https?://[^\s)]+)\)")
@@ -271,7 +279,8 @@ OF_A_PLAIN_ONE = (LEFT_OUT, NO_OFFER, WRONG_LANGUAGE, ONLY_OFFERED)
 #: What an answer to how things stand can break besides: it is wrong when it passes over what stands today.
 HOW_IT_STANDS = "how_it_stands"
 #: The kinds of short answer that something passed over makes wrong: an order of a doctor, what stands today.
-WEIGHS_TODAY = {HOW_IT_STANDS, "to_be_met"}
+TO_BE_MET = "to_be_met"
+WEIGHS_TODAY = {HOW_IT_STANDS, TO_BE_MET}
 
 FOR_SOMEBODY_ELSE = re.compile("\u201c[^\u201d]{25,}\u201d|\"[^\"\\n]{25,}\"")
 WORDS_READ_AT_ONCE = 130      # up to here about eight in ten replies served the person well, beyond it four in ten (90 talks rated on 2026-12-26)
@@ -286,7 +295,7 @@ def about_the_whole(text: str, liked: str = "", brief: bool = False, nothing_kno
     """The finding and the claim of each question about the reply as a whole. How they like replies is asked only of those who said it, and the length only of a long one; the words are counted by code,
     since a model counts them badly. Where ``nothing_known`` of their life is in the request, what could only be wrong about it is not asked:
     every question more makes the check slower and doubts a sound reply now and then."""
-    claims = {why: brief_text(brief) for why, brief in ABOUT_THE_WHOLE.items() if not (nothing_known and why in OF_THEIR_LIFE) and (not plain or why in OF_A_PLAIN_ONE or (why == OVERLOOKED and WEIGHS_TODAY & set(kind)))}
+    claims = {why: brief_text(brief) for why, brief in ABOUT_THE_WHOLE.items() if not (nothing_known and why in OF_THEIR_LIFE) and (not plain or why in OF_A_PLAIN_ONE or (why == OVERLOOKED and TO_BE_MET in kind))}
     if brief and sum(sentence.endswith("?") for sentence in sentences_of(FOR_SOMEBODY_ELSE.sub("", text))) > 1:
         claims[MANY_QUESTIONS] = brief_text("one_worker_check_questions")
     if liked.strip():

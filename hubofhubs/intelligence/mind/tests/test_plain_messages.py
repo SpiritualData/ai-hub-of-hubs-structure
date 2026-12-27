@@ -24,12 +24,13 @@ def test_a_plain_order_or_question_gets_its_short_brief_and_only_the_checks_it_c
     assert OVERLOOKED in asked_of_the_whole("3.", brief=True) and set(asked_of_the_whole("3.", plain=True)) == set(OF_A_PLAIN_ONE)
 
 
-def test_a_question_how_things_stand_gets_its_own_short_brief_and_is_asked_what_it_passes_over():
+def test_a_question_how_things_stand_gets_its_own_short_brief_and_only_the_checks_it_can_break():
     model = Model(calls(("find_list", {})), says("You are on course: 3 of 5 are done."))
     model.holds = '["how_it_stands"]'
     run("How is it going?", model, reader=Reader(whole_life=True))
     assert "how things of theirs stand" in shown(model, 0) and "Answer as a wise friend would" not in shown(model, 0)
-    assert set(asked_of_the_whole("On course.", brief=True, plain=True, kind=(HOW_IT_STANDS,))) == {*OF_A_PLAIN_ONE, OVERLOOKED}
+    assert set(asked_of_the_whole("On course.", brief=True, plain=True, kind=(HOW_IT_STANDS,))) == set(OF_A_PLAIN_ONE)
+    assert OVERLOOKED in asked_of_the_whole("I hear you.", brief=True, plain=True, kind=("to_be_met",))
 
 
 def test_a_plain_orders_reply_comes_with_the_change_or_is_its_receipt_and_is_written_when_the_change_failed_or_more_was_said():
