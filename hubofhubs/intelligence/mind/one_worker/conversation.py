@@ -137,9 +137,13 @@ class Conversation:
         return user_message("\n\n".join(part for part in (record.view(), closed_list(self.operations), brief, self.their_words(record)) if part))
 
     def their_words(self, record: RequestRecord) -> str:
-        """Their message again after a long brief, since the language of what is read last is the one a reply slips into. Empty where the brief is short."""
+        """Their message again after a long brief, since the language of what is read last is the one a reply slips into. Empty where the brief is short.
+        The very last line tells a model that thinks before it speaks to begin at once: measured on two captured rounds, it takes 27 seconds down to 10 and 9 down to 2, for the same plan."""
         words = record.asked.words.strip()
-        return f"{brief_text('one_worker_their_words')}\n\u201c{words}\u201d" if self.reader.whole_life and 0 < len(words) <= WORDS_AGAIN else ""
+        if not self.reader.whole_life:
+            return ""
+        again = f"{brief_text('one_worker_their_words')}\n\u201c{words}\u201d" if 0 < len(words) <= WORDS_AGAIN else ""
+        return "\n\n".join(part for part in (again, brief_text("one_worker_at_once") if self.reader.waits else "") if part)
 
     def deliver(self, record: RequestRecord, note: str = "") -> None:
         """Add what the record holds that the model has not seen: results of its calls first, then what the person added, then ``note``."""
