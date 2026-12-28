@@ -72,7 +72,7 @@ def one_worker_parts(turn: Turn, ask: Callable[[str], str], reader: Reader = Rea
     def check(record: RequestRecord, text: str) -> List[Finding]:
         plain = needs_no_look(held)
         weighs = reader.whole_life and not plain
-        return check_reply(record, text, conversation.operations, reading, ask, reader.private_roots, reader.liked, weighs, held, plain, second if weighs and not changed(record) and conversation.waited() < TIME_FOR_A_SECOND_READER else None)      # a second reader knows their life, and such an answer holds none of it
+        return check_reply(record, text, conversation.operations, reading, ask, reader.private_roots, reader.liked, weighs, held, plain, second if weighs and not conversation.plain_order and not changed(record) and conversation.waited() < TIME_FOR_A_SECOND_READER else None)      # a second reader knows their life, and the answer to an order, done or refused, holds none of it
     return Parts(conversation.decide, conversation.write, check,
                  lambda said, changes, standards: not_asked_for(said, changes, judge, ask, standards), expects)
 
