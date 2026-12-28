@@ -122,7 +122,7 @@ def pages_read(record: RequestRecord) -> List[str]:
 
 def unlinked_pages(record: RequestRecord, text: str) -> List[Finding]:
     """A reply that public pages were read for and that links none of them: the reader can't look up what it rests on. A reply that only asks rests on nothing yet."""
-    pages = pages_read(record)
+    pages = [] if any(r.effect != READS and r.state == DONE for r in record.receipts) else pages_read(record)      # after a change the reply rests on what was done, not on a page read beside it
     linked = {normalize_url_for_match(trim_url(url)) for url in extract_urls(text)}
     if not pages or linked & {normalize_url_for_match(url) for url in pages} or all(s.endswith("?") for s in sentences_of(text)):
         return []
