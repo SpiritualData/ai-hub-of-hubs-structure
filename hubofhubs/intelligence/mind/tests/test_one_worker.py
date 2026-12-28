@@ -468,6 +468,15 @@ def test_a_message_that_holds_more_than_the_words_quoted_for_its_changes_is_not_
     assert response.text.startswith("That sounds hard.")
 
 
+def test_a_change_alone_never_answers_a_message_that_weighs_their_life():
+    words = "I want to be calmer. I shout too much."
+    def change():
+        return calls(("add_item", {"title": "Be calmer", "their_words": words, "else_said": ""}))
+    model = Model(change(), says("That is a kind thing to want. Tonight, go quieter instead of louder."))
+    response, _ = run(words, model, reader=Reader(whole_life=True))
+    assert response.text.startswith("That is a kind thing to want.") and len(model.given) > 1      # the receipt goes back to the worker, which writes
+
+
 def test_a_second_reader_says_once_what_would_help_more_and_is_silent_when_nothing_would():
     from hubofhubs.intelligence.mind.one_worker.check import WOULD_HELP_MORE, read_as_they_would
     assert [f.why for f in read_as_they_would("their days", "Run on Sunday.", lambda prompt: "Say who waits for them at noon.")] == [WOULD_HELP_MORE + "Say who waits for them at noon."]

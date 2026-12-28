@@ -76,7 +76,8 @@ class Conversation:
         got = got or self.next_turn()
         if got.calls:
             told = told_beside(got.calls, self.by_tool)
-            settled = bool(told) or settles(got.calls, self.by_tool, record.asked.words, self.plain_order)
+            unanswered = self.whole_life and not self.plain_order and not got.text.strip()      # receipts alone answer an order, never somebody whose life is being weighed
+            settled = bool(told) or settles(got.calls, self.by_tool, record.asked.words, self.plain_order) and not unanswered
             beside = self.clean(told or got.text) if settled and self.reader.whole_life else ""      # written with the calls, so that it costs no turn of its own
             return Decision(tuple(step_of(call, self.by_tool) for call in got.calls), reply=beside, settled=settled, by_itself=self.by_itself)
         return Decision(reply=self.clean(got.text), by_itself=self.by_itself)

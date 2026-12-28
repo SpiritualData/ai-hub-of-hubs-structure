@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- A message that weighs somebody's life is answered in words: the receipt of a change is no longer the whole reply.
+- A doubt about whether something is possible for them is read with their whole life in view, however much feeling it carries.
+
 ## 0.7.31 (2026-12-27)
 
 - A reply goes out without any address that nothing in the record holds.
