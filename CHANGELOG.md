@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## 0.7.31 (2026-12-27)
+
+- A reply goes out without any address that nothing in the record holds.
+- Offering to record how things stand reads the newest notes and logs first.
+- A day or week the person names is the one a change is filed in, also when little of it is left.
+- Asked what it would try, the worker proposes that one change alone.
+- A report that something said to be made is not there is read as being about the person's records.
+
 ## 0.7.30 (2026-12-27)
 
 - A run that stopped short says so in one plain sentence (`request_flow_OUT_OF_TIME`, `request_flow_OUT_OF_ROUNDS`), with no internal names.
