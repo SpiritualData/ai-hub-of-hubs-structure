@@ -33,6 +33,8 @@ WHOLE_LIFE = "one_worker_whole_life"
 INSTEAD = "one_worker_instead"
 #: The one of them whose changes bring their reply with them.
 PLAIN_ORDER = "plain_order"
+#: The one of them whose answer what they wrote before can overturn (a note that a date no longer holds), so it is not given without it.
+HOW_IT_STANDS = "how_it_stands"
 #: The one of them that the system's own documentation answers.
 ABOUT_THE_APP = "about_the_app"
 #: Characters of a message, and of the one before it, that the documentation is searched for.
@@ -118,6 +120,7 @@ class Conversation:
             self.tools = [tool_of(op, True) for op in self.by_tool.values()]
         self.by_itself = needs_no_look(held)
         self.whole_life = not self.by_itself
+        self.by_itself = self.by_itself and HOW_IT_STANDS not in held      # still the short brief, and what is found of theirs is waited for
         self.transcript.append(self.first_message(record, whole_life_text(WHOLE_LIFE if self.whole_life else INSTEAD, self.reader, held)))
         if found is not None:
             self.transcript.append(found.as_message())
