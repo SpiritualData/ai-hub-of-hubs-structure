@@ -353,6 +353,7 @@ def what_can_be_done(record: RequestRecord, operations: Sequence[Operation]) -> 
     lines = [f"- {op.name}: {meaning_of(op)}" for op in operations if op.open and op.name in called]
     others = ", ".join(op.name for op in operations if op.open and op.name not in called)
     lines += [f"Also open: {others}"] if others else []
+    lines += [f"Always so: {op.always}" for op in operations if op.always]
     return "CAN BE DONE HERE\n" + "\n".join(lines) if lines else ""
 
 

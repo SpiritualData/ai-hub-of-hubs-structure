@@ -37,6 +37,7 @@ class Operation:
     proposable: bool = False                    # a change the AI may put before the person unasked: the system shows it with its values and makes it only after their yes (its ``hold``)
 
     explains_itself: bool = False               # a read of the system's own documentation for a question, given in its first required input
+    always: str = ""                            # a limit that holds whether or not it is called, so that a reply may state it
 
     def __post_init__(self) -> None:
         if self.effect not in EFFECTS:
