@@ -12,6 +12,7 @@ from dataclasses import dataclass, field, replace
 from typing import Any, Callable, Mapping, Optional, Protocol, Sequence, Tuple
 
 from hubofhubs.body.hands.system_operations.interface import SystemOperating
+from hubofhubs.intelligence.critical_thinking.response_quality.link_guard import evidence_urls, normalize_url_for_match, trim_url
 from hubofhubs.body.hands.system_operations.words import ALREADY_SO, DONE, FAILED, HANDED_ON, NEEDS_A_YES, READS, REFUSED, UNKNOWN, WAITING, Operation, Receipt
 from hubofhubs.intelligence.mind.request_record import FORM, TRUTH, Asked, Finding, RequestRecord, Version, without_shown
 from hubofhubs.world.model_plumbing.scope import ScopedThreadPoolExecutor
@@ -194,10 +195,26 @@ def respond_to_request(asked: Asked, system: SystemOperating, parts: Parts, limi
     if stopped:
         record = record.received((Receipt(GO_ON, REFUSED, why=f"{stopped}, so what is not in this record was not done: the reply does not open by saying it is done, and says in plain words what is left"),))
     record = write_reply(record, parts, limits, reply_beside(record, decision) or what_receipts_say(record, decision, operations), host, began)
-    lines, text = kept(), record.reply().text
+    lines, text = kept(), only_seen_links(record, record.reply().text, operations)
     if lines and settles == "settled_now":      # the reply was written before it was known what would be kept
         text = specified.fitting(text, lines)
     return Response(text, record, stopped, **({"offered": lines} if settles == "settled_offered" else {"kept": lines}))
+
+
+MARKED_LINK = re.compile(r"\[([^\]\n]+)\]\((https?://[^\s)]+)\)")
+BARE_LINK = re.compile(r"(?<!\]\()https?://[^\s)\]>\"]+")
+
+
+def only_seen_links(record: RequestRecord, text: str, operations: Sequence[Operation] = ()) -> str:
+    """The reply as it goes out, without any address that neither the record nor an operation holds: the words of a link stay, the address goes. A model now and then writes a likely
+    address from memory, and a reply can leave with the check still objecting to it, or with no time left to check a second writing."""
+    seen = evidence_urls("\n".join([record.view(), *(f"{o.does} {o.closed_because or ''}" for o in operations)]))
+
+    def known(url: str) -> bool:
+        return normalize_url_for_match(trim_url(url)) in seen
+
+    text = MARKED_LINK.sub(lambda found: found.group(0) if known(found.group(2)) else found.group(1), text)
+    return BARE_LINK.sub(lambda found: found.group(0) if known(found.group(0)) else found.group(0)[len(trim_url(found.group(0))):], text)
 
 
 def write_reply(record: RequestRecord, parts: Parts, limits: Limits, ready: str = "", host: Host = QuietHost(), began: Optional[float] = None) -> RequestRecord:

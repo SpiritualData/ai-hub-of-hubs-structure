@@ -327,3 +327,12 @@ def test_what_only_puts_something_before_the_person_needs_no_asking_for():
         return ["they did not ask"] * len(changes)
     response, _, _ = run("The timer is broken", [Decision((Step("draft_report", {}, "The timer is broken"),), settled=True)], shop=Reporting(), not_asked_for=forbids)
     assert response.text.startswith("The report is below")
+
+
+def test_an_address_nothing_holds_leaves_the_reply_and_its_words_stay():
+    from hubofhubs.intelligence.mind.request_flow import only_seen_links
+    from hubofhubs.intelligence.mind.request_record import Asked, RequestRecord
+
+    record = RequestRecord(Asked("See https://quest-docs.example/plans for me"))
+    reply = "Candles [cure in two weeks](https://made-up.example/cure), see [plans](https://quest-docs.example/plans) or https://made-up.example/x."
+    assert only_seen_links(record, reply) == "Candles cure in two weeks, see [plans](https://quest-docs.example/plans) or ."
