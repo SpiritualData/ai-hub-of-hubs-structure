@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 0.7.30 (2026-12-27)
+
+- A run that stopped short says so in one plain sentence (`request_flow_OUT_OF_TIME`, `request_flow_OUT_OF_ROUNDS`), with no internal names.
+- The worker begins at once with at most four unasked changes, called a proposal.
+
 ## 0.7.29 (2026-12-26)
 
 - Somebody who says that what they want is not for them, or hopes that something large of theirs is on its way, is answered with their whole life in view, no longer with a quick word. A wish written at a place that says what it is about is no bare wish (`Asked.subject`).
