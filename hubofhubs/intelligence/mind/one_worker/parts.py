@@ -2,6 +2,7 @@
 and ``not_asked_for`` judges each change on what was said alone."""
 from __future__ import annotations
 
+import logging
 from dataclasses import dataclass
 from functools import partial
 from typing import Any, Callable, List, Optional, Tuple
@@ -19,6 +20,8 @@ from hubofhubs.world.model_plumbing.scope import ScopedThreadPoolExecutor
 from hubofhubs.world.model_plumbing.vendor_model_caller.tool_calling import user_message
 from hubofhubs.world.model_plumbing.via_vendor import ViaVendor
 
+
+log = logging.getLogger(__name__)
 
 #: Seconds after which a finished reply is no longer read by a second reader, who adds 6 to 9 seconds. With 8 here none of the replies that weigh a life had one, and 9 of 13 lives
 #: were served well against 11 with one; with 40 and up to three changes it was 8 (2026-12-26). So one reader, one change, and none for somebody who has already waited long.
@@ -72,7 +75,9 @@ def one_worker_parts(turn: Turn, ask: Callable[[str], str], reader: Reader = Rea
     def check(record: RequestRecord, text: str) -> List[Finding]:
         plain = needs_no_look(held)
         weighs = reader.whole_life and not plain
-        return check_reply(record, text, conversation.operations, reading, ask, reader.private_roots, reader.liked, weighs, held, plain, second if weighs and not conversation.plain_order and not changed(record) and conversation.waited() < TIME_FOR_A_SECOND_READER else None)      # a second reader knows their life, and the answer to an order, done or refused, holds none of it
+        ask_a_second = bool(weighs and not conversation.plain_order and not changed(record) and conversation.waited() < TIME_FOR_A_SECOND_READER)      # a second reader knows their life, and the answer to an order, done or refused, holds none of it
+        log.info("second reader %s: kind %s, plain order %s, waited %.1fs", "asked" if ask_a_second else "not asked", held, conversation.plain_order, conversation.waited())
+        return check_reply(record, text, conversation.operations, reading, ask, reader.private_roots, reader.liked, weighs, held, plain, second if ask_a_second else None)
     return Parts(conversation.decide, conversation.write, check,
                  lambda said, changes, standards: not_asked_for(said, changes, judge, ask, standards), expects)
 
