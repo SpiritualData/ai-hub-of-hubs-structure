@@ -68,6 +68,7 @@ class Limits:
     steps_at_once: int = 8
     rewrites: int = 1
     reads_over_for: float = float("inf")      # seconds after which a reply that was written again goes out unread: no further version follows it, so reading it only keeps the person waiting
+    betters_for: float = float("inf")      # seconds after which a reply with nothing wrong in it is not written again to be better: writing and reading it takes 4 to 6 seconds more
 
 
 @dataclass(frozen=True)
@@ -245,6 +246,8 @@ def write_reply(record: RequestRecord, parts: Parts, limits: Limits, ready: str 
                 return record.version(sure, ())
             record = record.version(better, tuple(parts.check(record, better)))
             return record.version(sure, ()) if record.versions[-1].findings else record
+        if began is not None and time.monotonic() - began > limits.betters_for and all(finding.optional for finding in record.versions[-1].findings):
+            break
     return record
 
 

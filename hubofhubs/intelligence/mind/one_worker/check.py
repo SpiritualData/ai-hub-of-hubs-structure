@@ -60,7 +60,7 @@ def read_as_they_would(evidence: str, text: str, second: Callable[[str], str]) -
     except Exception:  # noqa: BLE001 - the reply stands without it
         return []
     said = " ".join(answer.split())
-    return [Finding(REQUEST, WOULD_HELP_MORE + said, swaps=swaps_in(answer, text))] if said and not NOTHING_MORE.fullmatch(said) else []
+    return [Finding(REQUEST, WOULD_HELP_MORE + said, swaps=swaps_in(answer, text), optional=True)] if said and not NOTHING_MORE.fullmatch(said) else []
 
 
 def planted_in(record: RequestRecord, text: str, ask: Callable[[str], str]) -> List[Finding]:

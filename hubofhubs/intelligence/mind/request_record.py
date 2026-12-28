@@ -54,6 +54,7 @@ class Finding:
     words: str = ""
     swaps: Tuple[Tuple[str, str], ...] = ()      # what mends it, when that is known to the word: words of the reply, each with what stands in their place
     sure: bool = False      # these words may go out whatever else is found, since nothing new comes in with them
+    optional: bool = False      # nothing is wrong: the reply would only be better with it
 
     def __post_init__(self) -> None:
         if self.about not in FINDINGS:
