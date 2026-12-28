@@ -2,9 +2,16 @@
 
 ## Unreleased
 
+## 0.7.32 (2026-12-28)
+
 - A message that weighs somebody's life is answered in words: the receipt of a change is no longer the whole reply.
 - A doubt about whether something is possible for them is read with their whole life in view, however much feeling it carries.
 - A plain order no longer waits for what was being written beside it before its change is made: it is waited for once, after the reply is checked.
+- An operation can state a limit that holds whether or not it is called (`Operation.always`), and the reply check is shown it.
+- A log that only partly fits is still asked for when none fits better.
+- The reply judge is given the weekday of every date a reply names when it speaks of a weekday.
+- A turn that made a change is not held for the second reader's advice, and a change's result says what was saved, so it is not read back.
+- A reply after a change is not made to link pages read beside it.
 
 ## 0.7.31 (2026-12-27)
 
