@@ -167,6 +167,14 @@ def right_weekdays(text: str, today: Any, said: str = "") -> str:
     return "".join(out) + (text or "")[last:]
 
 
+def calendar_of(text: str, today: Any) -> str:
+    """The weekday of every date ``text`` names, when it speaks of a weekday at all, for whoever judges what it says of them ("January 5, so the first Sunday" is wrong only by the calendar)."""
+    if not any(name in (text or "") for name in WEEKDAYS):
+        return ""
+    lines = dict.fromkeys(f"{day.day} {day:%B %Y} is a {WEEKDAYS[day.weekday()]}." for _, _, day in stated_days(text, today))
+    return "THE CALENDAR\n" + "\n".join(lines) if lines else ""
+
+
 RELATIVE_TO_EVENT = re.compile(
     r"(?<!\d)(?P<n>\d{1,3})\s+days?\s+(?P<dir>before|after)\s+(?P<event>[A-Za-z][A-Za-z' ]{2,30}?)\s*\((?P<when>[^()]{3,25})\)",
     re.IGNORECASE)

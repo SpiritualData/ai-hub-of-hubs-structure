@@ -10,7 +10,7 @@ from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Set, 
 from hubofhubs.body.hands.system_operations.words import DONE, READS, Operation, Receipt
 from hubofhubs.intelligence.critical_thinking.decision_check.interface import ClaimJudging
 from hubofhubs.intelligence.critical_thinking.response_quality.citations import dois_in, unlisted_dois
-from hubofhubs.intelligence.critical_thinking.response_quality.date_arithmetic import day_count_errors, event_offset_errors, right_weekdays
+from hubofhubs.intelligence.critical_thinking.response_quality.date_arithmetic import calendar_of, day_count_errors, event_offset_errors, right_weekdays
 from hubofhubs.intelligence.critical_thinking.response_quality.em_dash_free import remove_em_dashes
 from hubofhubs.intelligence.critical_thinking.response_quality.figure_grounding import SENTENCE_END, cut_unsupported
 from hubofhubs.intelligence.critical_thinking.response_quality.link_detect import extract_urls
@@ -218,7 +218,9 @@ def doubted(record: RequestRecord, text: str, operations: Sequence[Operation], j
     as soon as it has them. Sentences and questions are asked apart: in one call the questions were passed over one time in four, since the sentences took the attention (44 of 60 faulty
     replies found, against 60 of 60 apart, and no sound one doubted either way). A sentence that ``passed`` in an earlier version is not judged again. Judging the sentences in groups of
     three was wrong more often (measured on the reply cases). ``figures``: what code already doubts, read once more with the sentences."""
-    sentences, evidence = sentences_of(text), evidence_for(record, operations)
+    today = day_of(record.asked.now)
+    sentences = sentences_of(text)
+    evidence = "\n\n".join(part for part in (evidence_for(record, operations), calendar_of(text, today) if today else "") if part)
     unjudged = has_nothing_to_judge(record, sentences, text)
     sentences = [] if unjudged else [sentence for sentence in sentences if sentence not in passed]
     questions = [] if unjudged else list(asked_of_whole)
