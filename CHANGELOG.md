@@ -4,6 +4,7 @@
 
 - A message that weighs somebody's life is answered in words: the receipt of a change is no longer the whole reply.
 - A doubt about whether something is possible for them is read with their whole life in view, however much feeling it carries.
+- A plain order no longer waits for what was being written beside it before its change is made: it is waited for once, after the reply is checked.
 
 ## 0.7.31 (2026-12-27)
 

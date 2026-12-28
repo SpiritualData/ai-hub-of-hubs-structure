@@ -128,7 +128,7 @@ class Specified(Protocol):
     """The specifications of the work this request belongs to (``specify-what-work-settles`` bound to one place). Neither ever raises."""
 
     def bearing(self, request: str, settles: str = "settled_now") -> str: ...            # what they hold that bears on the request, and who sees to what it settles
-    def beside(self, said: Mapping[str, Any], settles: str = "settled_now") -> Callable[[], Tuple[str, ...]]: ...      # specify what was settled, or put it up for their yes, while the reply is made: called, it gives the lines; its ``drop`` writes nothing more
+    def beside(self, said: Mapping[str, Any], settles: str = "settled_now") -> Callable[[], Tuple[str, ...]]: ...      # specify what was settled, or put it up for their yes, while the reply is made: called, it gives the lines; its ``stop`` writes nothing more, and ``drop`` also waits for what is being written
     def fitting(self, reply: str, kept: Sequence[str]) -> str: ...                       # the reply without what denies that these were kept
 
 
@@ -153,7 +153,7 @@ def respond_to_request(asked: Asked, system: SystemOperating, parts: Parts, limi
     """Answer one request: decide, carry out, and decide again on what came back, until the reply can be written; then write it and check it. With ``specified`` the request is answered
     from what is specified already, and what it settles for later is specified beside it. Where changes wait for their yes, it is offered to them like any other change. ``beside`` gives what else of
     theirs bears on it, found while the work goes on (``FoundBeside``): it comes with the first results, or sends a reply that was made without it back once. A message that is complete in itself needs none."""
-    settles, kept = "", tuple
+    settles, kept, left = "", tuple, tuple      # ``left``: waits for what was already being written when the settling was stopped
     if specified is not None:
         settles = "" if asked.only_talk else "settled_offered" if asked.changes_wait else "settled_now"
         asked = replace(asked, specified=specified.bearing(asked.words, settles))
@@ -170,8 +170,8 @@ def respond_to_request(asked: Asked, system: SystemOperating, parts: Parts, limi
         decision = parts.decide(record, operations)
         record = record.meant(decision.meaning)
         if decision.by_itself and settles:
-            kept.drop()      # it is not waited for either: reading a bare "yes, do it" for what holds later kept one person 34 seconds for a change made in 6
-            settles, kept = "", tuple
+            kept.stop()      # reading a bare "yes, do it" for what holds later kept one person 34 seconds for a change made in 6
+            left, settles, kept = kept.drop, "", tuple      # what is being written is waited for after the reply is made, not before the change the person asked for
         before = len(record.receipts)
         if decision.steps:
             record = carry_out(decision.steps, record, operations, system, parts, limits, host)
@@ -191,11 +191,13 @@ def respond_to_request(asked: Asked, system: SystemOperating, parts: Parts, limi
     if stopped == STOPPED_BY_PERSON:
         if settles:
             kept.drop()      # what is not written yet is not written any more
+        left()
         return Response("", record, stopped)
     if stopped:
         record = record.received((Receipt(GO_ON, REFUSED, why=f"{stopped}, so what is not in this record was not done: the reply does not open by saying it is done, and says in plain words what is left"),))
     record = write_reply(record, parts, limits, reply_beside(record, decision) or what_receipts_say(record, decision, operations), host, began)
     lines, text = kept(), only_seen_links(record, record.reply().text, operations)
+    left()
     if lines and settles == "settled_now":      # the reply was written before it was known what would be kept
         text = specified.fitting(text, lines)
     return Response(text, record, stopped, **({"offered": lines} if settles == "settled_offered" else {"kept": lines}))

@@ -139,6 +139,7 @@ def test_an_order_or_a_question_and_nothing_more_leaves_nothing_to_specify_and_i
     class Specifications:
         def __init__(self):
             self.dropped = 0
+            self.order = []
 
         def bearing(self, request, settles=""):
             return ""
@@ -146,7 +147,8 @@ def test_an_order_or_a_question_and_nothing_more_leaves_nothing_to_specify_and_i
         def beside(self, said, settles=""):
             def lines():
                 return ("What is wrong today: no oil.",)
-            lines.drop = lambda: setattr(self, "dropped", self.dropped + 1)
+            lines.stop = lambda: self.order.append("stop")
+            lines.drop = lambda: (self.order.append("wait"), setattr(self, "dropped", self.dropped + 1))
             return lines
 
         def fitting(self, reply, kept):
@@ -157,6 +159,35 @@ def test_an_order_or_a_question_and_nothing_more_leaves_nothing_to_specify_and_i
         model.holds = holds
         parts = one_worker_parts(model.turn, model.ask, Reader(whole_life=True))
         assert respond_to_request(Asked("yes, add it", person="p1"), Shop(), parts, specified=held).kept == kept and held.dropped == (not kept)
+        assert held.order == ([] if kept else ["stop", "wait"])
+
+
+def test_what_is_already_being_written_is_waited_for_after_a_plain_orders_reply_is_checked_and_not_before_its_change():
+    seen = []
+
+    class Writing:
+        def bearing(self, request, settles=""):
+            return ""
+
+        def beside(self, said, settles=""):
+            def lines():
+                return ()
+            lines.stop = lambda: seen.append("stop")
+            lines.drop = lambda: seen.append("wait")
+            return lines
+
+        def fitting(self, reply, kept):
+            return reply
+
+    class Seen(Shop):
+        def carry_out(self, *given):
+            seen.append("change")
+            return super().carry_out(*given)
+
+    model = Model(calls(("add_item", {"title": "Oil", "their_words": "add oil", "else_said": "", "told_when_done": ""})))
+    model.holds = '["plain_order"]'
+    respond_to_request(Asked("add oil", person="p1"), Seen(), one_worker_parts(model.turn, model.ask, Reader(whole_life=True)), specified=Writing())
+    assert seen == ["stop", "change", "wait"]
 
 
 def test_what_is_found_beside_the_work_comes_with_the_first_results_and_is_never_waited_for_by_a_plain_order():

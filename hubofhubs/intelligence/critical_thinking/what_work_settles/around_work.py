@@ -108,8 +108,12 @@ class Beside:
             log.warning("what was settled is still being written, and is not told beside this reply")
             return ()
 
-    def drop(self) -> Tuple[str, ...]:
+    def stop(self) -> None:
+        """Start to write nothing more, without waiting for what is being written."""
         self.dropped.set()
+
+    def drop(self) -> Tuple[str, ...]:
+        self.stop()
         return self() if self.noticed.is_set() else ()
 
 
