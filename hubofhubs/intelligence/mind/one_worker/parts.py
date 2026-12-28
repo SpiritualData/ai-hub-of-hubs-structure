@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from functools import partial
 from typing import Any, Callable, List, Optional, Tuple
 
+from hubofhubs.body.hands.system_operations.words import DONE, READS
 from hubofhubs.intelligence.critical_thinking.decision_check.interface import ClaimJudging
 from hubofhubs.intelligence.critical_thinking.decision_check.failures_named import FailuresNamed
 from hubofhubs.intelligence.mind.one_worker.asked_for import not_asked_for
@@ -22,6 +23,11 @@ from hubofhubs.world.model_plumbing.via_vendor import ViaVendor
 #: Seconds after which a finished reply is no longer read by a second reader, who adds 6 to 9 seconds. With 8 here none of the replies that weigh a life had one, and 9 of 13 lives
 #: were served well against 11 with one; with 40 and up to three changes it was 8 (2026-12-26). So one reader, one change, and none for somebody who has already waited long.
 TIME_FOR_A_SECOND_READER = 20.0
+
+
+def changed(record: RequestRecord) -> bool:
+    """Whether the request made a change: it was asked for and is quick to say, so it is not held for a second reader's advice."""
+    return any(receipt.effect != READS and receipt.state == DONE for receipt in record.receipts)
 
 
 @dataclass(frozen=True)
@@ -66,7 +72,7 @@ def one_worker_parts(turn: Turn, ask: Callable[[str], str], reader: Reader = Rea
     def check(record: RequestRecord, text: str) -> List[Finding]:
         plain = needs_no_look(held)
         weighs = reader.whole_life and not plain
-        return check_reply(record, text, conversation.operations, reading, ask, reader.private_roots, reader.liked, weighs, held, plain, second if weighs and conversation.waited() < TIME_FOR_A_SECOND_READER else None)      # a second reader knows their life, and such an answer holds none of it
+        return check_reply(record, text, conversation.operations, reading, ask, reader.private_roots, reader.liked, weighs, held, plain, second if weighs and not changed(record) and conversation.waited() < TIME_FOR_A_SECOND_READER else None)      # a second reader knows their life, and such an answer holds none of it
     return Parts(conversation.decide, conversation.write, check,
                  lambda said, changes, standards: not_asked_for(said, changes, judge, ask, standards), expects)
 
