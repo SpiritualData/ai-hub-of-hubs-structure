@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 0.7.34 (2026-12-29)
+
+- A change refused because its words were not the person's says to copy them exactly.
+- Card builder measurements recorded since 0.7.33.
+
 ## 0.7.33 (2026-12-29)
 
 - `Limits.betters_for`: a late reply with nothing wrong in it is not written again to be better.
