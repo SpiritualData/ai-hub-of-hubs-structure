@@ -171,13 +171,13 @@ The table below is generated from the specifications. Names lead, each part says
 | Read files within a folder | Use the best tool of each category | 0 | 0 | 0 | none | `read-files-within-a-folder` |
 | Edit files as asked | Use the best tool of each category | 2 | 2 | 10 | 2026-10-30 | `edit-files-as-asked` |
 | Operate connected systems | Use the best tool of each category | 10 | 2 | 64 | 2026-10-30 | `operate-connected-systems` |
-| Delegate work to agent sessions | Use the best tool of each category | 7 | 1 | 64 | 2026-10-30 | `delegate-work-to-agent-sessions` |
+| Delegate work to agent sessions | Use the best tool of each category | 7 | 1 | 66 | 2026-10-30 | `delegate-work-to-agent-sessions` |
 | Run commands safely | Use the best tool of each category | 1 | 0 | 7 | 2026-10-30 | `run-commands-safely` |
 | Execute actions in the model's format | Use the best tool of each category | 1 | 1 | 6 | 2026-11-10 | `execute-actions-in-the-models-format` |
 | Send model calls through one path | Bring in the outside world | 0 | 0 | 0 | none | `send-model-calls-through-one-path` |
 | Choose a model for each tier | Send model calls through one path | 0 | 0 | 0 | none | `choose-a-model-for-each-tier` |
 | Call a vendor's model | Send model calls through one path | 0 | 0 | 0 | none | `call-a-vendors-model` |
-| Keep recommendations current | Bring in the outside world | 3 | 2 | 17 | 2026-10-30 | `keep-recommendations-current` |
+| Keep recommendations current | Bring in the outside world | 3 | 2 | 19 | 2026-10-30 | `keep-recommendations-current` |
 | Report research freshness | Keep recommendations current | 0 | 0 | 0 | none | `report-research-freshness` |
 | Align with the people served | the hub | 0 | 0 | 0 | none | `align-with-the-people-served` |
 | Act as a representative | Align with the people served | 0 | 0 | 0 | none | `act-as-a-representative` |
@@ -238,5 +238,5 @@ The table below is generated from the specifications. Names lead, each part says
 | Ask the question that matters most | Decide when to ask a person | 0 | 0 | 0 | none | `ask-the-question-that-matters-most` |
 | Understand next focus | Prioritize what competes for attention | 0 | 0 | 0 | none | `understand-next-focus` |
 
-79 areas and 536 researched candidates in all; every area is listed in [../reference/registry.md](../reference/registry.md).
+79 areas and 540 researched candidates in all; every area is listed in [../reference/registry.md](../reference/registry.md).
 <!-- seats:end -->

@@ -143,7 +143,7 @@ The file is generated: run `python3 scripts/status.py` and never edit between th
 | agent_verify | Checking a run's work and undoing it | compared | keep | none | Claude Code checkpointing; Anthropic long-running harness pattern; Aider commit per edit; Agentless validation | 6 | 1 | 2026-10-30 |
 | agent_bench | Choosing a harness by measured results | compared | keep | none | SWE-bench Verified bash-only (Vals); Terminal-Bench 2.0; Aider polyglot; SWE-bench Pro; Holistic Agent Leaderboard | 6 | 8 | 2026-10-30 |
 | science_run_analysis | Designing and running analyses on data with code | compared | adopt | none | K-Dense Scientific Agent Skills; ToolUniverse; Biomni; Edison Analysis; AstaBench and Asta agents; ScienceAgentBench; Jupyter AI; E2B code interpreter | 9 | 0 | 2026-10-30 |
-| agent_workbenches | Tools that run or steer many coding-agent sessions for a person or a team, and skill collections for them | compared | watch | none | T3 Code; CowAgent; cc-switch; SoduWork; agent-autoloop; dsh-superagent-prototype; agent_skills (Jane Street) | 12 | 0 | 2026-11-21 |
+| agent_workbenches | Tools that run or steer many coding-agent sessions for a person or a team, and skill collections for them | compared | watch | none | T3 Code; CowAgent; cc-switch; SoduWork; agent-autoloop; dsh-superagent-prototype; agent_skills (Jane Street) | 14 | 0 | 2026-11-21 |
 
 ### Run commands safely (`run-commands-safely`)
 
@@ -162,7 +162,7 @@ The file is generated: run `python3 scripts/status.py` and never edit between th
 | Area | Serves | Status | Call | Built on | Candidates | Findings | Public evidence rows | Researched |
 |---|---|---|---|---|---|---|---|---|
 | evals | Measuring and selecting between implementations | compared | coexist | esoi (evolvable-structure Python tools) | Inspect AI; promptfoo; DeepEval; DSPy and GEPA | 6 | 0 | 2026-10-30 |
-| model_pricing | Knowing current model prices, limits and capabilities | compared | adopt | tier_prices.csv (hand-kept, sourced) | models.dev; LiteLLM price list; Artificial Analysis API | 5 | 0 | 2026-10-30 |
+| model_pricing | Knowing current model prices, limits and capabilities | compared | adopt | tier_prices.csv (hand-kept, sourced) | models.dev; LiteLLM price list; Artificial Analysis API | 7 | 0 | 2026-10-30 |
 | context_benchmarks | Public case sets for judging context arms | compared | keep | none | LongMemEval; DolphinBench; MemoryBench; CORE-Bench; ContextBench; GraphRAG-Bench | 6 | 0 | 2026-10-30 |
 
 ### Decide when to ask a person (`decide-when-to-ask-a-person`)
