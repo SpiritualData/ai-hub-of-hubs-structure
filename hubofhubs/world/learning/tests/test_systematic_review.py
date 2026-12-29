@@ -113,7 +113,7 @@ def test_quick_opens_its_top_three_pages_and_an_unreadable_page_stays_a_snippet(
             opened.append(url)
             return super().fetch(url, **k)
     got = SystematicReview(RegistryScan(), Counting(), Web(), None).review("which terminal UI libraries are adoptable", "adopt or build", weight="quick", today=DAY, intent_id="terminal")
-    assert len(opened) == 3 and len(set(opened)) == 3
+    assert len(opened) == 4 and len(set(opened)) == 4        # three read, and the one unreadable page (oldkit) whose place went to the next hit
     verified = [i["verified"] for i in got["items"]]
     assert verified.count("snippet") == len(verified) - len([v for v in verified if v != "snippet"]) and any(v != "snippet" for v in verified)
 
@@ -122,6 +122,19 @@ def test_quick_opens_its_top_three_pages_and_an_unreadable_page_stays_a_snippet(
             return SimpleNamespace(kind="error", text="")
     again = SystematicReview(RegistryScan(), Unreadable(), Web(), None).review("which terminal UI libraries are adoptable", "adopt or build", weight="quick", today=DAY, intent_id="terminal")
     assert {i["verified"] for i in again["items"]} == {"snippet"} and "a page could not be opened" in again["investigation"]["limitations"]
+
+
+def test_an_unreadable_page_gives_its_place_to_the_next_hit():
+    tried = []
+
+    class FirstFails(Science):
+        def fetch(self, url, **k):
+            tried.append(url)
+            if len(tried) == 1:
+                return SimpleNamespace(kind="error", text="")
+            return Observation(kind="read", text="This page says MIT license and is maintained.")
+    got = SystematicReview(RegistryScan(), FirstFails(), Web(), None).review("which terminal UI libraries are adoptable", "adopt or build", weight="quick", today=DAY, intent_id="terminal")
+    assert len(tried) == 4 and len([i for i in got["items"] if i["verified"] != "snippet"]) == 3
 
 
 def test_a_web_page_the_scholarly_arm_refuses_is_read_directly_and_counts_as_opened():
@@ -136,7 +149,7 @@ def test_a_web_page_the_scholarly_arm_refuses_is_read_directly_and_counts_as_ope
         return "" if "blog" in url else "This page says MIT license and is maintained."
     got = SystematicReview(RegistryScan(), DoiOnly(), Web(), None, read_page=page).review("which terminal UI libraries are adoptable", "adopt or build", weight="quick",
                                                                                           today=DAY, intent_id="terminal")
-    assert len(read) == 3 and any(i["verified"] != "snippet" for i in got["items"])
+    assert len(read) == 4 and any(i["verified"] != "snippet" for i in got["items"])
     assert "a page could not be opened" in got["investigation"]["limitations"]        # the page that read empty stays a snippet and is named
 
 

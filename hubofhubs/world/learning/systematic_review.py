@@ -224,7 +224,9 @@ class SystematicReview:
             (rest if hit["candidate"] in seen_names else first).append(n)
             seen_names.add(hit["candidate"])
         pages: Dict[int, str] = {}
-        for n in (first + rest)[:budget] if budget else []:
+        for n in (first + rest)[:2 * budget]:                  # a page that cannot be read gives its place to the next hit, with at most twice the budget tried
+            if len(pages) >= budget:
+                break
             try:
                 page = self.science.fetch(kept[n]["url"], focus=question)
                 text = str(getattr(page, "text", "") or "") if getattr(page, "kind", "") != "error" else ""
