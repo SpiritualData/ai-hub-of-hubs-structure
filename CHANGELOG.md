@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Chat briefs: a day asked to be cleared is settled item by item in one proposal; a plain answer that leaves a gap ends with what to do about it; the second reader also looks for a missing closing figure, moment or cost; where nobody else here has an aim, a case from elsewhere is told only as its page tells it.
+- The presumption check also catches a sentence that allows ahead of time for a slip; the second reader also catches a reply that has the person ask for what a page already answers.
 
 ## 0.7.34 (2026-12-29)
 
