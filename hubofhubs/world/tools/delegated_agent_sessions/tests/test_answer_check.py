@@ -34,6 +34,12 @@ def test_the_check_is_given_only_the_original_input_and_the_answer():
     assert "garden" not in system
 
 
+def test_notes_for_a_later_run_are_not_judged_as_the_answer():
+    seen = []
+    check.judge(ASKED, "One sentence.\n\n=== FUTURE CONTEXT (for similar requests) ===\n- a note", lambda system, prompt: seen.append(prompt) or GOOD)
+    assert "One sentence." in seen[0] and "FUTURE CONTEXT" not in seen[0] and "a note" not in seen[0]
+
+
 def test_what_is_seen_to_beside_the_session_is_told_to_the_check():
     seen = []
     record = check.run_round(ASKED, "The answer text.", lambda system, prompt: seen.append(prompt) or GOOD, resume=None, apart="The rule is kept beside the answer.")

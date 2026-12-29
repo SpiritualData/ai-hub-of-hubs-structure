@@ -107,10 +107,18 @@ def parse_verdict(raw: Any) -> Optional[Dict[str, Any]]:
             "passed": all(p["met"] for p in parts) and about and not invents}
 
 
+def without_memory_block(answer: str) -> str:
+    """``answer`` without the notes for a later run that a worker may be asked to end with: nobody reads them as the answer, so a limit on its length
+    or form does not cover them."""
+    at = answer.rfind("\n=== FUTURE CONTEXT")
+    return answer[:at].rstrip() if at >= 0 else answer
+
+
 def judge(original_input: str, answer: str, ask: Callable[[str, str], str], apart: str = "", holds: str = "") -> Optional[Dict[str, Any]]:
     """One call: the verdict on ``answer`` against ``original_input`` (see ``parse_verdict``), or None when there is nothing to judge or the call or its reply failed.
     ``ask(system, prompt)`` returns the reply text. ``apart`` says which parts are seen to beside the session, so that they are not asked of it; ``holds``, what the person settled earlier for this work."""
-    if not str(original_input or "").strip() or not str(answer or "").strip():
+    answer = without_memory_block(str(answer or ""))
+    if not str(original_input or "").strip() or not answer.strip():
         return None
     try:
         reply = ask(SYSTEM, PROMPT.format(request=clip(original_input, INPUT_LIMIT), answer=clip(answer, ANSWER_LIMIT), holds=HOLDS.format(holds=clip(holds, HOLDS_LIMIT)) if holds else "", apart=f"SEEN TO APART FROM THE ANSWER:\n{apart}\nWhere a rule bears on what was to be made now, make two parts of it: \"what was made now follows it\", judged like any other part, and \"it holds for later\". Only the second is seen to in this way: give it \"apart\": true.\n\n" if apart else ""))
