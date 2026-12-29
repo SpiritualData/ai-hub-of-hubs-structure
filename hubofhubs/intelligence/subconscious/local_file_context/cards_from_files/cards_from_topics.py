@@ -7,7 +7,8 @@ files by structure and keep to a size cap (``cap`` files per card, a file in one
 ``{subject, files}``; the default is the committed history of the topic cases of propose-cards-from-files, which ends before every test case). The
 subjects of the commits that changed a group's files together are written into its description: a topic named in the words people
 used when they changed it.
-``ImportGraphTopicCards`` groups files that import each other, read from the source in the folder it is handed.
+``ImportGraphTopicCards`` groups files that import each other, read from the source in the folder it is handed. Its cards list the
+most imported file first and show one line per file as the summary; the description keeps the fuller text for ranking.
 
 Both give the files no group holds folder-sized cards (``backfill``), so every file is reachable. Neither calls a model.
 """
@@ -17,6 +18,8 @@ import ast
 import hashlib
 import json
 import posixpath
+import re
+from collections import Counter
 from pathlib import Path
 from typing import Any, Dict, List, Mapping, Optional, Sequence
 
@@ -30,6 +33,8 @@ CARD_CAP = 8            # files in one topic card
 MIN_SUPPORT = 2         # commits a pair of files must have changed in together
 SUBJECTS_PER_CARD = 6   # commit subjects written into a card
 MAX_COMMIT_FILES = 30   # a commit with more files is a sweep and links nothing
+LINE_CHARS = 160        # of a file's first docstring sentence, in a card summary
+SENTENCE_END = re.compile(r"(?<=[.:;])\s")
 
 
 def topic_cards(root: Path, groups: Sequence[Sequence[str]], prefix: str, said: Optional[Mapping[int, List[str]]] = None) -> List[Dict[str, Any]]:
@@ -43,6 +48,16 @@ def topic_cards(root: Path, groups: Sequence[Sequence[str]], prefix: str, said: 
             card["description"] = " ".join([card["description"]] + said[number]).strip()
         cards.append(card)
     return cards
+
+
+def opening_line(root: Path, path: str) -> str:
+    """``path`` with the first sentence of its module docstring, at most ``LINE_CHARS`` characters of it: the line a reader is shown."""
+    try:
+        doc = ast.get_docstring(ast.parse((root / path).read_text(encoding="utf-8", errors="replace"))) or ""
+    except (SyntaxError, OSError):
+        doc = ""
+    sentence = SENTENCE_END.split(" ".join(doc.split()), maxsplit=1)[0][:LINE_CHARS]
+    return f"{path}: {sentence}" if sentence else path
 
 
 def load_history(path: Path) -> List[Dict[str, Any]]:
@@ -121,7 +136,8 @@ def imported_files(root: Path, path: str, by_module: Mapping[str, str]) -> List[
 @implementation("propose-cards-from-files", "import_graph_topic_cards")
 class ImportGraphTopicCards:
     """Topic cards from the import graph: files that import each other are one card (at most ``cap`` files, a file in one card), the
-    most connected pairs first; files that import nothing in the corpus get folder cards when ``backfill`` is true."""
+    most connected pairs first; files that import nothing in the corpus get folder cards when ``backfill`` is true. A card lists its
+    most imported file first (only the first files of the first card are seen at a glance) and its summary is one line per file."""
     REQUIRES = ()
 
     def __init__(self, cap: int = CARD_CAP, backfill: bool = True):
@@ -131,15 +147,20 @@ class ImportGraphTopicCards:
         base = Path(root)
         by_module = {module_name(f): f for f in files}
         weights: Dict[Any, float] = {}
+        importers: Counter = Counter()
         for path in files:
             for other in set(imported_files(base, path, by_module)):
                 if other != path:
+                    importers[other] += 1
                     add_pair(weights, path, other, 1.0 + (0.5 if posixpath.dirname(path) == posixpath.dirname(other) else 0.0))
         groups = agglomerate(weights, self.cap)
         listed = {f for group in groups for f in group}
         cards = topic_cards(base, groups, "imports")
         if self.backfill:
             cards += topic_cards(base, folder_chunks([f for f in files if f not in listed], self.cap), "folder")
+        for card in cards:
+            card["files"].sort(key=lambda entry: -importers[entry["path"]])   # stable: equally imported files keep the group's order
+            card["summary"] = " ".join(opening_line(base, entry["path"]) for entry in card["files"])
         return cards
 
     def changed(self, root: str, cards: Mapping[str, Mapping[str, Any]]) -> List[str]:

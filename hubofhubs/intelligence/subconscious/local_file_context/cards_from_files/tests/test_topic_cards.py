@@ -185,3 +185,13 @@ def test_the_saved_build_is_refused_on_another_corpus(corpus):
     from hubofhubs.intelligence.subconscious.local_file_context.cards_from_files import cards_dataset
     with pytest.raises(cards_dataset.DatasetError):
         file_arms.LlmTopicCards(provider=None, saved_build=True, pin=dict(pinned.read_pin(), qar_commit="deadbeef"))
+
+
+def test_import_cards_put_the_most_imported_file_first_and_show_one_line_per_file(tmp_path):
+    (tmp_path / "a_caller.py").write_text('"""Calls the shared helper. A second sentence that is not shown."""\nimport shared\n\ndef greet():\n    """Says hello."""\n')
+    (tmp_path / "b_caller.py").write_text("import shared\n")
+    (tmp_path / "shared.py").write_text('"""The shared helper."""\n')
+    [card] = topic_arms.ImportGraphTopicCards().build(str(tmp_path), ["a_caller.py", "b_caller.py", "shared.py"], {})
+    assert card["files"][0]["path"] == "shared.py"
+    assert "a_caller.py: Calls the shared helper." in card["summary"]
+    assert "Says hello" not in card["summary"] and "Says hello" in card["description"]   # the ranking text keeps what the line drops
