@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Chat briefs: a day asked to be cleared is settled item by item in one proposal; a plain answer that leaves a gap ends with what to do about it; the second reader also looks for a missing closing figure, moment or cost; where nobody else here has an aim, a case from elsewhere is told only as its page tells it.
+
 ## 0.7.34 (2026-12-29)
 
 - A change refused because its words were not the person's says to copy them exactly.
