@@ -30,7 +30,7 @@ The file is generated: run `python3 scripts/status.py` and never edit between th
 | Area | Serves | Status | Call | Built on | Candidates | Findings | Public evidence rows | Researched |
 |---|---|---|---|---|---|---|---|---|
 | intents | Keeping the intent hierarchy and choosing which representative acts | compared | coexist | none | Agent Skills specification; A2A protocol; OpenAI Agents SDK; Claude Agent SDK; semantic-router | 10 | 0 | 2026-10-30 |
-| agent_orchestration | Planning, gathering and answering a request in a bounded loop | compared | coexist | none | Pydantic AI; LangGraph; OpenAI Agents SDK; Google ADK; Microsoft Agent Framework; Claude Agent SDK | 15 | 0 | 2026-10-30 |
+| agent_orchestration | Planning, gathering and answering a request in a bounded loop | compared | coexist | none | Pydantic AI; LangGraph; OpenAI Agents SDK; Google ADK; Microsoft Agent Framework; Claude Agent SDK | 16 | 0 | 2026-10-30 |
 | structured_output | Getting a model's decision back as valid structured data | compared | adopt | none | Anthropic structured outputs; Instructor; Outlines; BAML | 4 | 0 | 2026-10-30 |
 | prompt_optimization | Improving prompts by measured metric | compared | coexist | none | GEPA; DSPy | 2 | 0 | 2026-10-30 |
 | model_providers | Calling any model vendor with tier fallback | compared | coexist | none | Bifrost; OpenRouter; Vercel AI Gateway; Portkey gateway; any-llm; LiteLLM | 10 | 2 | 2026-10-30 |
@@ -81,7 +81,7 @@ The file is generated: run `python3 scripts/status.py` and never edit between th
 |---|---|---|---|---|---|---|---|---|
 | injection_defense | Untrusted text and tool output must not steer the agent or leak data | compared | coexist | untrusted-content framing in adapters/remote_files_adapter.py and planner prompt rules (core/planner_context.py), no classifier, no data-flow control | ProtectAI deberta-v3-base-prompt-injection-v2; Llama Prompt Guard 2; PIGuard; LlamaFirewall; Azure Prompt Shields; Google Model Armor; OpenAI Guardrails; Microsoft Agent Framework FIDES; CaMeL | 16 | 1 | 2026-10-30 |
 | guardrails | Policy rails around inputs, outputs and actions | compared | keep | reply guards (hubofhubs/critique, evaluation/components/reply_guards) are product checks, not safety rails | NeMo Guardrails; Guardrails AI; gpt-oss-safeguard; Llama Guard 4; Qwen3Guard | 4 | 0 | 2026-10-30 |
-| run_supervision | Watching a run and sending at most one small signal | compared | keep | hubofhubs/intelligence/mind/delegation/overseer/risk.py (297 lines) engine plus core/overseer.py and orchestrator_oversee.py (425 lines), five signals | Claude Code auto mode classifier; LlamaFirewall AlignmentCheck; Patronus Percival | 4 | 5 | 2026-10-30 |
+| run_supervision | Watching a run and sending at most one small signal | compared | keep | hubofhubs/intelligence/mind/delegation/overseer/risk.py (297 lines) engine plus core/overseer.py and orchestrator_oversee.py (425 lines), five signals | Claude Code auto mode classifier; LlamaFirewall AlignmentCheck; Patronus Percival | 5 | 5 | 2026-10-30 |
 | secrets_hygiene | Keeping secrets and real identifiers out of public code | compared | coexist | esoi.hygiene scanner in the esoi library, 35-case keep_secrets_out set | Gitleaks | 2 | 0 | 2026-10-30 |
 
 ### Bring in the outside world (`bring-in-the-outside-world`)
@@ -122,7 +122,7 @@ The file is generated: run `python3 scripts/status.py` and never edit between th
 
 | Area | Serves | Status | Call | Built on | Candidates | Findings | Public evidence rows | Researched |
 |---|---|---|---|---|---|---|---|---|
-| browser_use | Operating web pages and screens | compared | adopt | none | Playwright MCP; Browser Use; Stagehand; Anthropic computer use tool | 8 | 0 | 2026-10-30 |
+| browser_use | Operating web pages and screens | compared | adopt | none | Playwright MCP; Browser Use; Stagehand; Anthropic computer use tool | 10 | 0 | 2026-10-30 |
 | mcp_gateway | Central auth, routing and audit when several consumers share MCP servers | compared | watch | none | agentgateway; IBM ContextForge; LiteLLM MCP Gateway; Docker MCP Gateway; MetaMCP; Obot; Microsoft mcp-gateway; mozilla-ai mcpd | 8 | 0 | 2026-10-30 |
 | mcp_registry | Finding and vetting MCP servers | builds_on | adopt | Official MCP Registry | Smithery; PulseMCP; Glama; Docker MCP Catalog | 5 | 0 | 2026-10-30 |
 | mcp_client | Speaking MCP to a server from QAR | builds_on | keep | Model Context Protocol Python SDK | FastMCP; Pydantic AI; Claude Code native MCP client | 4 | 0 | 2026-10-30 |

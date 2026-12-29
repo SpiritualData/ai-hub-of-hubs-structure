@@ -10,7 +10,7 @@ with no candidate judged above 0 scores 1: nothing was missed.
 ``judgements.jsonl`` keeps every model call (role, prompt, reply, cost, model) and caches by prompt, so a rerun spends nothing on what was asked; ``runs.csv`` keeps one row per finder
 per run. The model is the hub's fast tier on the operator's Claude CLI login. Spend is counted from what the CLI reports and the run stops past ``--stop-usd``.
 
-    PYTHONPATH=.:../evolvable-structure/implementations/python python3 evaluation/find_applicable_solution/run.py [--jobs N] [--stop-usd 10]
+    PYTHONPATH=.:../evolvable-structure/implementations/python python3 evaluation/find_applicable_solution/run.py [--jobs N] [--stop-usd 10] [--regrade TIER]
 """
 from __future__ import annotations
 
@@ -19,6 +19,7 @@ import csv
 import datetime
 import hashlib
 import json
+import random
 import subprocess
 import sys
 import threading
@@ -214,13 +215,68 @@ def sha(repo: str) -> str:
     return subprocess.run(["git", "-C", str(sn.REPOS[repo]), "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
 
 
+def graded(done: Sequence[Dict[str, Any]], labels: Dict[str, Dict[str, float]], key: str) -> List[float]:
+    """The score of the finder ``key`` on each job of ``done`` against ``labels`` (``{job: {candidate: likelihood}}``), for the jobs ``labels`` holds."""
+    return [score_job(d["found"].get(key, []), labels[d["id"]]) for d in done if d["id"] in labels and key in d["found"]]
+
+
+def paired(a: Sequence[float], b: Sequence[float], draws: int = 10000) -> Dict[str, Any]:
+    """The mean of ``a - b`` over the same jobs with its 95 percent bootstrap interval (fixed seed) and the jobs each side wins."""
+    diff = [x - y for x, y in zip(a, b)]
+    rng = random.Random(0)
+    means = sorted(sum(rng.choice(diff) for _ in diff) / len(diff) for _ in range(draws))
+    return {"jobs": len(diff), "difference": round(sum(diff) / len(diff), 4), "interval": [round(means[int(draws * 0.025)], 4), round(means[int(draws * 0.975)], 4)],
+            "wins": sum(x > 1e-9 for x in diff), "losses": sum(x < -1e-9 for x in diff)}
+
+
+def regrade(tier: str, jobs: int, stop_usd: float) -> Dict[str, Any]:
+    """A second grader for the last full run: the first judge's stored prompts (the same candidates, in the same order) are asked of the model of ``tier``, which took no part in
+    finding, and the finders of that run are scored against its labels. The finders are not run again. Written to ``summary_regrade.json``."""
+    from hubofhubs.intelligence.subconscious.focus_context.judge import fast_ask
+    done = json.loads((HERE / "summary.json").read_text())["per_job"]
+    done = done[:jobs] if jobs else done
+    records = [json.loads(line) for line in (HERE / "judgements.jsonl").read_text().splitlines()]
+    spend = Spend(stop_usd)
+    calls = Calls(spend)
+    calls.base = fast_ask(tier, on_usage=lambda c, i, o: setattr(calls.seen, "usage", (c, i, o)))
+    calls.model = getattr(calls.base, "model", "")
+
+    def one(d: Dict[str, Any]) -> Tuple[str, Dict[str, float]]:
+        candidates = [{"id": i} for i in d["labels"]]
+        used = {i: rec["A"]["likelihood"] for i, rec in d["labels"].items() if "A" in rec}
+        for rec in records:      # the prompt whose stored reply gave the labels of the run
+            if rec["role"] == "A" and rec["job"] == d["id"]:
+                read = applicability.read_reply(rec["reply"], candidates)
+                if used and {i: r["likelihood"] for i, r in read.items()} == used:
+                    got = applicability.read_reply(calls.ask_for("C", d["id"])(rec["prompt"]), candidates)
+                    return d["id"], {i: r["likelihood"] for i, r in got.items()}
+        return d["id"], {}
+
+    labels = {i: lab for i, lab in run_parallel([(lambda d=d: one(d)) for d in done], WIDTH) if lab}
+    keys = sorted({k for d in done for k in d["found"]})
+    plain = "fused_similarity||purpose"
+    both = [(labels[d["id"]].get(i), rec["A"]["likelihood"]) for d in done if d["id"] in labels for i, rec in d["labels"].items() if "A" in rec]
+    both = [(c, a) for c, a in both if c is not None]
+    out = {"tier": tier, "model": calls.model, "jobs": len(labels), "calls_this_run": spend.calls, "cost_usd_this_run": round(spend.cost, 4),
+           "agreement_with_first_judge_on_pass_bar": round(sum((c >= applicability.PASS_BAR) == (a >= applicability.PASS_BAR) for c, a in both) / len(both), 3),
+           "scores": {k: round(sum(graded(done, labels, k)) / len(graded(done, labels, k)), 4) for k in keys if graded(done, labels, k)},
+           "against_plain": {k: paired(graded(done, labels, k), graded(done, labels, plain)) for k in keys if k.endswith("|purpose") and k != plain},
+           "jobs_with_applicable": sum(any(v >= applicability.PASS_BAR for v in lab.values()) for lab in labels.values()), "labels": labels}
+    (HERE / "summary_regrade.json").write_text(json.dumps(out, indent=1) + "\n")
+    return out
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
+    parser.add_argument("--regrade", default="", help="grade the last full run again with the model of this tier (no finder is run); --jobs N takes its first N jobs")
     parser.add_argument("--jobs", type=int, default=0, help="run only the first N jobs of each kind (a pilot)")
     parser.add_argument("--kind", default="", help="run only the jobs of this kind (solution, function or vision, the consumer fixture); the summary is then written to summary_<kind>.json")
     parser.add_argument("--stop-usd", type=float, default=10.0)
     parser.add_argument("--note", default="")
     args = parser.parse_args()
+    if args.regrade:
+        print(json.dumps({k: v for k, v in regrade(args.regrade, args.jobs, args.stop_usd).items() if k != "labels"}, indent=1))
+        return
     cases = json.loads((HERE / "cases.json").read_text())
     if args.kind:
         cases = [c for c in cases if c["kind"] == args.kind]

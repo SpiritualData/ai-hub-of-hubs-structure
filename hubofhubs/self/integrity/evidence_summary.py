@@ -348,6 +348,8 @@ HUB_TREE = (
     ("measurement-harness", "verify-system-integrity"), ("scripted-check", "verify-system-integrity"), ("labelled-answer-check", "verify-system-integrity"), ("reference-set-check", "verify-system-integrity"), ("resource-metering", "verify-system-integrity"), ("real-use-replay", "verify-system-integrity"), ("outcome-observation", "verify-system-integrity"), ("second-reading", "verify-system-integrity"), ("public-evidence", "verify-system-integrity"), ("parent-confirmation", "verify-system-integrity"), ("when-metrics-are-run", "verify-system-integrity"), ("measure-measurement-quality", "verify-system-integrity"), ("measure-likelihood-calibration", "verify-system-integrity"), ("build-a-world-for-a-request-to-act-on", "verify-system-integrity"),
     ("form-a-prompt-from-its-solution", "send-model-calls-through-one-path"), ("select-knowledge-for-a-slot", "send-model-calls-through-one-path"), ("rate-a-prompt-solution", "send-model-calls-through-one-path"), ("write-a-prompt-solution-spec", "send-model-calls-through-one-path"), ("specification-writing", "send-model-calls-through-one-path"), ("get-the-data-for-named-slots", "send-model-calls-through-one-path"), ("migrate-a-prompt-to-a-solution", "send-model-calls-through-one-path"), ("brief-a-worker-session", "send-model-calls-through-one-path"), ("form-a-compact-prompt-from-its-solution", "send-model-calls-through-one-path"),
     ("read-from-a-connected-source", "operate-connected-systems"), ("write-through-mcp", "operate-connected-systems"),
+    ("carry-out-a-systems-operations", "operate-connected-systems"), ("gather-context-for-problems", "prepare-information-for-the-mind"),
+    ("offer-one-thing-unasked", "surface-useful-information-unasked"), ("ask-the-question-that-matters-most", "decide-when-to-ask-a-person"), ("understand-next-focus", "prioritize-what-competes-for-attention"),
 )
 #: A solution with one of these ids is a hub seat, and its name is the part's name.
 HUB_SEATS = tuple(sid for sid, _inside in HUB_TREE)
@@ -382,7 +384,7 @@ def unmeasured_block(config: Config, registry: Registry, root: Path) -> str:
         part = hub_part(sol) if sol else ""
         if not part:
             continue
-        if not sol.get("interface_name") or not sol.get("implementations"):
+        if not sol.get("implementations") or not (sol.get("interface_name") or sol.get("selected")):
             empty.append(part)      # a seat defined and empty: it has no arm (its interface may be declared) and no check yet
             continue
         top = not tree[sid] or not tree[tree[sid]]      # a container or a second-level part; the parts nested under them are listed through their arms

@@ -125,7 +125,7 @@ The table below is generated from the specifications. Names lead, each part says
 | Make integrations accessible to the AI | Fit the hub to a system | 0 | 0 | 0 | none | `make-integrations-accessible-to-the-ai` |
 | Answer requests with practiced operations | Fit the hub to a system | 0 | 0 | 0 | none | `answer-requests-with-practiced-operations` |
 | Turn a request into a response | the hub | 0 | 0 | 0 | none | `turn-a-request-into-a-response` |
-| Plan and respond to a request | Turn a request into a response | 7 | 1 | 58 | 2026-10-30 | `plan-and-respond-to-a-request` |
+| Plan and respond to a request | Turn a request into a response | 7 | 1 | 59 | 2026-10-30 | `plan-and-respond-to-a-request` |
 | Merge context into one view | Plan and respond to a request | 0 | 0 | 0 | none | `merge-context-into-one-view` |
 | Plan a request into pieces | Plan and respond to a request | 0 | 0 | 0 | none | `plan-a-request-into-pieces` |
 | Gate a piece before it is handed on | Plan and respond to a request | 0 | 0 | 0 | none | `gate-a-piece-before-it-is-handed-on` |
@@ -161,7 +161,7 @@ The table below is generated from the specifications. Names lead, each part says
 | Keep milestones measurable | Think critically about a request | 0 | 0 | 0 | none | `keep-milestones-measurable` |
 | Pass requests through every relevant solution | Think critically about a request | 0 | 0 | 0 | none | `pass-requests-through-every-relevant-solution` |
 | Ground conversations in structure | Think critically about a request | 0 | 0 | 0 | none | `ground-conversations-in-structure` |
-| Signal risks before risky steps | Turn a request into a response | 4 | 4 | 26 | 2026-10-30 | `signal-risks-before-risky-steps` |
+| Signal risks before risky steps | Turn a request into a response | 4 | 4 | 27 | 2026-10-30 | `signal-risks-before-risky-steps` |
 | Watch the structure | Signal risks before risky steps | 0 | 0 | 0 | none | `watch-the-structure` |
 | Start standing work when due | Turn a request into a response | 0 | 0 | 0 | none | `start-standing-work-when-due` |
 | Bring in the outside world | the hub | 7 | 1 | 38 | 2026-10-30 | `bring-in-the-outside-world` |
@@ -170,7 +170,7 @@ The table below is generated from the specifications. Names lead, each part says
 | Search the web | Use the best tool of each category | 0 | 0 | 0 | none | `search-the-web` |
 | Read files within a folder | Use the best tool of each category | 0 | 0 | 0 | none | `read-files-within-a-folder` |
 | Edit files as asked | Use the best tool of each category | 2 | 2 | 10 | 2026-10-30 | `edit-files-as-asked` |
-| Operate connected systems | Use the best tool of each category | 10 | 2 | 62 | 2026-10-30 | `operate-connected-systems` |
+| Operate connected systems | Use the best tool of each category | 10 | 2 | 64 | 2026-10-30 | `operate-connected-systems` |
 | Delegate work to agent sessions | Use the best tool of each category | 7 | 1 | 64 | 2026-10-30 | `delegate-work-to-agent-sessions` |
 | Run commands safely | Use the best tool of each category | 1 | 0 | 7 | 2026-10-30 | `run-commands-safely` |
 | Execute actions in the model's format | Use the best tool of each category | 1 | 1 | 6 | 2026-11-10 | `execute-actions-in-the-models-format` |
@@ -232,6 +232,11 @@ The table below is generated from the specifications. Names lead, each part says
 | Form a compact prompt from its solution | Send model calls through one path | 0 | 0 | 0 | none | `form-a-compact-prompt-from-its-solution` |
 | Read from a connected source | Operate connected systems | 0 | 0 | 0 | none | `read-from-a-connected-source` |
 | Write through MCP | Operate connected systems | 0 | 0 | 0 | none | `write-through-mcp` |
+| Carry out a system's operations | Operate connected systems | 0 | 0 | 0 | none | `carry-out-a-systems-operations` |
+| Gather context for problems | Prepare information for the Mind | 0 | 0 | 0 | none | `gather-context-for-problems` |
+| Offer one thing unasked | Surface useful information unasked | 0 | 0 | 0 | none | `offer-one-thing-unasked` |
+| Ask the question that matters most | Decide when to ask a person | 0 | 0 | 0 | none | `ask-the-question-that-matters-most` |
+| Understand next focus | Prioritize what competes for attention | 0 | 0 | 0 | none | `understand-next-focus` |
 
-79 areas and 532 researched candidates in all; every area is listed in [../reference/registry.md](../reference/registry.md).
+79 areas and 536 researched candidates in all; every area is listed in [../reference/registry.md](../reference/registry.md).
 <!-- seats:end -->

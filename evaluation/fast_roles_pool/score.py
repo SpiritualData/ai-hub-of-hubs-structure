@@ -99,7 +99,8 @@ def score_folder_case(fn, case):
 
 def score_case(fn, case):
     row = score_folder_case(fn, case) if case["kind"] == "folder_pick" else score_prompt_case(fn, case)
-    return dict(row, ok=bool(row["ok"]), role=case["role"], kind=case["kind"], wrong_yes=bool(row.get("wrong_yes")),
+    # Every case carries a score: a graded folder pick keeps its own, a right-or-wrong one is 1 or 0. ESOI scores a run only when all its cases have one.
+    return dict(row, ok=bool(row["ok"]), score=row.get("score", float(bool(row["ok"]))), role=case["role"], kind=case["kind"], wrong_yes=bool(row.get("wrong_yes")),
                 note="" if row["ok"] else "label differs")
 
 
