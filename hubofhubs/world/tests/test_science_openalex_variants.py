@@ -5,6 +5,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from hubofhubs.world.science.openalex_keywords import OpenAlexKeywords, OpenAlexKeywordsModel, keyword_query  # noqa: E402
+from hubofhubs.world.science.openalex import MAX_PER_PAGE  # noqa: E402
+from hubofhubs.world.science.openalex_dense import OpenAlexDense  # noqa: E402
 from hubofhubs.world.science.openalex_semantic import OpenAlexSemantic  # noqa: E402
 
 BODY = json.loads((Path(__file__).resolve().parents[3] / "tests" / "fixtures" / "openalex_works_search.json").read_text(encoding="utf-8"))
@@ -109,3 +111,22 @@ def test_the_combined_arm_survives_one_failing_arm_and_fails_when_both_fail():
     assert SemanticAndWeb(None, scholarly=Arm(ok), web=Arm(bad)).search("q").hits[0]["title"] == "T"
     assert "summary" in SemanticAndWeb(None, scholarly=Arm(bad), web=Arm(ok)).search("q").text
     assert SemanticAndWeb(None, scholarly=Arm(bad), web=Arm(bad)).search("q").kind == "error"
+
+
+class Embedder:
+    """Stands in for the local embedding model: the text holding ``wanted`` is the one closest to the question."""
+
+    def __init__(self, wanted):
+        self.wanted = wanted
+
+    def embed(self, texts):
+        return [[1.0, 0.0] if i == 0 or self.wanted in text else [0.0, 1.0] for i, text in enumerate(texts)]
+
+
+def test_the_dense_arm_asks_for_the_whole_candidate_set_and_returns_the_closest_first():
+    transport = Transport()
+    titles = [w["title"] for w in OpenAlexSemantic(transport=Transport(), min_interval=0).search(QUESTION).hits]
+    arm = OpenAlexDense(transport=transport, min_interval=0, model=Embedder(titles[-1]))
+    observation = arm.search(QUESTION, max_results=2)
+    assert transport.calls[0]["per_page"] == MAX_PER_PAGE and transport.calls[0]["search.semantic"] == QUESTION
+    assert [h["title"] for h in observation.hits] == [titles[-1], titles[0]]
