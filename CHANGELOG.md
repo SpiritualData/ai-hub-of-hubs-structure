@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+## 0.7.33 (2026-12-29)
+
+- `Limits.betters_for`: a late reply with nothing wrong in it is not written again to be better.
+- A plain order gets no second reader, and the log says whether a reply gets one and why.
+- A question about where things stand reads what the person wrote and the quest's goals first; "what next" names one next action with why.
+- Dates and measures are said from records: a goal is due when its own line says, and a change that runs past a date of theirs says so.
+- A body sign a doctor should see is answered at once, with what their records already say about it.
+- A lasting reply rule said in other words is kept.
+
 ## 0.7.32 (2026-12-28)
 
 - A message that weighs somebody's life is answered in words: the receipt of a change is no longer the whole reply.
