@@ -449,7 +449,7 @@ def quotes_the_person(step: Step, record: RequestRecord, known: Mapping[str, Ope
         return Receipt(step.operation, REFUSED, effect, why="they want to talk it through and nothing changed yet")
     if step.proposed:
         return None if known[step.operation].proposable else Receipt(step.operation, REFUSED, effect, why="this can't be put before them as a proposal; offer it in your reply instead")
-    return None if record.said_by_person(step.words) else Receipt(step.operation, REFUSED, effect, why="the words given for this change are not theirs")
+    return None if record.said_by_person(step.words) else Receipt(step.operation, REFUSED, effect, why="the words given for this change are not theirs; call it again with words copied exactly from their message")
 
 
 def is_new(step: Step, record: RequestRecord, known: Mapping[str, Operation]) -> Optional[Receipt]:
