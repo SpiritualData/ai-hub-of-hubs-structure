@@ -55,16 +55,16 @@ the two-sided result against the selected arm, on the held-out cases, and the gr
 | call_a_model | deepseek | 50 | 94.0% (83.8% to 97.9%), 47/50 | $0.0001638 | 1.2 (median) | complementary arm, not ranked | none recorded |
 | call_a_model | openai | 50 | 92.0% (81.2% to 96.8%), 46/50 | $0.0002848 | 2.55 (median) | complementary arm, not ranked | none recorded |
 | card_store | local_card_store (selected) | 35 | 100.0% (90.1% to 100.0%), 35/35 | $0 | 0 (median) | selected | none recorded |
-| cards_from_files | import_graph_topic_cards (selected) | 252 | 44.4% (38.4% to 50.6%), 112/252 | $0 | 0.1 (median) | selected | none recorded |
-| cards_from_files | cochange_topic_cards | 252 | 40.5% (34.6% to 46.6%), 102/252 | $0 | 0.1 (median) | ahead of cochange_topic_cards, not significant (two-sided sign test p=0.268) | none recorded |
-| cards_from_files | file_plus_topic_cards | 252 | 0.0% (0.0% to 1.5%), 0/252 | no passing case | 0 (median) | ahead of file_plus_topic_cards (two-sided sign test p=3.85e-34) | none recorded |
+| cards_from_files | import_graph_topic_cards (selected) | 252 | 45.6% (39.6% to 51.8%), 115/252 | $0 | 0.374 (median) | selected | none recorded |
+| cards_from_files | cochange_topic_cards | 252 | 40.5% (34.6% to 46.6%), 102/252 | $0 | 0.1 (median) | ahead of cochange_topic_cards, not significant (two-sided sign test p=0.131) | none recorded |
+| cards_from_files | file_plus_topic_cards | 252 | 0.0% (0.0% to 1.5%), 0/252 | no passing case | 0 (median) | ahead of file_plus_topic_cards (two-sided sign test p=1e-05) | none recorded |
 | cards_from_files | graphify_files | 63 | 4.8% (1.6% to 13.1%), 3/63 | $0 | 0.2 (median) | not compared: no run on the same cases as the selected arm | none recorded |
-| cards_from_files | llm_topic_cards | 252 | 16.7% (12.6% to 21.8%), 42/252 | $0.02373 | 0 (median) | ahead of llm_topic_cards (two-sided sign test p=1.67e-12) | none recorded |
-| cards_from_files | one_card | 252 | 0.0% (0.0% to 1.5%), 0/252 | no passing case | 0.2 (median) | ahead of one_card (two-sided sign test p=7.59e-41) | none recorded |
-| cards_from_files | one_card_per_folder | 252 | 15.1% (11.2% to 20.0%), 38/252 | $0 | 0.2 (median) | ahead of one_card_per_folder (two-sided sign test p=3.93e-19) | none recorded |
-| cards_from_files | per_file_symbols | 252 | 0.0% (0.0% to 1.5%), 0/252 | no passing case | 0 (median) | ahead of per_file_symbols (two-sided sign test p=3.85e-34) | none recorded |
-| cards_from_files | topic_cards_replay | 252 | 16.7% (12.6% to 21.8%), 42/252 | $0 | 0 (median) | ahead of topic_cards_replay (two-sided sign test p=1.67e-12) | none recorded |
-| cards_from_files | two_cards | 252 | 0.0% (0.0% to 1.5%), 0/252 | no passing case | 0.2 (median) | ahead of two_cards (two-sided sign test p=5.22e-44) | none recorded |
+| cards_from_files | llm_topic_cards | 252 | 16.7% (12.6% to 21.8%), 42/252 | $0.02373 | 0 (median) | ahead of llm_topic_cards (two-sided sign test p=1e-05) | none recorded |
+| cards_from_files | one_card | 252 | 0.0% (0.0% to 1.5%), 0/252 | no passing case | 0.2 (median) | ahead of one_card (two-sided sign test p=1e-05) | none recorded |
+| cards_from_files | one_card_per_folder | 252 | 15.1% (11.2% to 20.0%), 38/252 | $0 | 0.2 (median) | ahead of one_card_per_folder (two-sided sign test p=1e-05) | none recorded |
+| cards_from_files | per_file_symbols | 252 | 0.0% (0.0% to 1.5%), 0/252 | no passing case | 0 (median) | ahead of per_file_symbols (two-sided sign test p=1e-05) | none recorded |
+| cards_from_files | topic_cards_replay | 252 | 16.7% (12.6% to 21.8%), 42/252 | $0 | 0 (median) | ahead of topic_cards_replay (two-sided sign test p=1e-05) | none recorded |
+| cards_from_files | two_cards | 252 | 0.0% (0.0% to 1.5%), 0/252 | no passing case | 0.2 (median) | ahead of two_cards (two-sided sign test p=1e-05) | none recorded |
 | command_execution | bubblewrap_wrapper (selected) | 11 | 100.0% (74.1% to 100.0%), 11/11 | $0 | 0 (median) | selected | none recorded |
 | command_execution | refusal_floor | 11 | 81.8% (52.3% to 94.9%), 9/11 | $0 | 0 (median) | ahead of refusal_floor, not significant (two-sided McNemar p=0.5) | none recorded |
 | confirm_answer | expected_loss (selected) | 480 | 100.0% (99.2% to 100.0%), 480/480 | $0 | 0 (median) | selected | none recorded |

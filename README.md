@@ -85,11 +85,11 @@ The cards that let the Subconscious recall a folder. Score: The file a task need
 
 | # | Alternative | Result | Cost per case | In use |
 |---|---|---|---|---|
-| 1 | Import Graph Topic Cards | score 0.61, 112 of 252 cases | free | selected |
+| 1 | Import Graph Topic Cards | score 0.61, 115 of 252 cases | free | selected |
 | 2 | Cochange Topic Cards | score 0.58, 102 of 252 cases | free |  |
 | 3 | Topic Cards Replay | score 0.42, 42 of 252 cases | free |  |
 
-9 compared on the same 252 cases; latest run 2026-11-04.
+9 compared on the same 252 cases; latest run 2026-12-29.
 
 #### Models for the tiers: the fast tier
 
