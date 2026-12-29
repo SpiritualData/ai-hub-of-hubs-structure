@@ -189,7 +189,7 @@ def test_the_table_on_disk_is_the_table_recomputed_from_the_registry_for_its_dat
     with rt.TABLE.open(newline="", encoding="utf-8") as handle:
         on_disk = list(csv.DictReader(handle))
     day = on_disk[0]["computed_on"]
-    assert day == DAY and {r["computed_on"] for r in on_disk} == {day}
+    assert {r["computed_on"] for r in on_disk} == {day}
     again = rt.compute_table(day)
     assert [dict(r) for r in on_disk] == [{k: v for k, v in r.items()} for r in again]    # a refreshed registry fails this until write_table(day) is run again
 

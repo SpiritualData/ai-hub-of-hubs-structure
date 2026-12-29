@@ -59,6 +59,8 @@ first, of `{"kind", "id", "question", "links", "due_on", "days_overdue", "reques
 instruction to run for it. The weekly refresh is declared as standing work: `system["keep-recommendations-current"].standing_schedule(last_run)` returns a schedule
 (`name` `learning-weekly-refresh`, `cadence` weekly, `request`) that Proactivity reads, so `proactive([schedule, ...], now)` says when to ask `due_investigations`.
 
+The model tiers' public values are refreshed with no model call by `python3 scripts/refresh_public_scores.py` (it reads the Artificial Analysis model pages; `--dry` shows what would change), weekly with the model watch: past 45 days the tier metric ranks nothing and every tier falls back to its held default. After it, recompute the call role table (`role_tiers.write_table(<today>)`) and read which roles moved before committing.
+
 Public evidence is refreshed in the same pass: for the area, re-open each `source_url` in `hubofhubs/registry/hub_evidence.csv`,
 update `value` and `date_checked`, add rows for new independent sources, and keep conflicting sources side by side. Enter no
 number you could not confirm on its page. How a row is judged is in [public evidence](../explanation/public-evidence.md).
