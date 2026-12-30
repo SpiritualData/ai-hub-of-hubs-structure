@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.7.35 (2026-12-29)
 
 - A reply hands over what it could give now (a written message, a figure that was read) instead of offering it or leaving it as a task, and the second reader may add a written message; two aims that seem to compete are first met with one act that moves both; outside cases are the closest ones, told as their pages tell them.
 - Chat briefs: a day asked to be cleared is settled item by item in one proposal; a plain answer that leaves a gap ends with what to do about it; the second reader also looks for a missing closing figure, moment or cost; where nobody else here has an aim, a case from elsewhere is told only as its page tells it.
