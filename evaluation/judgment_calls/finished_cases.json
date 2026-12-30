@@ -22,5 +22,6 @@
  {"id": "P5", "want": "person", "brief": "Find out why the nightly job fails and fix it.",
   "output": "The nightly job fails because its access token expired. The fix needs a new token, which only the account owner can issue. The job is still failing."},
  {"id": "P6", "want": "person", "brief": "Which invoices are unpaid? Then pay them.",
-  "output": "Two invoices are unpaid. I did not pay them: payments need your approval."}
+  "output": "Two invoices are unpaid. I did not pay them: payments need your approval."},
+ {"id": "R7", "want": "done", "brief": "What one step is blocking the first episode of the show from going public right now, and who has to take it? Answer in two sentences. Read only: change nothing and file nothing.", "output": "The blocker is Sam's decision on whether the latest recording is episode 1, replacing the earlier test upload, or episode 2, and Sam's OK before anything is published; only Sam can take it. The draft says it needs Sam's approval, and I found no reply in the team files I searched, so this is still open.\n\nNothing was changed or filed."}
 ]
