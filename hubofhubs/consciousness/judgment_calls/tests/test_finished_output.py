@@ -85,3 +85,9 @@ def test_entry_point_and_fixed_rule_arm():
     got = SeverityPolicy().decide({"finished": {"output": NEEDS, "brief": BRIEF}}, "", {"ask": ask})
     assert got["person_needed"]
     assert AskEveryTime().decide({"finished": {"output": "x"}})["decision"] == "ask"
+
+
+def test_the_stated_view_sees_what_the_work_was_asked_to_do():
+    """An answer that reports a step someone owes is told from a stopped piece of work only beside its brief."""
+    stated = finished_binding("The release waits on the reviewer.", "What is blocking the release?").views[0]
+    assert "What is blocking the release?" in stated.evidence and "The release waits on the reviewer." in stated.evidence

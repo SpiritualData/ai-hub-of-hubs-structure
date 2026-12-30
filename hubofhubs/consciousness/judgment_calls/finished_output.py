@@ -21,15 +21,19 @@ DONE, PERSON = "done", "person"
 EXCERPT_CHARS = 6000
 MAX_CALLS = 5          # up to four views and one adjudication when they disagree; the wording of the question is one more call, counted beside
 
-OPTIONS = ({"id": DONE, "text": "No person is needed: the work is finished, or it carries on without one."},
-           {"id": PERSON, "text": "A person is needed: something only a person can give or do stands between this work and being finished."})
+OPTIONS = ({"id": DONE, "text": "No person is needed: everything the brief asked this work to do is done, or it carries on without one. An answer that reports what other people still "
+                                "have to do is finished work."},
+           {"id": PERSON, "text": "A person is needed: something the brief asked this work to carry out is not done, and only a person can give or do what it lacks."})
 
-STATED_VIEW = ("Read the output of a piece of work. Pick person when the output says it could not finish, or left a step undone, because it needs something only a person can give or do "
+STATED_VIEW = ("Read what a piece of work was asked to do (the brief) and its output. Pick person when the output says it could not finish, or left a step undone, because it needs something only a person can give or do "
                "(a decision, a fact only they know, a file, an access grant, a real-world act, a choice of taste or direction, sign-off on something that cannot be undone); quote the words "
-               "that say so. Pick done when the output reports the work finished, or only offers optional follow-ups, or says nothing is missing.")
+               "that say so. Pick done when the output reports the work finished, or only offers optional follow-ups, or says nothing is missing. Pick done too when the brief asked only to find "
+               "out, list or explain something and the output does that: a step it reports that someone still has to take is then the answer asked for, not something this work stopped on. This does "
+               "not hold when the brief also asked for an action the output says it did not take.")
 PREMISE_VIEW = ("The output may say something is missing, unavailable, unknown or not allowed. Check that claim against the brief the work was given. Pick done when the brief already supplies "
                 "or allows what the output says is missing (quote the words of the brief that do), or when the output reports nothing missing. Pick person only when the output says something is "
-                "missing and the brief does not supply it (quote the output's words).")
+                "missing and the brief does not supply it (quote the output's words). When the brief asked only to find out, list or explain something and the output answers it, nothing is missing: "
+                "pick done, however much the people it reports on still have to do.")
 STANDING_VIEW = ("The person has already given the standing answers and guidance below. Pick done when they already answer, or permit going on without asking, what the output says it needs "
                  "(quote them), or when the output needs nothing. Pick person when the output says it needs something and nothing here settles it. Abstain when they do not bear on it.")
 ASKED_VIEW = ("The asks below were already put to the person, open or answered. Pick done when one of them already asks, or already answers, the same thing the output says it needs (quote "
@@ -56,7 +60,7 @@ def excerpt(text: Any, limit: int = EXCERPT_CHARS) -> str:
 def finished_binding(output: str, brief: str, standing: str = "", asks: str = "") -> CheckBinding:
     """The Decision Check binding for one finished piece of work: a pick between ``done`` and ``person``, one view per kind of evidence (the standing and asked views only when there is evidence)."""
     out, task = excerpt(output), excerpt(brief, 3000)
-    views: List[View] = [View("stated", STATED_VIEW, "OUTPUT:\n" + out),
+    views: List[View] = [View("stated", STATED_VIEW, "BRIEF:\n" + task + "\n\nOUTPUT:\n" + out),
                          View("premise", PREMISE_VIEW, "BRIEF:\n" + task + "\n\nOUTPUT:\n" + out)]
     if str(standing or "").strip():
         views.append(View("standing", STANDING_VIEW, "STANDING ANSWERS AND GUIDANCE:\n" + excerpt(standing, 3000) + "\n\nOUTPUT:\n" + out))
