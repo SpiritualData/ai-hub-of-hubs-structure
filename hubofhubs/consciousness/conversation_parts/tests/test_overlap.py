@@ -166,3 +166,16 @@ def test_the_thirty_judged_cases_are_possible_under_the_rule():
         wanted = {ident: case["expected"] for ident in case["with_requests"]}
         got = how_it_relates(case["running"], case["request"], case["intent_owner"], judge=Judge(**wanted))
         assert (got.relation, list(got.with_requests)) == (case["expected"], case["with_requests"]), case["name"]
+
+
+def test_the_same_words_to_a_second_ai_are_its_own_ask():
+    from hubofhubs.consciousness.conversation_parts.overlap import how_it_relates
+
+    running = [{"id": "r1", "asker": "u", "ai": "gardener", "text": "how do I keep basil alive"}]
+    request = {"id": "r2", "asker": "u", "ai": "cook", "text": "how do I keep basil alive"}
+    seen = []
+
+    def judge(question):
+        seen.append(question.allowed["r1"])
+        return {"r1": "same"}
+    assert how_it_relates(running, request, judge=judge).relation == "apart" and "same" not in seen[0]

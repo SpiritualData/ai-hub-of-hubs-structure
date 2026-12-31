@@ -162,7 +162,9 @@ def settle(running: Sequence[RunningRequest], request: NewRequest, intent_owner:
         if another_ai(one, request) and one.changing and request.changing and not set(one.changing) & set(request.changing):
             continue
         changeable = may_change(one, request, intent_owner, may_change_running)
-        allowed[one.id] = tuple(r for r in RELATIONS if r not in CHANGING or (changeable and not (r == JOINS and another_ai(one, request))))
+        # Asking a second AI what was asked of the first is its own ask: it is that AI's answer they want.
+        allowed[one.id] = tuple(r for r in RELATIONS if (r not in CHANGING or (changeable and not (r == JOINS and another_ai(one, request))))
+                                and not (r == SAME and another_ai(one, request)))
         open_ones.append(one)
     if not open_ones:
         return Relation()
