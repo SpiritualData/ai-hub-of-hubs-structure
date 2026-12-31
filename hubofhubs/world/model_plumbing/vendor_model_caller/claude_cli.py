@@ -154,6 +154,7 @@ _ONE_SHOT_FLAGS: Dict[str, List[str]] = {
     "--setting-sources": ["--setting-sources", ""],
     "--strict-mcp-config": ["--strict-mcp-config"],
     "--tools": ["--tools", ""],        # no built-in tools AT ALL, so no schemas in the prompt
+    "--no-session-persistence": ["--no-session-persistence"],   # nobody resumes a one-shot call, and kept transcripts filled a disk
     "--effort": ["--effort"],          # presence-probed only; the value is appended in _invoke
 }
 

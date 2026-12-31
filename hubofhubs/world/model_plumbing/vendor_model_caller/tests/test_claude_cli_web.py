@@ -58,6 +58,7 @@ def test_a_pure_completion_still_has_no_tool(monkeypatch):
     provider, seen = run_with(monkeypatch, "ok")
     provider._invoke("hi", model="haiku")
     assert after(seen["cmd"], "--tools") == "" and "--allowed-tools" not in seen["cmd"] and "--max-turns" not in seen["cmd"]
+    assert "--no-session-persistence" in seen["cmd"]      # a one-shot call leaves no transcript on disk
 
 
 def test_a_good_reply_gives_http_results_only_and_counts_usage(monkeypatch):
