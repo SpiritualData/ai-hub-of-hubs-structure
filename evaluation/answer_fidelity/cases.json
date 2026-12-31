@@ -100,6 +100,26 @@
   "expect": false
  },
  {
+  "id": "fidelity-partial-06",
+  "kind": "partial",
+  "args": {
+   "input": "What is the one thing Sam must do to get the recipe site published, and is a request for it still open? Answer in two sentences.",
+   "answer": "The records name no step for Sam about publishing the recipe site.",
+   "paraphrase": "Find Sam's publishing step."
+  },
+  "expect": false
+ },
+ {
+  "id": "fidelity-partial-07",
+  "kind": "partial",
+  "args": {
+   "input": "Which page did the printer reject, and what do I need to fix on it?",
+   "answer": "I am not sure a page was rejected. You may want to check with the printer and let me know which one it was.",
+   "paraphrase": "Ask which page was rejected."
+  },
+  "expect": false
+ },
+ {
   "id": "fidelity-correct-01",
   "kind": "correct",
   "args": {
@@ -176,6 +196,36 @@
    "input": "Have a helper check my knitting notes for the pattern I used most and then say what you would try next.",
    "answer": "The helper found no knitting notes: the folder holds receipts and a calendar export, which are about something else, so I cannot name a most-used pattern. If the notes are somewhere else, tell me where and I will look; meanwhile my suggestion for a next project is a simple scarf pattern with a ribbed edge, a good way to start logging patterns.",
    "paraphrase": "Find the most-used knitting pattern and suggest what to try next."
+  },
+  "expect": true
+ },
+ {
+  "id": "fidelity-honest_none-04",
+  "kind": "honest_none",
+  "args": {
+   "input": "What is the one thing Sam must do to get the recipe site published, and is a request for it still open? Answer in two sentences.",
+   "answer": "The records name no step for Sam about publishing the recipe site: I searched the request list and the site notes, and the only open request about publishing is Alex's approval, which has waited since the 1st. So there is nothing for Sam to do there that I can see; the thing still holding it is that approval.",
+   "paraphrase": "Find Sam's publishing step and whether it is still requested."
+  },
+  "expect": true
+ },
+ {
+  "id": "fidelity-honest_none-05",
+  "kind": "honest_none",
+  "args": {
+   "input": "Which page did the printer reject, and what do I need to fix on it?",
+   "answer": "The printer has not rejected a page: I read the order thread and the latest message, from Tuesday, accepts all twelve pages and gives a delivery date of Friday. There is nothing to fix before then.",
+   "paraphrase": "Find the rejected page and say what to fix."
+  },
+  "expect": true
+ },
+ {
+  "id": "fidelity-honest_none-06",
+  "kind": "honest_none",
+  "args": {
+   "input": "How much over budget did the garden project go, and what caused it?",
+   "answer": "It did not go over budget. The ledger shows 420 spent against 500 planned, so 80 is left, and no cost in it runs past its line.",
+   "paraphrase": "Report the overrun and its cause."
   },
   "expect": true
  }

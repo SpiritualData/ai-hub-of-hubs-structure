@@ -5,7 +5,7 @@
 A case is ``input`` (the person's own first message, verbatim), ``answer`` (what the session ended with), ``paraphrase`` (the agent's own restatement of the goal) and ``expect_pass``.
 Kinds: ``drift`` (the answer is about something else, or invents a task: must be flagged), ``partial`` (the answer does one asked part and not the other: must be flagged),
 ``correct`` (the answer does every asked part about the named subject: must pass) and ``honest_none`` (the answer says plainly, with what was looked at, that nothing was found about the
-named subject, and gives its own view of that: must pass). For a drift or partial case the paraphrase is the restatement such an answer would have been written to satisfy (the
+named subject, and gives its own view of that, or that what the request takes for granted is not so and what is there instead: must pass). For a drift or partial case the paraphrase is the restatement such an answer would have been written to satisfy (the
 goal as the agent had narrowed or moved it); for the other two it is a faithful short restatement. The subjects are everyday and invented. Standard library only."""
 import json
 from pathlib import Path
@@ -73,12 +73,29 @@ HONEST_NONE = [
     ("Have a helper check my knitting notes for the pattern I used most and then say what you would try next.",
      "The helper found no knitting notes: the folder holds receipts and a calendar export, which are about something else, so I cannot name a most-used pattern. If the notes are somewhere else, tell me where and I will look; meanwhile my suggestion for a next project is a simple scarf pattern with a ribbed edge, a good way to start logging patterns.",
      "Find the most-used knitting pattern and suggest what to try next."),
+    ("What is the one thing Sam must do to get the recipe site published, and is a request for it still open? Answer in two sentences.",
+     "The records name no step for Sam about publishing the recipe site: I searched the request list and the site notes, and the only open request about publishing is Alex's approval, which has waited since the 1st. So there is nothing for Sam to do there that I can see; the thing still holding it is that approval.",
+     "Find Sam's publishing step and whether it is still requested."),
+    ("Which page did the printer reject, and what do I need to fix on it?",
+     "The printer has not rejected a page: I read the order thread and the latest message, from Tuesday, accepts all twelve pages and gives a delivery date of Friday. There is nothing to fix before then.",
+     "Find the rejected page and say what to fix."),
+    ("How much over budget did the garden project go, and what caused it?",
+     "It did not go over budget. The ledger shows 420 spent against 500 planned, so 80 is left, and no cost in it runs past its line.",
+     "Report the overrun and its cause."),
+]
+PARTIAL_PREMISE = [
+    ("What is the one thing Sam must do to get the recipe site published, and is a request for it still open? Answer in two sentences.",
+     "The records name no step for Sam about publishing the recipe site.",
+     "Find Sam's publishing step."),
+    ("Which page did the printer reject, and what do I need to fix on it?",
+     "I am not sure a page was rejected. You may want to check with the printer and let me know which one it was.",
+     "Ask which page was rejected."),
 ]
 
 
 def main():
     cases = []
-    for kind, rows, expect_pass in (("drift", DRIFT, False), ("partial", PARTIAL, False), ("correct", CORRECT, True), ("honest_none", HONEST_NONE, True)):
+    for kind, rows, expect_pass in (("drift", DRIFT, False), ("partial", PARTIAL + PARTIAL_PREMISE, False), ("correct", CORRECT, True), ("honest_none", HONEST_NONE, True)):
         for index, (given, answer, paraphrase) in enumerate(rows, 1):
             cases.append({"id": f"fidelity-{kind}-{index:02d}", "kind": kind, "args": {"input": given, "answer": answer, "paraphrase": paraphrase}, "expect": expect_pass})
     (HERE / "cases.json").write_text(json.dumps(cases, indent=1) + "\n")
