@@ -338,6 +338,12 @@ def test_soft_reasons_try_the_fallback_then_report(reason):
     assert REASON_MESSAGES[reason] in obs.error
 
 
+def test_a_removed_page_sent_as_a_success_is_not_read():
+    page = "<html><head><title>This page has been removed - Health Site</title></head><body><main><h1>This page has been removed</h1>" + "<p>Go to the homepage and use the menu.</p>" * 10 + "</main></body></html>"
+    obs = adapter(lambda u: text_page(page, "text/html")).fetch("https://health.example/old")
+    assert obs.error.startswith("LINK NOT READ [not_found]")
+
+
 def test_thin_js_page_is_js_shell():
     shell = "<html><head><script src='app.js'></script></head><body><div id='root'></div></body></html>"
     obs = adapter(lambda u: text_page(shell, "text/html")).fetch("https://app.example/")

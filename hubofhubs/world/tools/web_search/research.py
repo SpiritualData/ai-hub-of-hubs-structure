@@ -36,8 +36,8 @@ from hubofhubs.world.tools.web_search.search_port import SearchBackendError, Sea
 from hubofhubs.world.tools.web_search.interface import SearchBackend
 from hubofhubs.world.tools.web_search.cache import normalize_query, WebCache
 from hubofhubs.world.tools.web_search.link_access import (
-    classify_thin_page, drive_download_is_too_big, extract_pdf_text, FOLDER_MESSAGE, FORM_MESSAGE, KIND_DRIVE_FOLDER, KIND_FORM,
-    link_not_read_error, LinkReadError, LinkTarget, looks_like_pdf, REASON_BLOCKED, REASON_JS_SHELL, REASON_MESSAGES, REASON_NOT_SHARED,
+    classify_thin_page, drive_download_is_too_big, extract_pdf_text, FOLDER_MESSAGE, FORM_MESSAGE, is_gone_page, KIND_DRIVE_FOLDER, KIND_FORM,
+    link_not_read_error, LinkReadError, LinkTarget, looks_like_pdf, REASON_BLOCKED, REASON_JS_SHELL, REASON_MESSAGES, REASON_NOT_FOUND, REASON_NOT_SHARED,
     REASON_TOO_LARGE, REASON_UNREACHABLE, REASON_UNSUPPORTED_TYPE, rewrite_for_export)
 from hubofhubs.world.tools.web_search.page_extract import check_url_is_safe, estimate_tokens, extract_main_text, select_passages, split_passages
 from hubofhubs.world.tools.web_search.fetch import (
@@ -507,6 +507,8 @@ class WebResearchAdapter:
         except Exception:  # noqa: BLE001
             logger.debug("extract_main_text failed for %r", url, exc_info=True)
             title, text = "", ""
+        if is_gone_page(title, text):
+            return "", "", link_not_read_error(shown, REASON_NOT_FOUND), None, REASON_NOT_FOUND
         reason = None
         if len(text.strip()) < MIN_EXTRACTED_CHARS:
             reason = classify_thin_page(html, text)

@@ -233,6 +233,17 @@ BOT_WALL_RE = re.compile(
     r"checking your browser|access denied|attention required)", re.I)
 
 
+GONE_TITLE_RE = re.compile(
+    r"\b(page (?:has been|was) (?:removed|deleted)|page (?:(?:is|was|could) )?not (?:be )?found|page (?:no longer|does not|doesn[\u2019']t) exists?)\b",
+    re.I,
+)
+
+
+def is_gone_page(title: str, text: str) -> bool:
+    """A site's own "this page is gone" notice sent with a success status: its title says so and there is little else on it."""
+    return bool(GONE_TITLE_RE.search(title or "")) and len((text or "").strip()) < 2000
+
+
 def classify_thin_page(html: str, text: str) -> str:
     """Why a page that parsed fine still gave almost no text: a login wall, a bot wall, a Drive
     "too large to scan" interstitial, or (the default) a JavaScript app shell."""
