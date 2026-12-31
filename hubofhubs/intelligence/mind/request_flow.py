@@ -217,7 +217,7 @@ def respond_to_request(asked: Asked, system: SystemOperating, parts: Parts, limi
             record = record.meant(decision.meaning)
         else:
             record = without
-        record = replace(record, since=len(record.versions))      # what was written without those words is not what goes out
+        record = replace(record, versions=(), since=0)      # nobody saw what was written without those words: it is written whole, never as a change to it
         record = write_reply(record, parts, limits, reply_beside(record, decision) or what_receipts_say(record, decision, operations), host, began, operations, system)
     lines, text = kept(), only_seen_links(record, record.reply().text, operations)
     left()

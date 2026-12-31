@@ -197,7 +197,7 @@ def test_words_that_come_while_the_reply_is_written_change_it_before_it_goes_out
         def said_since(self):
             return self.turns.pop(0) if self.turns else ()
     response, shop, wrote = run("what is on it?", [Decision(), Decision((ADD,))], host=Late(), written=("without oil", "with oil"))
-    assert [name for name, _ in shop.calls] == ["add_item"] and "SAID SINCE\nand add oil" in wrote[-1] and response.text == "with oil"
+    assert [name for name, _ in shop.calls] == ["add_item"] and "SAID SINCE\nand add oil" in wrote[-1] and response.text == "with oil" and "without oil" not in wrote[-1]
 
 
 def test_two_pieces_of_work_handed_over_apart_are_said_not_to_wait_for_each_other():
