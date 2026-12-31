@@ -159,6 +159,8 @@ class Conversation:
         fresh, added = [r for r in record.receipts if not any(r is sent for sent in self.receipts_sent)], record.asked.added[self.added_sent:]
         self.receipts_sent, self.added_sent = record.receipts, len(record.asked.added)
         said = "SAID SINCE\n" + "\n".join(str(t.get("text") or "") for t in added) if added else ""
+        if said and not record.versions and not self.waiting and self.transcript[-1].get("role") == "assistant":      # its last words were a reply that did not go out
+            said += "\n\n" + brief_text("one_worker_not_sent")
         extra = "\n\n".join(part for part in (said, note) if part)
         beside = "\n\n".join(told(r) for r in fresh if r.operation == FOUND_BESIDE)
         if self.waiting:
