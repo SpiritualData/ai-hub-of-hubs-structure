@@ -138,7 +138,8 @@ class Conversation:
         return ModelTurn(calls=[ToolCall(id="documentation", name=tool, args={self.by_tool[tool].inputs["required"][0]: question})])
 
     def first_message(self, record: RequestRecord, brief: str) -> Dict[str, Any]:
-        return user_message("\n\n".join(part for part in (record.view(), closed_list(self.operations), brief, self.their_words(record)) if part))
+        shared = brief_text("one_worker_shared_chat") if record.asked.shared else ""
+        return user_message("\n\n".join(part for part in (record.view(), closed_list(self.operations), brief, shared, self.their_words(record)) if part))
 
     def their_words(self, record: RequestRecord) -> str:
         """Their message again after a long brief, since the language of what is read last is the one a reply slips into. Empty where the brief is short.
