@@ -319,6 +319,25 @@ NAMES = {
     "hubofhubs.consciousness.judgment_calls.next_question.choosing": (
         "MostImportantAlways", "OldestFirst", "WorthLessTheInterruption",
     ),
+    "hubofhubs.consciousness.conversation_parts.interface": (
+        "ConversationParting",
+    ),
+    "hubofhubs.consciousness.conversation_parts.participants": (
+        "Conversation",
+        "ConversationMessage",
+        "Participant",
+    ),
+    "hubofhubs.consciousness.conversation_parts.addressing": (
+        "Addressing",
+        "ConversationPart",
+        "JudgementNeeded",
+        "whom_it_is_for",
+        "whom_it_is_for_awaited",
+    ),
+    "hubofhubs.consciousness.conversation_parts.naming": (
+        "speaker_label",
+        "speaker_names",
+    ),
     "hubofhubs.consciousness.judgment_calls.one_thing_unasked.interface": (
         "OfferingUnasked",
     ),

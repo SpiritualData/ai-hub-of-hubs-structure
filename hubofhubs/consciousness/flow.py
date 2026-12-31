@@ -3,6 +3,7 @@ from typing import Any, Callable, Iterable, Mapping, Optional, Sequence, TextIO
 from esoi import implementation
 from esoi import Lazy
 from hubofhubs.intelligence.critical_thinking.esoi_application.interface import EsoiApplying
+from hubofhubs.consciousness.conversation_parts.interface import ConversationParting
 from hubofhubs.consciousness.feedback_learning.interface import FeedbackLearning
 from hubofhubs.consciousness.judgment_calls.interface import JudgmentCalling
 from hubofhubs.consciousness.judgment_calls.path_confirmations.interface import ConfirmationLimiting
@@ -27,10 +28,10 @@ class ConsciousnessComposition:
     def __init__(self, representatives: Lazy[Representing], priorities: Lazy[Prioritizing], judgment: Lazy[JudgmentCalling],
                  feedback: Lazy[FeedbackLearning], esoi: Lazy[EsoiApplying], intake: Lazy[RequestIntaking], session: Lazy[SessionExperiencing] = None,
                  casting: Lazy[Casting] = None, who: Lazy[AnswererChoosing] = None, limits: Lazy[ConfirmationLimiting] = None,
-                 questions: Lazy[QuestionChoosing] = None):
+                 questions: Lazy[QuestionChoosing] = None, parting: Lazy[ConversationParting] = None):
         self.representatives, self.priorities, self.judgment, self.feedback, self.esoi = representatives, priorities, judgment, feedback, esoi
         self.intake, self.session, self.casting, self.who, self.limits = intake, session, casting, who, limits
-        self.questions = questions
+        self.questions, self.parting = questions, parting
 
     def represent(self, person: str = "") -> Mapping[str, Any]:
         who = take(self.representatives, "act-as-a-representative", representative=person, person=person)
@@ -46,6 +47,11 @@ class ConsciousnessComposition:
 
     def receive(self, person: str = "") -> Sequence[Mapping[str, Any]]:
         return list(done(take(self.intake, "take-in-requests-once", person=person)) or [])
+
+    def conversation_parts(self, conversation: Any, message: Any, judge: Optional[Callable[[Any], Any]] = None) -> Mapping[str, Any]:
+        """Whom one message of a conversation of any humans and AIs is for, and the part each AI that answers has in it (Give each participant a part in a conversation)."""
+        found = take(self.parting, "give-each-participant-a-part-in-a-conversation", conversation=conversation, message=message, judge=judge)
+        return {**dict(done(found) or {}), "steps": listing([found])}
 
     def converse(self, front_door: Callable[[str], Any], lines: Iterable[str], out: TextIO, person: str = "") -> Mapping[str, Any]:
         """The interactive entry: AI Session Experience (its terminal) reads what the person types, sends each line through ``front_door`` and draws the work and any question."""

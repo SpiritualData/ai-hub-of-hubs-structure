@@ -103,6 +103,7 @@
    "gate-a-piece-before-it-is-handed-on": "hubofhubs",
    "gather-context-for-problems": "hubofhubs",
    "get-the-data-for-named-slots": "hubofhubs",
+   "give-each-participant-a-part-in-a-conversation": "hubofhubs",
    "give-the-ai-a-systems-internal-context": "hubofhubs",
    "ground-conversations-in-structure": "hubofhubs",
    "group-overlapping-topic-cards": "hubofhubs",
@@ -615,6 +616,12 @@
   },
   "modules": {
    "threaded_suppliers": "hubofhubs.world.model_plumbing.solution_prompts.supply"
+  }
+ },
+ "give-each-participant-a-part-in-a-conversation": {
+  "default": "one_rule_for_every_chat",
+  "modules": {
+   "one_rule_for_every_chat": "hubofhubs.consciousness.conversation_parts.parting"
   }
  },
  "give-the-ai-a-systems-internal-context": {

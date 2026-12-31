@@ -333,7 +333,7 @@ HUB_TREE = (
     ("send-model-calls-through-one-path", "bring-in-the-outside-world"), ("choose-a-model-for-each-tier", "send-model-calls-through-one-path"), ("call-a-vendors-model", "send-model-calls-through-one-path"),
     ("keep-recommendations-current", "bring-in-the-outside-world"), ("report-research-freshness", "keep-recommendations-current"),
     ("align-with-the-people-served", ""),
-    ("act-as-a-representative", "align-with-the-people-served"), ("simulate-people-for-measurement", "align-with-the-people-served"), ("decide-when-to-ask-a-person", "align-with-the-people-served"), ("learn-from-feedback", "align-with-the-people-served"),
+    ("act-as-a-representative", "align-with-the-people-served"), ("give-each-participant-a-part-in-a-conversation", "align-with-the-people-served"), ("simulate-people-for-measurement", "align-with-the-people-served"), ("decide-when-to-ask-a-person", "align-with-the-people-served"), ("learn-from-feedback", "align-with-the-people-served"),
     ("prioritize-what-competes-for-attention", "align-with-the-people-served"), ("take-in-requests-once", "align-with-the-people-served"), ("carry-an-ask-to-a-person-and-the-answer-back", "align-with-the-people-served"), ("choose-who-answers-a-pending-input", "align-with-the-people-served"), ("confirm-or-proceed-on-an-ai-answer", "decide-when-to-ask-a-person"), ("limit-confirmations-along-a-path", "decide-when-to-ask-a-person"),
     ("work-with-the-ai-during-a-session", "align-with-the-people-served"), ("run-an-ai-session-in-a-terminal", "work-with-the-ai-during-a-session"), ("connect-a-frontend-to-an-ai-session", "work-with-the-ai-during-a-session"),
     ("show-which-solutions-the-ai-works-on", "work-with-the-ai-during-a-session"),

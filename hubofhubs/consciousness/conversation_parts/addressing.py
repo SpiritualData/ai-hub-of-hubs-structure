@@ -1,0 +1,222 @@
+"""Whom a message is for, and the part each AI that answers has in it. One rule for every chat, read top to bottom in ``settle``:
+
+  1. An AI the message mentions, or whose message it answers, is addressed and answers.
+  2. A message that opens by calling an AI without a mention ("AI, could you ...", "Ann's AI, ...") is answered by one of those it calls.
+  3. Where other people are there, the conversation's setting says whether an AI may answer unasked: never, when relevant to its area, or always. An AI does not answer the
+     person it acts for unasked there, since what that person says to others is not said to their own AI.
+  4. A person alone with AIs is never met with silence: when nothing above chose one, the one that fits answers.
+  5. What an AI wrote reaches another AI only by a mention or a reply, so two AIs never set each other off.
+
+What takes judgement is asked of the caller as a ``JudgementNeeded`` and never guessed: no judge, a failing judge or an odd answer means "not relevant" and "no request", and for which one fits, the
+AI the person was talking with, else the first. Nothing here calls a model or reads anything. Standard library only."""
+import inspect
+import logging
+import re
+from dataclasses import asdict, dataclass, replace
+from typing import Any, Awaitable, Callable, Generator, Iterable, List, Optional, Tuple, Union
+
+from hubofhubs.consciousness.conversation_parts.naming import names_of, plain
+from hubofhubs.consciousness.conversation_parts.participants import ALWAYS, WHEN_ADDRESSED, Conversation, ConversationMessage, Participant
+
+logger = logging.getLogger("hubofhubs.consciousness.conversation_parts")
+
+WHICH_ARE_RELEVANT, WHICH_ONE_FITS, IS_IT_A_REQUEST = "which-are-relevant", "which-one-fits", "is-it-a-request"
+ADDRESSED, CALLED, REQUESTED, ALONE, RELEVANT, EVERY = "addressed", "called", "requested", "alone", "relevant", "always"
+UNASKED = frozenset({RELEVANT, EVERY})
+
+GREETING = r"(?:(?i:hey|hi|hello|ok|okay|yo|dear|thanks|thank you)[\s,]+)"
+NOT_TALKED_ABOUT = r"(?!\s+(?i:is|are|was|has)(?!\w))"      # "AI is changing work" is about AI, not to it
+
+
+@dataclass(frozen=True)
+class JudgementNeeded:
+    """One judgement the caller is asked for. ``which-are-relevant``: the ids of the ``candidates`` whose area the message falls in. ``which-one-fits``: the id of the one that
+    should answer. ``is-it-a-request``: whether the message asks for work."""
+    kind: str
+    message: ConversationMessage
+    candidates: Tuple[Participant, ...] = ()
+
+
+@dataclass(frozen=True)
+class ConversationPart:
+    """The part of one AI (an actor) in answering one message.
+
+    ``because``: why it answers. ``asker``: who wrote. ``intent_owner``: whose intent it is. ``acts_for``: whom it acts for. ``delegate``: it acts for the intent owner.
+    ``readers``: everyone who reads the answer, the person an AI stands for included; what the answer rests on must be open to all of them, and ``open_to_others`` adds the public.
+    ``shared``: anyone but the asker reads it. ``records_of``: whose private records it may use, which is nobody once the answer is shared.
+    ``conversation_only``: it speaks unasked, so it rests on the conversation alone."""
+    id: str
+    because: str
+    asker: str
+    intent_owner: str
+    acts_for: str
+    delegate: bool
+    readers: Tuple[str, ...]
+    open_to_others: bool
+    shared: bool
+    records_of: str
+    conversation_only: bool
+
+
+@dataclass(frozen=True)
+class Addressing:
+    """Whom a message is for: the ``parts`` of the AIs that answer, in the order they take part, and the ``people`` it names."""
+    parts: Tuple[ConversationPart, ...] = ()
+    people: Tuple[str, ...] = ()
+
+    @property
+    def unasked(self) -> Tuple[str, ...]:
+        return tuple(one.id for one in self.parts if one.because in UNASKED)
+
+    def with_unasked(self, granted: int) -> "Addressing":
+        """At most ``granted`` of the AIs that speak unasked; one that was asked is never dropped."""
+        kept = set(self.unasked[:max(granted, 0)])
+        return replace(self, parts=tuple(one for one in self.parts if one.because not in UNASKED or one.id in kept))
+
+    def as_data(self) -> dict:
+        return {"parts": [asdict(one) for one in self.parts], "people": list(self.people), "unasked": list(self.unasked)}
+
+
+Judge = Callable[[JudgementNeeded], Any]
+AsyncJudge = Callable[[JudgementNeeded], Union[Any, Awaitable[Any]]]
+
+
+def either(names: Iterable[str]) -> str:
+    return "|".join(re.escape(n) for n in sorted(names, key=len, reverse=True))
+
+
+def is_addressed(one: Participant, message: ConversationMessage, human_ids: Iterable[str]) -> bool:
+    """Whether the message mentions this AI or answers it. An id it shares with a person names the person, unless the text has the AI's own handle ("@Ann (AI)") or the message
+    answered was an AI's and quotes no other name."""
+    shared = {one.acts_for, *human_ids}
+    own = {one.id, *one.also_ids} - shared
+    names = names_of(one)
+    if message.replied_to in own or own.intersection(message.mentions):
+        return True
+    theirs = {one.id, *one.also_ids, one.acts_for} - own - {""}
+    if message.replied_to_ai and message.replied_to in theirs:
+        quoted = plain(message.replied_to_name).lower()
+        if not quoted or quoted in {n.lower() for n in names}:
+            return True
+    return bool(names and theirs.intersection(message.mentions) and re.search(rf"@\s*(?:{either(names)})\s*\(AI\)", message.text, re.IGNORECASE))
+
+
+def people_named(conversation: Conversation, message: ConversationMessage) -> Tuple[str, ...]:
+    """The people the message mentions or answers. A mention by an id a person shares with their AI, written only as the AI's handle ("@Ann (AI)"), is not of the person."""
+    without = re.sub(r"@[^@\n]{1,80}?\(AI\)", "", message.text, flags=re.IGNORECASE)
+    handled = {one.acts_for for one in conversation.ais if without != message.text and is_addressed(one, replace(message, replied_to=""), conversation.human_ids)}
+    named = []
+    for one in conversation.humans:
+        ids = {one.id, *one.also_ids}
+        only_the_ai = bool(ids & handled) and not any(re.search(rf"@\s*{re.escape(name)}", without, re.IGNORECASE) for name in names_of(one))
+        if (ids.intersection(message.mentions) and not only_the_ai) or (message.replied_to in ids and not message.replied_to_ai):
+            named.append(one.id)
+    return tuple(named)
+
+
+def opens_with(text: str, who: str) -> bool:
+    """Whether the text opens by speaking to ``who`` (a pattern): only the opening is an address, further in it is talk about them."""
+    return bool(re.match(rf"\s*(?:{GREETING}(?:{who})(?![\w'\u2019])|(?:{who})(?![\w'\u2019-]){NOT_TALKED_ABOUT})", text))
+
+
+def called_by_name(conversation: Conversation, text: str) -> List[Participant]:
+    """The AIs whose name, or whose person's name, opens the text as "<name>'s AI". The bare name is the person's."""
+    def names(one: Participant) -> Tuple[str, ...]:
+        person = conversation.human(one.acts_for)
+        return names_of(one) + (names_of(person) if person else ())
+    return [one for one in conversation.ais if names(one) and opens_with(text, rf"(?i:{either(names(one))})(?:['\u2019]s)?\s+AI")]
+
+
+def calls_any(conversation: Conversation, text: str) -> bool:
+    """Whether the text opens by calling whichever AI is here."""
+    if not conversation.called:
+        return False
+    who = either(conversation.called)
+    return opens_with(text, who) or bool(re.match(rf"\s*(?:@[^,.!?\n]{{1,40}}?\s+)?(?i:and)\s+(?:the\s+)?(?:{who})\s+(?i:should|please|can|could|will)(?!\w)", text))
+
+
+def the_one_that_fits(candidates: List[Participant], message: ConversationMessage) -> Generator[JudgementNeeded, Any, Participant]:
+    """One of the candidates. No judgement is asked for when there is one, when the text opens with the name of one, or when nothing is known of what any is for."""
+    named = [one for one in candidates if names_of(one) and opens_with(message.text, f"(?i:{either(names_of(one))})")]
+    if len(named) == 1:
+        return named[0]
+    if len(candidates) > 1 and message.text and any(one.area or one.description for one in candidates):
+        said = str((yield JudgementNeeded(WHICH_ONE_FITS, message, tuple(candidates))) or "")
+        chosen = next((one for one in candidates if said and said == one.id), None)
+        if chosen:
+            return chosen
+    return next((one for one in candidates if message.answered_last and message.answered_last in (one.id, *one.also_ids)), candidates[0])
+
+
+def part_of(conversation: Conversation, message: ConversationMessage, one: Participant, because: str) -> ConversationPart:
+    """What ``one`` answers as, for whom, and before whom."""
+    asker, owner = conversation.asker(message), conversation.owner_of(message)
+    acts_for = one.acts_for or asker
+    readers = tuple(dict.fromkeys(i for i in (asker, *(h.id for h in conversation.humans if h is not conversation.human(asker)), one.acts_for) if i))
+    shared = conversation.open_to_others or readers != (asker,)
+    unasked = because in UNASKED
+    return ConversationPart(id=one.id, because=because, asker=asker, intent_owner=owner, acts_for=acts_for, delegate=bool(owner) and acts_for == owner, readers=readers,
+                open_to_others=conversation.open_to_others, shared=shared, records_of="" if shared or unasked else asker, conversation_only=unasked)
+
+
+def settle(conversation: Conversation, message: ConversationMessage) -> Generator[JudgementNeeded, Any, Addressing]:
+    """The rule of the module's text. Yields each judgement it needs and is sent the answer (None when there is none), so a caller that waits and one that does not run the same rule."""
+    human_ids, ais = conversation.human_ids, conversation.ais
+    writer = conversation.ai(message.sender) if message.from_ai else None
+    people = people_named(conversation, message)
+    because = {one.id: ADDRESSED for one in ais if one is not writer and is_addressed(one, message, human_ids)}
+    if not message.from_ai:
+        alone = conversation.alone(message.sender)
+        if not because:
+            called, why = called_by_name(conversation, message.text), CALLED
+            if not called and calls_any(conversation, message.text):
+                called = list(ais) or ([conversation.stand_in] if conversation.stand_in else [])
+            elif not called and message.text and ais and not alone and conversation.takes_up_requests and conversation.answers != WHEN_ADDRESSED:
+                if (yield JudgementNeeded(IS_IT_A_REQUEST, message)) is True:
+                    called, why = list(ais), REQUESTED
+            if called:
+                one = yield from the_one_that_fits(called, message)
+                return Addressing((part_of(conversation, message, one, why),), people)
+        others = [one for one in ais if one.id not in because and (alone or one.acts_for != message.sender)]
+        if conversation.answers == ALWAYS:
+            because.update({one.id: EVERY for one in others})
+        elif conversation.answers != WHEN_ADDRESSED and message.text:
+            judged = tuple(one for one in others if one.area)
+            said = (yield JudgementNeeded(WHICH_ARE_RELEVANT, message, judged)) if judged else None
+            relevant = set(said) if isinstance(said, (list, tuple, set, frozenset)) else set()
+            because.update({one.id: RELEVANT for one in judged if one.id in relevant})
+        if not because and alone and ais:
+            one = yield from the_one_that_fits(list(ais), message)
+            because[one.id] = ALONE
+    return Addressing(tuple(part_of(conversation, message, one, because[one.id]) for one in ais if one.id in because), people)
+
+
+def whom_it_is_for(conversation: Conversation, message: ConversationMessage, judge: Optional[Judge] = None) -> Addressing:
+    """``settle`` with a judge that answers at once. A judge that raises has given no answer."""
+    rule, said = settle(conversation, message), None
+    while True:
+        try:
+            question = rule.send(said)
+        except StopIteration as done:
+            return done.value
+        try:
+            said = judge(question) if judge else None
+        except Exception:  # noqa: BLE001 (no judgement is a stated case of the rule)
+            logger.warning("no judgement for %s", question.kind, exc_info=True)
+            said = None
+
+
+async def whom_it_is_for_awaited(conversation: Conversation, message: ConversationMessage, judge: Optional[AsyncJudge] = None) -> Addressing:
+    """``settle`` with a judge whose answer may have to be awaited."""
+    rule, said = settle(conversation, message), None
+    while True:
+        try:
+            question = rule.send(said)
+        except StopIteration as done:
+            return done.value
+        try:
+            said = judge(question) if judge else None
+            said = await said if inspect.isawaitable(said) else said
+        except Exception:  # noqa: BLE001 (no judgement is a stated case of the rule)
+            logger.warning("no judgement for %s", question.kind, exc_info=True)
+            said = None
