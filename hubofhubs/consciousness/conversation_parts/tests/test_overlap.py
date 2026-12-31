@@ -46,6 +46,8 @@ def test_every_presence_gets_what_it_may(asker, ai, given):
     expected = given
     if (asker != "ann" and given in ("joins", "replaces")) or (ai != "nova" and given == "joins"):
         expected = "waits"
+    if ai != "nova" and given == "same":      # what a second AI is asked is its own ask
+        expected = "apart"
     assert got.relation == expected and got.with_request == ("" if expected == "apart" else "r1") and got.reason
 
 

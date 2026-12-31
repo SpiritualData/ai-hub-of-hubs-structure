@@ -6,7 +6,7 @@
   4. What these facts leave open is one judgement over all of it, asked of the caller as a ``RelationNeeded``. No judge, a failing judge or an odd answer means ``apart``.
 
 Only who asked, or the intent owner where ``may_change_running`` allows it, may join or replace a running request; such a verdict about anybody else's request becomes ``waits``.
-A request for one AI never joins the run of another. Nothing here calls a model or reads anything. Standard library and ``esoi`` only."""
+A request for one AI never joins the run of another and is never a repeat of it. Nothing here calls a model or reads anything. Standard library and ``esoi`` only."""
 import inspect
 import logging
 from dataclasses import dataclass
