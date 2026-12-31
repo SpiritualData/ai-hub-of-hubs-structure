@@ -13,7 +13,7 @@ TEXT_CHARS = 600         # what the model reads of one request
 PROMPT = """A new request has arrived while AIs are still working on earlier ones. For each running request, say how the new one relates to it.
 
 apart: a different matter. Both run at the same time.
-joins: it adds to, narrows or corrects the running work, which can still take it in and answer both at once.
+joins: it adds to, narrows or corrects the running work, which can still take it in and answer both at once. Thanks, praise or "no rush" alone changes nothing about the work: that is apart, never joins.
 replaces: it cancels the running work, or makes its result useless, so that work is stopped and the new request is answered.
 waits: it is a matter of its own that reads or changes the same thing the running work is changing, so it runs after and sees the result.
 same: it asks for what the running request already asks for, or only asks after its answer. Nothing more is run.
