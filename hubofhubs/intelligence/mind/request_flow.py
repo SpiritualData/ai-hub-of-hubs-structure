@@ -376,7 +376,8 @@ def what_receipts_say(record: RequestRecord, decision: Decision, operations: Seq
         return ""
     if not (decision.settled and changes) or is_a_plan(record, len(decision.steps)) or not all_succeeded(record, len(decision.steps)) or any(r.state not in (DONE, ALREADY_SO, WAITING, HANDED_ON) or r.partial for r in changes):
         return ""
-    return " ".join(r.said or r.why for r in changes)
+    apart = sum(r.effect == "hands_on" and r.state == HANDED_ON for r in changes) > 1      # each handed over by its own call, so none was set to wait
+    return " ".join([*(r.said or r.why for r in changes), *(["None of these pieces of work waits for another."] if apart else [])])
 
 
 # ---- carrying out ------------------------------------------------------------------------------------------------------------------------------------------------------------------

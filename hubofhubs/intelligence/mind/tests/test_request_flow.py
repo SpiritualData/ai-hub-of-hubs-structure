@@ -4,7 +4,8 @@ import contextvars
 from dataclasses import replace
 
 from hubofhubs.api import Asked, Finding, Operation, Passage, Receipt
-from hubofhubs.intelligence.mind.request_flow import OUT_OF_ROUNDS, STOPPED_BY_PERSON, Decision, Limits, Parts, QuietHost, Step, respond_to_request
+from hubofhubs.intelligence.mind.request_flow import OUT_OF_ROUNDS, STOPPED_BY_PERSON, Decision, Limits, Parts, QuietHost, Step, respond_to_request, what_receipts_say
+from hubofhubs.intelligence.mind.request_record import RequestRecord
 
 OPERATIONS = (
     Operation("read_plan", "The plan is read."),
@@ -197,6 +198,12 @@ def test_words_that_come_while_the_reply_is_written_change_it_before_it_goes_out
             return self.turns.pop(0) if self.turns else ()
     response, shop, wrote = run("what is on it?", [Decision(), Decision((ADD,))], host=Late(), written=("without oil", "with oil"))
     assert [name for name, _ in shop.calls] == ["add_item"] and "SAID SINCE\nand add oil" in wrote[-1] and response.text == "with oil"
+
+
+def test_two_pieces_of_work_handed_over_apart_are_said_not_to_wait_for_each_other():
+    record = RequestRecord(Asked("do both", person="p1")).received(tuple(Receipt("hand", "handed_on", "hands_on", said=f"{name} is queued.") for name in ("A", "B")))
+    said = what_receipts_say(record, Decision((ADD, ADD), settled=True), ())
+    assert said == "A is queued. B is queued. None of these pieces of work waits for another."
 
 
 def test_stop_ends_it_with_no_reply_and_running_out_still_gives_one():
