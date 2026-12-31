@@ -51,6 +51,12 @@ def test_nested_lists_are_the_same_graph():
     assert release(plan, **{"1": "failed"})["held"] == {"2": ("1",), "3": ("1",), "4": ("2", "3")}
 
 
+def test_a_need_that_names_no_task_holds_its_dependent():
+    tasks = [{"id": "a", "needs": []}, {"id": "b", "needs": ["a", "gone"]}]
+    assert release(tasks, a="succeeded")["held"] == {"b": ("gone",)}
+    assert release(tasks, a="succeeded", gone="succeeded")["ready"] == ["b"]
+
+
 def test_needs_that_go_round_are_refused():
     with pytest.raises(ValueError):
         release([{"id": "a", "needs": ["b"]}, {"id": "b", "needs": ["a"]}])

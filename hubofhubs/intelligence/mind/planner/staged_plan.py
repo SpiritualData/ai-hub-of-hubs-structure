@@ -214,7 +214,8 @@ class NeedsGraph:
     def release(self, tasks: Sequence[Any], outcomes: Optional[Mapping[str, str]] = None) -> Mapping[str, Any]:
         """``ready``: ids that may start now. ``held``: id to the ids it waits for. ``skipped``: id to why it will not run.
         ``after``: id to the tasks whose results it receives. A task with an outcome is in none of the first three.
-        ``tasks`` are mappings with ``id`` and ``needs``, or a nested plan (``graph_of``). A need that names no task is ignored."""
+        ``tasks`` are mappings with ``id`` and ``needs``, or a nested plan (``graph_of``). A need that names no task of the list counts only by its
+        outcome: with none given it has not finished, so what depends on it is held."""
         rows = list(tasks or ())
         if any(isinstance(r, list) or "needs" not in r for r in rows):
             rows = graph_of(rows)
@@ -228,8 +229,7 @@ class NeedsGraph:
             task_id = str(task["id"])
             needs: List[str] = []
             for need in (str(n) for n in task.get("needs") or ()):
-                if need in depths:
-                    needs.extend(after[need] if need in skipped else (need,))
+                needs.extend(after[need] if need in skipped else (need,))
             after[task_id] = tuple(dict.fromkeys(needs))
             if task_id in outcomes:
                 continue
