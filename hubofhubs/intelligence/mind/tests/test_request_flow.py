@@ -336,3 +336,11 @@ def test_an_address_nothing_holds_leaves_the_reply_and_its_words_stay():
     record = RequestRecord(Asked("See https://quest-docs.example/plans for me"))
     reply = "Candles [cure in two weeks](https://made-up.example/cure), see [plans](https://quest-docs.example/plans) or https://made-up.example/x."
     assert only_seen_links(record, reply) == "Candles cure in two weeks, see [plans](https://quest-docs.example/plans) or ."
+
+
+def test_after_a_change_that_failed_or_waits_the_later_ones_of_the_round_are_held():
+    for state in ("failed", "waiting"):
+        shop = Shop(add_item=Receipt("add_item", state, "adds", why="no"))
+        response, shop, _ = run("add oil, then take it off", [Decision((ADD, Step("read_notes"), Step("add_item", {"title": "Wax"}, "add oil")))], shop)
+        assert [name for name, _ in shop.calls] == ["read_notes", "add_item"]
+        assert "before it" in response.record.receipts[-1].why

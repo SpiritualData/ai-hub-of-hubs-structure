@@ -1,30 +1,39 @@
-"""Staged plans: the planner's ``deep_subtasks`` as an ordered list of stages.
+"""Dependent tasks: which tasks of a request may start now, which are held and which will not run (``NeedsGraph``), by rule.
 
-The planner may write ``deep_subtasks`` as a flat list of task objects (all run at once) or with nesting, a list of lists:
+A task is a mapping with an ``id``, the ids it ``needs`` and an optional ``run_when``:
+
+  * ``prev_met`` (the default for a task with needs): only once everything it needs has succeeded;
+  * ``prev_not_met``: only once everything it needs has finished and at least one did not succeed;
+  * ``always``: once everything it needs has finished, however it ended.
+
+An outcome is ``succeeded``, ``failed`` or ``waiting`` (for a person); a task with none has not finished. A need that failed or is
+waiting holds what depends on it for as long as that lasts: nothing here reads a clock. A need that was skipped by its own condition
+is looked through, so what follows it depends on what it depended on.
+
+The planner's ``deep_subtasks`` with nesting are the same graph (``graph_of``):
 
   * an object is one task;
-  * a list is a SEQUENCE: its entries run one after another, and an entry that is itself a list of
+  * a list is a SEQUENCE: each entry needs the entry before it, and an entry that is itself a list of
     objects is a step whose tasks run together (so ``[[A, [B1, B2], C]]`` is A, then B1 and B2
     together, then C);
   * the top level runs concurrently.
 
-A task object is ``{"goal", "brief"}`` plus an optional ``"run_when"``: ``"always"`` (the default),
-``"prev_met"`` (only if the step before it met its goal) or ``"prev_not_met"`` (only if it did not),
-which is how "do A, then B, and if B's goal was not met create another task" is written.
-
-A loop runs a nested plan in process by default, honouring ``run_when`` (a task whose condition is not met is not run). A
-consumer whose deep runner can realise it differently, for example as queued tasks with a real wait between stages, receives
-``sequence_stages`` of EACH top-level sequence: one plan per sequence, because independent sequences must never share a stage.
-This module knows nothing about any consumer.
+A loop runs a nested plan in process by default, honouring ``run_when``. A consumer whose deep runner can realise it differently, for
+example as queued tasks with a real wait between them, receives ``sequence_stages`` of EACH top-level sequence: one plan per sequence,
+because independent sequences must never share a stage. This module knows nothing about any consumer.
 
 Off unless the loop's configuration turns staged plans on: the planner schema and the normalizer then accept only the flat
 list.
 """
 from __future__ import annotations
 
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
+
+from esoi import implementation
 
 RUN_WHEN_VALUES = ("always", "prev_met", "prev_not_met")
+ALWAYS, IF_MET, IF_NOT_MET = RUN_WHEN_VALUES
+SUCCEEDED, FAILED, WAITING = "succeeded", "failed", "waiting"
 
 
 def clean_task(raw: Any) -> Dict[str, Any] | None:
@@ -32,7 +41,7 @@ def clean_task(raw: Any) -> Dict[str, Any] | None:
         return None
     run_when = raw.get("run_when")
     return {"goal": raw.get("goal") or None, "brief": raw.get("brief") or None,
-            "run_when": run_when if run_when in RUN_WHEN_VALUES else "always"}
+            "run_when": run_when if run_when in RUN_WHEN_VALUES else IF_MET}
 
 
 def clean_step(step: Any) -> Any:
@@ -154,11 +163,86 @@ def step_allows(run_when: Optional[str], previous_results: Optional[List[Any]]) 
     ``previous_results`` is None for the first step (nothing before it: ``always`` only matters).
     A step is met when every result in it is met.
     """
-    if previous_results is None or run_when in (None, "always"):
+    if previous_results is None or run_when == ALWAYS:
         return True
     met = bool(previous_results) and all(getattr(r, "met", False) for r in previous_results)
-    if run_when == "prev_met":
-        return met
-    if run_when == "prev_not_met":
-        return not met
-    return True
+    return not met if run_when == IF_NOT_MET else met
+
+
+def graph_of(subtasks: Sequence[Any]) -> List[Dict[str, Any]]:
+    """A nested plan as tasks with ``id`` and ``needs``. A task that names its own ``needs`` or ``id`` keeps them."""
+    found: List[Dict[str, Any]] = []
+
+    def add(task: Mapping[str, Any], before: Sequence[str]) -> str:
+        row = dict(task)
+        row["id"] = str(row.get("id") or len(found) + 1)
+        row["needs"] = [str(n) for n in (row["needs"] if row.get("needs") is not None else before)]
+        found.append(row)
+        return row["id"]
+
+    for item in (subtasks or []):
+        before: List[str] = []
+        for step in (item if isinstance(item, list) else [item]):
+            before = [add(task, before) for task in tasks_in(step)] or before
+    return found
+
+
+def depths_of(tasks: Sequence[Mapping[str, Any]]) -> Dict[str, int]:
+    """For each task id, the length of the longest chain of needs before it. Raises ValueError for a repeated id or needs that go round."""
+    needs = {str(t["id"]): [str(n) for n in t.get("needs") or ()] for t in tasks}
+    if len(needs) != len(tasks):
+        raise ValueError("two tasks have the same id")
+    depths: Dict[str, int] = {}
+
+    def depth(task_id: str, path: Tuple[str, ...]) -> int:
+        if task_id in path:
+            raise ValueError(f"tasks need each other: {', '.join(path[path.index(task_id):])}")
+        if task_id not in depths:
+            depths[task_id] = max((depth(n, (*path, task_id)) + 1 for n in needs[task_id] if n in needs), default=0)
+        return depths[task_id]
+
+    for task_id in needs:
+        depth(task_id, ())
+    return depths
+
+
+@implementation("carry-out-dependent-tasks-in-order", "needs_graph")
+class NeedsGraph:
+    """Each task names the tasks it needs; readiness is computed from their outcomes by rule. No model is called and no clock is read."""
+    REQUIRES = ()     # rules only
+
+    def release(self, tasks: Sequence[Any], outcomes: Optional[Mapping[str, str]] = None) -> Mapping[str, Any]:
+        """``ready``: ids that may start now. ``held``: id to the ids it waits for. ``skipped``: id to why it will not run.
+        ``after``: id to the tasks whose results it receives. A task with an outcome is in none of the first three.
+        ``tasks`` are mappings with ``id`` and ``needs``, or a nested plan (``graph_of``). A need that names no task is ignored."""
+        rows = list(tasks or ())
+        if any(isinstance(r, list) or "needs" not in r for r in rows):
+            rows = graph_of(rows)
+        depths = depths_of(rows)
+        outcomes = {str(k): v for k, v in (outcomes or {}).items()}
+        ready: List[str] = []
+        held: Dict[str, Tuple[str, ...]] = {}
+        skipped: Dict[str, str] = {}
+        after: Dict[str, Tuple[str, ...]] = {}
+        for task in sorted(rows, key=lambda t: depths[str(t["id"])]):
+            task_id = str(task["id"])
+            needs: List[str] = []
+            for need in (str(n) for n in task.get("needs") or ()):
+                if need in depths:
+                    needs.extend(after[need] if need in skipped else (need,))
+            after[task_id] = tuple(dict.fromkeys(needs))
+            if task_id in outcomes:
+                continue
+            run_when = task.get("run_when") or IF_MET
+            results = [outcomes.get(n) for n in after[task_id]]
+            unfinished = tuple(n for n, r in zip(after[task_id], results) if r not in (SUCCEEDED, FAILED))
+            not_succeeded = tuple(n for n, r in zip(after[task_id], results) if r != SUCCEEDED)
+            if run_when == IF_MET and not_succeeded:
+                held[task_id] = not_succeeded
+            elif run_when != IF_MET and unfinished:
+                held[task_id] = unfinished
+            elif run_when == IF_NOT_MET and results and not not_succeeded:
+                skipped[task_id] = "it runs only if something it needs did not succeed, and all of it did"
+            else:
+                ready.append(task_id)
+        return {"ready": ready, "held": held, "skipped": skipped, "after": after}

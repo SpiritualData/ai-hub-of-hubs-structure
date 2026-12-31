@@ -32,10 +32,10 @@ def test_a_nested_list_is_a_sequence_and_keeps_its_condition():
     assert got[0][1]["run_when"] == "prev_not_met"
 
 
-def test_an_unknown_run_when_is_always_and_steps_of_tasks_are_kept():
+def test_an_unknown_run_when_is_the_default_and_steps_of_tasks_are_kept():
     got = normalize([[task("A"), [task("B1", "sometimes"), task("B2")], task("C")]])
     assert [[t["run_when"] for t in step] if isinstance(step, list) else step["run_when"] for step in got[0]] == [
-        "always", ["always", "always"], "always"]
+        "always", ["prev_met", "prev_met"], "prev_met"]
 
 
 def test_the_caps_on_steps_and_on_tasks_hold():

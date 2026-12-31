@@ -369,7 +369,8 @@ def what_receipts_say(record: RequestRecord, decision: Decision, operations: Seq
 # ---- carrying out ------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 def carry_out(steps: Sequence[Step], record: RequestRecord, operations: Sequence[Operation], system: SystemOperating, parts: Parts, limits: Limits, host: Host) -> RequestRecord:
-    """The record with a receipt for every step: reads together, then changes one after the other, each seeing what the ones before it did."""
+    """The record with a receipt for every step: reads together, then changes one after the other. After a change that did not go through or waits for a yes, the later ones of the
+    round are held (``held_back``)."""
     known = {operation.name: operation for operation in operations}
     host.tell(steps, ())
     now, later = steps[:limits.steps_at_once], steps[limits.steps_at_once:]
@@ -382,12 +383,25 @@ def carry_out(steps: Sequence[Step], record: RequestRecord, operations: Sequence
     releases = [step for step in changes if step.operation in known and known[step.operation].ends_only_talk]
     for group in (releases, [step for step in changes if step not in releases]):      # a release is judged and made first: what follows it is judged with it made
         for step, not_asked in zip(group, why_not_asked(group, record, known, parts, system)):
-            record = record.received((through_the_door(step, record, known, system, not_asked),))
+            record = record.received((through_the_door(step, record, known, system, not_asked or held_back(step, record, known, record.receipts[before:])),))
             if step in releases and record.receipts[-1].state == DONE:
                 record = replace(record, asked=replace(record.asked, only_talk=False))
     record = record.received(tuple(Receipt(step.operation, REFUSED, effect_of(step, known), why=f"only {limits.steps_at_once} steps are taken at once; ask for it again") for step in later))
     host.tell(steps, record.receipts[before:])
     return record
+
+
+def held_back(step: Step, record: RequestRecord, known: Mapping[str, Operation], earlier: Sequence[Receipt]) -> str:
+    """Why a change is not made now, empty when it is: a change before it in the same round did not go through or waits for their yes, and this one was picked without knowing that,
+    so it may build on it. A change that only waits for a yes itself runs nothing and is put up all the same. The next round picks again what does not depend on the earlier one."""
+    effect = effect_of(step, known)
+    if effect == READS or effect in NEEDS_A_YES or step.proposed or record.asked.changes_wait or (step.operation in known and known[step.operation].only_shows):
+        return ""
+    stuck = next((r for r in earlier if r.effect != READS and r.state in (REFUSED, FAILED, UNKNOWN, WAITING)), None)
+    if stuck is None:
+        return ""
+    how = "waits for their yes" if stuck.state == WAITING else "did not go through"
+    return f"not made yet, because {stuck.operation} before it {how} and this may depend on it; call it again only if it does not"
 
 
 def through_the_door(step: Step, record: RequestRecord, known: Mapping[str, Operation], system: SystemOperating, not_asked: str = "") -> Receipt:
