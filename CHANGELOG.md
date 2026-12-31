@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.7.36 (2026-12-31)
+
+- Pins esoi v0.23.0.
+
 - Every solution's brief names the top intent in one line (its name and vision), however many levels above the solution it stands.
 
 ## 0.7.35 (2026-12-29)
