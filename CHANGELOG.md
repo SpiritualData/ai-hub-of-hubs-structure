@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Every solution's brief names the top intent in one line (its name and vision), however many levels above the solution it stands.
+
 ## 0.7.35 (2026-12-29)
 
 - A reply hands over what it could give now (a written message, a figure that was read) instead of offering it or leaving it as a task, and the second reader may add a written message; two aims that seem to compete are first met with one act that moves both; outside cases are the closest ones, told as their pages tell them.
