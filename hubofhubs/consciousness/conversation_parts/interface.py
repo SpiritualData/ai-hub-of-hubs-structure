@@ -1,4 +1,4 @@
-"""The interface of ConversationParting: a Protocol declared with ``@solution``. Importing this module runs nothing."""
+"""The interfaces of ConversationParting and RequestCoordinating: each a Protocol declared with ``@solution``. Importing this module runs nothing."""
 import typing
 from typing import Any, Callable, Mapping, Optional, runtime_checkable
 
@@ -21,3 +21,24 @@ class ConversationParting(typing.Protocol):
     ``conversation_only``), ``people`` (the ids of the people it names), ``unasked`` (the ids of the AIs that speak unasked) and ``names`` (what everyone is called, by id)."""
 
     def give(self, conversation: Any, message: Any, judge: Optional[Callable[[Any], Any]] = None) -> Mapping[str, Any]: ...
+
+
+@solution("coordinate-requests-that-run-at-the-same-time", kind="event", entry="coordinate",
+          example={"running": [{"id": "r1", "asker": "ann", "ai": "nova", "text": "Draft the plan", "changing": ["plan"]}],
+                   "request": {"asker": "ann", "ai": "nova", "text": "Keep it to one page"}})
+@runtime_checkable
+class RequestCoordinating(typing.Protocol):
+    """Says how one new request relates to the requests still running.
+
+    ``running``: ``RunningRequest`` values or mappings of their fields: ``id``, ``asker``, ``ai``, ``text``, ``changing`` (what it is changing), ``message_ids`` (the messages of the
+    request and its run), ``asker_name``, ``ai_name``; oldest first.
+    ``request``: a ``NewRequest`` or a mapping of its fields: ``asker``, ``text``, ``ai``, ``id``, ``replied_to`` (who wrote the message it answers), ``replied_to_message`` (that
+    message's id), ``changing``, ``asker_name``, ``ai_name``.
+    ``intent_owner``: who has the intent the conversation serves. ``may_change_running``: who besides the asker may join or replace a running request (``intent-owner`` or ``nobody``).
+    ``judge``: given a ``RelationNeeded``, returns ``{running id: relation}`` (or ``{running id: {"relation", "why"}}``); without one, what facts do not settle runs apart.
+
+    Returns ``relation`` (``apart``, ``joins``, ``replaces``, ``waits`` or ``same``), ``with_request`` (the running id, empty when apart), ``with_requests`` (all of them, several
+    only for replaces and waits), ``after`` (the running ids to finish before this one changes anything) and ``reason``."""
+
+    def coordinate(self, running: Any, request: Any, intent_owner: str = "", may_change_running: str = "intent-owner",
+                   judge: Optional[Callable[[Any], Any]] = None) -> Mapping[str, Any]: ...

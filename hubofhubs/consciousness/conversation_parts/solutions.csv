@@ -15,4 +15,6 @@ request (the new one: who asked, which AI, what was said and whose message it an
 intent_owner (who has the intent the conversation serves)
 judge (says how two requests relate when facts alone do not)","relation (apart, joins, replaces, waits or same)
 with_request (the running request it relates to)
-reason (why, in words that can be shown)",None: it reads and stores nothing and calls no model itself.,,Who besides the asker may change a request that is already running?,hprob-requests-sent-while-an-ai-works-get-crossed,hideal-talking-goes-on-while-work-runs,metric-overlapping-requests,one_relation_per_request,,,metric-overlapping-requests,,,,
+with_requests (every running request it relates to, several only for replaces and waits)
+after (the running requests to finish before this one changes anything)
+reason (why, in words that can be shown)",None: it reads and stores nothing and calls no model itself.,"`hubofhubs.run(""coordinate-requests-that-run-at-the-same-time"", {""running"": [...], ""request"": {...}, ""judge"": relation_judge(ask)})` gives plain data. In code, `how_it_relates` and `how_it_relates_awaited` of `hubofhubs.api` take a judge that answers at once or is awaited.",Who besides the asker may change a request that is already running?,hprob-requests-sent-while-an-ai-works-get-crossed,hideal-talking-goes-on-while-work-runs,metric-overlapping-requests,one_relation_per_request,RequestCoordinating,one_relation_per_request,metric-overlapping-requests,,,,

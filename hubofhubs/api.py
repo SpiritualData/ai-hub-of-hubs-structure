@@ -321,6 +321,18 @@ NAMES = {
     ),
     "hubofhubs.consciousness.conversation_parts.interface": (
         "ConversationParting",
+        "RequestCoordinating",
+    ),
+    "hubofhubs.consciousness.conversation_parts.overlap": (
+        "NewRequest",
+        "Relation",
+        "RelationNeeded",
+        "RunningRequest",
+        "how_it_relates",
+        "how_it_relates_awaited",
+    ),
+    "hubofhubs.consciousness.conversation_parts.judging": (
+        "relation_judge",
     ),
     "hubofhubs.consciousness.conversation_parts.participants": (
         "Conversation",
@@ -745,7 +757,7 @@ NAMES = {
         "PlanAgainWhatFailed", "failed_pieces",
     ),
     "hubofhubs.intelligence.mind.planner.interface": (
-        "Planning", "Replanning",
+        "DependentTasks", "Planning", "Replanning",
     ),
     "hubofhubs.intelligence.mind.planner.plan": (
         "PlanDecision",
@@ -754,7 +766,7 @@ NAMES = {
         "compact_schema", "normalize_choice", "strip_schema_descriptions",
     ),
     "hubofhubs.intelligence.mind.planner.staged_plan": (
-        "count_tasks", "is_staged", "normalize_staged_subtasks", "sequence_stages", "split_plan", "step_allows", "tasks_flat", "tasks_in",
+        "NeedsGraph", "count_tasks", "depths_of", "graph_of", "is_staged", "normalize_staged_subtasks", "sequence_stages", "split_plan", "step_allows", "tasks_flat", "tasks_in",
     ),
     "hubofhubs.intelligence.mind.reference_resolver.interface": (
         "OUTCOMES", "ReferenceResolving",

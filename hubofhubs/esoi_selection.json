@@ -85,6 +85,7 @@
    "confirm-or-proceed-on-an-ai-answer": "hubofhubs",
    "connect-a-frontend-to-an-ai-session": "hubofhubs",
    "continue-a-path-from-kept-outputs": "hubofhubs",
+   "coordinate-requests-that-run-at-the-same-time": "hubofhubs",
    "decide-when-to-ask-a-person": "hubofhubs",
    "declare-and-read-request-sources": "hubofhubs",
    "define-each-parts-role": "hubofhubs",
@@ -422,6 +423,12 @@
   "modules": {
    "kept_by_digest": "hubofhubs.intelligence.mind.kept_path.continuing",
    "start_over": "hubofhubs.intelligence.mind.kept_path.continuing"
+  }
+ },
+ "coordinate-requests-that-run-at-the-same-time": {
+  "default": "one_relation_per_request",
+  "modules": {
+   "one_relation_per_request": "hubofhubs.consciousness.conversation_parts.overlap"
   }
  },
  "decide-when-to-ask-a-person": {
