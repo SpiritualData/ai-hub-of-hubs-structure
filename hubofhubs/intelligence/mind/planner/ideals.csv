@@ -1,0 +1,2 @@
+ideal_id,name,principle,state_description,hints_of_measurement,problem_ids,solution_ids,parent_ideal_ids
+hideal-one-ask-finished-in-order,"One ask, finished in order",A person says everything they want at once and the order it needs is taken care of.,"I ask for all of it in one breath. What can start starts, what has to wait waits, and I hear plainly what is held and why.",Tasks started only after their needs succeeded; held tasks reported.,hprob-dependent-tasks-run-out-of-order,carry-out-dependent-tasks-in-order,

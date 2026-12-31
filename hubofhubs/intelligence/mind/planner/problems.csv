@@ -1,0 +1,2 @@
+problem_id,name,description,who_has_it,significance,impediment,constraints,workarounds,solution_ids,ideal_ids,parent_problem_ids
+hprob-dependent-tasks-run-out-of-order,Dependent tasks run out of order,"One message asks for several things that build on each other, and a later one runs before an earlier one finished, after it failed or while it still waits for a yes.",People who ask for more than one thing at once.,An invitation sent for a booking that never happened costs trust that is hard to win back.,,,,carry-out-dependent-tasks-in-order,hideal-one-ask-finished-in-order,
