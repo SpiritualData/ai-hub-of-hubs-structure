@@ -205,10 +205,18 @@ def respond_to_request(asked: Asked, system: SystemOperating, parts: Parts, limi
         if not late or host.stopped():
             break
         record = record.heard(late)
-        decision = parts.decide(record, operations)
-        record = record.meant(decision.meaning)
+        unshown = still_unshown(record, system)      # cards nobody has seen yet: taken back, so that what is asked now does not stand beside them
+        put_back = system.set_aside(unshown) if unshown else None
+        without = replace(record, receipts=tuple(r for r in record.receipts if not any(r is one for one in unshown)))
+        decision = parts.decide(without, operations)
+        without = without.meant(decision.meaning)
         if decision.steps:
-            record = carry_out(decision.steps, record, operations, system, parts, limits, host)
+            record = carry_out(decision.steps, without, operations, system, parts, limits, host)
+        elif put_back:      # the added words change none of them
+            put_back()
+            record = record.meant(decision.meaning)
+        else:
+            record = without
         record = replace(record, since=len(record.versions))      # what was written without those words is not what goes out
         record = write_reply(record, parts, limits, reply_beside(record, decision) or what_receipts_say(record, decision, operations), host, began, operations, system)
     lines, text = kept(), only_seen_links(record, record.reply().text, operations)

@@ -206,6 +206,31 @@ def test_two_pieces_of_work_handed_over_apart_are_said_not_to_wait_for_each_othe
     assert said == "A is queued. B is queued. None of these pieces of work waits for another."
 
 
+def test_late_words_take_back_a_card_nobody_has_seen_before_they_are_decided_on():
+    class Cards(Shop):
+        aside = []
+
+        def unshown(self, waiting):
+            return waiting
+
+        def set_aside(self, old):
+            self.aside += [receipt.operation for receipt in old]
+            return lambda: self.aside.clear()
+
+    class Late(QuietHost):
+        turns = [(), (), ({"by": "p1", "text": "make it twelve"},)]
+
+        def said_since(self):
+            return self.turns.pop(0) if self.turns else ()
+    card = Receipt("add_item", "waiting", "adds", why="A card for eight waits.")
+    for decisions, aside in (([Decision((ADD,)), Decision(), Decision((Step("add_item", {"title": "Twelve"}, "make it twelve"),))], ["add_item"]),
+                             ([Decision((ADD,)), Decision(), Decision()], [])):
+        shop, Late.turns = Cards(add_item=card), [(), (), ({"by": "p1", "text": "make it twelve"},)]
+        shop.aside = []
+        run("Please add oil!", decisions, shop=shop, host=Late())
+        assert shop.aside == aside
+
+
 def test_stop_ends_it_with_no_reply_and_running_out_still_gives_one():
     class Stopped(QuietHost):
         def stopped(self):
