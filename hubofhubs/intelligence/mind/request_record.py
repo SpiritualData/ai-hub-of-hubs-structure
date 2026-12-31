@@ -82,6 +82,8 @@ class RequestRecord:
     meaning: str = ""
     receipts: Tuple[Receipt, ...] = ()
     versions: Tuple[Version, ...] = ()
+    since: int = 0                                           # how many versions were written before what waits beside the reply was put up anew
+    open_to_change: Tuple[Receipt, ...] = ()                 # waiting changes that the step which writes the reply again may put up anew
 
     # ---- what the steps add ---------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -134,9 +136,13 @@ class RequestRecord:
         tried = self.receipts[index]
         return any(r.operation == tried.operation and r.state in (DONE, ALREADY_SO, WAITING, HANDED_ON) and not r.partial for r in self.receipts[index + 1:])
 
+    def standing(self) -> Tuple[Version, ...]:
+        """The versions written beside what waits now."""
+        return self.versions[self.since:]
+
     def reply(self) -> Optional[Version]:
         """The version to send: the one with the least against it, and the earlier of two that are equal, since a rewrite has to earn its place."""
-        return min(self.versions, key=lambda v: v.rank) if self.versions else None
+        return min(self.standing() or self.versions, key=lambda v: v.rank) if self.versions else None
 
     # ---- what every step reads --------------------------------------------------------------------------------------------------------------------------------------------------
 

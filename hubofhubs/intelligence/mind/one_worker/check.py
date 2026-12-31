@@ -86,14 +86,14 @@ def swaps_in(answer: str, text: str) -> Tuple[Tuple[str, str], ...]:
 def passed_before(record: RequestRecord) -> Set[str]:
     """The sentences that stood in an earlier version and were not doubted there. The record is the same, so a doubt about one now counts against both versions alike,
     and must not send the first one back with the fault that the rewrite has mended."""
-    checked = [version for version in record.versions if version.checked]
+    checked = [version for version in record.standing() if version.checked]
     return {sentence for version in checked for sentence in sentences_of(version.text) if all(sentence != finding.words for finding in version.findings)}
 
 
 def still_open(claims: Mapping[str, str], record: RequestRecord) -> Dict[str, str]:
     """The questions about the whole that a rewrite is asked: what was wrong with the version before it, and whether something is left out now. A rewrite mends what was faulted and
     keeps the rest, so what held for the whole before it is not asked again."""
-    before = next((version for version in reversed(record.versions) if version.checked), None)
+    before = next((version for version in reversed(record.standing()) if version.checked), None)
     if before is None:
         return dict(claims)
     faulted = {finding.why for finding in before.findings}

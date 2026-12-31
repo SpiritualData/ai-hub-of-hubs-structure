@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- A reply that the check sends back to be written again no longer disagrees with the change that waits beside it: the writer can put the waiting change up anew where the system can still take it off (`unshown` and `set_aside` beside `hold`), and is told that it stays as it is where not.
+
 ## 0.7.35 (2026-12-29)
 
 - A reply hands over what it could give now (a written message, a figure that was read) instead of offering it or leaving it as a task, and the second reader may add a written message; two aims that seem to compete are first met with one act that moves both; outside cases are the closest ones, told as their pages tell them.

@@ -18,6 +18,10 @@ class SystemOperating(typing.Protocol):
     standing permission is that changes wait, and always for one that removes, sends or spends (``NEEDS_A_YES``): a system without ``hold`` can't have those made for a request.
     It answers ``waiting`` with nothing changed, or says why it can't. What already waits for a yes, or was given one, it may simply carry out.
 
+    A system that shows what waits only together with the reply, as a card under it, may also have ``unshown(receipts)`` and ``set_aside(receipts)``. The first gives those of these
+    waiting receipts that the person has not seen and that can still be taken off; the second takes them off and returns a call that puts everything back as it was. With both, a reply
+    that is written again can put what waits up anew, so that the words and the card agree. Without them the writer is told that what waits stays as it is.
+
     A system whose written texts have a standard also has ``standards(name, inputs)``: for each text the call writes, ``input``, ``text``, ``standard`` in
     words, and ``their_words_stand`` where a text found word for word in what the person said is taken as it is. The flow judges them in the same call that judges the asking, and refuses a text below its standard once, with the standard in the receipt."""
 

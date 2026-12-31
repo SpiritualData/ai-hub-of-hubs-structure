@@ -3,9 +3,9 @@ from __future__ import annotations
 
 import re
 import time
-from typing import TYPE_CHECKING, Any, Callable, Dict, List, Optional, Sequence
+from typing import TYPE_CHECKING, Any, Callable, Dict, List, Optional, Sequence, Union
 
-from hubofhubs.body.hands.system_operations.words import FAILED, REFUSED, UNKNOWN, Operation, Receipt
+from hubofhubs.body.hands.system_operations.words import FAILED, READS, REFUSED, UNKNOWN, WAITING, Operation, Receipt
 from hubofhubs.intelligence.critical_thinking.response_quality.em_dash_free import remove_em_dashes
 from hubofhubs.intelligence.critical_thinking.response_quality.machine_paths import relativize, without_id_asides
 from hubofhubs.intelligence.mind.one_worker.check import with_its_links
@@ -56,7 +56,8 @@ class Conversation:
         self.by_tool: Dict[str, Operation] = {}
         self.tools: List[ToolSpec] = []
         self.waiting: List[ToolCall] = []                  # calls that have no result yet
-        self.receipts_sent = self.added_sent = 0
+        self.receipts_sent: Sequence[Receipt] = ()           # what of the record the model was given
+        self.added_sent = 0
         self.whole_life = reader.whole_life                 # until a message turns out to need no look at their life
         self.by_itself = False                              # the message is of a kind that a short brief answers
         self.plain_order = False                            # the message is known to hold an order and nothing else
@@ -84,12 +85,15 @@ class Conversation:
             return Decision(tuple(step_of(call, self.by_tool) for call in got.calls), reply=beside, settled=settled, by_itself=self.by_itself)
         return Decision(reply=self.clean(got.text), by_itself=self.by_itself)
 
-    def write(self, record: RequestRecord) -> str:
-        """The reply, in the same conversation, after the results still owed and what a check found. No step follows it, and the model is told so."""
+    def write(self, record: RequestRecord) -> Union[str, Decision]:
+        """The reply, in the same conversation, after the results still owed and what a check found. No step follows it, and the model is told so. The one exception: where
+        ``record.open_to_change`` holds changes, the calls that put them up anew are given back as a ``Decision``."""
         if not self.transcript:
             self.open(record, self.operations, looks=False)
-        self.deliver(record, rewrite_note(record) or brief_text("one_worker_write"))
+        self.deliver(record, "\n\n".join(part for part in (rewrite_note(record) or brief_text("one_worker_write"), waiting_note(record)) if part))
         got = self.next_turn()
+        if record.open_to_change and got.calls and all(c.name in self.by_tool and self.by_tool[c.name].effect != READS for c in got.calls):
+            return Decision(tuple(step_of(c, self.by_tool) for c in got.calls))
         for _ in range(CALLS_AFTER_THE_LAST_STEP):
             if not got.calls:
                 break
@@ -109,7 +113,7 @@ class Conversation:
         self.operations = tuple(operations)
         self.by_tool = {tool_name(op.name): op for op in operations if op.open}
         self.tools = [tool_of(op, whole_life=self.reader.whole_life) for op in self.by_tool.values()]
-        self.receipts_sent, self.added_sent = len(record.receipts), len(record.asked.added)
+        self.receipts_sent, self.added_sent = record.receipts, len(record.asked.added)
         if not self.reader.whole_life:
             self.transcript.append(self.first_message(record, ""))
             return None
@@ -152,8 +156,8 @@ class Conversation:
 
     def deliver(self, record: RequestRecord, note: str = "") -> None:
         """Add what the record holds that the model has not seen: results of its calls first, then what the person added, then ``note``."""
-        fresh, added = record.receipts[self.receipts_sent:], record.asked.added[self.added_sent:]
-        self.receipts_sent, self.added_sent = len(record.receipts), len(record.asked.added)
+        fresh, added = [r for r in record.receipts if not any(r is sent for sent in self.receipts_sent)], record.asked.added[self.added_sent:]
+        self.receipts_sent, self.added_sent = record.receipts, len(record.asked.added)
         said = "SAID SINCE\n" + "\n".join(str(t.get("text") or "") for t in added) if added else ""
         extra = "\n\n".join(part for part in (said, note) if part)
         beside = "\n\n".join(told(r) for r in fresh if r.operation == FOUND_BESIDE)
@@ -218,6 +222,13 @@ def rewrite_note(record: RequestRecord) -> str:
     if last is None or not last.findings:
         return ""
     return "\n".join([brief_text("one_worker_rewrite"), "THE REPLY", last.text, "FAULTS"] + [f"- {finding.why}" for finding in last.findings])
+
+
+def waiting_note(record: RequestRecord) -> str:
+    """What a worker who writes again is told of the changes that wait beside its reply: whether it can put them up anew. Empty for a first reply, and where nothing waits."""
+    if not record.versions or not any(receipt.state == WAITING for receipt in record.receipts):
+        return ""
+    return brief_text("one_worker_rewrite_waiting" if record.open_to_change else "one_worker_rewrite_waiting_stands")
 
 
 def results_of(calls: Sequence[ToolCall], receipts: Sequence[Receipt], by_tool: Dict[str, Operation]) -> List[Dict[str, Any]]:

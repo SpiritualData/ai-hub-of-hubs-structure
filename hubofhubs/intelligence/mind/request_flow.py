@@ -9,7 +9,7 @@ import re
 import time
 from contextvars import copy_context
 from dataclasses import dataclass, field, replace
-from typing import Any, Callable, Mapping, Optional, Protocol, Sequence, Tuple
+from typing import Any, Callable, Mapping, Optional, Protocol, Sequence, Tuple, Union
 
 from hubofhubs.body.hands.system_operations.interface import SystemOperating
 from hubofhubs.intelligence.critical_thinking.response_quality.link_guard import evidence_urls, normalize_url_for_match, trim_url
@@ -52,7 +52,8 @@ Change = Tuple[Operation, Step]
 class Parts:
     """What the flow calls. Each is a solution whose implementations compete, handed in already chosen."""
     decide: Callable[[RequestRecord, Sequence[Operation]], Decision]
-    write: Callable[[RequestRecord], str]
+    write: Callable[[RequestRecord], Union[str, "Decision"]]
+    """The reply. Where ``record.open_to_change`` holds changes, it may give instead the steps that put them up anew (a ``Decision``), and is then asked for the reply once more."""
     check: Callable[[RequestRecord, str], Sequence[Finding]]
     not_asked_for: Callable[[str, Sequence[Change], Sequence[Sequence[Mapping[str, Any]]]], Sequence[str]]
     """What was said, the changes about to be made and, for each, the standards of the texts it writes: why each change is not made, empty when it is."""
@@ -196,7 +197,7 @@ def respond_to_request(asked: Asked, system: SystemOperating, parts: Parts, limi
         return Response("", record, stopped)
     if stopped:
         record = record.received((Receipt(GO_ON, REFUSED, why=f"{stopped}, so what is not in this record was not done: the reply does not open by saying it is done, and says in plain words what is left"),))
-    record = write_reply(record, parts, limits, reply_beside(record, decision) or what_receipts_say(record, decision, operations), host, began)
+    record = write_reply(record, parts, limits, reply_beside(record, decision) or what_receipts_say(record, decision, operations), host, began, operations, system)
     lines, text = kept(), only_seen_links(record, record.reply().text, operations)
     left()
     if lines and settles == "settled_now":      # the reply was written before it was known what would be kept
@@ -220,13 +221,22 @@ def only_seen_links(record: RequestRecord, text: str, operations: Sequence[Opera
     return BARE_LINK.sub(lambda found: found.group(0) if known(found.group(0)) else found.group(0)[len(trim_url(found.group(0))):], text)
 
 
-def write_reply(record: RequestRecord, parts: Parts, limits: Limits, ready: str = "", host: Host = QuietHost(), began: Optional[float] = None) -> RequestRecord:
-    """The record with its reply: the one that is ready, else a written one, checked, and written again where something is wrong with it."""
+def write_reply(record: RequestRecord, parts: Parts, limits: Limits, ready: str = "", host: Host = QuietHost(), began: Optional[float] = None,
+                operations: Sequence[Operation] = (), system: Optional[SystemOperating] = None) -> RequestRecord:
+    """The record with its reply: the one that is ready, else a written one, checked, and written again where something is wrong with it. A reply written again may need what waits
+    beside it to say something else: where the ``system`` can still take that off, it is put up anew, so that the words and what is shown with them agree."""
     for text in [ready] * bool(ready) + [""] * (limits.rewrites + (not ready)):
         if not text:
             host.busy(ANSWERING)
         again = bool(record.versions)
-        text = without_shown(record.receipts, text or parts.write(record))
+        if again and not text:
+            record = replace(record, open_to_change=still_unshown(record, system))
+        written = text or parts.write(record)
+        if isinstance(written, Decision):
+            record = put_up_anew(written.steps, record, operations, system, parts, limits, host)
+            written = parts.write(record)
+        record = replace(record, open_to_change=())
+        text = without_shown(record.receipts, written)
         text = still_out(record, text) if again else text
         if again and began is not None and time.monotonic() - began > limits.reads_over_for:
             return record.version(text, ())
@@ -249,6 +259,30 @@ def write_reply(record: RequestRecord, parts: Parts, limits: Limits, ready: str 
         if began is not None and time.monotonic() - began > limits.betters_for and all(finding.optional for finding in record.versions[-1].findings):
             break
     return record
+
+
+def still_unshown(record: RequestRecord, system: Optional[SystemOperating]) -> Tuple[Receipt, ...]:
+    """The changes of this request that wait for their yes and can still be taken off, since the person sees them only with the reply."""
+    say = getattr(system, "unshown", None)
+    waiting = tuple(receipt for receipt in record.receipts if receipt.state == WAITING)
+    return tuple(say(waiting)) if say and waiting else ()
+
+
+def put_up_anew(steps: Sequence[Step], record: RequestRecord, operations: Sequence[Operation], system: SystemOperating, parts: Parts, limits: Limits, host: Host) -> RequestRecord:
+    """The record with ``steps`` waiting in the place of ``record.open_to_change``, all of them or none: unless every one of them now waits, what waited before is put back. Only a
+    change that waits for their yes is taken here, so writing a reply again never makes one. A change made all the same stays in the record."""
+    old, record = record.open_to_change, replace(record, open_to_change=())
+    known = {operation.name: operation for operation in operations}
+    if not steps or not all(step.operation in known and known[step.operation].effect != READS and (step.proposed or record.asked.changes_wait) for step in steps):
+        return record
+    put_back = system.set_aside(old)
+    without = replace(record, receipts=tuple(r for r in record.receipts if not any(r is one for one in old)))
+    after = carry_out(steps, without, operations, system, parts, limits, host)
+    made = after.receipts[len(without.receipts):]
+    if all(receipt.state == WAITING for receipt in made):
+        return replace(after, since=len(after.versions))      # what was written before was written beside something else
+    put_back()
+    return record.received(tuple(receipt for receipt in made if receipt.state not in (WAITING, REFUSED, FAILED)))
 
 
 BULLET = re.compile(r"^\s*[-*\u2022]\s")
