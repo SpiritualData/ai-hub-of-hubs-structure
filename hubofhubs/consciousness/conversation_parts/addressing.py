@@ -120,11 +120,18 @@ def opens_with(text: str, who: str) -> bool:
 
 
 def called_by_name(conversation: Conversation, text: str) -> List[Participant]:
-    """The AIs whose name, or whose person's name, opens the text as "<name>'s AI". The bare name is the person's."""
+    """The AIs whose name, or whose person's name, opens the text as "<name>'s AI", and those with a name of their own that the text opens by addressing. A person's bare name is the person's."""
     def names(one: Participant) -> Tuple[str, ...]:
         person = conversation.human(one.acts_for)
         return names_of(one) + (names_of(person) if person else ())
-    return [one for one in conversation.ais if names(one) and opens_with(text, rf"(?i:{either(names(one))})(?:['\u2019]s)?\s+AI")]
+    people = {n.lower() for person in conversation.humans for name in names_of(person) for n in (name, name.split()[0])}
+    def by_its_own_name(one: Participant) -> bool:
+        own = [n for n in names_of(one) if n.lower() not in people]        # an AI that bears no person's name here is spoken to by it
+        who = rf"(?i:{either(own)})"
+        if len(conversation.humans) < 2:      # a person alone is answered anyway
+            return False
+        return bool(own) and bool(re.match(rf"\s*(?:{GREETING}{who}(?![\w'\u2019-]){NOT_TALKED_ABOUT}|{who}\s*[,:])", text))
+    return [one for one in conversation.ais if names(one) and (opens_with(text, rf"(?i:{either(names(one))})(?:['\u2019]s)?\s+AI") or by_its_own_name(one))]
 
 
 def calls_any(conversation: Conversation, text: str) -> bool:

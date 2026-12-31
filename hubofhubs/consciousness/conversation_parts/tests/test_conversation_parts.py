@@ -80,7 +80,7 @@ def test_a_call_to_whichever_ai_is_answered_by_one_and_talk_about_ai_is_not_a_ca
     assert answered(here, ConversationMessage("ann", "AI, plan dinner"), Judge(which_one_fits="ai-cook")) == {"ai-cook": "called"}
     quiet = Conversation((ANN, BEN, COOK), called=("AI", "House AI"))
     assert answered(quiet, ConversationMessage("ann", "Hey House AI please plan dinner")) == {"ai-cook": "called"}
-    for text in ("AI is changing work", "AI's focus is odd", "I like AI", "Cook, are you in?"):
+    for text in ("AI is changing work", "AI's focus is odd", "I like AI", "Cook is in already"):
         assert answered(quiet, ConversationMessage("ann", text)) == {}
 
 
@@ -166,3 +166,11 @@ def test_a_judge_that_is_awaited_runs_the_same_rule():
 def test_the_entry_takes_and_gives_plain_data():
     got = OneRuleForEveryChat().give({"participants": [{"id": "ann", "name": "Ann", "area": None}, {"id": "n", "name": "Nova", "kind": "AI", "team": "x"}]}, {"sender": "ann", "text": "hi"})
     assert got["parts"][0]["id"] == "n" and got["parts"][0]["because"] == "alone" and got["names"] == {"ann": "Ann", "n": "Nova (AI)"} and got["unasked"] == got["people"] == []
+
+
+def test_an_ai_with_a_name_of_its_own_is_called_by_it_and_a_persons_bare_name_is_the_persons():
+    here = Conversation((ANN, BEN, BENS, COOK))
+    for text in ("Cook, what goes with rice?", "Hey Cook what goes with rice?", "cook: rice?"):
+        assert answered(here, ConversationMessage("ann", text)) == {"ai-cook": "called"}
+    for text in ("Cook the rice tonight", "Cook is making dinner", "I asked Cook, and it agreed", "Ben, can you shop?"):
+        assert answered(here, ConversationMessage("ann", text)) == {}
