@@ -103,6 +103,8 @@ class Host(Protocol):
 
 #: The receipt of what was found beside the work, and how many seconds after the request came in it is still waited for.
 FOUND_BESIDE, FOUND_WITHIN = "what_they_said_before", 5.0
+#: How often a finished reply that has not gone out is written again for words that came meanwhile.
+LATE_REWRITES = 2
 
 
 class FoundBeside:
@@ -198,6 +200,17 @@ def respond_to_request(asked: Asked, system: SystemOperating, parts: Parts, limi
     if stopped:
         record = record.received((Receipt(GO_ON, REFUSED, why=f"{stopped}, so what is not in this record was not done: the reply does not open by saying it is done, and says in plain words what is left"),))
     record = write_reply(record, parts, limits, reply_beside(record, decision) or what_receipts_say(record, decision, operations), host, began, operations, system)
+    for _ in range(LATE_REWRITES):      # words that came while the reply was being written: it has not gone out, so they are decided on and it is written again
+        late = () if stopped else host.said_since()
+        if not late or host.stopped():
+            break
+        record = record.heard(late)
+        decision = parts.decide(record, operations)
+        record = record.meant(decision.meaning)
+        if decision.steps:
+            record = carry_out(decision.steps, record, operations, system, parts, limits, host)
+        record = replace(record, since=len(record.versions))      # what was written without those words is not what goes out
+        record = write_reply(record, parts, limits, reply_beside(record, decision) or what_receipts_say(record, decision, operations), host, began, operations, system)
     lines, text = kept(), only_seen_links(record, record.reply().text, operations)
     left()
     if lines and settles == "settled_now":      # the reply was written before it was known what would be kept

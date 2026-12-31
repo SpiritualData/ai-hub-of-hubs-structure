@@ -189,6 +189,16 @@ def test_words_added_while_it_runs_are_heard_and_can_ask_for_a_change():
     assert [name for name, _ in shop.calls] == ["read_plan", "add_item"] and "SAID SINCE\nand add oil" in wrote[0]
 
 
+def test_words_that_come_while_the_reply_is_written_change_it_before_it_goes_out():
+    class Late(QuietHost):
+        turns = [(), ({"by": "p1", "text": "and add oil"},)]
+
+        def said_since(self):
+            return self.turns.pop(0) if self.turns else ()
+    response, shop, wrote = run("what is on it?", [Decision(), Decision((ADD,))], host=Late(), written=("without oil", "with oil"))
+    assert [name for name, _ in shop.calls] == ["add_item"] and "SAID SINCE\nand add oil" in wrote[-1] and response.text == "with oil"
+
+
 def test_stop_ends_it_with_no_reply_and_running_out_still_gives_one():
     class Stopped(QuietHost):
         def stopped(self):
