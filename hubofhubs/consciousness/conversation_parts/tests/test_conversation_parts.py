@@ -3,6 +3,7 @@ import asyncio
 
 import pytest
 
+from hubofhubs.consciousness.conversation_parts.follow_up import EarlierMessage, follow_up_judge, just_answered
 from hubofhubs.consciousness.conversation_parts.addressing import (IS_IT_A_REQUEST, WHICH_ARE_RELEVANT, WHICH_ONE_FITS, whom_it_is_for, whom_it_is_for_awaited)
 from hubofhubs.consciousness.conversation_parts.naming import speaker_label, speaker_names
 from hubofhubs.consciousness.conversation_parts.participants import Conversation, ConversationMessage, Participant
@@ -190,3 +191,33 @@ def test_no_follow_up_is_judged_when_nothing_is_being_written_or_somebody_is_nam
     assert answered(here, ConversationMessage("ann", "only 3"), judge) == {}
     assert answered(here, ConversationMessage("ann", "@Ben only 3", mentions=("ben",), answering=("ai-cook",)), judge) == {}
     assert judge.asked == []
+
+
+@pytest.mark.parametrize("text", ["Ben, only 3", "hey Ben only 3"])
+def test_words_that_open_with_a_persons_name_are_theirs(text):
+    judge = Judge(does_it_follow_up=["ai-cook"])
+    assert answered(Conversation((ANN, BEN, COOK)), ConversationMessage("ann", text, answering=("ai-cook",)), judge) == {} and judge.asked == []
+
+
+def earlier(*said, minutes=1):
+    return [EarlierMessage(id=str(i), sender=who, from_ai=who.startswith("ai-"), replied_to_id=to, minutes_ago=minutes) for i, (who, to) in enumerate(said)]
+
+
+@pytest.mark.parametrize("thread, minutes, expected", [
+    ((("ann", ""), ("ai-cook", "0")), 1, ("ai-cook",)),
+    ((("ann", ""), ("ai-cook", "0"), ("ai-anns", "0")), 1, ("ai-cook", "ai-anns")),          # both that answered are asked about
+    ((("ann", ""), ("ai-cook", "0"), ("ann", "")), 1, ("ai-cook",)),
+    ((("ann", ""), ("ai-cook", "0"), ("ben", "")), 1, ()),                                     # somebody else has spoken
+    ((("ben", ""), ("ai-cook", "0")), 1, ()),                                                 # the answer was Ben's
+    ((("ann", ""), ("ai-cook", "0")), 25 * 60, ()),
+])
+def test_who_just_answered(thread, minutes, expected):
+    assert just_answered(earlier(*thread, minutes=minutes), "ann") == expected
+
+
+@pytest.mark.parametrize("reply, expected", [('{"1": "ai"}', {"ai-cook": "followed-up"}), ('{"1": "people"}', {}), ("no idea", {})])
+def test_the_follow_up_judge_is_told_who_is_here(reply, expected):
+    here, prompts = Conversation((ANN, BEN, COOK)), []
+    judge = follow_up_judge(lambda prompt: prompts.append(prompt) or reply, here, earlier(("ann", ""), ("ai-cook", "0")))
+    assert answered(here, ConversationMessage("ann", "only 3", answering=("ai-cook",)), judge) == expected
+    assert "Ben" in prompts[0] and "has just answered" in prompts[0] and "only 3" in prompts[0]

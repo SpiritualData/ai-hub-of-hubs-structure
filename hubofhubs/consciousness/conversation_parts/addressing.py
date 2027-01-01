@@ -6,8 +6,8 @@
      person it acts for unasked there, since what that person says to others is not said to their own AI.
   4. A person alone with AIs is never met with silence: when nothing above chose one, the one that fits answers.
   5. What an AI wrote reaches another AI only by a mention or a reply, so two AIs never set each other off.
-  6. Words from a person an AI is still answering, or has just answered with nothing said since, naming nobody, are for that AI when they bear on what it was asked or said
-     ("only 3" after "suggest 10", "the later one" after "which Saturday?"), whatever the setting.
+  6. Words from a person an AI is still answering, or has just answered with nothing said since, naming nobody, are for that AI when they are said to it
+     ("only 3" after "suggest 10", "the later one" after "which Saturday?") and not to the people there, whatever the setting. Words that open with a person's name are theirs.
 
 What takes judgement is asked of the caller as a ``JudgementNeeded`` and never guessed: no judge, a failing judge or an odd answer means "not relevant" and "no request", and for which one fits, the
 AI the person was talking with, else the first. Nothing here calls a model or reads anything. Standard library only."""
@@ -35,7 +35,7 @@ NOT_TALKED_ABOUT = r"(?!\s+(?i:is|are|was|has)(?!\w))"      # "AI is changing wo
 @dataclass(frozen=True)
 class JudgementNeeded:
     """One judgement the caller is asked for. ``which-are-relevant``: the ids of the ``candidates`` whose area the message falls in. ``which-one-fits``: the id of the one that
-    should answer. ``is-it-a-request``: whether the message asks for work. ``does-it-follow-up``: the ids of the ``candidates`` whose reply now being written the message bears on."""
+    should answer. ``is-it-a-request``: whether the message asks for work. ``does-it-follow-up``: the ids of the ``candidates`` the message is said to, and not to the people there."""
     kind: str
     message: ConversationMessage
     candidates: Tuple[Participant, ...] = ()
@@ -138,6 +138,12 @@ def called_by_name(conversation: Conversation, text: str) -> List[Participant]:
     return [one for one in conversation.ais if names(one) and (opens_with(text, rf"(?i:{either(names(one))})(?:['\u2019]s)?\s+AI") or by_its_own_name(one))]
 
 
+def speaks_to_a_person(conversation: Conversation, message: ConversationMessage) -> bool:
+    """Whether the text opens by speaking to another person here by name ("Marcus, could you ..."). Without the comma a name can be a word ("Will you"), which takes judgement."""
+    others = [n for one in conversation.humans if one.id != message.sender for name in names_of(one) for n in (name, name.split()[0])]
+    return bool(others) and bool(re.match(rf"\s*(?:{GREETING}(?i:{either(others)})(?![\w'\u2019-]){NOT_TALKED_ABOUT}|(?i:{either(others)})\s*[,:])", message.text))
+
+
 def calls_any(conversation: Conversation, text: str) -> bool:
     """Whether the text opens by calling whichever AI is here."""
     if not conversation.called:
@@ -189,7 +195,7 @@ def settle(conversation: Conversation, message: ConversationMessage) -> Generato
                 one = yield from the_one_that_fits(called, message)
                 return Addressing((part_of(conversation, message, one, why),), people)
         busy = tuple(one for one in ais if one.id in message.answering)
-        if not because and not people and message.text and busy and not (alone and len(ais) == 1):
+        if not because and not people and message.text and busy and not (alone and len(ais) == 1) and not speaks_to_a_person(conversation, message):
             said = yield JudgementNeeded(DOES_IT_FOLLOW_UP, message, busy)
             followed = set(said) if isinstance(said, (list, tuple, set, frozenset)) else set()
             if followed:
