@@ -149,6 +149,22 @@ def test_a_session_taken_up_in_a_new_process_is_checked_against_the_words_of_its
     assert runner.original_input == ASKED and "another file" not in runner.answer_asker.prompts[0]      # what was added to the goal is nothing they asked for
 
 
+def test_a_second_task_on_the_same_runner_does_not_change_the_first_ones_request(tmp_path, monkeypatch):
+    import threading
+    runner, _log, _work = runner_for(tmp_path, monkeypatch, check_answer=True)
+    runner.original_input, runner.holds, runner.apart, runner.run_notes = ASKED, "holds A", "apart A", "notes A"
+    seen = []
+
+    def other_task():
+        seen.append(runner.original_input)
+        runner.original_input, runner.holds, runner.apart, runner.run_notes = "Fix the white line.", "holds B", "apart B", "notes B"
+
+    thread = threading.Thread(target=other_task)
+    thread.start()
+    thread.join()
+    assert seen == [""] and (runner.original_input, runner.holds, runner.apart, runner.run_notes) == (ASKED, "holds A", "apart A", "notes A")
+
+
 def test_a_passing_answer_makes_one_check_and_no_resume(tmp_path, monkeypatch):
     runner, log, _work = runner_for(tmp_path, monkeypatch, check_answer=True)
     runner.answer_asker = Scripted(GOOD)

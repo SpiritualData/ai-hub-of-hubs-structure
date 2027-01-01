@@ -124,6 +124,11 @@ def worth_resuming(root: str, found: Sequence[str], gate: str = "text_only") -> 
     return certain + ([] if opaque else figures)
 
 
+def per_thread(name: str) -> property:
+    """A text attribute of a runner that each thread holds for itself (in ``self.local``), empty until that thread sets it."""
+    return property(lambda self: getattr(self.local, name, ""), lambda self, value: setattr(self.local, name, value))
+
+
 @implementation("delegate-work-to-agent-sessions", "native_tool_loop_runner")
 class NativeToolLoopRunner(StreamJsonGoalRunner):
     """One hub-framed session on the model's own tool loop (Claude Code lean), with the hub's code check after it."""
@@ -162,12 +167,14 @@ class NativeToolLoopRunner(StreamJsonGoalRunner):
         self.live: Any = None                  # (the run's folder, when it started) of the latest run, for what is asked of it from another thread (a helper's cost)
         self.check_answer = bool(check_answer)  # the answer check after the session (one fast-tier call; a resume on a fail)
         self.run_context: Any = None           # the ``RunContext`` a wrapper attached for the run about to start (the person's words, the saved notes), or None
-        self.run_notes = ""                    # the saved-notes block of this run, carried by the helpers' brief
-        self.holds = ""                        # what is specified for the work already, for the same check
-        self.apart = ""                        # what of the request is seen to beside this session (``answer_check``)
-        self.original_input = ""           # the person's first message of the session, verbatim (``answer_check``, the stop decision's goal, the helpers' brief)
         self.answer_asker: Any = None           # the answer check's model call (None: built from the hub's Claude CLI provider on the answer check role's tier); tests inject one
         self.channel: Any = None               # the channel to the running helpers of the latest run (messages in, a stop), set when helpers are offered
+
+    # What one run was asked is kept per thread: one runner serves several tasks at once, and a value on the instance is the latest task's, whoever's it is.
+    original_input = per_thread("original_input")   # the person's first message of the session, verbatim (``answer_check``, the stop decision's goal, the helpers' brief)
+    run_notes = per_thread("run_notes")             # the saved-notes block of this run, carried by the helpers' brief
+    holds = per_thread("holds")                     # what is specified for the work already, for the answer check
+    apart = per_thread("apart")                     # what of the request is seen to beside this session (``answer_check``)
 
     @property
     def cfg(self) -> SubprocessConfig:  # type: ignore[override]
@@ -365,7 +372,7 @@ class NativeToolLoopRunner(StreamJsonGoalRunner):
         key = resume_session_id or run_id or uuid.uuid4().hex
         self.local.resumed = False
         given = self.run_context                           # what a wrapper told this runner apart from the goal text (``run_context``): the person's words, the saved notes
-        if resume_session_id is None or not self.original_input:
+        if resume_session_id is None or resume_session_id != getattr(self.local, "session", None) or not self.original_input:
             self.original_input = ((given.original or given.now) if given is not None else "") or brief or goal    # the person's first message, verbatim: the reference of the stop decision, the helpers' brief and the answer check
         self.run_notes = given.notes if given is not None else ""
         self.apart = given.apart if given is not None else ""
@@ -397,6 +404,7 @@ class NativeToolLoopRunner(StreamJsonGoalRunner):
             self.flag_outside(result, root, emit)
             self.finish(result, root, emit)
             self.remove_finished_scratch(result)
+            self.local.session = result.session_id          # whose request this thread holds, for a later resume of it
         finally:
             self.local.started = None
             if owned:
