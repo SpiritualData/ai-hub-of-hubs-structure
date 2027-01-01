@@ -137,7 +137,42 @@ def test_a_model_that_always_thinks_is_asked_to_think_least_and_remembered():
     m.create = create
     p = anthropic(m)
     assert [p.answer([{"role": "user", "content": "hi"}], model="new") for _ in range(2)] == ["ok", "ok"]
-    assert asked == [{"type": "disabled"}, {"type": "adaptive"}, {"type": "adaptive"}]
+    p = anthropic(m)      # a caller made anew knows it too
+    assert p.answer([{"role": "user", "content": "hi"}], model="new") == "ok"
+    assert asked == [{"type": "disabled"}, {"type": "adaptive"}, {"type": "adaptive"}, {"type": "adaptive"}]
+
+
+def test_calls_sent_side_by_side_to_a_model_that_always_thinks_all_get_their_answer():
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Barrier
+    m, together = Messages(), Barrier(3, timeout=10)
+    real = m.create
+
+    def create(*, model, thinking=None, extra_body=None, **kwargs):
+        if thinking == {"type": "disabled"}:
+            together.wait()      # all three are refused before any of them has noted the model
+            raise RuntimeError('"thinking.type.disabled" is not supported for this model.')
+        return real(model=model, thinking=thinking, **kwargs)
+    m.create = create
+    p = anthropic(m)
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        said = list(pool.map(lambda _: p.answer([{"role": "user", "content": "hi"}], model="newer"), range(3)))
+    assert said == ["ok"] * 3
+
+
+def test_a_model_that_cannot_be_made_to_use_a_tool_is_asked_for_it_in_words():
+    m, asked = Messages(), []
+    real = m.create
+
+    def create(*, tool_choice=None, thinking=None, **kwargs):
+        asked.append(tool_choice["type"])
+        if tool_choice["type"] == "tool":
+            raise RuntimeError('tool_choice: type "tool" and "any" are not supported for this model.')
+        return real(tool_choice=tool_choice, thinking=thinking, **kwargs)
+    m.create = create
+    p = anthropic(m)
+    assert [p.plan("pick", model="unforced", tool_schema=TOOL) for _ in range(2)] == [{"mode": "answer"}] * 2
+    assert asked == ["tool", "auto", "auto"] and "decide" in m.last["messages"][-1]["content"]
 
 
 def test_anthropic_layers_become_a_cached_system_array_and_plain_calls_are_unchanged():

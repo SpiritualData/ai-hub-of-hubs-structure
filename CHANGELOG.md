@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Several calls sent side by side to an Anthropic model that always thinks all get their answer. Before, the first refusal was learned from and the calls beside it failed, which lost the whole reply.
+- A planning call works on Anthropic models that can't be made to use a tool.
 - A reply that asks for more than a limit the person gave is caught by its own question in the check, with its own correction, which also takes back an earlier suggestion past that limit.
 - A short tip asked for in passing is its own kind of message: it is answered at once, with no search and no change nobody asked for.
 - In a chat others read, a request whose records are private is still carried out, from what was said in the chat.

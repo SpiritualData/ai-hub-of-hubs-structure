@@ -1,7 +1,7 @@
 """AnthropicProvider: plan (one forced-tool call), answer, web search through the native server tool, and the live model list.
 Needs the ``anthropic`` extra, imported on first use. Settings are constructor arguments; the key is never read from the environment."""
 import inspect
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Set
 
 from esoi import implementation
 
@@ -32,6 +32,18 @@ def build_cached_system(system: Optional[str], layers: List[Dict[str, Any]]) -> 
 
 #: What a model that always thinks is asked instead of no thinking.
 LEAST_THINKING: Dict[str, Any] = {"thinking": {"type": "adaptive"}, "extra_body": {"output_config": {"effort": "low"}}}
+#: Room for that thinking beside the answer, since a model's thinking counts towards ``max_tokens``.
+THINKING_ROOM = 2048
+#: The models that said they can't be called with thinking off, and those that can't be made to use a tool. Kept for the whole process: a caller is often
+#: made anew for each request, and would otherwise be refused once more each time.
+ALWAYS_THINK: Set[str] = set()
+NO_FORCED_TOOL: Set[str] = set()
+
+
+def without_force(kwargs: Dict[str, Any]) -> Dict[str, Any]:
+    """The same request asking for its tool in words, for a model that can't be made to use one."""
+    asked = f"Answer only by calling the tool {kwargs['tool_choice']['name']}, once."
+    return {**kwargs, "tool_choice": {"type": "auto"}, "messages": [*kwargs["messages"], {"role": "user", "content": asked}]}
 
 
 def thinking_kwargs(create, enabled: bool = False) -> Dict[str, Any]:
@@ -59,7 +71,6 @@ class AnthropicProvider(ModelProviderBase):
         self.max_answer_tokens = max_answer_tokens
         self.max_plan_tokens = max_plan_tokens
         self.thinking = thinking
-        self.always_think: set = set()     # the models that said they can't be called with thinking off
         self.client = None
         self.listing = ModelListCache(cache_seconds)
 
@@ -76,13 +87,22 @@ class AnthropicProvider(ModelProviderBase):
         client = self.get_client()
         self.call_count += 1
         model = str(kwargs.get("model") or "")
-        try:
-            resp = client.messages.create(**kwargs, **(LEAST_THINKING if model in self.always_think else thinking_kwargs(client.messages.create, self.thinking)))
-        except Exception as error:  # noqa: BLE001  the SDK is an optional extra, so its error types are not named here
-            if model in self.always_think or "thinking.type.disabled" not in str(error):
-                raise
-            self.always_think.add(model)
-            resp = client.messages.create(**kwargs, **LEAST_THINKING)
+        resp = None
+        while resp is None:      # what this call itself sent decides whether it is tried again: a call beside it may have noted the model meanwhile
+            least, forced = model in ALWAYS_THINK, kwargs.get("tool_choice", {}).get("type") == "tool"
+            if forced and model in NO_FORCED_TOOL:
+                kwargs, forced = without_force(kwargs), False
+            thinks = LEAST_THINKING if least else thinking_kwargs(client.messages.create, self.thinking)
+            room = {"max_tokens": kwargs["max_tokens"] + THINKING_ROOM} if least else {}
+            try:
+                resp = client.messages.create(**{**kwargs, **room}, **thinks)
+            except Exception as error:  # noqa: BLE001  the SDK is an optional extra, so its error types are not named here
+                if not least and "thinking.type.disabled" in str(error):
+                    ALWAYS_THINK.add(model)
+                elif forced and "tool_choice" in str(error) and "not supported for this model" in str(error):
+                    NO_FORCED_TOOL.add(model)
+                else:
+                    raise
         usage = getattr(resp, "usage", None)
         if usage is not None:
             self.tokens_in += getattr(usage, "input_tokens", 0) or 0
