@@ -3,7 +3,7 @@ from threading import Event
 from time import monotonic
 
 from hubofhubs.intelligence.mind.one_worker import Reader, one_worker_parts
-from hubofhubs.intelligence.mind.one_worker.check import HOW_IT_STANDS, OF_A_PLAIN_ONE, OVERLOOKED, planted_in
+from hubofhubs.intelligence.mind.one_worker.check import BEYOND_THE_LIMIT, HOW_IT_STANDS, OF_A_PLAIN_ONE, OVERLOOKED, planted_in
 from hubofhubs.intelligence.mind.one_worker.check import about_the_whole as asked_of_the_whole
 from hubofhubs.intelligence.mind.one_worker.kind import kind_of
 from hubofhubs.intelligence.mind.request_flow import Limits, respond_to_request
@@ -32,6 +32,7 @@ def test_a_question_how_things_stand_gets_its_own_short_brief_and_only_the_check
     assert "how things of theirs stand" in shown(model, 0) and "Answer as a wise friend would" not in shown(model, 0)
     assert set(asked_of_the_whole("On course.", brief=True, plain=True, kind=(HOW_IT_STANDS,))) == set(OF_A_PLAIN_ONE)
     assert OVERLOOKED in asked_of_the_whole("I hear you.", brief=True, plain=True, kind=("to_be_met",))
+    assert BEYOND_THE_LIMIT in asked_of_the_whole("Walk indoors.", brief=True, plain=True, kind=("to_be_met",))
 
 
 def test_a_plain_orders_reply_comes_with_the_change_or_is_its_receipt_and_is_written_when_the_change_failed_or_more_was_said():
