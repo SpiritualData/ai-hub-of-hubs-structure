@@ -1,5 +1,6 @@
 """Give each participant a part in a conversation: every presence of humans and AIs through the one rule, with judgements scripted (no model)."""
 import asyncio
+from dataclasses import replace
 
 import pytest
 
@@ -230,3 +231,36 @@ def test_what_was_said_long_ago_is_still_read_and_an_ais_older_reply_is_shortene
     assert read[0] == (offer[0], False) and read[-1] == (plan[0], True)
     assert read[1][0].endswith(" [...]") and len(read[1][0]) < 310 and not read[1][1]
     assert len(earlier_as_read([offer] * 100)) == EARLIER_MESSAGES_READ
+
+
+RILEY, SAM = Participant("riley", "Riley Stone"), Participant("sam", "Sam Hill")
+RILEYS, SAMS = Participant("ai-riley", "Riley Stone (AI)", "AI", acts_for="riley"), Participant("ai-sam", "Sam Hill (AI)", "AI", acts_for="sam")
+NOVA = Participant("ai-nova", "Nova (AI)", "AI")
+TWO_AND_THEIRS = Conversation((ANN, RILEY, SAM, RILEYS, SAMS, NOVA))
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("Riley's AI, who brings it?", {"ai-riley": "called"}), ("Riley\u2019s AI who brings it?", {"ai-riley": "called"}), ("Hi Riley Stone's AI, who brings it?", {"ai-riley": "called"}),
+    ("Riley's AI and Sam's AI, who brings it?", {"ai-riley": "called", "ai-sam": "called"}), ("Nova and Sam's AI, who brings it?", {"ai-nova": "called", "ai-sam": "called"}),
+    ("Hey Nova, Riley's AI and Sam's AI: who brings it?", {"ai-nova": "called", "ai-riley": "called", "ai-sam": "called"}),
+    ("@Sam Hill (AI) and @Riley Stone (AI) who brings it?", {"ai-sam": "addressed", "ai-riley": "addressed"}), ("What now, @riley (ai)?", {"ai-riley": "addressed"}),
+    ("Sam, ask @Riley's AI", {"ai-riley": "addressed"}), ("@Nova who brings it?", {"ai-nova": "addressed"}), ("@Sam Hill (AI) and Riley's AI, who?", {"ai-sam": "addressed", "ai-riley": "addressed"}),
+    ("Riley's AI and Sam's AI are both slow", {}), ("I asked Riley's AI", {}), ("Riley, who brings it?", {}), ("@Riley Stone who brings it?", {}), ("@Riley who?", {}),
+    ("write to me@riley.example (AI)", {}), ("The AI of Sam knows", {}), ("Nova and I went out", {}), ("Riley's AI is slow", {})])
+def test_an_ai_named_in_words_alone_is_asked_as_one_named_by_its_id(text, expected):
+    assert answered(TWO_AND_THEIRS, ConversationMessage("ann", text)) == expected
+
+
+def test_a_first_name_two_share_is_settled_by_judgement_and_a_full_name_needs_none():
+    here = Conversation((ANN, RILEY, Participant("riley-2", "Riley Fox"), replace(RILEYS, area="camping"), Participant("ai-riley-2", "Riley Fox (AI)", "AI", acts_for="riley-2", area="music")))
+    assert answered(here, ConversationMessage("ann", "Riley's AI, which song?"), Judge(which_one_fits="ai-riley-2")) == {"ai-riley-2": "called"}
+    assert answered(here, ConversationMessage("ann", "Riley Stone's AI, which song?")) == {"ai-riley": "called"}
+
+
+def test_a_person_mentioned_in_words_alone_is_named_and_an_ais_words_need_the_id():
+    assert whom_it_is_for(TWO_AND_THEIRS, ConversationMessage("ann", "@Riley Stone and @sam look")).people == ("riley", "sam")
+    assert answered(TWO_AND_THEIRS, ConversationMessage("ai-nova", "@Sam Hill (AI) look", from_ai=True)) == {}
+
+
+def test_someone_alone_who_calls_two_ais_is_answered_by_both():
+    assert answered(Conversation((ANN, NOVA, RILEYS)), ConversationMessage("ann", "Nova and Riley's AI, one idea each")) == {"ai-nova": "called", "ai-riley": "called"}

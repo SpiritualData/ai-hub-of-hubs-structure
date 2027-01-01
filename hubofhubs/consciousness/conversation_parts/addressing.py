@@ -1,11 +1,11 @@
 """Whom a message is for, and the part each AI that answers has in it. One rule for every chat, read top to bottom in ``settle``:
 
-  1. An AI the message mentions, or whose message it answers, is addressed and answers.
-  2. A message that opens by calling an AI without a mention ("AI, could you ...", "Ann's AI, ...") is answered by one of those it calls.
+  1. An AI the message mentions, or whose message it answers, is addressed and answers. A mention counts by its id or by the name written after the "@".
+  2. A message that opens by calling AIs without a mention is answered by each it names ("Ann's AI and Ben's AI, ..."), and by one where it names none ("AI, could you ...").
   3. Where other people are there, the conversation's setting says whether an AI may answer unasked: never, when relevant to its area, or always. An AI does not answer the
      person it acts for unasked there, since what that person says to others is not said to their own AI.
   4. A person alone with AIs is never met with silence: when nothing above chose one, the one that fits answers.
-  5. What an AI wrote reaches another AI only by a mention or a reply, so two AIs never set each other off.
+  5. What an AI wrote reaches another AI only by a mention with its id or a reply, so two AIs never set each other off.
   6. Words from a person an AI is still answering, or has just answered with nothing said since, naming nobody, are for that AI when they are said to it
      ("only 3" after "suggest 10", "the later one" after "which Saturday?") and not to the people there, whatever the setting. Words that open with a person's name are theirs.
 
@@ -17,6 +17,7 @@ import re
 from dataclasses import asdict, dataclass, replace
 from typing import Any, Awaitable, Callable, Generator, Iterable, List, Optional, Tuple, Union
 
+from hubofhubs.consciousness.conversation_parts.named_in_text import GREETING, NOT_TALKED_ABOUT, called_in_opening, either, written_mentions
 from hubofhubs.consciousness.conversation_parts.naming import names_of, plain
 from hubofhubs.consciousness.conversation_parts.participants import ALWAYS, WHEN_ADDRESSED, Conversation, ConversationMessage, Participant
 
@@ -27,9 +28,6 @@ DOES_IT_FOLLOW_UP = "does-it-follow-up"
 ADDRESSED, CALLED, REQUESTED, ALONE, RELEVANT, EVERY = "addressed", "called", "requested", "alone", "relevant", "always"
 FOLLOWED_UP = "followed-up"
 UNASKED = frozenset({RELEVANT, EVERY})
-
-GREETING = r"(?:(?i:hey|hi|hello|ok|okay|yo|dear|thanks|thank you)[\s,]+)"
-NOT_TALKED_ABOUT = r"(?!\s+(?i:is|are|was|has)(?!\w))"      # "AI is changing work" is about AI, not to it
 
 
 @dataclass(frozen=True)
@@ -85,10 +83,6 @@ Judge = Callable[[JudgementNeeded], Any]
 AsyncJudge = Callable[[JudgementNeeded], Union[Any, Awaitable[Any]]]
 
 
-def either(names: Iterable[str]) -> str:
-    return "|".join(re.escape(n) for n in sorted(names, key=len, reverse=True))
-
-
 def is_addressed(one: Participant, message: ConversationMessage, human_ids: Iterable[str]) -> bool:
     """Whether the message mentions this AI or answers it. An id it shares with a person names the person, unless the text has the AI's own handle ("@Ann (AI)") or the message
     answered was an AI's and quotes no other name."""
@@ -107,13 +101,14 @@ def is_addressed(one: Participant, message: ConversationMessage, human_ids: Iter
 
 def people_named(conversation: Conversation, message: ConversationMessage) -> Tuple[str, ...]:
     """The people the message mentions or answers. A mention by an id a person shares with their AI, written only as the AI's handle ("@Ann (AI)"), is not of the person."""
+    written = set() if message.from_ai else {one.id for group in written_mentions(conversation, message.text) if len(group) == 1 for one in group}
     without = re.sub(r"@[^@\n]{1,80}?\(AI\)", "", message.text, flags=re.IGNORECASE)
     handled = {one.acts_for for one in conversation.ais if without != message.text and is_addressed(one, replace(message, replied_to=""), conversation.human_ids)}
     named = []
     for one in conversation.humans:
         ids = {one.id, *one.also_ids}
         only_the_ai = bool(ids & handled) and not any(re.search(rf"@\s*{re.escape(name)}", without, re.IGNORECASE) for name in names_of(one))
-        if (ids.intersection(message.mentions) and not only_the_ai) or (message.replied_to in ids and not message.replied_to_ai):
+        if one.id in written or (ids.intersection(message.mentions) and not only_the_ai) or (message.replied_to in ids and not message.replied_to_ai):
             named.append(one.id)
     return tuple(named)
 
@@ -121,21 +116,6 @@ def people_named(conversation: Conversation, message: ConversationMessage) -> Tu
 def opens_with(text: str, who: str) -> bool:
     """Whether the text opens by speaking to ``who`` (a pattern): only the opening is an address, further in it is talk about them."""
     return bool(re.match(rf"\s*(?:{GREETING}(?:{who})(?![\w'\u2019])|(?:{who})(?![\w'\u2019-]){NOT_TALKED_ABOUT})", text))
-
-
-def called_by_name(conversation: Conversation, text: str) -> List[Participant]:
-    """The AIs whose name, or whose person's name, opens the text as "<name>'s AI", and those with a name of their own that the text opens by addressing. A person's bare name is the person's."""
-    def names(one: Participant) -> Tuple[str, ...]:
-        person = conversation.human(one.acts_for)
-        return names_of(one) + (names_of(person) if person else ())
-    people = {n.lower() for person in conversation.humans for name in names_of(person) for n in (name, name.split()[0])}
-    def by_its_own_name(one: Participant) -> bool:
-        own = [n for n in names_of(one) if n.lower() not in people]        # an AI that bears no person's name here is spoken to by it
-        who = rf"(?i:{either(own)})"
-        if len(conversation.humans) < 2:      # a person alone is answered anyway
-            return False
-        return bool(own) and bool(re.match(rf"\s*(?:{GREETING}{who}(?![\w'\u2019-]){NOT_TALKED_ABOUT}|{who}\s*[,:])", text))
-    return [one for one in conversation.ais if names(one) and (opens_with(text, rf"(?i:{either(names(one))})(?:['\u2019]s)?\s+AI") or by_its_own_name(one))]
 
 
 def speaks_to_a_person(conversation: Conversation, message: ConversationMessage) -> bool:
@@ -184,11 +164,21 @@ def settle(conversation: Conversation, message: ConversationMessage) -> Generato
     because = {one.id: ADDRESSED for one in ais if one is not writer and is_addressed(one, message, human_ids)}
     if not message.from_ai:
         alone = conversation.alone(message.sender)
+        for group in written_mentions(conversation, message.text):
+            if group[0].is_ai and not because.keys() & {one.id for one in group}:
+                because[(yield from the_one_that_fits(list(group), message)).id] = ADDRESSED
+        by_name = []
+        for group in called_in_opening(conversation, message.text):
+            if not because.keys() & {one.id for one in group}:
+                by_name.append((yield from the_one_that_fits(list(group), message)).id)
+        if by_name:
+            because.update(dict.fromkeys(by_name, ADDRESSED if because else CALLED))
+            return Addressing(tuple(part_of(conversation, message, one, because[one.id]) for one in ais if one.id in because), people)
         if not because:
-            called, why = called_by_name(conversation, message.text), CALLED
-            if not called and calls_any(conversation, message.text):
+            called, why = [], CALLED
+            if calls_any(conversation, message.text):
                 called = list(ais) or ([conversation.stand_in] if conversation.stand_in else [])
-            elif not called and message.text and ais and not alone and conversation.takes_up_requests and conversation.answers != WHEN_ADDRESSED:
+            elif message.text and ais and not alone and conversation.takes_up_requests and conversation.answers != WHEN_ADDRESSED:
                 if (yield JudgementNeeded(IS_IT_A_REQUEST, message)) is True:
                     called, why = list(ais), REQUESTED
             if called:
