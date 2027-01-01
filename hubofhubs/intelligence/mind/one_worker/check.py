@@ -7,7 +7,7 @@ from datetime import date
 from functools import partial
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Set, Tuple
 
-from hubofhubs.body.hands.system_operations.words import DONE, READS, Operation, Receipt
+from hubofhubs.body.hands.system_operations.words import ALREADY_SO, DONE, HANDED_ON, READS, WAITING, Operation, Receipt
 from hubofhubs.intelligence.critical_thinking.decision_check.interface import ClaimJudging
 from hubofhubs.intelligence.critical_thinking.response_quality.citations import dois_in, unlisted_dois
 from hubofhubs.intelligence.critical_thinking.response_quality.date_arithmetic import calendar_of, day_count_errors, event_offset_errors, right_weekdays
@@ -27,6 +27,8 @@ PAGES_NAMED = 6
 PAGES_ADDED = 2
 SITE = re.compile(r"^https?://(www\.)?")
 REPLY_GIVEN = "THE REPLY"
+#: States in which a change is what the reply is about.
+CHANGE_STANDS = (DONE, ALREADY_SO, WAITING, HANDED_ON)
 
 
 def check_reply(record: RequestRecord, text: str, operations: Sequence[Operation], judge: ClaimJudging, ask: Callable[[str], str],
@@ -122,7 +124,8 @@ def pages_read(record: RequestRecord) -> List[str]:
 
 def unlinked_pages(record: RequestRecord, text: str) -> List[Finding]:
     """A reply that public pages were read for and that links none of them: the reader can't look up what it rests on. A reply that only asks rests on nothing yet."""
-    pages = [] if any(r.effect != READS and r.state == DONE for r in record.receipts) else pages_read(record)      # after a change the reply rests on what was done, not on a page read beside it
+    changed = any(r.effect != READS and r.state in CHANGE_STANDS for r in record.receipts)      # after a change, made or waiting for a yes, the reply rests on the change, not on a page read beside it
+    pages = [] if changed else pages_read(record)
     linked = {normalize_url_for_match(trim_url(url)) for url in extract_urls(text)}
     if not pages or linked & {normalize_url_for_match(url) for url in pages} or all(s.endswith("?") for s in sentences_of(text)):
         return []

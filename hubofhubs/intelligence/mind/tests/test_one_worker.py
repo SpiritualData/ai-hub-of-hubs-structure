@@ -415,6 +415,9 @@ def test_a_reply_that_rests_on_public_pages_links_one_of_them():
     assert unlinked_pages(read, "It is on 4 October.")[0].swaps == (("It is on 4 October.", "It is on 4 October.\n\n[example.org](https://example.org/race)"),)
     assert not unlinked_pages(read, "It is on [4 October](https://example.org/race).") and not unlinked_pages(read, "Which race do you mean?")
     assert not unlinked_pages(private, "It is on 4 October.")
+    for change in (Receipt("set_date", "done", "changes", said="The date is set."), Receipt("set_date", "waiting", "changes", why="It waits for a yes.")):
+        assert not unlinked_pages(read.received((change,)), "The date is ready."), change.state
+    assert unlinked_pages(read.received((Receipt("set_date", "refused", "changes", why="Not allowed."),)), "The date is 4 October.")
 
 
 def test_a_rewrite_keeps_the_link_of_the_page_it_rests_on():
