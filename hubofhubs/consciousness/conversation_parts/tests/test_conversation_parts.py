@@ -174,3 +174,19 @@ def test_an_ai_with_a_name_of_its_own_is_called_by_it_and_a_persons_bare_name_is
         assert answered(here, ConversationMessage("ann", text)) == {"ai-cook": "called"}
     for text in ("Cook the rice tonight", "Cook is making dinner", "I asked Cook, and it agreed", "Ben, can you shop?"):
         assert answered(here, ConversationMessage("ann", text)) == {}
+
+
+@pytest.mark.parametrize("follows, expected", [(["ai-cook"], {"ai-cook": "followed-up"}), ([], {}), (None, {})])
+def test_words_to_nobody_reach_the_ai_still_answering_their_writer_only_when_they_bear_on_it(follows, expected):
+    here = Conversation((ANN, BEN, ANNS, COOK))
+    judge = Judge(does_it_follow_up=follows)
+    assert answered(here, ConversationMessage("ann", "only 3", answering=("ai-cook",)), judge) == expected
+    assert judge.asked == [("does-it-follow-up", ("ai-cook",))]
+
+
+def test_no_follow_up_is_judged_when_nothing_is_being_written_or_somebody_is_named():
+    here = Conversation((ANN, BEN, COOK))
+    judge = Judge(does_it_follow_up=["ai-cook"])
+    assert answered(here, ConversationMessage("ann", "only 3"), judge) == {}
+    assert answered(here, ConversationMessage("ann", "@Ben only 3", mentions=("ben",), answering=("ai-cook",)), judge) == {}
+    assert judge.asked == []

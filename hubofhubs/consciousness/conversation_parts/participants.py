@@ -51,7 +51,7 @@ class Participant:
 class ConversationMessage:
     """One message. ``from_ai``: an AI wrote it, whoever's account it came through. ``mentions`` are the ids it names; ``replied_to`` is whose message it answers, with
     ``replied_to_name`` as quoted and ``replied_to_ai`` when that message was an AI's (an id can be shared by a person and their AI). ``answered_last`` is the AI the sender
-    was last answered by."""
+    was last answered by, ``answering`` the ids of the AIs now writing a reply to something the sender asked."""
     sender: str
     text: str = ""
     from_ai: bool = False
@@ -60,11 +60,13 @@ class ConversationMessage:
     replied_to_name: str = ""
     replied_to_ai: bool = False
     answered_last: str = ""
+    answering: Tuple[str, ...] = ()
 
     def __post_init__(self):
         for name in ("sender", "text", "replied_to", "replied_to_name", "answered_last"):
             object.__setattr__(self, name, str(getattr(self, name) or "").strip())
         object.__setattr__(self, "mentions", words(self.mentions))
+        object.__setattr__(self, "answering", words(self.answering))
 
 
 @dataclass(frozen=True)

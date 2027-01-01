@@ -6,6 +6,7 @@
      person it acts for unasked there, since what that person says to others is not said to their own AI.
   4. A person alone with AIs is never met with silence: when nothing above chose one, the one that fits answers.
   5. What an AI wrote reaches another AI only by a mention or a reply, so two AIs never set each other off.
+  6. Words from a person an AI is still answering, naming nobody, are for that AI when they bear on what it was asked ("only 3" after "suggest 10"), whatever the setting.
 
 What takes judgement is asked of the caller as a ``JudgementNeeded`` and never guessed: no judge, a failing judge or an odd answer means "not relevant" and "no request", and for which one fits, the
 AI the person was talking with, else the first. Nothing here calls a model or reads anything. Standard library only."""
@@ -21,7 +22,9 @@ from hubofhubs.consciousness.conversation_parts.participants import ALWAYS, WHEN
 logger = logging.getLogger("hubofhubs.consciousness.conversation_parts")
 
 WHICH_ARE_RELEVANT, WHICH_ONE_FITS, IS_IT_A_REQUEST = "which-are-relevant", "which-one-fits", "is-it-a-request"
+DOES_IT_FOLLOW_UP = "does-it-follow-up"
 ADDRESSED, CALLED, REQUESTED, ALONE, RELEVANT, EVERY = "addressed", "called", "requested", "alone", "relevant", "always"
+FOLLOWED_UP = "followed-up"
 UNASKED = frozenset({RELEVANT, EVERY})
 
 GREETING = r"(?:(?i:hey|hi|hello|ok|okay|yo|dear|thanks|thank you)[\s,]+)"
@@ -31,7 +34,7 @@ NOT_TALKED_ABOUT = r"(?!\s+(?i:is|are|was|has)(?!\w))"      # "AI is changing wo
 @dataclass(frozen=True)
 class JudgementNeeded:
     """One judgement the caller is asked for. ``which-are-relevant``: the ids of the ``candidates`` whose area the message falls in. ``which-one-fits``: the id of the one that
-    should answer. ``is-it-a-request``: whether the message asks for work."""
+    should answer. ``is-it-a-request``: whether the message asks for work. ``does-it-follow-up``: the ids of the ``candidates`` whose reply now being written the message bears on."""
     kind: str
     message: ConversationMessage
     candidates: Tuple[Participant, ...] = ()
@@ -184,6 +187,12 @@ def settle(conversation: Conversation, message: ConversationMessage) -> Generato
             if called:
                 one = yield from the_one_that_fits(called, message)
                 return Addressing((part_of(conversation, message, one, why),), people)
+        busy = tuple(one for one in ais if one.id in message.answering)
+        if not because and not people and message.text and busy and not (alone and len(ais) == 1):
+            said = yield JudgementNeeded(DOES_IT_FOLLOW_UP, message, busy)
+            followed = set(said) if isinstance(said, (list, tuple, set, frozenset)) else set()
+            if followed:
+                return Addressing(tuple(part_of(conversation, message, one, FOLLOWED_UP) for one in busy if one.id in followed), people)
         others = [one for one in ais if one.id not in because and (alone or one.acts_for != message.sender)]
         if conversation.answers == ALWAYS:
             because.update({one.id: EVERY for one in others})

@@ -14,8 +14,8 @@ class ConversationParting(typing.Protocol):
 
     ``conversation``: a ``Conversation`` or a mapping of its fields: ``participants`` (each with ``id``, ``name``, ``kind`` (``human`` or ``AI``), ``acts_for``, ``area``, ``description``,
     ``also_ids``, ``also_names``), ``answers`` (``when-addressed``, ``when-relevant`` or ``always``), ``open_to_others``, ``takes_up_requests``, ``intent_owner``, ``called`` and ``stand_in``.
-    ``message``: a ``ConversationMessage`` or a mapping of its fields: ``sender``, ``text``, ``from_ai``, ``mentions``, ``replied_to``, ``replied_to_name``, ``replied_to_ai``, ``answered_last``.
-    ``judge``: given a ``JudgementNeeded`` (``which-are-relevant``, ``which-one-fits`` or ``is-it-a-request``), returns the judgement; without one the rule stays quiet rather than guess.
+    ``message``: a ``ConversationMessage`` or a mapping of its fields: ``sender``, ``text``, ``from_ai``, ``mentions``, ``replied_to``, ``replied_to_name``, ``replied_to_ai``, ``answered_last``, ``answering``.
+    ``judge``: given a ``JudgementNeeded`` (``which-are-relevant``, ``which-one-fits``, ``is-it-a-request`` or ``does-it-follow-up``), returns the judgement; without one the rule stays quiet rather than guess.
 
     Returns ``parts`` (one for each AI that answers: ``id``, ``because``, ``asker``, ``intent_owner``, ``acts_for``, ``delegate``, ``readers``, ``open_to_others``, ``shared``, ``records_of``,
     ``conversation_only``), ``people`` (the ids of the people it names), ``unasked`` (the ids of the AIs that speak unasked) and ``names`` (what everyone is called, by id)."""
