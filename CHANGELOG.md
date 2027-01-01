@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The check of a reply looks for a counterexample to each sentence that says nothing, nobody, none or only.
 - `earlier_as_read` says how much of a conversation's earlier messages an AI reads: 40, the newest 12 whole, an AI's older replies shortened.
 - Several calls sent side by side to an Anthropic model that always thinks all get their answer. Before, the first refusal was learned from and the calls beside it failed, which lost the whole reply.
 - A planning call works on Anthropic models that can't be made to use a tool.
