@@ -38,17 +38,17 @@ Part of [AI Session Experience](../README.md)
     - **[Judge response quality](../../../intelligence/critical_thinking/response_quality/README.md):** Judge a piece of work against the criteria that apply to it.
     - **[second-reading](../../../self/integrity/measuring_methods/SPECS.md#second-reading)**
     - **[resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
-- Implemented by: [`hubofhubs/consciousness/ai_session_experience/terminal_experience/__init__.py`](__init__.py), [`hubofhubs/consciousness/ai_session_experience/terminal_experience/acp_client_session.py`](acp_client_session.py), [`hubofhubs/consciousness/ai_session_experience/terminal_experience/adopted_session/__init__.py`](adopted_session/__init__.py), [`hubofhubs/consciousness/ai_session_experience/terminal_experience/adopted_session/adapter.py`](adopted_session/adapter.py), [`hubofhubs/consciousness/ai_session_experience/terminal_experience/adopted_session/app.py`](adopted_session/app.py), [`hubofhubs/consciousness/ai_session_experience/terminal_experience/adopted_session/session.py`](adopted_session/session.py), [`hubofhubs/consciousness/ai_session_experience/terminal_experience/agent_focus.py`](agent_focus.py), [`hubofhubs/consciousness/ai_session_experience/terminal_experience/asks.py`](asks.py) and 248 more
+- Implemented by: [`hubofhubs/consciousness/ai_session_experience/terminal_experience/__init__.py`](__init__.py), [`hubofhubs/consciousness/ai_session_experience/terminal_experience/acp_client_session.py`](acp_client_session.py), [`hubofhubs/consciousness/ai_session_experience/terminal_experience/adopted_session/__init__.py`](adopted_session/__init__.py), [`hubofhubs/consciousness/ai_session_experience/terminal_experience/adopted_session/adapter.py`](adopted_session/adapter.py), [`hubofhubs/consciousness/ai_session_experience/terminal_experience/adopted_session/app.py`](adopted_session/app.py), [`hubofhubs/consciousness/ai_session_experience/terminal_experience/adopted_session/session.py`](adopted_session/session.py), [`hubofhubs/consciousness/ai_session_experience/terminal_experience/agent_focus.py`](agent_focus.py), [`hubofhubs/consciousness/ai_session_experience/terminal_experience/asks.py`](asks.py) and 264 more
 
 ### Top implementations of Run an AI session in a terminal
 
 | # | Implementation | Result | Cost per pass | In use |
 |---|---|---|---|---|
-| 1 | Live Session (reference terminal) (`live_session`) | score 0.99 (58 of 58 cases) | free |  |
+| 1 | Live Session (reference terminal) (`live_session`) | score 1.00 (58 of 58 cases) | free |  |
 | 2 | Textual Session (full-screen terminal) (`textual_session`) | score 0.98 (58 of 58 cases) | free |  |
-| 3 | Polished Session (full-screen terminal with the settled screen rules) (`polished_session`) | score 0.96 (58 of 58 cases) | free |  |
+| 3 | Polished Session (full-screen terminal with the settled screen rules) (`polished_session`) | score 0.97 (58 of 58 cases) | free |  |
 
-How sure: `live_session` and `polished_session`, `textual_session` are level.
+How sure: `live_session` and `polished_session` are level.
 
 2 more compared; the full list is in the results log.
 

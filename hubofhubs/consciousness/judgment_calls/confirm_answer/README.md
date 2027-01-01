@@ -27,7 +27,7 @@ Part of [Decide when to ask a person](../README.md)
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[labelled-answer-check](../../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
     - **[resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
-- Implemented by: [`hubofhubs/consciousness/judgment_calls/confirm_answer/__init__.py`](__init__.py), [`hubofhubs/consciousness/judgment_calls/confirm_answer/calibration.csv`](calibration.csv), [`hubofhubs/consciousness/judgment_calls/confirm_answer/interface.py`](interface.py), [`hubofhubs/consciousness/judgment_calls/confirm_answer/judging.py`](judging.py), [`hubofhubs/consciousness/judgment_calls/confirm_answer/stakes.py`](stakes.py), [`hubofhubs/consciousness/judgment_calls/confirm_answer/stated.py`](stated.py), [`hubofhubs/consciousness/judgment_calls/confirm_answer/tests/test_confirm_answer.py`](tests/test_confirm_answer.py), [`docs/reference/work-trace-event.schema.json`](../../../../docs/reference/work-trace-event.schema.json) and 247 more
+- Implemented by: [`hubofhubs/consciousness/judgment_calls/confirm_answer/__init__.py`](__init__.py), [`hubofhubs/consciousness/judgment_calls/confirm_answer/calibration.csv`](calibration.csv), [`hubofhubs/consciousness/judgment_calls/confirm_answer/interface.py`](interface.py), [`hubofhubs/consciousness/judgment_calls/confirm_answer/judging.py`](judging.py), [`hubofhubs/consciousness/judgment_calls/confirm_answer/stakes.py`](stakes.py), [`hubofhubs/consciousness/judgment_calls/confirm_answer/stated.py`](stated.py), [`hubofhubs/consciousness/judgment_calls/confirm_answer/tests/test_confirm_answer.py`](tests/test_confirm_answer.py), [`docs/reference/work-trace-event.schema.json`](../../../../docs/reference/work-trace-event.schema.json) and 262 more
 
 ### Top implementations of Confirm or proceed on an AI answer
 
@@ -37,7 +37,7 @@ Part of [Decide when to ask a person](../README.md)
 | 2 | Ask About Every Answer (`ask_every_answer`) | score 0.99 (480 of 480 cases) | free |  |
 | 3 | One Certainty Line (`certainty_line`) | score 0.98 (472 of 480 cases) | free |  |
 
-How sure: not yet. The lead of `expected_loss` over `ask_every_answer` isn't enough to expect the same on other cases, and more would settle it.
+How sure: the lead of `expected_loss` is large enough to expect it on other cases like these.
 
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-confirm-or-proceed-on-an-ai-answer)**. One hundred and twenty recorded answers with a known outcome (evaluation/confirm_answer), sixty to written cases and sixty to requests real people decided on, each used by one step of each kind of harm.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.

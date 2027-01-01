@@ -106,3 +106,22 @@
 - [search-the-web](../tools/web_search/SPECS.md#search-the-web) (Search the web)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
+
+### bring-in-public-science:openalex_dense
+
+<!-- esoi-base: name=773204d2 description=a975ab3d advantages=63fcac0a disadvantages=23e871b8 artifacts=64981bed solution_id=70777f15 -->
+
+**Name:** OpenAlex Semantic, Local Reorder
+
+**Description:** Takes OpenAlex's 25 closest works by meaning and reorders them with a small embedding model run locally.
+
+**Advantages:** No hosted model call; one search like the semantic arm.
+
+**Disadvantages:** Bounded by what the candidate set holds; needs the embedding model on disk and some CPU time.
+
+**Artifacts:**
+- [hubofhubs/world/science/openalex_dense.py](openalex_dense.py)
+
+**Solution id:** [bring-in-public-science](../SPECS.md#bring-in-public-science) (Bring in public science)
+
+> Not filled in (add a line such as `**Uses solution ids:** text` to fill one): Uses solution ids, Sub intent.

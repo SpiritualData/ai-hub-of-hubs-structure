@@ -26,7 +26,7 @@ Part of [The Subconscious](../README.md)
     - **[reference-set-check](../../../self/integrity/measuring_methods/SPECS.md#reference-set-check)**
     - **[when-metrics-are-run](../../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
     - **[resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
-- Implemented by: [`hubofhubs/intelligence/subconscious/neural_pathways/__init__.py`](__init__.py), [`hubofhubs/intelligence/subconscious/neural_pathways/file_pathway_log.py`](file_pathway_log.py), [`hubofhubs/intelligence/subconscious/neural_pathways/interface.py`](interface.py), [`hubofhubs/intelligence/subconscious/neural_pathways/matched_paths.py`](matched_paths.py), [`hubofhubs/intelligence/subconscious/neural_pathways/no_pathway.py`](no_pathway.py), [`hubofhubs/intelligence/subconscious/neural_pathways/strengthened_paths.py`](strengthened_paths.py), [`hubofhubs/intelligence/subconscious/neural_pathways/tests/test_file_pathway_log.py`](tests/test_file_pathway_log.py), [`hubofhubs/intelligence/subconscious/neural_pathways/tests/test_matched_paths.py`](tests/test_matched_paths.py) and 418 more
+- Implemented by: [`hubofhubs/intelligence/subconscious/neural_pathways/__init__.py`](__init__.py), [`hubofhubs/intelligence/subconscious/neural_pathways/file_pathway_log.py`](file_pathway_log.py), [`hubofhubs/intelligence/subconscious/neural_pathways/interface.py`](interface.py), [`hubofhubs/intelligence/subconscious/neural_pathways/matched_paths.py`](matched_paths.py), [`hubofhubs/intelligence/subconscious/neural_pathways/no_pathway.py`](no_pathway.py), [`hubofhubs/intelligence/subconscious/neural_pathways/strengthened_paths.py`](strengthened_paths.py), [`hubofhubs/intelligence/subconscious/neural_pathways/tests/test_file_pathway_log.py`](tests/test_file_pathway_log.py), [`hubofhubs/intelligence/subconscious/neural_pathways/tests/test_matched_paths.py`](tests/test_matched_paths.py) and 430 more
 
 ### Top implementations of Offer steps that similar requests needed
 
@@ -36,7 +36,7 @@ Part of [The Subconscious](../README.md)
 | 2 | Strengthened Paths (`strengthened_paths`) | score 0.87 (39 of 48 cases) | free |  |
 | 3 | No Pathway (`no_pathway`) | score 0.59 (20 of 48 cases) | free |  |
 
-How sure: not yet. The lead of `matched_paths` over `strengthened_paths` could be chance, and more cases would settle it.
+How sure: not yet. The lead of `matched_paths` over `strengthened_paths` isn't enough to expect the same on other cases, and more would settle it.
 
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-offer-steps-that-similar-requests-needed)**. Twenty-eight invented neutral cases (evaluation/neural_pathways/build_cases.py, source tag invented-neutral) built from a synthetic history of a made-up calendar-and-tasks app and a made-up notes app, four domains of seven kinds: repeated, single (one exploration is not replayed), fading, failed (a failed run's steps are not offered), dissimilar (nothing leaks), scope (another project's steps are not offered) and strengthened (a step taken by more requests is offered with a rival).
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.

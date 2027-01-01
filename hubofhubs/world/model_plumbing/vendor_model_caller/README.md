@@ -29,7 +29,7 @@ Part of [Model Plumbing](../README.md)
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
-- Implemented by: [`hubofhubs/world/model_plumbing/vendor_model_caller/__init__.py`](__init__.py), [`hubofhubs/world/model_plumbing/vendor_model_caller/anthropic.py`](anthropic.py), [`hubofhubs/world/model_plumbing/vendor_model_caller/call_guard.py`](call_guard.py), [`hubofhubs/world/model_plumbing/vendor_model_caller/claude_cli.py`](claude_cli.py), [`hubofhubs/world/model_plumbing/vendor_model_caller/claude_cli_turns.py`](claude_cli_turns.py), [`hubofhubs/world/model_plumbing/vendor_model_caller/family.py`](family.py), [`hubofhubs/world/model_plumbing/vendor_model_caller/gemini.py`](gemini.py), [`hubofhubs/world/model_plumbing/vendor_model_caller/interface.py`](interface.py) and 284 more
+- Implemented by: [`hubofhubs/world/model_plumbing/vendor_model_caller/__init__.py`](__init__.py), [`hubofhubs/world/model_plumbing/vendor_model_caller/anthropic.py`](anthropic.py), [`hubofhubs/world/model_plumbing/vendor_model_caller/call_guard.py`](call_guard.py), [`hubofhubs/world/model_plumbing/vendor_model_caller/claude_cli.py`](claude_cli.py), [`hubofhubs/world/model_plumbing/vendor_model_caller/claude_cli_turns.py`](claude_cli_turns.py), [`hubofhubs/world/model_plumbing/vendor_model_caller/family.py`](family.py), [`hubofhubs/world/model_plumbing/vendor_model_caller/gemini.py`](gemini.py), [`hubofhubs/world/model_plumbing/vendor_model_caller/interface.py`](interface.py) and 289 more
 
 ### Top implementations of Call a vendor's model
 
@@ -38,7 +38,7 @@ Part of [Model Plumbing](../README.md)
 | 1 | Multi-Provider Router (`multi_provider`) | 100% (30 of 30 cases) | free | selected |
 | 2 | `single_provider` | 40% (12 of 30 cases) | free |  |
 
-How sure: chance alone would rarely give `multi_provider` a lead this large.
+How sure: the lead of `multi_provider` is large enough to expect it on other cases like these.
 
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-call-a-vendors-model)**. Cases passed over 30 recorded provider failures (billing, quota, timeout, outage, none) against fake providers: no model, no network, no key.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.

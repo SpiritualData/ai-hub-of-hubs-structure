@@ -59,7 +59,8 @@ days_since, freshness_reading = report_research_freshness(iso_date, registry_fac
 
 ## Running experiments
 
-1. `exp-review-search-quality` Review arm returns opened, on-topic items: How should the systematic review plan its queries, screen its hits and open pages so that a quick review on the keyless search arm returns on-topic items read from the page rather than result snippets? (reevaluate 2026-12-08; overdue after that day)
+1. `exp-science-dense-recall` Science search finds the paper that answers a question: Does a dense embedding retriever over paper titles and abstracts, as in the public literature-search benchmark, beat the selected meaning-based arm (12 of 40 offline) on the same 40 questions? (reevaluate 2027-01-12; overdue after that day)
+2. `exp-review-search-quality` Review arm returns opened, on-topic items: How should the systematic review plan its queries, screen its hits and open pages so that a quick review on the keyless search arm returns on-topic items read from the page rather than result snippets? (reevaluate 2027-01-12; overdue after that day)
 
 ## Problems and ideals
 
@@ -141,13 +142,13 @@ days_since, freshness_reading = report_research_freshness(iso_date, registry_fac
 
 | # | Implementation | Result | Cost per pass | In use |
 |---|---|---|---|---|
-| 1 | OpenAlex Semantic Search (`openalex_semantic`) | score 0.53 (52 of 150 cases) | free | selected |
-| 2 | Semantic and Web Paper Search (`openalex_semantic_and_web`) | score 0.51 (49 of 150 cases) | $0.0003 |  |
-| 3 | Web Research (`web_research`) | score 0.37 (18 of 150 cases) | $0.0007 |  |
+| 1 | OpenAlex Semantic, Local Reorder (`openalex_dense`) | score 0.59 (18 of 40 cases) | free |  |
+| 2 | OpenAlex Semantic Search (`openalex_semantic`) | score 0.55 (15 of 40 cases) | free | selected |
+| 3 | OpenAlex Keywords, Rule Rewrite (`openalex_keywords`) | 8% (3 of 40 cases) | free |  |
 
-How sure: not yet. The lead of `openalex_semantic` over `openalex`, `openalex_keywords`, `openalex_keywords_model` could be chance, and more cases would settle it.
+The one in use is chosen at the deciding stage of the cascade (see the leaderboard), which can differ from the latest run ranked here.
 
-3 more compared; the full list is in the results log.
+4 more compared; the full list is in the results log.
 
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-bring-in-public-science)**. Cases passed over LitSearch questions, matched by exact title.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.

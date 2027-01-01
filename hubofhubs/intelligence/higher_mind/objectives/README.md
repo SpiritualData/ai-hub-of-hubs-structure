@@ -25,7 +25,7 @@ Part of [The Higher Mind](../README.md)
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
-- Implemented by: [`hubofhubs/intelligence/higher_mind/objectives/__init__.py`](__init__.py), [`hubofhubs/intelligence/higher_mind/objectives/hierarchy.py`](hierarchy.py), [`hubofhubs/intelligence/higher_mind/objectives/interface.py`](interface.py), [`hubofhubs/intelligence/higher_mind/objectives/next_milestone.py`](next_milestone.py), [`hubofhubs/intelligence/higher_mind/objectives/tests/test_next_milestone.py`](tests/test_next_milestone.py), [`hubofhubs/intelligence/higher_mind/objectives/tests/test_objectives.py`](tests/test_objectives.py), [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py) and 418 more
+- Implemented by: [`hubofhubs/intelligence/higher_mind/objectives/__init__.py`](__init__.py), [`hubofhubs/intelligence/higher_mind/objectives/hierarchy.py`](hierarchy.py), [`hubofhubs/intelligence/higher_mind/objectives/interface.py`](interface.py), [`hubofhubs/intelligence/higher_mind/objectives/next_milestone.py`](next_milestone.py), [`hubofhubs/intelligence/higher_mind/objectives/tests/test_next_milestone.py`](tests/test_next_milestone.py), [`hubofhubs/intelligence/higher_mind/objectives/tests/test_objectives.py`](tests/test_objectives.py), [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py) and 430 more
 
 ### Top implementations of Track live objectives
 
@@ -34,7 +34,7 @@ Part of [The Higher Mind](../README.md)
 | 1 | Rolled-Up Hierarchy and Word Placement (`rolled_up`) | score 1.00 (20 of 20 cases) | free | selected |
 | 2 | Flat List (`flat_list`) | score 0.58 (8 of 20 cases) | free |  |
 
-How sure: chance alone would rarely give `rolled_up` a lead this large.
+How sure: the lead of `rolled_up` is large enough to expect it on other cases like these.
 
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-track-live-objectives)**. Rule cases written with invented neutral objectives (a garden, a house move, a study plan, a trip), every case tagged origin rule and naming the rule it exercises (evaluation/live_objectives/build_cases.py): a goal rolls up to its parent, an objective is met only when every unit is, and a request goes under the live objective it serves with its path from the top.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.

@@ -32,7 +32,7 @@ Part of [Consciousness](../README.md)
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[labelled-answer-check](../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
     - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
-- Implemented by: [`hubofhubs/consciousness/prioritization/__init__.py`](__init__.py), [`hubofhubs/consciousness/prioritization/interface.py`](interface.py), [`hubofhubs/consciousness/prioritization/ordering.py`](ordering.py), [`hubofhubs/consciousness/prioritization/signals.py`](signals.py), [`hubofhubs/consciousness/prioritization/tests/test_prioritization.py`](tests/test_prioritization.py), [`hubofhubs/consciousness/prioritization/types.py`](types.py), [`docs/reference/work-trace-event.schema.json`](../../../docs/reference/work-trace-event.schema.json), [`hubofhubs/consciousness/__init__.py`](../__init__.py) and 246 more
+- Implemented by: [`hubofhubs/consciousness/prioritization/__init__.py`](__init__.py), [`hubofhubs/consciousness/prioritization/interface.py`](interface.py), [`hubofhubs/consciousness/prioritization/ordering.py`](ordering.py), [`hubofhubs/consciousness/prioritization/signals.py`](signals.py), [`hubofhubs/consciousness/prioritization/tests/test_prioritization.py`](tests/test_prioritization.py), [`hubofhubs/consciousness/prioritization/types.py`](types.py), [`docs/reference/work-trace-event.schema.json`](../../../docs/reference/work-trace-event.schema.json), [`hubofhubs/consciousness/__init__.py`](../__init__.py) and 262 more
 
 ### Top implementations of Prioritize what competes for attention
 
@@ -41,7 +41,7 @@ Part of [Consciousness](../README.md)
 | 1 | Stated and Carried Fields (`stated_fields`) | score 1.00 (34 of 34 cases) | free | selected |
 | 2 | As Given (`as_given`) | score 0.32 (1 of 34 cases) | free |  |
 
-How sure: chance alone would rarely give `stated_fields` a lead this large.
+How sure: the lead of `stated_fields` is large enough to expect it on other cases like these.
 
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-prioritize-what-competes-for-attention)**. Invented, neutral cases that each exercise one generic rule (the person's own rank, nearest deadline, oldest ask, people waiting, time since a nudge, blocked items, and what the person stated: kind order, explicit order, deferral, feedback, not-before, only some kinds); two more families, each source-tagged as an invented rule: asks (what answering unblocks, deadline, effort, time since the person was last asked, the person's order first, a batch limit) and goals, which are solution milestones (what a milestone unblocks, target time, met or ended held back, no metric value ordered the same, what the person said about a solution or intent); a consumer's own ordering rules are scored by the consumer's own arm over cases built on this metric; one number: the share of cases whose whole order equals the reviewed order, balanced with cost and time by [balance.prioritization], weights and budgets fixed before any arm was scored.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.

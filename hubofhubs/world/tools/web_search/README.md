@@ -24,14 +24,14 @@ Part of [The Tools](../README.md)
 - **Used by:** [Bring in public science](../../SPECS.md#bring-in-public-science), [Keep recommendations current](../../learning/README.md), [Use the best tool of each category](../../SPECS.md#use-the-best-tool-of-each-category)
 - **Entry call:** `hubofhubs.run("search-the-web", 'latest Rust version')`
 - **Selected implementation:** **[Claude Code Login Search](SPECS.md#search-the-webclaude_login):** Searches the web through the Claude Code login: one headless claude call allowed only the CLI's own web search tool, which returns titles, links, snippets and dates as JSON.
-- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-search-the-web):** Cases passed over SimpleQA questions against their named source pages. A second case set, lookup_answer (the first 20 of those questions answered end to end: the answer must contain the gold answer and cite a gold source; balance fixed in [balance.lookup_answer]), measures the arms that read pages and answer. Cannot see: A right site can still be the wrong page, and answers on sources the dataset does not list are missed.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-search-the-web):** Cases passed over SimpleQA questions against their named source pages. A second case set, lookup_answer (an opening slice of those questions answered end to end: the answer must contain the gold answer and cite a gold source; balance fixed in [balance.lookup_answer]), measures the arms that read pages and answer. Cannot see: A right site can still be the wrong page, and answers on sources the dataset does not list are missed.
   - **Formula:** [(measurement-harness, 0.25), (reference-set-check, 0.25), (resource-metering, 0.25), (when-metrics-are-run, 0.25)]
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[reference-set-check](../../../self/integrity/measuring_methods/SPECS.md#reference-set-check)**
     - **[resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
     - **[when-metrics-are-run](../../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
-- Implemented by: [`hubofhubs/world/tools/web_search/__init__.py`](__init__.py), [`hubofhubs/world/tools/web_search/apis.py`](apis.py), [`hubofhubs/world/tools/web_search/backends.py`](backends.py), [`hubofhubs/world/tools/web_search/cache.py`](cache.py), [`hubofhubs/world/tools/web_search/claude_login.py`](claude_login.py), [`hubofhubs/world/tools/web_search/fetch.py`](fetch.py), [`hubofhubs/world/tools/web_search/gemini.py`](gemini.py), [`hubofhubs/world/tools/web_search/google_link_reader.py`](google_link_reader.py) and 288 more
+- Implemented by: [`hubofhubs/world/tools/web_search/__init__.py`](__init__.py), [`hubofhubs/world/tools/web_search/apis.py`](apis.py), [`hubofhubs/world/tools/web_search/backends.py`](backends.py), [`hubofhubs/world/tools/web_search/cache.py`](cache.py), [`hubofhubs/world/tools/web_search/claude_login.py`](claude_login.py), [`hubofhubs/world/tools/web_search/fetch.py`](fetch.py), [`hubofhubs/world/tools/web_search/gemini.py`](gemini.py), [`hubofhubs/world/tools/web_search/google_link_reader.py`](google_link_reader.py) and 293 more
 
 ### Top implementations of Search the web
 
@@ -39,9 +39,9 @@ Part of [The Tools](../README.md)
 |---|---|---|---|---|
 | 1 | Claude Code Login Search (`claude_login`) | 88% (35 of 40 cases) | 1.1 calls | selected |
 | 2 | SearXNG Metasearch (`searxng`) | 85% (34 of 40 cases) | 1.2 calls |  |
-| 3 | Gemini Grounding (`gemini`) | 80% (32 of 40 cases) | $0.0001 |  |
+| 3 | Gemini Grounding (`gemini`) | 80% (32 of 40 cases) | $0.00005625 |  |
 
-How sure: not yet. The lead of `claude_login` over `gemini`, `searxng` could be chance, and more cases would settle it.
+How sure: not yet. The lead of `claude_login` over `gemini`, `searxng` isn't enough to expect the same on other cases, and more would settle it.
 
 1 more compared; the full list is in the results log.
 
@@ -68,7 +68,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- **[Measure implementations on real cases](SPECS.md#metric-for-search-the-web):** Cases passed over SimpleQA questions against their named source pages. A second case set, lookup_answer (the first 20 of those questions answered end to end: the answer must contain the gold answer and cite a gold source; balance fixed in [balance.lookup_answer]), measures the arms that read pages and answer. Cannot see: A right site can still be the wrong page, and answers on sources the dataset does not list are missed. (leader `claude_login`, 35 of 40 cases)
+- **[Measure implementations on real cases](SPECS.md#metric-for-search-the-web):** Cases passed over SimpleQA questions against their named source pages. A second case set, lookup_answer (an opening slice of those questions answered end to end: the answer must contain the gold answer and cite a gold source; balance fixed in [balance.lookup_answer]), measures the arms that read pages and answer. Cannot see: A right site can still be the wrong page, and answers on sources the dataset does not list are missed. (leader `claude_login`, 35 of 40 cases)
 
 ## Where to go next
 

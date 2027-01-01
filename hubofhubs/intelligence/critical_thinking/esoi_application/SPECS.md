@@ -250,7 +250,7 @@
 
 ### Metric for Apply changes to ESOI specifications (elicit)
 
-<!-- esoi-base: purpose=9301d6fa limitations=13fd8892 cascading_conditionals=d0d53fab formula=16033b7b cascading_conditionals_when=953789a4 solution_ids=5cb71025 measuring_solution_ids=cd4c6f6b ideal_ids=bdf35c56 command=ee0d653d parent_metric_ids=22b78ed3 -->
+<!-- esoi-base: purpose=a27fc855 limitations=13fd8892 cascading_conditionals=d0d53fab formula=16033b7b cascading_conditionals_when=953789a4 solution_ids=5cb71025 measuring_solution_ids=cd4c6f6b ideal_ids=bdf35c56 command=ee0d653d parent_metric_ids=22b78ed3 -->
 
 **Metric id:** metric-elicit · **Measures:** [apply-changes-to-esoi-specifications](#apply-changes-to-esoi-specifications)
 
@@ -261,7 +261,7 @@
 > - **measurement-harness** ([measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness))
 > - **labelled-answer-check** ([labelled-answer-check](../../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check))
 
-**Purpose:** Twenty-one written cases (evaluation/elicit/build_cases.py) of Elicit: 8 of behaviour it had before 2026-12-17 (stated values taken, a default is not missing, the question trimmed, an input the caller marks not the person's is not asked, an inferred value is a draft, an unreadable reply asks for everything) and 13 of the three additions (a sufficiency check asks a thin known, stated or drafted value again and never checks a default; an item with a prompt is asked in its words and one without is not; several interfaces are read in one call and asked together, drafts first). One number: the share of cases whose every expected key equals the run, with the old and new groups beside it. Before the change 8 of 21 (0 of 13 new); after 21 of 21. Cannot see: The model reply is written into each case, so how well a real model reads a request is not measured, nor whether people are asked fewer questions.
+**Purpose:** Twenty-one written cases (evaluation/elicit/build_cases.py) of Elicit: 8 of behaviour it had before 2026-12-17 (stated values taken, a default is not missing, the question trimmed, an input the caller marks not the person's is not asked, an inferred value is a draft, an unreadable reply asks for everything) and 13 of the three additions (a sufficiency check asks a thin known, stated or drafted value again and never checks a default; an item with a prompt is asked in its words and one without is not; several interfaces are read in one call and asked together, drafts first). One number: the share of cases whose every expected key equals the run, with the old and new groups beside it. Cannot see: The model reply is written into each case, so how well a real model reads a request is not measured, nor whether people are asked fewer questions.
 
 **Limitations:** Formula weights: equal shares among the measuring solutions this metric names (ESOI Weighing D2 and D3); its specification states no reason to favor one, so no D4 node.
 

@@ -27,7 +27,7 @@ Part of [Critical Thinking](../README.md)
     - **[Judge response quality](../response_quality/README.md):** Judge a piece of work against the criteria that apply to it.
     - **[real-use-replay](../../../self/integrity/measuring_methods/SPECS.md#real-use-replay)**
     - **[resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
-- Implemented by: [`hubofhubs/intelligence/critical_thinking/structure_in_conversation/__init__.py`](__init__.py), [`hubofhubs/intelligence/critical_thinking/structure_in_conversation/advisory.py`](advisory.py), [`hubofhubs/intelligence/critical_thinking/structure_in_conversation/interface.py`](interface.py), [`hubofhubs/intelligence/critical_thinking/structure_in_conversation/moves.py`](moves.py), [`hubofhubs/intelligence/critical_thinking/structure_in_conversation/terms.py`](terms.py), [`hubofhubs/intelligence/critical_thinking/structure_in_conversation/tests/test_structure_in_conversation.py`](tests/test_structure_in_conversation.py), [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../__init__.py) and 418 more
+- Implemented by: [`hubofhubs/intelligence/critical_thinking/structure_in_conversation/__init__.py`](__init__.py), [`hubofhubs/intelligence/critical_thinking/structure_in_conversation/advisory.py`](advisory.py), [`hubofhubs/intelligence/critical_thinking/structure_in_conversation/interface.py`](interface.py), [`hubofhubs/intelligence/critical_thinking/structure_in_conversation/moves.py`](moves.py), [`hubofhubs/intelligence/critical_thinking/structure_in_conversation/terms.py`](terms.py), [`hubofhubs/intelligence/critical_thinking/structure_in_conversation/tests/test_structure_in_conversation.py`](tests/test_structure_in_conversation.py), [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../__init__.py) and 430 more
 
 ### Top implementations of Ground conversations in structure
 
@@ -36,7 +36,7 @@ Part of [Critical Thinking](../README.md)
 | 1 | Structure Move (`structure_move`) | 100% (36 of 36 cases) | free | selected |
 | 2 | No Structure (`none`) | 17% (6 of 36 cases) | free |  |
 
-How sure: chance alone would rarely give `structure_move` a lead this large.
+How sure: the lead of `structure_move` is large enough to expect it on other cases like these.
 
 **How it is scored:** **[Judge response quality](SPECS.md#metric-for-ground-conversations-in-structure)**. Judge a piece of work against the criteria that apply to it.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.

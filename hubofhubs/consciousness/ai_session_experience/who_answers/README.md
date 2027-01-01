@@ -26,16 +26,16 @@ Part of [AI Session Experience](../README.md)
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
-- Implemented by: [`hubofhubs/consciousness/ai_session_experience/who_answers/__init__.py`](__init__.py), [`hubofhubs/consciousness/ai_session_experience/who_answers/answer_words.py`](answer_words.py), [`hubofhubs/consciousness/ai_session_experience/who_answers/answerers.py`](answerers.py), [`hubofhubs/consciousness/ai_session_experience/who_answers/interface.py`](interface.py), [`hubofhubs/consciousness/ai_session_experience/who_answers/tests/test_who_answers.py`](tests/test_who_answers.py), [`docs/reference/work-trace-event.schema.json`](../../../../docs/reference/work-trace-event.schema.json), [`hubofhubs/consciousness/__init__.py`](../../__init__.py), [`hubofhubs/consciousness/ai_session_experience/__init__.py`](../__init__.py) and 246 more
+- Implemented by: [`hubofhubs/consciousness/ai_session_experience/who_answers/__init__.py`](__init__.py), [`hubofhubs/consciousness/ai_session_experience/who_answers/answer_words.py`](answer_words.py), [`hubofhubs/consciousness/ai_session_experience/who_answers/answerers.py`](answerers.py), [`hubofhubs/consciousness/ai_session_experience/who_answers/interface.py`](interface.py), [`hubofhubs/consciousness/ai_session_experience/who_answers/tests/test_who_answers.py`](tests/test_who_answers.py), [`docs/reference/work-trace-event.schema.json`](../../../../docs/reference/work-trace-event.schema.json), [`hubofhubs/consciousness/__init__.py`](../../__init__.py), [`hubofhubs/consciousness/ai_session_experience/__init__.py`](../__init__.py) and 262 more
 
 ### Top implementations of Choose who answers a pending input
 
 | # | Implementation | Result | Cost per pass | In use |
 |---|---|---|---|---|
-| 1 | By What Only a Person Holds (`by_what_only_a_person_holds`) | score 0.99 (40 of 40 cases) | free | selected |
+| 1 | By What Only a Person Holds (`by_what_only_a_person_holds`) | score 1.00 (40 of 40 cases) | free | selected |
 | 2 | Ask Every Person (`ask_every_person`) | score 0.42 (7 of 40 cases) | free |  |
 
-How sure: chance alone would rarely give `by_what_only_a_person_holds` a lead this large.
+How sure: the lead of `by_what_only_a_person_holds` is large enough to expect it on other cases like these.
 
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-choose-who-answers-a-pending-input)**. Forty real asks put to people in the work of the Quest AI, Quest AI Runner, ESOI and the hub (evaluation/who_answers/build_cases.py), each stated as what the caller knows of the pending input and settled by hand from the written record: seven only a person could answer, seven where only a confirmation of an AI default was needed, fourteen that should never have been asked and twelve that should have been offered as buttons.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.

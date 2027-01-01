@@ -25,7 +25,7 @@ Part of [The Tools](../README.md)
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
-- Implemented by: [`hubofhubs/world/tools/agent_action_format/__init__.py`](__init__.py), [`hubofhubs/world/tools/agent_action_format/arms.py`](arms.py), [`hubofhubs/world/tools/agent_action_format/interface.py`](interface.py), [`hubofhubs/world/tools/agent_action_format/tests/test_agent_action_format.py`](tests/test_agent_action_format.py), [`hubofhubs/world/tools/agent_action_format/tests/test_v4a.py`](tests/test_v4a.py), [`hubofhubs/world/tools/agent_action_format/v4a.py`](v4a.py), [`hubofhubs/world/__init__.py`](../../__init__.py), [`hubofhubs/world/flow.py`](../../flow.py) and 284 more
+- Implemented by: [`hubofhubs/world/tools/agent_action_format/__init__.py`](__init__.py), [`hubofhubs/world/tools/agent_action_format/arms.py`](arms.py), [`hubofhubs/world/tools/agent_action_format/interface.py`](interface.py), [`hubofhubs/world/tools/agent_action_format/tests/test_agent_action_format.py`](tests/test_agent_action_format.py), [`hubofhubs/world/tools/agent_action_format/tests/test_v4a.py`](tests/test_v4a.py), [`hubofhubs/world/tools/agent_action_format/v4a.py`](v4a.py), [`hubofhubs/world/__init__.py`](../../__init__.py), [`hubofhubs/world/flow.py`](../../flow.py) and 289 more
 
 ### Top implementations of Execute actions in the model's format
 
@@ -35,7 +35,7 @@ Part of [The Tools](../README.md)
 | 2 | Hub Text Protocol (`text_protocol`) | 60% (9 of 15 cases) | free |  |
 | 3 | Native Tool Calls (`native_tool_calls`) | 40% (6 of 15 cases) | free |  |
 
-How sure: not yet. The lead of `any_format` over `text_protocol` could be chance, and more cases would settle it.
+How sure: not yet. The lead of `any_format` over `text_protocol` isn't enough to expect the same on other cases, and more would settle it.
 
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-execute-actions-in-the-models-format)**. The share of fifteen replies, each run through the real reader over a real folder, (evaluation/agent_action_format/build_cases.py) whose effect holds, reported per format: the text protocol, function-call markup (a real defect), a fenced JSON action and native tool calls (Bash, Read, Write, Edit, Glob, several calls, an ambiguous edit, a path outside the folder).
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.

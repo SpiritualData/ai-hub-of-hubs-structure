@@ -27,7 +27,7 @@ Part of [The Mind](../README.md)
     - **[labelled-answer-check](../../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
     - **[parent-confirmation](../../../self/integrity/measuring_methods/SPECS.md#parent-confirmation)**
     - **[when-metrics-are-run](../../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
-- Implemented by: [`hubofhubs/intelligence/mind/reference_resolver/__init__.py`](__init__.py), [`hubofhubs/intelligence/mind/reference_resolver/interface.py`](interface.py), [`hubofhubs/intelligence/mind/reference_resolver/resolving.py`](resolving.py), [`hubofhubs/intelligence/mind/reference_resolver/tests/test_reference_resolver.py`](tests/test_reference_resolver.py), [`hubofhubs/intelligence/mind/reference_resolver/words.py`](words.py), [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/__init__.py`](../../critical_thinking/approach_choice/__init__.py) and 418 more
+- Implemented by: [`hubofhubs/intelligence/mind/reference_resolver/__init__.py`](__init__.py), [`hubofhubs/intelligence/mind/reference_resolver/interface.py`](interface.py), [`hubofhubs/intelligence/mind/reference_resolver/resolving.py`](resolving.py), [`hubofhubs/intelligence/mind/reference_resolver/tests/test_reference_resolver.py`](tests/test_reference_resolver.py), [`hubofhubs/intelligence/mind/reference_resolver/words.py`](words.py), [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/__init__.py`](../../critical_thinking/approach_choice/__init__.py) and 430 more
 
 ### Top implementations of Resolve a reference
 
@@ -36,7 +36,7 @@ Part of [The Mind](../README.md)
 | 1 | ID and Exact Match (`exact_match`) | 88% (28 of 32 cases) | free | selected |
 | 2 | Most Shared Words (`shared_words`) | 62% (20 of 32 cases) | free |  |
 
-How sure: chance alone would rarely give `exact_match` a lead this large.
+How sure: the lead of `exact_match` is large enough to expect it on other cases like these.
 
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-resolve-a-reference)**. Thirty-two invented cases (evaluation/resolve_a_reference/build_cases.py): people named by id, name, first name and email, goals named by title, posts paired with the goal that holds them, and look-alikes that must be abstained on: two unrelated goals sharing words with the request, a first name two people have, a name that is a part of another name, words of two different people.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.

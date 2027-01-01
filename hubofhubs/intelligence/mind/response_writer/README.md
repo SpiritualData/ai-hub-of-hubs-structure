@@ -25,13 +25,13 @@ Part of [The Mind](../README.md)
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
-- Implemented by: [`hubofhubs/intelligence/mind/response_writer/__init__.py`](__init__.py), [`hubofhubs/intelligence/mind/response_writer/interface.py`](interface.py), [`hubofhubs/intelligence/mind/response_writer/writer.py`](writer.py), [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/__init__.py`](../../critical_thinking/approach_choice/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/design_choice_scale.csv`](../../critical_thinking/approach_choice/design_choice_scale.csv), [`hubofhubs/intelligence/critical_thinking/approach_choice/forecast_choice.py`](../../critical_thinking/approach_choice/forecast_choice.py) and 418 more
+- Implemented by: [`hubofhubs/intelligence/mind/response_writer/__init__.py`](__init__.py), [`hubofhubs/intelligence/mind/response_writer/interface.py`](interface.py), [`hubofhubs/intelligence/mind/response_writer/writer.py`](writer.py), [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/__init__.py`](../../critical_thinking/approach_choice/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/design_choice_scale.csv`](../../critical_thinking/approach_choice/design_choice_scale.csv), [`hubofhubs/intelligence/critical_thinking/approach_choice/forecast_choice.py`](../../critical_thinking/approach_choice/forecast_choice.py) and 430 more
 
 ### Top implementations of Write the response
 
 | # | Implementation | Result | Cost per pass | In use |
 |---|---|---|---|---|
-| 1 | Cited Results (`cited_results`) | 100% (44 of 44 cases) | free | selected |
+| 1 | Cited Results (`cited_results`) | 94% (83 of 88 in 2 runs of 44 cases) | free | selected |
 
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-write-the-response)**. Forty-four cases (evaluation/response_writing/build_cases.py): forty questions with their gold answer and gold links from the search-the-web set, and four pieces that were refused or failed.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.

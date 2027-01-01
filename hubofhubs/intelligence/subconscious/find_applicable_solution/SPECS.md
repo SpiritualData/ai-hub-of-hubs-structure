@@ -8,9 +8,9 @@
 
 ### find-applicable-solution
 
-<!-- esoi-base: name=338d6c75 metric_ids=c42e2d30 implementations=dfa2fadd authoritative_metric_id=c42e2d30 adopts=331cac93 -->
+<!-- esoi-base: name=338d6c75 metric_ids=c42e2d30 implementations=dfa2fadd selected=5356374f authoritative_metric_id=c42e2d30 adopts=331cac93 -->
 
-> No implementation is selected yet.
+> Chosen now: [Judged Top of the Fused Similarity](#find-applicable-solutionjudged_top_fused) (it is the one selected).
 
 **Name:** Find an applicable solution
 
@@ -31,13 +31,15 @@
 - [fused_similarity](#find-applicable-solutionfused_similarity) (Fused Similarity)
 - [judged_top_fused](#find-applicable-solutionjudged_top_fused) (Judged Top of the Fused Similarity)
 
+**Selected:** [judged_top_fused](#find-applicable-solutionjudged_top_fused) (Judged Top of the Fused Similarity)
+
 **Authoritative metric id:** [metric-applicable-finders](#metric-for-find-an-applicable-solution)
 
 **Adopts:** @esoi/find-applicable-solution
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Application question, Problem ids, Ideal ids, Interface name, Selected.
+> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Application question, Problem ids, Ideal ids, Interface name.
 
 ### measure-solution-applicability
 

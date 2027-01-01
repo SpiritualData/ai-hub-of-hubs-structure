@@ -40,7 +40,7 @@
 
 <!-- esoi-base: name=f7ab021f approach=f3162d44 purpose=78107884 description=0063a6fd out_of_scope=a53d2fb9 measures_of_success=5a0ffc30 milestones=e3e6f113 knowledge=56e1ad69 parameters=4b299c53 inputs=44e0ec07 outputs=64e5c057 effects=8d34dff8 usage_notes=f97ce4a9 problem_ids=1b94ac86 ideal_ids=3b2d9513 metric_ids=85efedc6 implementations=91c66dd1 interface_name=1e02ad9b selected=a855843d authoritative_metric_id=85efedc6 milestones_sentence=062187c9 -->
 
-> Chosen now: [Import Graph Topic Cards](#propose-cards-from-filesimport_graph_topic_cards) (it is the one selected and the metric determines it best, 112 of 252 cases).
+> Chosen now: [Import Graph Topic Cards](#propose-cards-from-filesimport_graph_topic_cards) (it is the one selected and the metric determines it best, 115 of 252 cases).
 
 **Name:** Propose cards from files
 

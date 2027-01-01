@@ -31,13 +31,13 @@ Part of [Consciousness](../README.md)
     - **[labelled-answer-check](../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
     - **[when-metrics-are-run](../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
     - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
-- Implemented by: [`hubofhubs/consciousness/simulated_people/__init__.py`](__init__.py), [`hubofhubs/consciousness/simulated_people/attribute_grid_cast.py`](attribute_grid_cast.py), [`hubofhubs/consciousness/simulated_people/interface.py`](interface.py), [`hubofhubs/consciousness/simulated_people/tests/test_simulated_people.py`](tests/test_simulated_people.py), [`docs/reference/work-trace-event.schema.json`](../../../docs/reference/work-trace-event.schema.json), [`hubofhubs/consciousness/__init__.py`](../__init__.py), [`hubofhubs/consciousness/ai_session_experience/__init__.py`](../ai_session_experience/__init__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/__init__.py`](../ai_session_experience/acp_agent/__init__.py) and 246 more
+- Implemented by: [`hubofhubs/consciousness/simulated_people/__init__.py`](__init__.py), [`hubofhubs/consciousness/simulated_people/attribute_grid_cast.py`](attribute_grid_cast.py), [`hubofhubs/consciousness/simulated_people/interface.py`](interface.py), [`hubofhubs/consciousness/simulated_people/tests/test_simulated_people.py`](tests/test_simulated_people.py), [`docs/reference/work-trace-event.schema.json`](../../../docs/reference/work-trace-event.schema.json), [`hubofhubs/consciousness/__init__.py`](../__init__.py), [`hubofhubs/consciousness/ai_session_experience/__init__.py`](../ai_session_experience/__init__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/__init__.py`](../ai_session_experience/acp_agent/__init__.py) and 262 more
 
 ### Top implementations of Simulate people for measurement
 
 | # | Implementation | Result | Cost per pass | In use |
 |---|---|---|---|---|
-| 1 | Cast Spread over Stated Differences (`attribute_grid_cast`) | score 0.99 (20 of 20 cases) | free | selected |
+| 1 | Cast Spread over Stated Differences (`attribute_grid_cast`) | score 1.00 (20 of 20 cases) | free | selected |
 
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-simulate-people-for-measurement)**. The share of cases passed: a cast spread across the stated differences with no two alike, each person staying in character, and agreement with the real conclusion where one is known.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.

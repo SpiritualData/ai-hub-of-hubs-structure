@@ -350,7 +350,7 @@
 
 ### Metric for Search the web
 
-<!-- esoi-base: purpose=3901efcd limitations=13fd8892 cascading_conditionals=b3a71d4b formula=9d49b0e4 cascading_conditionals_when=0ae5813e solution_ids=a95d326d measuring_solution_ids=b3bcafd0 ideal_ids=f52f1be1 command=3044eaeb parent_metric_ids=e8d06384 -->
+<!-- esoi-base: purpose=c7e914b8 limitations=13fd8892 cascading_conditionals=b3a71d4b formula=9d49b0e4 cascading_conditionals_when=0ae5813e solution_ids=a95d326d measuring_solution_ids=b3bcafd0 ideal_ids=f52f1be1 command=3044eaeb parent_metric_ids=e8d06384 -->
 
 **Metric id:** metric-web-search · **Measures:** [search-the-web](#search-the-web)
 
@@ -363,7 +363,7 @@
 > - **resource-metering** ([resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering))
 > - **when-metrics-are-run** ([when-metrics-are-run](../../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run))
 
-**Purpose:** Cases passed over SimpleQA questions against their named source pages. A second case set, lookup_answer (the first 20 of those questions answered end to end: the answer must contain the gold answer and cite a gold source; balance fixed in [balance.lookup_answer]), measures the arms that read pages and answer. Cannot see: A right site can still be the wrong page, and answers on sources the dataset does not list are missed.
+**Purpose:** Cases passed over SimpleQA questions against their named source pages. A second case set, lookup_answer (an opening slice of those questions answered end to end: the answer must contain the gold answer and cite a gold source; balance fixed in [balance.lookup_answer]), measures the arms that read pages and answer. Cannot see: A right site can still be the wrong page, and answers on sources the dataset does not list are missed.
 
 **Limitations:** Formula weights: equal shares among the measuring solutions this metric names (ESOI Weighing D2 and D3); its specification states no reason to favor one, so no D4 node.
 

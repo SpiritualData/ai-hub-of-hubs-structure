@@ -26,7 +26,7 @@ Part of [The Subconscious](../README.md)
     - **[reference-set-check](../../../self/integrity/measuring_methods/SPECS.md#reference-set-check)**
     - **[resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
     - **[when-metrics-are-run](../../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
-- Implemented by: [`hubofhubs/intelligence/subconscious/focus_context/__init__.py`](__init__.py), [`hubofhubs/intelligence/subconscious/focus_context/arms.py`](arms.py), [`hubofhubs/intelligence/subconscious/focus_context/brief.py`](brief.py), [`hubofhubs/intelligence/subconscious/focus_context/grounded.py`](grounded.py), [`hubofhubs/intelligence/subconscious/focus_context/interface.py`](interface.py), [`hubofhubs/intelligence/subconscious/focus_context/judge.py`](judge.py), [`hubofhubs/intelligence/subconscious/focus_context/logged_days.py`](logged_days.py), [`hubofhubs/intelligence/subconscious/focus_context/notes.py`](notes.py) and 418 more
+- Implemented by: [`hubofhubs/intelligence/subconscious/focus_context/__init__.py`](__init__.py), [`hubofhubs/intelligence/subconscious/focus_context/arms.py`](arms.py), [`hubofhubs/intelligence/subconscious/focus_context/brief.py`](brief.py), [`hubofhubs/intelligence/subconscious/focus_context/grounded.py`](grounded.py), [`hubofhubs/intelligence/subconscious/focus_context/interface.py`](interface.py), [`hubofhubs/intelligence/subconscious/focus_context/judge.py`](judge.py), [`hubofhubs/intelligence/subconscious/focus_context/logged_days.py`](logged_days.py), [`hubofhubs/intelligence/subconscious/focus_context/notes.py`](notes.py) and 430 more
 
 ### Top implementations of Start from the person's focus
 
@@ -36,7 +36,7 @@ Part of [The Subconscious](../README.md)
 | 2 | Window and Status First, Rare Words, Then Representatives (`ranked_window_focus_context`) | 86% (55 of 64 cases) | free |  |
 | 3 | The Configured Focus First (`configured_focus_context`) | 80% (51 of 64 cases) | free |  |
 
-How sure: not yet. The lead of `llm_judged_focus_context` over `configured_focus_context` could be chance, and more cases would settle it.
+How sure: not yet. The lead of `llm_judged_focus_context` over `configured_focus_context` isn't enough to expect the same on other cases, and more would settle it.
 
 2 more compared; the full list is in the results log.
 

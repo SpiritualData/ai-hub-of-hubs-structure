@@ -277,7 +277,7 @@
 > **Solutions of this intent at a glance** (generated)
 >
 > - [send-model-calls-through-one-path](#send-model-calls-through-one-path): Choose the measured model for the tier, ask it through the vendor caller and report the text. Chosen now: [Model Plumbing](model_plumbing/SPECS.md#model_plumbing) (it is the one selected and the metric determines it best, 30 of 30 cases).
-> - [bring-in-public-science](#bring-in-public-science): Search the strongest sources available and return their findings as citable observations. Chosen now: [OpenAlex Semantic Search](science/SPECS.md#bring-in-public-scienceopenalex_semantic) (it is the one selected and the metric determines it best, 52 of 150 cases).
+> - [bring-in-public-science](#bring-in-public-science): Search the strongest sources available and return their findings as citable observations. Chosen now: [OpenAlex Semantic Search](science/SPECS.md#bring-in-public-scienceopenalex_semantic) (it is the one selected and the metric determines it best, 15 of 40 cases).
 > - [use-the-best-tool-of-each-category](#use-the-best-tool-of-each-category): Choose the best integration of each category by measurement, and keep the long tail as registry entries. Chosen now: [The Tools](tools/SPECS.md#tools) (it is the one selected).
 > - [keep-recommendations-current](learning/SPECS.md#keep-recommendations-current): Take a question and the decision it informs, size the review to that decision, fix the method before searching, search through Web Search and The Science, screen, extract and grade, synthesise, decide for each candidate, state what each item changed, set the revisit date, and return the investigation record of the ESOI knowledge search standard; report what is past its revisit date. Chosen now: [Systematic Review](learning/SPECS.md#keep-recommendations-currentsystematic_review) (it is the one selected and it leads the metric, 30 of 30 cases).
 > - [report-research-freshness](learning/research_freshness_reader/SPECS.md#report-research-freshness): Read the recorded research dates and report the days since each. Chosen now: [Registry Date Scan](learning/research_freshness_reader/SPECS.md#report-research-freshnessregistry_scan) (it is the one selected and the metric determines it best, 41 of 41 cases).
@@ -344,9 +344,9 @@
 
 ### bring-in-public-science
 
-<!-- esoi-base: name=19b24091 approach=8aa8aa2d purpose=a6bf1286 description=28f7a0ae out_of_scope=cc937b67 measures_of_success=380a139b milestones=b83bbfd3 parameters=55690bea inputs=60b7be3d outputs=463739f8 effects=fb11fbc5 usage_notes=0519a890 application_question=f8db8e01 problem_ids=6b4c44d7 ideal_ids=38294d4e metric_ids=b2f5c9df implementations=a3be24c5 interface_name=47244438 selected=c46651c2 authoritative_metric_id=b2f5c9df milestones_sentence=4f1186c4 -->
+<!-- esoi-base: name=19b24091 approach=8aa8aa2d purpose=a6bf1286 description=28f7a0ae out_of_scope=cc937b67 measures_of_success=380a139b milestones=b83bbfd3 parameters=55690bea inputs=60b7be3d outputs=463739f8 effects=fb11fbc5 usage_notes=0519a890 application_question=f8db8e01 problem_ids=6b4c44d7 ideal_ids=38294d4e metric_ids=b2f5c9df implementations=1858c116 interface_name=47244438 selected=c46651c2 authoritative_metric_id=b2f5c9df milestones_sentence=4f1186c4 -->
 
-> Chosen now: [OpenAlex Semantic Search](science/SPECS.md#bring-in-public-scienceopenalex_semantic) (it is the one selected and the metric determines it best, 52 of 150 cases).
+> Chosen now: [OpenAlex Semantic Search](science/SPECS.md#bring-in-public-scienceopenalex_semantic) (it is the one selected and the metric determines it best, 15 of 40 cases).
 
 **Name:** Bring in public science
 
@@ -415,6 +415,7 @@
 - [openalex_keywords_model](science/SPECS.md#bring-in-public-scienceopenalex_keywords_model) (OpenAlex Keywords, Model Rewrite)
 - [openalex_semantic_and_web](science/SPECS.md#bring-in-public-scienceopenalex_semantic_and_web) (Semantic and Web Paper Search)
 - [web_research](#bring-in-public-scienceweb_research) (Web Research)
+- [openalex_dense](science/SPECS.md#bring-in-public-scienceopenalex_dense) (OpenAlex Semantic, Local Reorder)
 
 **Interface name:** WorldKnowing
 

@@ -26,16 +26,16 @@ Part of [Consciousness](../README.md)
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
-- Implemented by: [`hubofhubs/consciousness/asks_and_answers/__init__.py`](__init__.py), [`hubofhubs/consciousness/asks_and_answers/acts.py`](acts.py), [`hubofhubs/consciousness/asks_and_answers/ai_work.py`](ai_work.py), [`hubofhubs/consciousness/asks_and_answers/answers.py`](answers.py), [`hubofhubs/consciousness/asks_and_answers/as_text.py`](as_text.py), [`hubofhubs/consciousness/asks_and_answers/choice_reply.py`](choice_reply.py), [`hubofhubs/consciousness/asks_and_answers/doable.py`](doable.py), [`hubofhubs/consciousness/asks_and_answers/esoi_queue.py`](esoi_queue.py) and 246 more
+- Implemented by: [`hubofhubs/consciousness/asks_and_answers/__init__.py`](__init__.py), [`hubofhubs/consciousness/asks_and_answers/acts.py`](acts.py), [`hubofhubs/consciousness/asks_and_answers/ai_work.py`](ai_work.py), [`hubofhubs/consciousness/asks_and_answers/answers.py`](answers.py), [`hubofhubs/consciousness/asks_and_answers/as_text.py`](as_text.py), [`hubofhubs/consciousness/asks_and_answers/choice_reply.py`](choice_reply.py), [`hubofhubs/consciousness/asks_and_answers/doable.py`](doable.py), [`hubofhubs/consciousness/asks_and_answers/esoi_queue.py`](esoi_queue.py) and 262 more
 
 ### Top implementations of Carry an ask to a person and the answer back
 
 | # | Implementation | Result | Cost per pass | In use |
 |---|---|---|---|---|
-| 1 | ESOI Queue (`esoi_queue`) | score 0.99 (26 of 26 cases) | free | selected |
-| 2 | As Text (`as_text`) | score 0.67 (14 of 26 cases) | free |  |
+| 1 | ESOI Queue (`esoi_queue`) | score 1.00 (26 of 26 cases) | free | selected |
+| 2 | As Text (`as_text`) | score 0.68 (14 of 26 cases) | free |  |
 
-How sure: chance alone would rarely give `esoi_queue` a lead this large.
+How sure: the lead of `esoi_queue` is large enough to expect it on other cases like these.
 
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-carry-an-ask-to-a-person-and-the-answer-back)**. Twenty-six written conversations (evaluation/asks_and_answers/build_cases.py) with a stand-in source: eight of what a person is shown (the ask with its buttons, nothing open, a kind not carried, a bad person key, a broken contract, an act without an id, text that is not JSON, a failing source), eleven of what a button does (applied once and a repeat runs nothing, a stale ask, an unknown choice, a different topic, four commands that are not one plain allowed command, an owner-only choice, the caller's person key, a focus) and seven of what a reply is about (button first, focus second, classified, a classified focus, three kinds of unsure).
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.

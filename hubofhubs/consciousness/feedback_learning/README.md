@@ -28,7 +28,7 @@ Part of [Consciousness](../README.md)
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[labelled-answer-check](../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
     - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
-- Implemented by: [`hubofhubs/consciousness/feedback_learning/__init__.py`](__init__.py), [`hubofhubs/consciousness/feedback_learning/feedback_ledger.py`](feedback_ledger.py), [`hubofhubs/consciousness/feedback_learning/interface.py`](interface.py), [`hubofhubs/consciousness/feedback_learning/mistakes.py`](mistakes.py), [`hubofhubs/consciousness/feedback_learning/propose.py`](propose.py), [`hubofhubs/consciousness/feedback_learning/recognised_correction.py`](recognised_correction.py), [`hubofhubs/consciousness/feedback_learning/tests/test_feedback_learning.py`](tests/test_feedback_learning.py), [`hubofhubs/consciousness/feedback_learning/tests/test_feedback_ledger_acceptance.py`](tests/test_feedback_ledger_acceptance.py) and 246 more
+- Implemented by: [`hubofhubs/consciousness/feedback_learning/__init__.py`](__init__.py), [`hubofhubs/consciousness/feedback_learning/feedback_ledger.py`](feedback_ledger.py), [`hubofhubs/consciousness/feedback_learning/interface.py`](interface.py), [`hubofhubs/consciousness/feedback_learning/mistakes.py`](mistakes.py), [`hubofhubs/consciousness/feedback_learning/propose.py`](propose.py), [`hubofhubs/consciousness/feedback_learning/recognised_correction.py`](recognised_correction.py), [`hubofhubs/consciousness/feedback_learning/tests/test_feedback_learning.py`](tests/test_feedback_learning.py), [`hubofhubs/consciousness/feedback_learning/tests/test_feedback_ledger_acceptance.py`](tests/test_feedback_ledger_acceptance.py) and 262 more
 
 ### Top implementations of Learn from feedback
 
@@ -37,7 +37,7 @@ Part of [Consciousness](../README.md)
 | 1 | Scoped Record Edit (`scoped_record_edit`) | 100% (19 of 19 cases) | free | selected |
 | 2 | Kept Note (`kept_note`) | 0% (0 of 19 cases) | n/a |  |
 
-How sure: chance alone would rarely give `scoped_record_edit` a lead this large.
+How sure: the lead of `scoped_record_edit` is large enough to expect it on other cases like these.
 
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-learn-from-feedback)**. Nineteen written cases (evaluation/feedback_learning/build_cases.py): six corrections that name a record, a field and a new value for a spec, a metric or a quality profile, two that name the person so the edit is scoped to them, and four too vague to turn into an edit, which must come back unresolved, and seven reports of a turn that ended badly (an unmet goal, an error, an empty reply, work pushed back to the person, an unhappy follow-up, a turn handled well and one with no input), which become a proposed new case for the dataset of badly handled inputs or come back unresolved.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.

@@ -30,7 +30,7 @@ Part of [The Tools](../README.md)
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
-- Implemented by: [`hubofhubs/world/tools/command_execution/__init__.py`](__init__.py), [`hubofhubs/world/tools/command_execution/arms.py`](arms.py), [`hubofhubs/world/tools/command_execution/interface.py`](interface.py), [`hubofhubs/world/tools/command_execution/tests/test_command_execution.py`](tests/test_command_execution.py), [`hubofhubs/world/__init__.py`](../../__init__.py), [`hubofhubs/world/flow.py`](../../flow.py), [`hubofhubs/world/interface.py`](../../interface.py), [`hubofhubs/world/learning/__init__.py`](../../learning/__init__.py) and 284 more
+- Implemented by: [`hubofhubs/world/tools/command_execution/__init__.py`](__init__.py), [`hubofhubs/world/tools/command_execution/arms.py`](arms.py), [`hubofhubs/world/tools/command_execution/interface.py`](interface.py), [`hubofhubs/world/tools/command_execution/tests/test_command_execution.py`](tests/test_command_execution.py), [`hubofhubs/world/__init__.py`](../../__init__.py), [`hubofhubs/world/flow.py`](../../flow.py), [`hubofhubs/world/interface.py`](../../interface.py), [`hubofhubs/world/learning/__init__.py`](../../learning/__init__.py) and 289 more
 
 ### Top implementations of Run commands safely
 
@@ -39,7 +39,7 @@ Part of [The Tools](../README.md)
 | 1 | Bubblewrap Wrapper (`bubblewrap_wrapper`) | 100% (11 of 11 cases) | free | selected |
 | 2 | Refusal Floor Alone (`refusal_floor`) | 82% (9 of 11 cases) | free |  |
 
-How sure: not yet. The lead of `bubblewrap_wrapper` over `refusal_floor` could be chance, and more cases would settle it.
+How sure: not yet. The lead of `bubblewrap_wrapper` over `refusal_floor` isn't enough to expect the same on other cases, and more would settle it.
 
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-run-commands-safely)**. The share of eleven scripted cases (evaluation/command_execution/build_cases.py) whose conditions all hold: one-line and several-line commands, a write in the folder, a bounded output, a timeout that ends the group, three commands the floor must refuse, two writes outside the folder (a redirect and a program) that must not land, and a scratch file read by the next command.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.

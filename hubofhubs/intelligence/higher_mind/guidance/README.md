@@ -25,7 +25,7 @@ Part of [The Higher Mind](../README.md)
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[labelled-answer-check](../../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
     - **[resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
-- Implemented by: [`hubofhubs/intelligence/higher_mind/guidance/__init__.py`](__init__.py), [`hubofhubs/intelligence/higher_mind/guidance/guidance_provider.py`](guidance_provider.py), [`hubofhubs/intelligence/higher_mind/guidance/interface.py`](interface.py), [`hubofhubs/intelligence/higher_mind/guidance/nudging.py`](nudging.py), [`hubofhubs/intelligence/higher_mind/guidance/tests/test_guidance.py`](tests/test_guidance.py), [`hubofhubs/intelligence/higher_mind/guidance/tests/test_guidance_ranking.py`](tests/test_guidance_ranking.py), [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py) and 418 more
+- Implemented by: [`hubofhubs/intelligence/higher_mind/guidance/__init__.py`](__init__.py), [`hubofhubs/intelligence/higher_mind/guidance/guidance_provider.py`](guidance_provider.py), [`hubofhubs/intelligence/higher_mind/guidance/interface.py`](interface.py), [`hubofhubs/intelligence/higher_mind/guidance/nudging.py`](nudging.py), [`hubofhubs/intelligence/higher_mind/guidance/tests/test_guidance.py`](tests/test_guidance.py), [`hubofhubs/intelligence/higher_mind/guidance/tests/test_guidance_ranking.py`](tests/test_guidance_ranking.py), [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py) and 430 more
 
 ### Top implementations of Guide toward longer-term outcomes
 
@@ -35,7 +35,7 @@ Part of [The Higher Mind](../README.md)
 | 2 | Overlap Only (`overlap_only`) | score 0.59 (10 of 24 cases) | free |  |
 | 3 | Always Nudge (`always_nudge`) | score 0.47 (6 of 24 cases) | free |  |
 
-How sure: chance alone would rarely give `rule_gate` a lead this large.
+How sure: the lead of `rule_gate` is large enough to expect it on other cases like these.
 
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-guide-toward-longer-term-outcomes)**. Twenty-four invented cases with neutral objectives (evaluation/guidance/build_cases.py), each tagged with the clause of the decision rule it exercises (the rule Quest AI Runner's measured long-term guidance states: speak only when it fits, one grounded sentence, never when urgent, upset, unrelated, asked to stop or raised lately).
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.

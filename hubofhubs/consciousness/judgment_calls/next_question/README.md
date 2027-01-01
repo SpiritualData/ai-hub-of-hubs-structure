@@ -28,7 +28,7 @@ Part of [Decide when to ask a person](../README.md)
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[labelled-answer-check](../../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
     - **[resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
-- Implemented by: [`hubofhubs/consciousness/judgment_calls/next_question/__init__.py`](__init__.py), [`hubofhubs/consciousness/judgment_calls/next_question/choosing.py`](choosing.py), [`hubofhubs/consciousness/judgment_calls/next_question/interface.py`](interface.py), [`hubofhubs/consciousness/judgment_calls/next_question/tests/test_next_question.py`](tests/test_next_question.py), [`docs/reference/work-trace-event.schema.json`](../../../../docs/reference/work-trace-event.schema.json), [`hubofhubs/consciousness/__init__.py`](../../__init__.py), [`hubofhubs/consciousness/ai_session_experience/__init__.py`](../../ai_session_experience/__init__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/__init__.py`](../../ai_session_experience/acp_agent/__init__.py) and 246 more
+- Implemented by: [`hubofhubs/consciousness/judgment_calls/next_question/__init__.py`](__init__.py), [`hubofhubs/consciousness/judgment_calls/next_question/choosing.py`](choosing.py), [`hubofhubs/consciousness/judgment_calls/next_question/interface.py`](interface.py), [`hubofhubs/consciousness/judgment_calls/next_question/tests/test_next_question.py`](tests/test_next_question.py), [`docs/reference/work-trace-event.schema.json`](../../../../docs/reference/work-trace-event.schema.json), [`hubofhubs/consciousness/__init__.py`](../../__init__.py), [`hubofhubs/consciousness/ai_session_experience/__init__.py`](../../ai_session_experience/__init__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/__init__.py`](../../ai_session_experience/acp_agent/__init__.py) and 262 more
 
 ### Top implementations of Ask the question that matters most
 
@@ -38,7 +38,7 @@ Part of [Decide when to ask a person](../README.md)
 | 2 | The Most Important, Always (`most_important_always`) | score 0.52 (9 of 40 cases) | free |  |
 | 3 | First Come, First Asked (`oldest_first`) | score 0.47 (8 of 40 cases) | free |  |
 
-How sure: chance alone would rarely give `worth_less_the_interruption` a lead this large.
+How sure: the lead of `worth_less_the_interruption` is large enough to expect it on other cases like these.
 
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-ask-the-question-that-matters-most)**. Forty drawn people each live thirty days with nine to twenty-four open questions (evaluation/next_question).
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.

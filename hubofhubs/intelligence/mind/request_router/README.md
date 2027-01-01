@@ -27,17 +27,17 @@ Part of [The Mind](../README.md)
     - **[labelled-answer-check](../../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
     - **[parent-confirmation](../../../self/integrity/measuring_methods/SPECS.md#parent-confirmation)**
     - **[when-metrics-are-run](../../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
-- Implemented by: [`hubofhubs/intelligence/mind/request_router/__init__.py`](__init__.py), [`hubofhubs/intelligence/mind/request_router/interface.py`](interface.py), [`hubofhubs/intelligence/mind/request_router/routing.py`](routing.py), [`hubofhubs/intelligence/mind/request_router/tests/test_request_router.py`](tests/test_request_router.py), [`hubofhubs/intelligence/mind/request_router/words.py`](words.py), [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/__init__.py`](../../critical_thinking/approach_choice/__init__.py) and 418 more
+- Implemented by: [`hubofhubs/intelligence/mind/request_router/__init__.py`](__init__.py), [`hubofhubs/intelligence/mind/request_router/interface.py`](interface.py), [`hubofhubs/intelligence/mind/request_router/routing.py`](routing.py), [`hubofhubs/intelligence/mind/request_router/tests/test_request_router.py`](tests/test_request_router.py), [`hubofhubs/intelligence/mind/request_router/words.py`](words.py), [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/__init__.py`](../../critical_thinking/approach_choice/__init__.py) and 430 more
 
 ### Top implementations of Route a request
 
 | # | Implementation | Result | Cost per pass | In use |
 |---|---|---|---|---|
-| 1 | One Cheap Classifier Call (`single_classifier`) | 100% (57 of 57 cases) | $0.0000 | selected |
+| 1 | One Cheap Classifier Call (`single_classifier`) | 100% (57 of 57 cases) | $0.00004386 | selected |
 | 2 | Always Information (`majority_floor`) | 28% (16 of 57 cases) | free |  |
 | 3 | Route Read Off the Plan (`plan_derived`) | 28% (16 of 57 cases) | free |  |
 
-How sure: chance alone would rarely give `single_classifier` a lead this large.
+How sure: the lead of `single_classifier` is large enough to expect it on other cases like these.
 
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-route-a-request)**. Fifty-seven invented requests, sixteen of them held out (written after the classifier prompt was last changed and never used to change it) (evaluation/route_a_request/build_cases.py): status and count questions that must not start work, requests for something to be done, bare cues that name a tracked milestone and so ask to move it, requests for text to be written in the reply, and requests that cannot be acted on yet.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.

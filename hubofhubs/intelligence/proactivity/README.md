@@ -45,7 +45,7 @@ Part of [Intelligence](../README.md)
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[second-reading](../../self/integrity/measuring_methods/SPECS.md#second-reading)**
-- Implemented by: [`hubofhubs/intelligence/proactivity/__init__.py`](__init__.py), [`hubofhubs/intelligence/proactivity/instructions_lint.py`](instructions_lint.py), [`hubofhubs/intelligence/proactivity/interface.py`](interface.py), [`hubofhubs/intelligence/proactivity/recurrence.py`](recurrence.py), [`hubofhubs/intelligence/proactivity/standing.py`](standing.py), [`hubofhubs/intelligence/proactivity/standing_work.py`](standing_work.py), [`hubofhubs/intelligence/proactivity/tests/test_instructions_lint.py`](tests/test_instructions_lint.py), [`hubofhubs/intelligence/proactivity/tests/test_proactivity.py`](tests/test_proactivity.py) and 418 more
+- Implemented by: [`hubofhubs/intelligence/proactivity/__init__.py`](__init__.py), [`hubofhubs/intelligence/proactivity/instructions_lint.py`](instructions_lint.py), [`hubofhubs/intelligence/proactivity/interface.py`](interface.py), [`hubofhubs/intelligence/proactivity/recurrence.py`](recurrence.py), [`hubofhubs/intelligence/proactivity/standing.py`](standing.py), [`hubofhubs/intelligence/proactivity/standing_work.py`](standing_work.py), [`hubofhubs/intelligence/proactivity/tests/test_instructions_lint.py`](tests/test_instructions_lint.py), [`hubofhubs/intelligence/proactivity/tests/test_proactivity.py`](tests/test_proactivity.py) and 430 more
 
 ### Top implementations of Start standing work when due
 
@@ -54,7 +54,7 @@ Part of [Intelligence](../README.md)
 | 1 | Calendar Periods and Events (`calendar_and_events`) | 100% (43 of 43 cases) | free | selected |
 | 2 | Elapsed Hours (`elapsed_hours`) | 51% (22 of 43 cases) | free |  |
 
-How sure: chance alone would rarely give `calendar_and_events` a lead this large.
+How sure: the lead of `calendar_and_events` is large enough to expect it on other cases like these.
 
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-start-standing-work-when-due-proactivity)**. Two source-tagged families of cases (evaluation/proactivity/build_cases.py): standing cadence, run-request and reactive-event rules (kind schedule, 18) and invented neutral window cases for weekday, time of day, time zone, grace and daylight-saving edges (kind window, 25), each with an origin; one number: the share of cases with exactly the right schedules, every case counting the same.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.

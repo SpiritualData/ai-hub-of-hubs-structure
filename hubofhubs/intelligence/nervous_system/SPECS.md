@@ -10,7 +10,7 @@
 
 <!-- esoi-base: name=b7ef2a1e approach=1369047a purpose=72c9d674 description=002bbfbd out_of_scope=44ffc835 measures_of_success=f683048e milestones=c6212c9b parameters=808323f8 inputs=1cd7761d outputs=5f04caab effects=a28f59c7 usage_notes=970eea15 application_question=f2fdddff problem_ids=489bd612 ideal_ids=eb778406 metric_ids=b019b403 implementations=551387e7 interface_name=39b5fcff selected=0e5882ad authoritative_metric_id=aab77e15 milestones_sentence=b13dadc8 selected_by=803f644e -->
 
-> Chosen now: `ranked_report@detector=fast` (it is the one selected).
+> Chosen now: `ranked_report@detector=fast` (it is the one selected). [Ranked Risk Report](#signal-risks-before-risky-stepsranked_report) is a challenger at measured.
 
 **Name:** Signal risks before risky steps
 

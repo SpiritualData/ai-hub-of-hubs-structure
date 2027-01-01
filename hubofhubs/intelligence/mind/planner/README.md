@@ -25,7 +25,7 @@ Part of [The Mind](../README.md)
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[labelled-answer-check](../../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
-- Implemented by: [`hubofhubs/intelligence/mind/planner/__init__.py`](__init__.py), [`hubofhubs/intelligence/mind/planner/interface.py`](interface.py), [`hubofhubs/intelligence/mind/planner/plan.py`](plan.py), [`hubofhubs/intelligence/mind/planner/planning.py`](planning.py), [`hubofhubs/intelligence/mind/planner/replan.py`](replan.py), [`hubofhubs/intelligence/mind/planner/schema.py`](schema.py), [`hubofhubs/intelligence/mind/planner/solution_pieces.py`](solution_pieces.py), [`hubofhubs/intelligence/mind/planner/staged_plan.py`](staged_plan.py) and 418 more
+- Implemented by: [`hubofhubs/intelligence/mind/planner/__init__.py`](__init__.py), [`hubofhubs/intelligence/mind/planner/interface.py`](interface.py), [`hubofhubs/intelligence/mind/planner/plan.py`](plan.py), [`hubofhubs/intelligence/mind/planner/planning.py`](planning.py), [`hubofhubs/intelligence/mind/planner/replan.py`](replan.py), [`hubofhubs/intelligence/mind/planner/schema.py`](schema.py), [`hubofhubs/intelligence/mind/planner/solution_pieces.py`](solution_pieces.py), [`hubofhubs/intelligence/mind/planner/staged_plan.py`](staged_plan.py) and 430 more
 
 ### Top implementations of Plan a request into pieces
 
@@ -34,7 +34,7 @@ Part of [The Mind](../README.md)
 | 1 | Split and Route by Cues (`cue_router`) | 64% (67 of 105 cases) | free | selected |
 | 2 | One Piece, No Worker (`one_piece`) | 23% (24 of 105 cases) | free |  |
 
-How sure: chance alone would rarely give `cue_router` a lead this large.
+How sure: the lead of `cue_router` is large enough to expect it on other cases like these.
 
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-plan-a-request-into-pieces)**. Eighty-one requests taken from other seats' own case sets (evaluation/request_planning/build_cases.py): twenty search-the-web questions, twenty literature questions, twenty coding goals, twenty requests that need no context and one two-step request.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
@@ -61,7 +61,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
-- Implemented by: [`hubofhubs/intelligence/mind/planner/__init__.py`](__init__.py), [`hubofhubs/intelligence/mind/planner/interface.py`](interface.py), [`hubofhubs/intelligence/mind/planner/plan.py`](plan.py), [`hubofhubs/intelligence/mind/planner/planning.py`](planning.py), [`hubofhubs/intelligence/mind/planner/replan.py`](replan.py), [`hubofhubs/intelligence/mind/planner/schema.py`](schema.py), [`hubofhubs/intelligence/mind/planner/solution_pieces.py`](solution_pieces.py), [`hubofhubs/intelligence/mind/planner/staged_plan.py`](staged_plan.py) and 418 more
+- Implemented by: [`hubofhubs/intelligence/mind/planner/__init__.py`](__init__.py), [`hubofhubs/intelligence/mind/planner/interface.py`](interface.py), [`hubofhubs/intelligence/mind/planner/plan.py`](plan.py), [`hubofhubs/intelligence/mind/planner/planning.py`](planning.py), [`hubofhubs/intelligence/mind/planner/replan.py`](replan.py), [`hubofhubs/intelligence/mind/planner/schema.py`](schema.py), [`hubofhubs/intelligence/mind/planner/solution_pieces.py`](solution_pieces.py), [`hubofhubs/intelligence/mind/planner/staged_plan.py`](staged_plan.py) and 430 more
 
 ### Top implementations of Replan the pieces that did not deliver
 
@@ -72,6 +72,39 @@ Result is the share of the metric's cases an implementation passes (its balanced
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-replan-the-pieces-that-did-not-deliver)**. Written cases (hubofhubs/intelligence/mind/planner/tests/test_replanning.py) over a recording Planner: a refused, a failed and an unmet result each count as not delivered and a met one and one with no answer do not, the Planner is given the failed and the short pieces with the reason and plans only those, and a plain plan call passes through.
+Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
+## [Carry out dependent tasks in order](README.md) ([`carry-out-dependent-tasks-in-order`](SPECS.md#carry-out-dependent-tasks-in-order))
+
+**Purpose:** Let one message ask for several things that build on each other and get them done in the right order.
+
+**Approach:** Say for each task of a request which tasks it needs, start each as soon as all of those have succeeded, run the rest side by side, and hold every task whose need failed or is still waiting for a yes.
+
+**Out of scope:** Choosing which worker does a task, and requests sent as separate messages.
+
+- **Problems:**
+  - **[Dependent tasks run out of order](SPECS.md#hprob-dependent-tasks-run-out-of-order):** One message asks for several things that build on each other, and a later one runs before an earlier one finished, after it failed or while it still waits for a yes.
+- **Ideals:**
+  - **[One ask, finished in order](SPECS.md#hideal-one-ask-finished-in-order):** A person says everything they want at once and the order it needs is taken care of.
+- **Used by:** [Plan and respond to a request](../../SPECS.md#plan-and-respond-to-a-request)
+- **Entry call:** `hubofhubs.run("carry-out-dependent-tasks-in-order", ...)`
+- **Selected implementation:** **[Needs Graph](SPECS.md#carry-out-dependent-tasks-in-orderneeds_graph):** Each task names the tasks it needs; readiness is computed from their outcomes by rule, with staged lists read as the same graph.
+- **Metric:** **[Judge response quality](SPECS.md#metric-for-carry-out-dependent-tasks-in-order):** Judge a piece of work against the criteria that apply to it.
+  - **Formula:** [(measurement-harness, 0.5), (judge-response-quality, 0.5)]
+  - **Measured by:**
+    - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[Judge response quality](../../critical_thinking/response_quality/README.md):** Judge a piece of work against the criteria that apply to it.
+- Implemented by: [`hubofhubs/intelligence/mind/planner/staged_plan.py`](staged_plan.py)
+
+### Top implementations of Carry out dependent tasks in order
+
+| Implementation | Result | In use |
+|---|---|---|
+| Needs Graph (`needs_graph`) | not measured | selected |
+
+*No implementation has a recorded result yet, so the choice is not backed by a measurement.*
+
+**How it is scored:** **[Judge response quality](SPECS.md#metric-for-carry-out-dependent-tasks-in-order)**. Judge a piece of work against the criteria that apply to it.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Diagram
@@ -99,11 +132,21 @@ The same in words:
 | **[One Piece, No Worker](SPECS.md#plan-a-request-into-piecesone_piece)** | `plan-a-request-into-pieces:one_piece` | The whole request as one piece with no worker. | [`planning.py`](planning.py) |  | none |
 | **[Plan by a Model](SPECS.md#plan-a-request-into-piecesmodel_planner)** | `plan-a-request-into-pieces:model_planner` | Asks one model call, through Model Plumbing, to break the request into pieces and name the worker category of each from a closed list, reading the request, the context view, the target, the guidance and what failed last time; a reply that is not a usable plan raises an error and is never repaired by guessing. | no code yet |  | [Send model calls through one path](../../../world/SPECS.md#send-model-calls-through-one-path) |
 | **[Plan Again What Failed](SPECS.md#replan-the-pieces-that-did-not-deliverplan_again_what_failed)** | `replan-the-pieces-that-did-not-deliver:plan_again_what_failed` | Collects the pieces of the last attempt that were refused, failed or said they did not meet their sub-goal, adds the pieces that fell short of their own solution's target, and calls the Planner with that list and the reason as what is unmet, so a piece that met its sub-goal is not planned again. | [`replan.py`](replan.py) | selected | [Plan a request into pieces](README.md) |
+| **[Needs Graph](SPECS.md#carry-out-dependent-tasks-in-orderneeds_graph)** | `carry-out-dependent-tasks-in-order:needs_graph` | Each task names the tasks it needs; readiness is computed from their outcomes by rule, with staged lists read as the same graph. | [`staged_plan.py`](staged_plan.py) | selected | none |
 
 ## Metrics
 
 - **[Measure implementations on real cases](SPECS.md#metric-for-plan-a-request-into-pieces):** Eighty-one requests taken from other seats' own case sets (evaluation/request_planning/build_cases.py): twenty search-the-web questions, twenty literature questions, twenty coding goals, twenty requests that need no context and one two-step request. One number: the share routed to the right worker. Cannot see: The labels are the seat each request came from, not a person's judgment of the best worker; a request that needs several workers is one case. (leader `cue_router`, 67 of 105 cases)
 - **[Measure implementations on real cases](SPECS.md#metric-for-replan-the-pieces-that-did-not-deliver):** Written cases (hubofhubs/intelligence/mind/planner/tests/test_replanning.py) over a recording Planner: a refused, a failed and an unmet result each count as not delivered and a met one and one with no answer do not, the Planner is given the failed and the short pieces with the reason and plans only those, and a plain plan call passes through. One number: the share of cases that pass. Cannot see: how well a real Planner uses the list it is given.
+- **[Judge response quality](SPECS.md#metric-for-carry-out-dependent-tasks-in-order):** Judge a piece of work against the criteria that apply to it.
+
+## Problems
+
+- **[Dependent tasks run out of order](SPECS.md#hprob-dependent-tasks-run-out-of-order):** One message asks for several things that build on each other, and a later one runs before an earlier one finished, after it failed or while it still waits for a yes.
+
+## Ideals
+
+- **[One ask, finished in order](SPECS.md#hideal-one-ask-finished-in-order):** A person says everything they want at once and the order it needs is taken care of.
 
 ## Where to go next
 

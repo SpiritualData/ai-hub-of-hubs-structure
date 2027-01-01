@@ -25,7 +25,7 @@ Part of [The Self](../README.md)
     - **[measurement-harness](../integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[resource-metering](../integrity/measuring_methods/SPECS.md#resource-metering)**
-- Implemented by: [`hubofhubs/self/role_understanding/__init__.py`](__init__.py), [`hubofhubs/self/role_understanding/glossary.csv`](glossary.csv), [`hubofhubs/self/role_understanding/hub_description.py`](hub_description.py), [`hubofhubs/self/role_understanding/interface.py`](interface.py), [`hubofhubs/self/role_understanding/owners.py`](owners.py), [`hubofhubs/self/role_understanding/roles.py`](roles.py), [`hubofhubs/self/role_understanding/term_grounding.py`](term_grounding.py), [`hubofhubs/self/role_understanding/tests/test_roles.py`](tests/test_roles.py) and 36 more
+- Implemented by: [`hubofhubs/self/role_understanding/__init__.py`](__init__.py), [`hubofhubs/self/role_understanding/glossary.csv`](glossary.csv), [`hubofhubs/self/role_understanding/hub_description.py`](hub_description.py), [`hubofhubs/self/role_understanding/interface.py`](interface.py), [`hubofhubs/self/role_understanding/owners.py`](owners.py), [`hubofhubs/self/role_understanding/roles.py`](roles.py), [`hubofhubs/self/role_understanding/term_grounding.py`](term_grounding.py), [`hubofhubs/self/role_understanding/tests/test_roles.py`](tests/test_roles.py) and 37 more
 
 ### Top implementations of Define each part's role
 
@@ -34,7 +34,7 @@ Part of [The Self](../README.md)
 | 1 | Role Checked against the Part's Calls (`checked_role`) | score 1.00 (13 of 13 cases) | free | selected |
 | 2 | Role as the Record States It (`recorded_role`) | score 0.78 (9 of 13 cases) | free |  |
 
-How sure: not yet. The lead of `checked_role` over `recorded_role` could be chance, and more cases would settle it.
+How sure: not yet. The lead of `checked_role` over `recorded_role` isn't enough to expect the same on other cases, and more would settle it.
 
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-define-each-parts-role)**. A written case set (evaluation/role_understanding/build_cases.py): the role of written records read back word for word (origin: written from the records format), a part no record knows, which must come back unstated, and written sets of records and code (origin: written from esoi rules S48 and S50) in which an honest checker reports exactly the expected contradictions, consistent twins included.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.

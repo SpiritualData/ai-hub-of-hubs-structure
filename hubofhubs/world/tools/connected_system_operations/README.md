@@ -27,7 +27,7 @@ Part of [The Tools](../README.md)
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[Build a world for a request to act on](../../../self/integrity/measuring_methods/SPECS.md#build-a-world-for-a-request-to-act-on):** Build the accounts, records and outside services a request acts on and run the request end to end in them.
-- Implemented by: [`hubofhubs/world/tools/connected_system_operations/__init__.py`](__init__.py), [`hubofhubs/world/tools/connected_system_operations/composite_retrieval_adapter.py`](composite_retrieval_adapter.py), [`hubofhubs/world/tools/connected_system_operations/google_chat_adapter.py`](google_chat_adapter.py), [`hubofhubs/world/tools/connected_system_operations/google_drive_adapter.py`](google_drive_adapter.py), [`hubofhubs/world/tools/connected_system_operations/interface.py`](interface.py), [`hubofhubs/world/tools/connected_system_operations/mcp_client.py`](mcp_client.py), [`hubofhubs/world/tools/connected_system_operations/mcp_operations.py`](mcp_operations.py), [`hubofhubs/world/tools/connected_system_operations/mcp_retrieval_adapter.py`](mcp_retrieval_adapter.py) and 284 more
+- Implemented by: [`hubofhubs/world/tools/connected_system_operations/__init__.py`](__init__.py), [`hubofhubs/world/tools/connected_system_operations/composite_retrieval_adapter.py`](composite_retrieval_adapter.py), [`hubofhubs/world/tools/connected_system_operations/google_chat_adapter.py`](google_chat_adapter.py), [`hubofhubs/world/tools/connected_system_operations/google_drive_adapter.py`](google_drive_adapter.py), [`hubofhubs/world/tools/connected_system_operations/interface.py`](interface.py), [`hubofhubs/world/tools/connected_system_operations/mcp_client.py`](mcp_client.py), [`hubofhubs/world/tools/connected_system_operations/mcp_operations.py`](mcp_operations.py), [`hubofhubs/world/tools/connected_system_operations/mcp_retrieval_adapter.py`](mcp_retrieval_adapter.py) and 289 more
 
 ### Top implementations of Operate connected systems
 
@@ -63,17 +63,17 @@ Result is the share of the metric's cases an implementation passes (its balanced
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
-- Implemented by: [`hubofhubs/world/tools/connected_system_operations/__init__.py`](__init__.py), [`hubofhubs/world/tools/connected_system_operations/composite_retrieval_adapter.py`](composite_retrieval_adapter.py), [`hubofhubs/world/tools/connected_system_operations/google_chat_adapter.py`](google_chat_adapter.py), [`hubofhubs/world/tools/connected_system_operations/google_drive_adapter.py`](google_drive_adapter.py), [`hubofhubs/world/tools/connected_system_operations/interface.py`](interface.py), [`hubofhubs/world/tools/connected_system_operations/mcp_client.py`](mcp_client.py), [`hubofhubs/world/tools/connected_system_operations/mcp_operations.py`](mcp_operations.py), [`hubofhubs/world/tools/connected_system_operations/mcp_retrieval_adapter.py`](mcp_retrieval_adapter.py) and 284 more
+- Implemented by: [`hubofhubs/world/tools/connected_system_operations/__init__.py`](__init__.py), [`hubofhubs/world/tools/connected_system_operations/composite_retrieval_adapter.py`](composite_retrieval_adapter.py), [`hubofhubs/world/tools/connected_system_operations/google_chat_adapter.py`](google_chat_adapter.py), [`hubofhubs/world/tools/connected_system_operations/google_drive_adapter.py`](google_drive_adapter.py), [`hubofhubs/world/tools/connected_system_operations/interface.py`](interface.py), [`hubofhubs/world/tools/connected_system_operations/mcp_client.py`](mcp_client.py), [`hubofhubs/world/tools/connected_system_operations/mcp_operations.py`](mcp_operations.py), [`hubofhubs/world/tools/connected_system_operations/mcp_retrieval_adapter.py`](mcp_retrieval_adapter.py) and 289 more
 
 ### Top implementations of Read from a connected source
 
 | # | Implementation | Result | Cost per pass | In use |
 |---|---|---|---|---|
-| 1 | `chat_threads` | score 0.92 (19 of 21 cases) | free |  |
-| 2 | `drive_files` | score 0.92 (19 of 21 cases) | free |  |
-| 3 | MCP Server Reader (`mcp_server`) | score 0.92 (19 of 21 cases) | free |  |
+| 1 | `chat_threads` | score 0.93 (19 of 21 cases) | free |  |
+| 2 | `drive_files` | score 0.93 (19 of 21 cases) | free |  |
+| 3 | MCP Server Reader (`mcp_server`) | score 0.93 (19 of 21 cases) | free |  |
 
-How sure: not yet. The lead of `chat_threads` over `drive_files`, `mcp_server`, `notion_pages` could be chance, and more cases would settle it.
+How sure: `chat_threads` and `drive_files`, `mcp_server` are level.
 
 2 more compared; the full list is in the results log.
 
@@ -102,7 +102,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
-- Implemented by: [`hubofhubs/world/tools/connected_system_operations/__init__.py`](__init__.py), [`hubofhubs/world/tools/connected_system_operations/composite_retrieval_adapter.py`](composite_retrieval_adapter.py), [`hubofhubs/world/tools/connected_system_operations/google_chat_adapter.py`](google_chat_adapter.py), [`hubofhubs/world/tools/connected_system_operations/google_drive_adapter.py`](google_drive_adapter.py), [`hubofhubs/world/tools/connected_system_operations/interface.py`](interface.py), [`hubofhubs/world/tools/connected_system_operations/mcp_client.py`](mcp_client.py), [`hubofhubs/world/tools/connected_system_operations/mcp_operations.py`](mcp_operations.py), [`hubofhubs/world/tools/connected_system_operations/mcp_retrieval_adapter.py`](mcp_retrieval_adapter.py) and 284 more
+- Implemented by: [`hubofhubs/world/tools/connected_system_operations/__init__.py`](__init__.py), [`hubofhubs/world/tools/connected_system_operations/composite_retrieval_adapter.py`](composite_retrieval_adapter.py), [`hubofhubs/world/tools/connected_system_operations/google_chat_adapter.py`](google_chat_adapter.py), [`hubofhubs/world/tools/connected_system_operations/google_drive_adapter.py`](google_drive_adapter.py), [`hubofhubs/world/tools/connected_system_operations/interface.py`](interface.py), [`hubofhubs/world/tools/connected_system_operations/mcp_client.py`](mcp_client.py), [`hubofhubs/world/tools/connected_system_operations/mcp_operations.py`](mcp_operations.py), [`hubofhubs/world/tools/connected_system_operations/mcp_retrieval_adapter.py`](mcp_retrieval_adapter.py) and 289 more
 
 ### Top implementations of Write through MCP
 

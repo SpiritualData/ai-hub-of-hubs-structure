@@ -62,6 +62,7 @@ brief, verdict, sent_back = change_a_projects_code(goal, root, files, work, deci
 status, outputs, asks, later, stuck, check_again, ran, reused = continue_a_path_from_kept_outputs(path, steps, answers, person, store=store, limiter=limiter, lease=lease)
 pieces = plan_a_request_into_pieces(request, context, target, guidance)
 pieces = replan_the_pieces_that_did_not_deliver(request, results, short, reason, context, target, guidance)
+ready, held, skipped, after = carry_out_dependent_tasks_in_order(tasks, outcomes)
 outcome, candidate_id, reason = resolve_a_reference(phrase, candidates, model_call)
 path, coarse_route, reason = route_a_request(request, mind_view)
 written_output = write_the_response(piece_results, reader, quality_profile)
@@ -77,6 +78,7 @@ written_output = write_the_response(piece_results, reader, quality_profile)
 - **[A retry forgets what already worked](SPECS.md#hprob-a-retry-forgets-what-already-worked):** After an attempt that fell short, a plan is made again for the whole request, so work that succeeded is done twice or the failure is not told to the Planner.
 - **[Handoff loses authority and done standard](delegation/SPECS.md#hprob-handoff-loses-authority-and-done-standard):** A worker given one piece of a request is often not told the authority it carries or what done means for that piece.
 - **[Coder not told the rules](delegation/SPECS.md#hprob-coder-not-told-the-projects-rules):** Whoever changes a project's code is not told whose solution it is or which of the project's rules apply, and reports the work done before anyone has judged it by them.
+- **[Dependent tasks run out of order](planner/SPECS.md#hprob-dependent-tasks-run-out-of-order):** One message asks for several things that build on each other, and a later one runs before an earlier one finished, after it failed or while it still waits for a yes.
 - **[A reference is settled by shared words](reference_resolver/SPECS.md#hprob-reference-settled-by-shared-words):** A phrase that refers to a person, a goal or a post is matched to a candidate by the words they share, in several parts that each do it their own way, and none of them can say that no candidate is meant.
 - **[The route of a request is decided in many places](request_router/SPECS.md#hprob-request-route-decided-in-many-places):** What a request asks of the system (to be told something, something done, text written, or not yet understood) is decided by several parts that each read the request their own way: an analyser, the plan itself, a cue check, a draft flag and guards after the plan.
 
@@ -86,6 +88,7 @@ written_output = write_the_response(piece_results, reader, quality_profile)
 - **[The Mind only applies solutions](SPECS.md#hideal-the-mind-only-applies-solutions):** Every action of the Mind is the application of a solution, and what the Mind itself does is choose which one.
 - **[A retry does only what is left](SPECS.md#hideal-a-retry-does-only-what-is-left):** A second attempt plans only the pieces the first did not deliver, and says why.
 - **[Every handoff carries authority and a standard](delegation/SPECS.md#hideal-every-handoff-carries-authority-and-done-standard):** Each handoff names the authority it carries and the done-standard of its sub-goal.
+- **[One ask, finished in order](planner/SPECS.md#hideal-one-ask-finished-in-order):** A person says everything they want at once and the order it needs is taken care of.
 - **[No match without the thing itself](reference_resolver/SPECS.md#hideal-no-reference-without-the-thing-itself):** A phrase is tied to a candidate only when it is that candidate; otherwise the system says it does not know and goes on without guessing.
 - **[A request goes where it asks](request_router/SPECS.md#hideal-a-request-goes-where-it-asks):** Each request is understood once, as what it asks for, and every later part works from that one reading.
 
@@ -258,6 +261,28 @@ written_output = write_the_response(piece_results, reader, quality_profile)
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
 
+### [Carry out dependent tasks in order](planner/README.md) ([`carry-out-dependent-tasks-in-order`](planner/SPECS.md#carry-out-dependent-tasks-in-order))
+
+**Purpose:** Let one message ask for several things that build on each other and get them done in the right order.
+
+**Approach:** Say for each task of a request which tasks it needs, start each as soon as all of those have succeeded, run the rest side by side, and hold every task whose need failed or is still waiting for a yes.
+
+**Out of scope:** Choosing which worker does a task, and requests sent as separate messages.
+
+- **Problems:**
+  - **[Dependent tasks run out of order](planner/SPECS.md#hprob-dependent-tasks-run-out-of-order):** One message asks for several things that build on each other, and a later one runs before an earlier one finished, after it failed or while it still waits for a yes.
+- **Ideals:**
+  - **[One ask, finished in order](planner/SPECS.md#hideal-one-ask-finished-in-order):** A person says everything they want at once and the order it needs is taken care of.
+- **Used by:** [Plan and respond to a request](../SPECS.md#plan-and-respond-to-a-request)
+- **Entry call:** `hubofhubs.run("carry-out-dependent-tasks-in-order", ...)`
+- **Selected implementation:** **[Needs Graph](planner/SPECS.md#carry-out-dependent-tasks-in-orderneeds_graph):** Each task names the tasks it needs; readiness is computed from their outcomes by rule, with staged lists read as the same graph.
+- **Latest result:** not measured yet
+- **Metric:** **[Judge response quality](planner/SPECS.md#metric-for-carry-out-dependent-tasks-in-order):** Judge a piece of work against the criteria that apply to it.
+  - **Formula:** [(measurement-harness, 0.5), (judge-response-quality, 0.5)]
+  - **Measured by:**
+    - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[Judge response quality](../critical_thinking/response_quality/README.md):** Judge a piece of work against the criteria that apply to it.
+
 ### [Resolve a reference](reference_resolver/README.md) ([`resolve-a-reference`](reference_resolver/SPECS.md#resolve-a-reference))
 
 **Purpose:** Tie a phrase to the thing it names only when it is that thing.
@@ -324,7 +349,7 @@ written_output = write_the_response(piece_results, reader, quality_profile)
 - **Used by:** [Plan and respond to a request](../SPECS.md#plan-and-respond-to-a-request)
 - **Entry call:** `hubofhubs.run("write-the-response", {'results': [], 'profile': None})`
 - **Selected implementation:** **[Cited Results](response_writer/SPECS.md#write-the-responsecited_results):** Writes the results in order, one paragraph each, then the sources by title and link, and says plainly when a piece was refused or failed.
-- **Latest result:** Cited Results (`cited_results`), 100% (44 of 44 cases), 2026-11-04
+- **Latest result:** Cited Results (`cited_results`), 94% (83 of 88 in 2 runs of 44 cases), 2026-11-04
 - **Metric:** **[Measure implementations on real cases](response_writer/SPECS.md#metric-for-write-the-response):** Forty-four cases (evaluation/response_writing/build_cases.py): forty questions with their gold answer and gold links from the search-the-web set, and four pieces that were refused or failed. One number: the share of cases passed. The model-backed arm costs a call per case and has no run yet. Cannot see: Faithfulness and completeness of the words, not tone or concision, which the quality profile names and no case measures yet.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
@@ -342,6 +367,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - **[Continue a path from kept outputs](kept_path/README.md)** (solution with implementations): Let a person take their time, change their mind or lose the connection without the AI paying twice, or doing twice, what it already did.
 - **[Plan a request into pieces](planner/README.md)** (solution with implementations): Turn a request into pieces that can be done and checked, each with the worker category that fits it, and replan from what failed.
 - **[Replan the pieces that did not deliver](planner/README.md)** (solution with implementations): Turn an attempt that fell short into a new plan for what is left, without redoing what worked.
+- **[Carry out dependent tasks in order](planner/README.md)** (solution with implementations): Let one message ask for several things that build on each other and get them done in the right order.
 - **[Resolve a reference](reference_resolver/README.md)** (solution with implementations): Tie a phrase to the thing it names only when it is that thing.
 - **[Route a request](request_router/README.md)** (solution with implementations): Understand what a request asks for before the system answers, acts or writes, in one place.
 - **[Write the response](response_writer/README.md)** (solution with implementations): Write what the Mind outputs for its reader.

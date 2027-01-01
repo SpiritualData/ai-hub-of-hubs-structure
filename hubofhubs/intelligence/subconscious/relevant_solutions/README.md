@@ -28,16 +28,16 @@ Part of [The Subconscious](../README.md)
     - **[reference-set-check](../../../self/integrity/measuring_methods/SPECS.md#reference-set-check)**
     - **[resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
     - **[when-metrics-are-run](../../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
-- Implemented by: [`hubofhubs/intelligence/subconscious/relevant_solutions/__init__.py`](__init__.py), [`hubofhubs/intelligence/subconscious/relevant_solutions/gate.py`](gate.py), [`hubofhubs/intelligence/subconscious/relevant_solutions/interface.py`](interface.py), [`hubofhubs/intelligence/subconscious/relevant_solutions/network.py`](network.py), [`hubofhubs/intelligence/subconscious/relevant_solutions/records_index.py`](records_index.py), [`hubofhubs/intelligence/subconscious/relevant_solutions/records_then_model.py`](records_then_model.py), [`hubofhubs/intelligence/subconscious/relevant_solutions/tests/test_relevant_solutions.py`](tests/test_relevant_solutions.py), [`hubofhubs/intelligence/__init__.py`](../../__init__.py) and 418 more
+- Implemented by: [`hubofhubs/intelligence/subconscious/relevant_solutions/__init__.py`](__init__.py), [`hubofhubs/intelligence/subconscious/relevant_solutions/gate.py`](gate.py), [`hubofhubs/intelligence/subconscious/relevant_solutions/interface.py`](interface.py), [`hubofhubs/intelligence/subconscious/relevant_solutions/network.py`](network.py), [`hubofhubs/intelligence/subconscious/relevant_solutions/records_index.py`](records_index.py), [`hubofhubs/intelligence/subconscious/relevant_solutions/records_then_model.py`](records_then_model.py), [`hubofhubs/intelligence/subconscious/relevant_solutions/tests/test_relevant_solutions.py`](tests/test_relevant_solutions.py), [`hubofhubs/intelligence/__init__.py`](../../__init__.py) and 430 more
 
 ### Top implementations of Find relevant solutions
 
 | # | Implementation | Result | Cost per pass | In use |
 |---|---|---|---|---|
 | 1 | Records Index (`records_index`) | score 0.77 (49 of 62 cases) | free | selected |
-| 2 | Records Index, Then a Cheap Model (`records_then_model`) | score 0.62 (51 of 62 cases) | free |  |
+| 2 | Records Index, Then a Cheap Model (`records_then_model`) | score not known (51 of 62 cases) | free |  |
 
-How sure: chance alone would rarely give `records_index` a lead this large.
+How sure: no verdict between records_then_model and records_index: of records_then_model, the score isn't known: an earlier version worked it out on the averages of the run, [balance.relevant_solutions] counts each case, and what is kept of its cases doesn't give that score. Next: `esoi run relevant_solutions --impl records_then_model --record`.
 
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-find-relevant-solutions)**. Per arm, cases passed (every gold solution named and at least a quarter of the named ones gold) out of cases run, with mean recall and mean precision, on the hub's relevance cases (evaluation/relevant_solutions: mined from the hub's history and hand-labelled requests).
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.

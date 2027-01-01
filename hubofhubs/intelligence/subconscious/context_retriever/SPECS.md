@@ -8,7 +8,7 @@
 
 ### retrieve-context-within-a-token-budget
 
-<!-- esoi-base: name=93b37d82 approach=28705f68 purpose=ebb597ab description=fd5afaf0 out_of_scope=227dc1fa measures_of_success=7f09c9d8 milestones=dfda7746 knowledge=8fcd6141 parameters=40f17073 inputs=17592168 outputs=305d9d70 effects=1849ca22 usage_notes=d8a825ab problem_ids=9987dfe9 ideal_ids=b53ec256 metric_ids=700b532d implementations=d60b79a7 interface_name=1dc0f16a selected=fd00c43a authoritative_metric_id=700b532d milestones_sentence=3606f4f3 -->
+<!-- esoi-base: name=93b37d82 approach=28705f68 purpose=ebb597ab description=fd5afaf0 out_of_scope=227dc1fa measures_of_success=7f09c9d8 milestones=dfda7746 knowledge=8fcd6141 parameters=40f17073 inputs=17592168 outputs=305d9d70 effects=1849ca22 usage_notes=d8a825ab problem_ids=9987dfe9 ideal_ids=b53ec256 metric_ids=700b532d implementations=6053d07c interface_name=1dc0f16a selected=fd00c43a authoritative_metric_id=700b532d milestones_sentence=3606f4f3 -->
 
 > Chosen now: [Rare Named File Floor Search with a Mean Units per File Cap Where No Cap Can...](#retrieve-context-within-a-token-budgetbm25_capped_outline_floorpathrare_memcap) (it is the one selected and the metric determines it best, 235 of 395 cases).
 
@@ -112,6 +112,7 @@
 - [bm25_capped_outline_newfile](#retrieve-context-within-a-token-budgetbm25_capped_outline_newfile) (Capped Search That Outlines Only Files Not Yet Shown)
 - [bm25](#retrieve-context-within-a-token-budgetbm25) (Exact-Content BM25 Arm)
 - [vector](#retrieve-context-within-a-token-budgetvector) (Semantic Card Retrieval)
+- [bm25_capped_outline_floorpathrare_memcap_late](#retrieve-context-within-a-token-budgetbm25_capped_outline_floorpathrare_memcap_late) (Keyword Candidates Reordered by a Small Late-Interaction Model)
 
 **Interface name:** ContextRetrieval
 
@@ -1538,6 +1539,25 @@
 - [form-a-prompt-from-its-solution](../../../world/model_plumbing/solution_prompts/SPECS.md#form-a-prompt-from-its-solution) (Form a prompt from its solution)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
+
+### retrieve-context-within-a-token-budget:bm25_capped_outline_floorpathrare_memcap_late
+
+<!-- esoi-base: name=5f99b79d description=4811dd7f advantages=929667b9 disadvantages=690ac48a artifacts=ae26bf05 solution_id=f8329745 -->
+
+**Name:** Keyword Candidates Reordered by a Small Late-Interaction Model
+
+**Description:** The selected search with the same units, silence floor, per-file cap and budget fill; its candidates are reordered by answerai-colbert-small-v1 run locally (Apache-2.0, about 130 MB).
+
+**Advantages:** No key and no paid call; a candidate that answers the request can rise over one that only repeats its words.
+
+**Disadvantages:** Needs the model once and adds local time to every request; the model reads only the opening of a candidate and of a request. On a sample of the cases it passed no more than the selected arm and took far longer than the time budget on a CPU.
+
+**Artifacts:**
+- [hubofhubs/intelligence/subconscious/context_retriever/capped_outline_floorpathrare_memcap_late.py](capped_outline_floorpathrare_memcap_late.py)
+
+**Solution id:** [retrieve-context-within-a-token-budget](#retrieve-context-within-a-token-budget) (Retrieve context within a token budget)
+
+> Not filled in (add a line such as `**Uses solution ids:** text` to fill one): Uses solution ids, Sub intent.
 
 ## Metrics
 

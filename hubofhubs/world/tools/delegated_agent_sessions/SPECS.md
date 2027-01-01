@@ -522,7 +522,7 @@
 
 ### Metric for Delegate work to agent sessions (answer-fidelity)
 
-<!-- esoi-base: purpose=3f1bbdb3 limitations=13fd8892 cascading_conditionals=0375eb20 formula=88990cd7 cascading_conditionals_when=990c0edc solution_ids=c8049d22 measuring_solution_ids=9b2692c4 ideal_ids=38294d4e command=60ed3db5 parent_metric_ids=322cdd3c -->
+<!-- esoi-base: purpose=83b9e37b limitations=13fd8892 cascading_conditionals=0375eb20 formula=88990cd7 cascading_conditionals_when=990c0edc solution_ids=c8049d22 measuring_solution_ids=9b2692c4 ideal_ids=38294d4e command=60ed3db5 parent_metric_ids=322cdd3c -->
 
 **Metric id:** metric-answer-fidelity · **Measures:** [delegate-work-to-agent-sessions](#delegate-work-to-agent-sessions)
 

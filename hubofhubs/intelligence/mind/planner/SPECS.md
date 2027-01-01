@@ -4,6 +4,50 @@
 
 **Go to**: [Overview of this folder](README.md) · Part of intent: [The Mind](../SPECS.md#mind)
 
+## Problems
+
+### hprob-dependent-tasks-run-out-of-order
+
+<!-- esoi-base: name=58817b8d description=89d058ea who_has_it=335eb0a5 significance=2b13607f solution_ids=c883eeee ideal_ids=c1e3bedb -->
+
+**Name:** Dependent tasks run out of order
+
+**Description:** One message asks for several things that build on each other, and a later one runs before an earlier one finished, after it failed or while it still waits for a yes.
+
+**Who has it:** People who ask for more than one thing at once.
+
+**Significance:** An invitation sent for a booking that never happened costs trust that is hard to win back.
+
+**Solution ids:**
+- [carry-out-dependent-tasks-in-order](#carry-out-dependent-tasks-in-order) (Carry out dependent tasks in order)
+
+**Ideal ids:**
+- [hideal-one-ask-finished-in-order](#hideal-one-ask-finished-in-order) (One ask, finished in order)
+
+> Not filled in (add a line such as `**Impediment:** text` to fill one): Impediment, Constraints, Workarounds, Parent problem ids.
+
+## Ideals
+
+### hideal-one-ask-finished-in-order
+
+<!-- esoi-base: name=eb1f0df5 principle=c25f0533 state_description=10c5dc17 hints_of_measurement=a4758a41 problem_ids=6390be28 solution_ids=c883eeee -->
+
+**Name:** One ask, finished in order
+
+**Principle:** A person says everything they want at once and the order it needs is taken care of.
+
+**State description:** I ask for all of it in one breath. What can start starts, what has to wait waits, and I hear plainly what is held and why.
+
+**Hints of measurement:** Tasks started only after their needs succeeded; held tasks reported.
+
+**Problem ids:**
+- [hprob-dependent-tasks-run-out-of-order](#hprob-dependent-tasks-run-out-of-order) (Dependent tasks run out of order)
+
+**Solution ids:**
+- [carry-out-dependent-tasks-in-order](#carry-out-dependent-tasks-in-order) (Carry out dependent tasks in order)
+
+> Not filled in (add a line such as `**Parent ideal ids:** text` to fill one): Parent ideal ids.
+
 ## Solutions
 
 ### plan-a-request-into-pieces
@@ -131,6 +175,66 @@
 
 > Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Application question, Specializes.
 
+### carry-out-dependent-tasks-in-order
+
+<!-- esoi-base: name=817d1ffe approach=a5fc1b3c purpose=8cf7ad1d description=83b997c2 out_of_scope=ffa31af3 measures_of_success=95015069 milestones=f3cd29f0 inputs=2a9eb7ee outputs=64ccf2e8 effects=17850754 usage_notes=c24b0cca problem_ids=6390be28 ideal_ids=c1e3bedb metric_ids=3bdabfb6 implementations=11b94bca interface_name=437c1129 selected=11b94bca authoritative_metric_id=3bdabfb6 milestones_sentence=e9e27bdf -->
+
+> Chosen now: [Needs Graph](#carry-out-dependent-tasks-in-orderneeds_graph) (it is the one selected).
+
+**Name:** Carry out dependent tasks in order
+
+**Approach:** Say for each task of a request which tasks it needs, start each as soon as all of those have succeeded, run the rest side by side, and hold every task whose need failed or is still waiting for a yes.
+
+**Purpose:** Let one message ask for several things that build on each other and get them done in the right order.
+
+**Description:** A request becomes tasks with their needs. A task starts only when everything it needs has succeeded and receives what each of those found. Tasks that need nothing from each other do not wait for each other. A failed need, or one waiting for a person, holds the tasks that depend on it for as long as that lasts, and the person is told what was held and why. A task that is meant to run after a failure says so. Time alone never releases a held task.
+
+**Out of scope:** Choosing which worker does a task, and requests sent as separate messages.
+
+**Measures of success:** Across requests with chains, branches, joins, failures and waits: no task starts before what it needs has succeeded, independent tasks do not wait, results reach the tasks that need them, and the report says truthfully what was done and what was held.
+
+**Milestones:**
+- chains-held-right [metric=metric-dependent-tasks@tier-2]
+  - **Sentence:** On written chains, branches and joins with no model call, no task starts before what it needs has succeeded, and a task whose need failed is held.
+- diverse-requests-done-in-order [metric=metric-dependent-tasks@tier-4]
+  - **Sentence:** On a diverse set of real messages that ask for several things, everything is done in the right order and the report says truthfully what was done and what was held.
+
+**Inputs:**
+- tasks (each with its goal and the tasks it needs)
+- outcomes (how each finished task ended)
+
+**Outputs:**
+- ready (the tasks that may start now)
+- held (the tasks waiting and what each waits for)
+- skipped (the tasks that will not run and why)
+- after (for each task, the tasks whose results it receives)
+
+**Effects:** None: whoever runs the tasks starts and records them.
+
+**Usage notes:** `hubofhubs.run("carry-out-dependent-tasks-in-order", {"tasks": [{"id": "book", "needs": []}, {"id": "invite", "needs": ["book"]}], "outcomes": {"book": "succeeded"}})` gives plain data. Ask again each time an outcome changes.
+
+**Problem ids:**
+- [hprob-dependent-tasks-run-out-of-order](#hprob-dependent-tasks-run-out-of-order) (Dependent tasks run out of order)
+
+**Ideal ids:**
+- [hideal-one-ask-finished-in-order](#hideal-one-ask-finished-in-order) (One ask, finished in order)
+
+**Metric ids:**
+- [metric-dependent-tasks](#metric-for-carry-out-dependent-tasks-in-order)
+
+**Implementations:**
+- [needs_graph](#carry-out-dependent-tasks-in-orderneeds_graph) (Needs Graph)
+
+**Interface name:** DependentTasks
+
+**Selected:** [needs_graph](#carry-out-dependent-tasks-in-orderneeds_graph) (Needs Graph)
+
+**Authoritative metric id:** [metric-dependent-tasks](#metric-for-carry-out-dependent-tasks-in-order)
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
+
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Parameters, Application question, Specializes.
+
 ## Implementations
 
 ### plan-a-request-into-pieces:cue_router
@@ -214,6 +318,25 @@
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Archived.
 
+### carry-out-dependent-tasks-in-order:needs_graph
+
+<!-- esoi-base: name=d29d90e5 description=417122f6 advantages=4ac62487 disadvantages=f54cce9a artifacts=a029184e solution_id=c883eeee -->
+
+**Name:** Needs Graph
+
+**Description:** Each task names the tasks it needs; readiness is computed from their outcomes by rule, with staged lists read as the same graph.
+
+**Advantages:** Chains, branches and joins are one case, and no model is asked to decide what may start.
+
+**Disadvantages:** A need the planner failed to name is not seen, and a misspelled need keeps its task held until someone corrects it.
+
+**Artifacts:**
+- [hubofhubs/intelligence/mind/planner/staged_plan.py](staged_plan.py)
+
+**Solution id:** [carry-out-dependent-tasks-in-order](#carry-out-dependent-tasks-in-order) (Carry out dependent tasks in order)
+
+> Not filled in (add a line such as `**Uses solution ids:** text` to fill one): Uses solution ids, Sub intent, Archived.
+
 ## Metrics
 
 ### Metric for Plan a request into pieces
@@ -295,3 +418,41 @@
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 
 > Not filled in (add a line such as `**Name:** text` to fill one): Name, Expiration, Parameters.
+
+### Metric for Carry out dependent tasks in order
+
+<!-- esoi-base: purpose=4acc1ee0 limitations=8de99aa8 cascading_conditionals=666b9f55 formula=b3b14172 solution_ids=c883eeee measuring_solution_ids=afa50aff ideal_ids=c1e3bedb command=bea03a52 -->
+
+**Metric id:** metric-dependent-tasks · **Measures:** [carry-out-dependent-tasks-in-order](#carry-out-dependent-tasks-in-order)
+
+**Formula:** [(measurement-harness, 0.5), (judge-response-quality, 0.5)]
+
+> **Measured by:**
+>
+> - **measurement-harness** ([measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness))
+> - **Judge response quality** ([judge-response-quality](../../critical_thinking/response_quality/SPECS.md#judge-response-quality)): Judge a piece of work against the criteria that apply to it.
+
+**Purpose:** One message asking for several dependent things ends with each done in order or truthfully held.
+
+**Limitations:** Cannot see whether a task that reported success truly did its work.
+
+**Cascading conditionals:**
+- idea [kind=idea | scale=default | tier=1]
+- rules [sample=full | real=no | gate=all-pass | tier=2]
+- thirty [sample=sample:30 | real=yes | gate=all-pass | tier=4]
+
+**Solution ids:**
+- [carry-out-dependent-tasks-in-order](#carry-out-dependent-tasks-in-order) (Carry out dependent tasks in order)
+
+**Measuring solution ids:**
+- [measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [judge-response-quality](../../critical_thinking/response_quality/SPECS.md#judge-response-quality) (Judge response quality)
+
+**Ideal ids:**
+- [hideal-one-ask-finished-in-order](#hideal-one-ask-finished-in-order) (One ask, finished in order)
+
+**Command:** python3 -m pytest hubofhubs/intelligence/mind/planner/tests/test_dependent_tasks.py
+
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
+
+> Not filled in (add a line such as `**Name:** text` to fill one): Name, Expiration, Parameters, Parent metric ids.

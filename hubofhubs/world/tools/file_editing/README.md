@@ -31,7 +31,7 @@ Part of [The Tools](../README.md)
     - **[resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
     - **[public-evidence](../../../self/integrity/measuring_methods/SPECS.md#public-evidence)**
     - **[when-metrics-are-run](../../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
-- Implemented by: [`hubofhubs/world/tools/file_editing/__init__.py`](__init__.py), [`hubofhubs/world/tools/file_editing/editblock.py`](editblock.py), [`hubofhubs/world/tools/file_editing/fast_edit.py`](fast_edit.py), [`hubofhubs/world/tools/file_editing/folder_writer.py`](folder_writer.py), [`hubofhubs/world/tools/file_editing/interface.py`](interface.py), [`hubofhubs/world/tools/file_editing/str_replace_edit.py`](str_replace_edit.py), [`hubofhubs/world/tools/file_editing/str_replace_format.py`](str_replace_format.py), [`hubofhubs/world/tools/file_editing/tests/test_act_editblock.py`](tests/test_act_editblock.py) and 287 more
+- Implemented by: [`hubofhubs/world/tools/file_editing/__init__.py`](__init__.py), [`hubofhubs/world/tools/file_editing/editblock.py`](editblock.py), [`hubofhubs/world/tools/file_editing/fast_edit.py`](fast_edit.py), [`hubofhubs/world/tools/file_editing/folder_writer.py`](folder_writer.py), [`hubofhubs/world/tools/file_editing/interface.py`](interface.py), [`hubofhubs/world/tools/file_editing/str_replace_edit.py`](str_replace_edit.py), [`hubofhubs/world/tools/file_editing/str_replace_format.py`](str_replace_format.py), [`hubofhubs/world/tools/file_editing/tests/test_act_editblock.py`](tests/test_act_editblock.py) and 292 more
 
 ### Top implementations of Edit files as asked
 
@@ -41,7 +41,7 @@ Part of [The Tools](../README.md)
 | 2 | Exact String Replacement (Claude Edit Tool Format) (`str_replace`) | score 0.99 (30 of 30 cases) | $0.0003 | selected |
 | 3 | Unified Diff (Aider Format) (`udiff`) | score 0.99 (30 of 30 cases) | $0.0004 |  |
 
-How sure: not yet. The lead of `fast_edit` over `none`, `str_replace`, `udiff` could be chance, and more cases would settle it.
+How sure: no verdict between claude_code_edit and fast_edit: of claude_code_edit, the score isn't known: an earlier version worked it out on the averages of the run, [balance.file_edit_goals] counts each case, and what is kept of its cases doesn't give that score. Next: `esoi run file_edit_goals --impl claude_code_edit --record`.
 
 The one in use is chosen at the deciding stage of the cascade (see the leaderboard), which can differ from the latest run ranked here.
 

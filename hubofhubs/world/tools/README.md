@@ -38,7 +38,7 @@ hits, direct_answer, queries_issued, search_backend_error = search_the_web(query
 
 ## Running experiments
 
-1. `exp-watch-agent-harnesses` Weekly watch of agent hubs and harnesses: Which agent hubs, harnesses and orchestration frameworks were newly released or materially changed in the last 7 days, and is any worth comparing as an arm of delegated agent sessions? (reevaluate 2026-12-08; overdue after that day)
+1. `exp-watch-agent-harnesses` Weekly watch of agent harnesses, tool registries and connectors: Which agent harnesses, orchestration frameworks, tool registries and connectors were newly released or materially changed in the last 7 days, and is any worth measuring as an arm or connecting? (reevaluate 2027-01-05; overdue after that day)
 
 ## Problems and ideals
 
@@ -151,7 +151,7 @@ hits, direct_answer, queries_issued, search_backend_error = search_the_web(query
 - **Used by:** [Use the best tool of each category](../SPECS.md#use-the-best-tool-of-each-category)
 - **Entry call:** `hubofhubs.run("read-from-a-connected-source", 'notes/README.md')`
 - **Selected implementation:** **[Local File Tree Reader](connected_system_operations/SPECS.md#read-from-a-connected-sourcefiles):** Reads and greps files under one configured root using only regular expressions and directory walking, with no shell. It resolves paths through the shared containment check, skips secret-like, binary and oversize files, and returns partial hits within a wall-clock grep budget.
-- **Latest result:** `chat_threads`, score 0.92 (19 of 21 cases), 2026-12-21
+- **Latest result:** `chat_threads`, score 0.93 (19 of 21 cases), 2026-12-21
 - **Metric:** **[Measure implementations on real cases](connected_system_operations/SPECS.md#metric-for-read-from-a-connected-source):** Conformance cases written here over fake servers and temporary folders: reads and searches stay inside the source, no credential is printed, a failure is an error observation. Cannot see: the live services themselves (a live check needs real credentials).
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
@@ -240,7 +240,7 @@ hits, direct_answer, queries_issued, search_backend_error = search_the_web(query
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[when-metrics-are-run](../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
-- **Metric:** **[Measure implementations on real cases](delegated_agent_sessions/SPECS.md#metric-for-delegate-work-to-agent-sessions-answer-fidelity):** Eighteen invented cases (evaluation/answer_fidelity/build_cases.py): five answers that drift onto another subject or task, five that do one of two asked parts, five correct ones and three that say plainly they found nothing about the named subject. Arms: no_check (the run as it was), answer_check on the original input (the check the hub runs) and answer_check on the agent's restated goal (the reference). Score fixed in score.py before scoring: the mean of detection (share of drift and partial cases flagged) and one minus the false-alarm rate (share of correct and honest cases flagged); a model call per case on the fast tier through the Claude CLI login, at most about sixty calls for the whole stage. Cannot see: Eighteen short cases written by one author; the restated goals of the reference arm are written to model the drift, so its score shows the cost of reading a paraphrase and no more; real sessions drift less often and in subtler ways; one correct case asks for a book and names none, which a strict reading flags.
+- **Metric:** **[Measure implementations on real cases](delegated_agent_sessions/SPECS.md#metric-for-delegate-work-to-agent-sessions-answer-fidelity):** Twenty-three invented cases (evaluation/answer_fidelity/build_cases.py): five answers that drift onto another subject or task, seven that do one of two asked parts, five correct ones and six that say plainly they found nothing about the named subject. Arms: no_check (the run as it was), answer_check on the original input (the check the hub runs) and answer_check on the agent's restated goal (the reference). Score fixed in score.py before scoring: the mean of detection (share of drift and partial cases flagged) and one minus the false-alarm rate (share of correct and honest cases flagged); a model call per case on the fast tier through the Claude CLI login, at most about sixty calls for the whole stage. Cannot see: Eighteen short cases written by one author; the restated goals of the reference arm are written to model the drift, so its score shows the cost of reading a paraphrase and no more; real sessions drift less often and in subtler ways; one correct case asks for a book and names none, which a strict reading flags.
   - **Formula:** [(measurement-harness, 0.25), (labelled-answer-check, 0.25), (resource-metering, 0.25), (when-metrics-are-run, 0.25)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
@@ -320,7 +320,7 @@ hits, direct_answer, queries_issued, search_backend_error = search_the_web(query
 - **Entry call:** `hubofhubs.run("search-the-web", 'latest Rust version')`
 - **Selected implementation:** **[Claude Code Login Search](web_search/SPECS.md#search-the-webclaude_login):** Searches the web through the Claude Code login: one headless claude call allowed only the CLI's own web search tool, which returns titles, links, snippets and dates as JSON.
 - **Latest result:** SearXNG Metasearch (`searxng`), 85% (34 of 40 cases), 2026-12-21
-- **Metric:** **[Measure implementations on real cases](web_search/SPECS.md#metric-for-search-the-web):** Cases passed over SimpleQA questions against their named source pages. A second case set, lookup_answer (the first 20 of those questions answered end to end: the answer must contain the gold answer and cite a gold source; balance fixed in [balance.lookup_answer]), measures the arms that read pages and answer. Cannot see: A right site can still be the wrong page, and answers on sources the dataset does not list are missed.
+- **Metric:** **[Measure implementations on real cases](web_search/SPECS.md#metric-for-search-the-web):** Cases passed over SimpleQA questions against their named source pages. A second case set, lookup_answer (an opening slice of those questions answered end to end: the answer must contain the gold answer and cite a gold source; balance fixed in [balance.lookup_answer]), measures the arms that read pages and answer. Cannot see: A right site can still be the wrong page, and answers on sources the dataset does not list are missed.
   - **Formula:** [(measurement-harness, 0.25), (reference-set-check, 0.25), (resource-metering, 0.25), (when-metrics-are-run, 0.25)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**

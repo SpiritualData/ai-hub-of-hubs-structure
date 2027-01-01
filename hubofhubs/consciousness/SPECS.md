@@ -12,7 +12,7 @@
 
 ### consciousness
 
-<!-- esoi-base: name=eeaa51da vision_statement=a832bc7d opportunities=54c2b198 solution_coherence=fc831677 implements=4335f6e9 uses_solution_ids=e305a83a artifacts=1254e25e description=075bffd3 advantages=76bb59aa disadvantages=9e9a543c -->
+<!-- esoi-base: name=eeaa51da vision_statement=a832bc7d opportunities=54c2b198 solution_coherence=7b71db37 implements=4335f6e9 uses_solution_ids=e305a83a artifacts=1254e25e description=075bffd3 advantages=76bb59aa disadvantages=9e9a543c -->
 
 **Name:** Consciousness
 
@@ -20,7 +20,7 @@
 
 **Opportunities:** Learning when to ask, per person, ordering what reaches the person so their scarce attention goes to what unblocks the most work, and translating priorities that are only implied, are opportunities beyond any risk watch: the same step may need a question for one person and none for another. Feedback can then change specs and metrics without a person repeating a correction.
 
-**Solution coherence:** Consciousness is where the system adapts to the humans and policies it works for. It is the interface with their awareness: what they notice, want, decide and learn reaches the rest of the system here. Each AI rep has its own identity, authority and records, and the rest of the system works for it within that authority. Representatives hold who a rep is and the authority, data scope, preferences and quality profile it carries, with or without a person behind it, and delegate keeping and recalling its history to Long-Term Memory, which recalls through Context Retriever. Request Intake takes in what people ask through Intake Sources. The interactive entry is AI Session Experience: a person types in a plain terminal and each line goes through the front door, and a person can also work with the AI while it works, whatever harness does the work, watching each step and helper, stopping and resuming, sending a correction and seeing it taken up, and approving a risky step. It has three parts on one event and control contract: Terminal Experience draws the work and any question in a terminal, so the next line answers an open question; Frontend Interface carries the same session as plain data for a separate web or mobile frontend; and Structure In View shows which solutions the AI is working on and what each sub-agent does there, opened only on request. Prioritization is the one place that orders three things for a person: the work the system is about to start unasked, which Intelligence says is due; the asks that arrive from Judgment Calls once it has decided to ask; and the person's own goals, which Intelligence keeps live. It also turns priorities a person states or implies into ESOI. Judgment Calls decides whether to ask, proceed or decline when a step is risky, and how the ask is timed. Who Answers decides, for a pending input of a solution, whether a person or an AI representative answers it (what only a person holds goes to the person, an AI default is confirmed, what is already known is never asked, and alternatives become buttons), using the standing answers the person's Representative holds. Asks and Answers then carries an ask to the person as a plain mapping with one button per choice and carries the pressed button back to the source of the decision, applied once, from the source's own record. Feedback Learning proposes edits to specs and metrics, never to prompts. Those edits are applied directly, with no approval step, unless Judgment Calls decides to ask. Simulated People stand in for the people a measurement needs when the real ones cannot be asked: each is cast from a stated population, acts as a Representative of its own, and its judgement is recorded as simulated so that a real person's overrides it. Limit confirmations along a path uses Confirm or proceed on an AI answer to choose, over a whole path of work, the few answers an AI gave that the person confirms now, in one batch, and those they confirm afterwards. Ask the question that matters most looks beyond any one piece of work: among what a person has left open in what they care about, it chooses the one question whose answer would settle more than the asking costs them, or none.
+**Solution coherence:** Consciousness is where the system adapts to the humans and policies it works for. It is the interface with their awareness: what they notice, want, decide and learn reaches the rest of the system here. Each AI rep has its own identity, authority and records, and the rest of the system works for it within that authority. Representatives hold who a rep is and the authority, data scope, preferences and quality profile it carries, with or without a person behind it, and delegate keeping and recalling its history to Long-Term Memory, which recalls through Context Retriever. Request Intake takes in what people ask through Intake Sources. Conversation Parts says, for each message among any humans and AIs, whom it is for, on whose behalf each AI answers and who reads it, by one rule whatever sort of chat it is. The interactive entry is AI Session Experience: a person types in a plain terminal and each line goes through the front door, and a person can also work with the AI while it works, whatever harness does the work, watching each step and helper, stopping and resuming, sending a correction and seeing it taken up, and approving a risky step. It has three parts on one event and control contract: Terminal Experience draws the work and any question in a terminal, so the next line answers an open question; Frontend Interface carries the same session as plain data for a separate web or mobile frontend; and Structure In View shows which solutions the AI is working on and what each sub-agent does there, opened only on request. Prioritization is the one place that orders three things for a person: the work the system is about to start unasked, which Intelligence says is due; the asks that arrive from Judgment Calls once it has decided to ask; and the person's own goals, which Intelligence keeps live. It also turns priorities a person states or implies into ESOI. Judgment Calls decides whether to ask, proceed or decline when a step is risky, and how the ask is timed. Who Answers decides, for a pending input of a solution, whether a person or an AI representative answers it (what only a person holds goes to the person, an AI default is confirmed, what is already known is never asked, and alternatives become buttons), using the standing answers the person's Representative holds. Asks and Answers then carries an ask to the person as a plain mapping with one button per choice and carries the pressed button back to the source of the decision, applied once, from the source's own record. Feedback Learning proposes edits to specs and metrics, never to prompts. Those edits are applied directly, with no approval step, unless Judgment Calls decides to ask. Simulated People stand in for the people a measurement needs when the real ones cannot be asked: each is cast from a stated population, acts as a Representative of its own, and its judgement is recorded as simulated so that a real person's overrides it. Limit confirmations along a path uses Confirm or proceed on an AI answer to choose, over a whole path of work, the few answers an AI gave that the person confirms now, in one batch, and those they confirm afterwards. Ask the question that matters most looks beyond any one piece of work: among what a person has left open in what they care about, it chooses the one question whose answer would settle more than the asking costs them, or none.
 
 **Implements:** [align-with-the-people-served](../SPECS.md#align-with-the-people-served) (Align with the people served)
 
@@ -187,7 +187,7 @@
 
 ### hprob-the-question-that-matters-is-not-asked
 
-<!-- esoi-base: name=2cf58abd description=cd8c9eb4 who_has_it=6a9e185b significance=c89db987 impediment=0deb7ecf workarounds=a7bb057d solution_ids=5136b5b3 ideal_ids=dc314ce8 parent_problem_ids=649253c0 -->
+<!-- esoi-base: name=2cf58abd description=cd8c9eb4 who_has_it=6a9e185b significance=c89db987 impediment=0deb7ecf workarounds=a7bb057d solution_ids=5357894d ideal_ids=dc314ce8 parent_problem_ids=649253c0 -->
 
 **Name:** The question that matters goes unasked
 
@@ -203,6 +203,7 @@
 
 **Solution ids:**
 - [ask-the-question-that-matters-most](judgment_calls/next_question/SPECS.md#ask-the-question-that-matters-most) (Ask the question that matters most)
+- [offer-one-thing-unasked](judgment_calls/one_thing_unasked/SPECS.md#offer-one-thing-unasked) (Offer one thing unasked)
 
 **Ideal ids:**
 - [hideal-one-question-worth-answering](#hideal-one-question-worth-answering) (One question worth answering)
@@ -216,7 +217,7 @@
 
 ### hideal-asked-only-when-the-person-would-want-it
 
-<!-- esoi-base: name=35a2fe48 principle=f1918cd1 state_description=456dfc02 hints_of_measurement=30825b56 problem_ids=02bf2e9a solution_ids=add8e332 parent_ideal_ids=1293bc8f -->
+<!-- esoi-base: name=35a2fe48 principle=f1918cd1 state_description=456dfc02 hints_of_measurement=30825b56 problem_ids=02bf2e9a solution_ids=9d208afe parent_ideal_ids=1293bc8f -->
 
 **Name:** Asked only when wanted
 
@@ -239,6 +240,7 @@
 - [confirm-or-proceed-on-an-ai-answer](judgment_calls/confirm_answer/SPECS.md#confirm-or-proceed-on-an-ai-answer) (Confirm or proceed on an AI answer)
 - [limit-confirmations-along-a-path](judgment_calls/path_confirmations/SPECS.md#limit-confirmations-along-a-path) (Limit confirmations along a path)
 - [ask-the-question-that-matters-most](judgment_calls/next_question/SPECS.md#ask-the-question-that-matters-most) (Ask the question that matters most)
+- [offer-one-thing-unasked](judgment_calls/one_thing_unasked/SPECS.md#offer-one-thing-unasked) (Offer one thing unasked)
 
 **Parent ideal ids:**
 - [HI5](../SPECS.md#hi5) (Every part earns its place in the whole)
@@ -332,7 +334,7 @@
 
 ### hideal-a-representative-is-one-continuous-self
 
-<!-- esoi-base: name=743ddd43 principle=0f13b3ff state_description=9ddd32d1 hints_of_measurement=3d1213b4 problem_ids=c7455ba6 solution_ids=655c0273 parent_ideal_ids=6faded02 -->
+<!-- esoi-base: name=743ddd43 principle=0f13b3ff state_description=9ddd32d1 hints_of_measurement=3d1213b4 problem_ids=c7455ba6 solution_ids=6a5c1d37 parent_ideal_ids=6faded02 -->
 
 **Name:** One continuous representative
 
@@ -348,6 +350,7 @@
 **Solution ids:**
 - [act-as-a-representative](representatives/SPECS.md#act-as-a-representative) (Act as a representative)
 - [remember-across-requests](../intelligence/higher_mind/long_term_memory/SPECS.md#remember-across-requests) (Remember across requests)
+- [give-each-participant-a-part-in-a-conversation](conversation_parts/SPECS.md#give-each-participant-a-part-in-a-conversation) (Give each participant a part in a conversation)
 
 **Parent ideal ids:**
 - [HI3](../SPECS.md#hi3) (Always current)
@@ -379,6 +382,8 @@
 >
 > - [work-with-the-ai-during-a-session](#work-with-the-ai-during-a-session): Draw typed events from the run and send typed controls back, so one contract serves every harness and every surface; show only what the run reports, mark what it does not, and keep detail one action away. Chosen now: [AI Session Experience](ai_session_experience/SPECS.md#ai_session_experience) (it is the one selected).
 > - [carry-an-ask-to-a-person-and-the-answer-back](asks_and_answers/SPECS.md#carry-an-ask-to-a-person-and-the-answer-back): Fetch what a person should decide next from its source, give it as a neutral ask whose buttons carry only a choice id, and apply the pressed button once from the source's own record, never from the button or the request text. Chosen now: [ESOI Queue](asks_and_answers/SPECS.md#carry-an-ask-to-a-person-and-the-answer-backesoi_queue) (it is the one selected and the metric determines it best, 26 of 26 cases).
+> - [give-each-participant-a-part-in-a-conversation](conversation_parts/SPECS.md#give-each-participant-a-part-in-a-conversation): Derive from who takes part, what was said and one setting whom a message is for, on whose behalf each AI answers and who reads it, by the same rule in every chat. Chosen now: [One Rule for Every Chat](conversation_parts/SPECS.md#give-each-participant-a-part-in-a-conversationone_rule_for_every_chat) (it is the one selected).
+> - [coordinate-requests-that-run-at-the-same-time](conversation_parts/SPECS.md#coordinate-requests-that-run-at-the-same-time): Relate each new request to the work already under way by who asked, whom it is for and what it concerns, then let it run alongside, join, replace, wait or point to the answer already coming. Chosen now: [One Relation per Request](conversation_parts/SPECS.md#coordinate-requests-that-run-at-the-same-timeone_relation_per_request) (it is the one selected).
 > - [learn-from-feedback](feedback_learning/SPECS.md#learn-from-feedback): Recognise a mistake in what a person says, changes or does next, find the specification that allowed it, and propose what would have prevented it, in words that carry nothing private. Chosen now: [Scoped Record Edit](feedback_learning/SPECS.md#learn-from-feedbackscoped_record_edit) (it is the one selected and it leads the metric, 19 of 19 cases).
 > - [decide-when-to-ask-a-person](judgment_calls/SPECS.md#decide-when-to-ask-a-person): Take a risk signal with its severity and reason, decide per person, and let feedback move the thresholds. For a finished piece of work, small independent structured checks (Decision Check, a pick between done and person) judge the output against its brief, the person's standing answers and the asks already made, each quoting evidence code finds in its slice; one call words the question. No keyword, marker line or placeholder decides it. Chosen now: [Per-Person Severity Policy](judgment_calls/SPECS.md#decide-when-to-ask-a-personseverity_policy) (it is the one selected and it leads the metric, 72 of 72 cases).
 > - [prioritize-what-competes-for-attention](prioritization/SPECS.md#prioritize-what-competes-for-attention): Read the items' own fields and what the person stated or implied, and order by the rules they state and the fields carry. Three subjects share one rule set with the subject's own signals added. Work (what is due unasked): the person's rank, deadline, who is waiting, what blocks it and the time since a nudge. Asks (what is waiting for the person): what each unblocks first, then deadline, the effort to answer and when the person was last asked, with a batch limit so only that many are put in front of them at once and the held remainder says why it waits. Goals (what the person cares about) are solution milestones as the ESOI specification defines them, each a priority of one solution of an intent with a target time, dependencies on other milestones and, when the person gave one, a metric value (a milestone with none is ordered by the same fields): a met milestone or one whose end condition passed is held back, what the person said about a milestone's solution or intent counts for it, and the order follows the person's own rank, what reaching the milestone unblocks and the earlier target time. Proactivity asks it to order due work, Judgment Calls to order and batch the asks it decided to make, and Objectives which goals matter most. Chosen now: [Stated and Carried Fields](prioritization/SPECS.md#prioritize-what-competes-for-attentionstated_fields) (it is the one selected and it leads the metric, 34 of 34 cases).

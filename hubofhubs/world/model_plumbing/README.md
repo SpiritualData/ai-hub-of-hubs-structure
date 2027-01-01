@@ -72,14 +72,14 @@ row, uses, mark, certainty = write_a_prompt_solution_spec(request, feedback, spe
 specification_writing()
 data, selections, problems = get_the_data_for_named_slots(solution_id, slots, given, request, max_workers=max_workers, threshold=threshold)
 accounting, comparison, guard = migrate_a_prompt_to_a_solution(old_prompt_units, new_spec_places, homes)
-brief = brief_a_worker_session(agent, calls, children, delegate, left, name, notes, original, out_of_scope, purpose, report_chars, solution_id, tools, wait, working_dir, a, area, b, background, before, brief, call, candidate, classes, context, conversation, digest, drafted, facts, first, form, given, groups, held, idea, ideals, items, lens, levels, limit, line, lines, listed, material, message, most, needed, new_rule, one, open, operation, other, preferences, problem, problems, question, repeat_note, request, results, rules, said, scope, screen, sections, settled, shape, shown, solutions, text, today, two, value, vision, wanted, weakness, weekday, what, when, why, around, taken, now, language, words, specified, happened, refused, part=part, options=options)
+brief = brief_a_worker_session(agent, calls, children, delegate, left, name, notes, original, out_of_scope, purpose, report_chars, solution_id, tools, wait, working_dir, a, area, b, background, before, brief, call, candidate, classes, context, conversation, digest, drafted, facts, first, form, given, groups, held, idea, ideals, items, lens, levels, limit, line, lines, listed, material, message, most, needed, new_rule, one, open, operation, other, preferences, problem, problems, question, repeat_note, request, results, rules, said, scope, screen, sections, settled, shape, shown, solutions, text, today, two, value, vision, wanted, weakness, weekday, what, when, why, around, taken, now, language, words, specified, happened, refused, running, part=part, options=options)
 prompt = form_a_compact_prompt_from_its_solution(solution_id, values)
 text, plan, model_list = call_a_vendors_model(model_id, prompt, planning_request, vendor_settings=vendor_settings)
 ```
 
 ## Running experiments
 
-1. `exp-watch-model-releases` Weekly watch of models on the public evaluations: Which models were newly released or newly ranked in the last 7 days on the public evaluations the tier metrics read, and does any change a tier's public stage? (reevaluate 2026-12-08; overdue after that day)
+1. `exp-watch-model-releases` Weekly watch of models on the public evaluations: Which models were newly released or newly ranked in the last 7 days on the public evaluations the tier metrics read, and does any change a tier's public stage? (reevaluate 2027-01-05; overdue after that day)
 
 ## Problems and ideals
 
@@ -356,7 +356,7 @@ text, plan, model_list = call_a_vendors_model(model_id, prompt, planning_request
 - **Used by:** [Plan and respond to a request](../../intelligence/SPECS.md#plan-and-respond-to-a-request), [Specify what work settles](../../intelligence/critical_thinking/what_work_settles/README.md), [Send model calls through one path](../SPECS.md#send-model-calls-through-one-path)
 - **Entry call:** `hubofhubs.run("brief-a-worker-session", {'part': 'wrap_up_message'})`
 - **Selected implementation:** **[Recorded Lines](solution_prompts/SPECS.md#brief-a-worker-sessionrecorded_lines):** Forms a brief from the recorded lines of one part (override rows of the solution's knowledge, context part:<name>), those that fit the options given, joined in id order with the named values put in.
-- **Latest result:** Recorded Lines (`recorded_lines`), score 0.99 (34 of 34 cases), 2026-12-21
+- **Latest result:** Recorded Lines (`recorded_lines`), score not known (34 of 34 cases), 2026-12-21
 - **Metric:** **[Check promises with scripts](solution_prompts/SPECS.md#metric-for-brief-a-worker-session):** Written cases (evaluation/brief_a_worker_session) of every brief the hub hands a worker session: the text formed from the recorded lines equals the text of the hand-written constant it replaced, for each option and value set, and a missing, undeclared or unused value, an unknown part and an unknown option are refused. Cannot see: how a worker behaves on the text.
   - **Formula:** [(scripted-check, 0.5), (measurement-harness, 0.5)]
   - **Measured by:**

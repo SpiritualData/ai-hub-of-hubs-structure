@@ -39,7 +39,7 @@ Part of [The Body](../README.md)
 | 1 | Declared and Used (`declared_and_used`) | 100% (8 of 8 cases) | free | selected |
 | 2 | Declaration Only (`declaration_only`) | 50% (4 of 8 cases) | free |  |
 
-How sure: not yet. The lead of `declared_and_used` over `declaration_only` could be chance, and more cases would settle it.
+How sure: not yet. The lead of `declared_and_used` over `declaration_only` isn't enough to expect the same on other cases, and more would settle it.
 
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-make-integrations-accessible-to-the-ai)**. Eight written cases (evaluation/hands/build_cases.py): a declaration and the run records of a period with the expected list: integrations that are used, declared but idle, cut off (no tool named or disabled), two systems in one declaration, a system that declares nothing and a run that names an integration nobody declared.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.

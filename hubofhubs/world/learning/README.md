@@ -51,7 +51,7 @@ Part of [The World](../README.md)
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[real-use-replay](../../self/integrity/measuring_methods/SPECS.md#real-use-replay)**
     - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
-- Implemented by: [`hubofhubs/world/learning/__init__.py`](__init__.py), [`hubofhubs/world/learning/interface.py`](interface.py), [`hubofhubs/world/learning/investigation_record.py`](investigation_record.py), [`hubofhubs/world/learning/investigation_store.py`](investigation_store.py), [`hubofhubs/world/learning/recorded_research.py`](recorded_research.py), [`hubofhubs/world/learning/registry_research.py`](registry_research.py), [`hubofhubs/world/learning/research_freshness_reader/__init__.py`](research_freshness_reader/__init__.py), [`hubofhubs/world/learning/research_freshness_reader/interface.py`](research_freshness_reader/interface.py) and 284 more
+- Implemented by: [`hubofhubs/world/learning/__init__.py`](__init__.py), [`hubofhubs/world/learning/interface.py`](interface.py), [`hubofhubs/world/learning/investigation_record.py`](investigation_record.py), [`hubofhubs/world/learning/investigation_store.py`](investigation_store.py), [`hubofhubs/world/learning/recorded_research.py`](recorded_research.py), [`hubofhubs/world/learning/registry_research.py`](registry_research.py), [`hubofhubs/world/learning/research_freshness_reader/__init__.py`](research_freshness_reader/__init__.py), [`hubofhubs/world/learning/research_freshness_reader/interface.py`](research_freshness_reader/interface.py) and 289 more
 
 ### Top implementations of Keep recommendations current
 
@@ -60,7 +60,7 @@ Part of [The World](../README.md)
 | 1 | Systematic Review (`systematic_review`) | 100% (30 of 30 cases) | free | selected |
 | 2 | Stale Areas and One Search (`registry_research`) | 3% (1 of 30 cases) | free |  |
 
-How sure: chance alone would rarely give `systematic_review` a lead this large.
+How sure: the lead of `systematic_review` is large enough to expect it on other cases like these.
 
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-keep-recommendations-current-learning)**. Share of review cases passed over fixed fake search results (record parts, counted exclusions with reasons, grades by the rule, unknowns, a decision per candidate, the applied part, the revisit date), with the freshness of each seat.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.

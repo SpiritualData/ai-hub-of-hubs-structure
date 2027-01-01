@@ -29,13 +29,13 @@ Part of [Critical Thinking](../README.md)
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[labelled-answer-check](../../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
     - **[when-metrics-are-run](../../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
-- Implemented by: [`hubofhubs/intelligence/critical_thinking/what_work_settles/__init__.py`](__init__.py), [`hubofhubs/intelligence/critical_thinking/what_work_settles/around_work.py`](around_work.py), [`hubofhubs/intelligence/critical_thinking/what_work_settles/interface.py`](interface.py), [`hubofhubs/intelligence/critical_thinking/what_work_settles/settle.py`](settle.py), [`hubofhubs/intelligence/critical_thinking/what_work_settles/tests/__init__.py`](tests/__init__.py), [`hubofhubs/intelligence/critical_thinking/what_work_settles/tests/test_what_work_settles.py`](tests/test_what_work_settles.py), [`hubofhubs/intelligence/critical_thinking/what_work_settles/view.py`](view.py), [`hubofhubs/intelligence/__init__.py`](../../__init__.py) and 418 more
+- Implemented by: [`hubofhubs/intelligence/critical_thinking/what_work_settles/__init__.py`](__init__.py), [`hubofhubs/intelligence/critical_thinking/what_work_settles/around_work.py`](around_work.py), [`hubofhubs/intelligence/critical_thinking/what_work_settles/interface.py`](interface.py), [`hubofhubs/intelligence/critical_thinking/what_work_settles/settle.py`](settle.py), [`hubofhubs/intelligence/critical_thinking/what_work_settles/tests/__init__.py`](tests/__init__.py), [`hubofhubs/intelligence/critical_thinking/what_work_settles/tests/test_what_work_settles.py`](tests/test_what_work_settles.py), [`hubofhubs/intelligence/critical_thinking/what_work_settles/view.py`](view.py), [`hubofhubs/intelligence/__init__.py`](../../__init__.py) and 430 more
 
 ### Top implementations of Specify what work settles
 
 | # | Implementation | Result | Cost per pass | In use |
 |---|---|---|---|---|
-| 1 | One Reading, Then the Writer (`one_reading_then_the_writer`) | score 0.90 (27 of 30 cases) | $0.0077 | selected |
+| 1 | One Reading, Then the Writer (`one_reading_then_the_writer`) | score 0.93 (28 of 30 cases) | $0.0082 | selected |
 
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-specify-what-work-settles)**. Ensures that ESOI is applied in real work without being asked for: what deserves to last is specified well and in its place, what is specified guides later work, and nothing else is kept.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.

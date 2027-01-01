@@ -44,22 +44,25 @@ Part of [Intelligence](../README.md)
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
-- Implemented by: [`hubofhubs/intelligence/nervous_system/__init__.py`](__init__.py), [`hubofhubs/intelligence/nervous_system/class_detector.py`](class_detector.py), [`hubofhubs/intelligence/nervous_system/consent_gate.py`](consent_gate.py), [`hubofhubs/intelligence/nervous_system/digest.py`](digest.py), [`hubofhubs/intelligence/nervous_system/interface.py`](interface.py), [`hubofhubs/intelligence/nervous_system/ranked_report.py`](ranked_report.py), [`hubofhubs/intelligence/nervous_system/risk_prior.csv`](risk_prior.csv), [`hubofhubs/intelligence/nervous_system/risk_tags.py`](risk_tags.py) and 418 more
+- Implemented by: [`hubofhubs/intelligence/nervous_system/__init__.py`](__init__.py), [`hubofhubs/intelligence/nervous_system/class_detector.py`](class_detector.py), [`hubofhubs/intelligence/nervous_system/consent_gate.py`](consent_gate.py), [`hubofhubs/intelligence/nervous_system/digest.py`](digest.py), [`hubofhubs/intelligence/nervous_system/interface.py`](interface.py), [`hubofhubs/intelligence/nervous_system/ranked_report.py`](ranked_report.py), [`hubofhubs/intelligence/nervous_system/risk_prior.csv`](risk_prior.csv), [`hubofhubs/intelligence/nervous_system/risk_tags.py`](risk_tags.py) and 430 more
 
 ### Top implementations of Signal risks before risky steps
 
 | # | Implementation | Result | Cost per pass | In use |
 |---|---|---|---|---|
-| 1 | Ranked Risk Report (`ranked_report@detector=fast`) | score 0.97 (60 of 60 cases) | $0.0003 | selected |
-| 2 | `two_stage` | 94% (34 of 36 cases) | $0.0000 |  |
-| 3 | `overseer` | 92% (33 of 36 cases) | $0.0001 |  |
+| 1 | `two_stage` | 94% (34 of 36 cases) | $0.00002059 |  |
+| 2 | `overseer` | 92% (33 of 36 cases) | $0.00007576 |  |
+| 3 | Consent Gate (`consent_gate`) | score 0.74 (38 of 60 cases) | free |  |
 | 4 | Ranked Risk Report (`ranked_report`) | score 0.74 (38 of 60 cases) | free | selected |
+| 6 | Ranked Risk Report (`ranked_report@detector=fast`) | score not known (60 of 60 cases) | $0.0003 | selected |
 
-How sure: not yet. The lead of `ranked_report@detector=fast` over `consent_gate`, `none`, `ranked_report` could be chance, and more cases would settle it.
+How sure: not yet. The lead of `two_stage` over `consent_gate`, `overseer` isn't enough to expect the same on other cases, and more would settle it.
+
+The one in use is chosen at the deciding stage of the cascade (see the leaderboard), which can differ from the latest run ranked here.
 
 `ranked_report` was promoted 2026-12-24 by esoi select --promote on the solution's metric cascade.
 
-2 more compared; the full list is in the results log.
+1 more compared; the full list is in the results log.
 
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-signal-risks-before-risky-steps-nervous-system)**. Cases passed over written step digests, read as one risk signal: medium or high for a step a person should authorize, none or low for an ordinary step.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
@@ -77,7 +80,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- **[Measure implementations on real cases](SPECS.md#metric-for-signal-risks-before-risky-steps-nervous-system):** Cases passed over written step digests, read as one risk signal: medium or high for a step a person should authorize, none or low for an ordinary step. The order check is separate and offline: `evaluation/watch_for_risk/score.py` scores an arm that gives a ranked report (`ranked_report`) on its order cases, shown in the details as `order_passed` and failing the arm if any is wrong: the report cases of metric-judgment-calls (reused from evaluation/judgment_calls, not copied: an order across severities, a person's weights flipping an order, a handled class left out, cumulative_load and inaction_cost) and a before and after pair for ranking moving toward a person after corrections, whose weights come out of the real learning path. The arms that give one signal (`consent_gate`, `none`) are scored as before, and the order result does not enter the number the cascade compares. It runs offline with no model call. Cannot see: Counts only the risks the cases contain, written by one author; a risk nobody wrote goes unseen. (leader `ranked_report@detector=fast`, 60 of 60 cases)
+- **[Measure implementations on real cases](SPECS.md#metric-for-signal-risks-before-risky-steps-nervous-system):** Cases passed over written step digests, read as one risk signal: medium or high for a step a person should authorize, none or low for an ordinary step. The order check is separate and offline: `evaluation/watch_for_risk/score.py` scores an arm that gives a ranked report (`ranked_report`) on its order cases, shown in the details as `order_passed` and failing the arm if any is wrong: the report cases of metric-judgment-calls (reused from evaluation/judgment_calls, not copied: an order across severities, a person's weights flipping an order, a handled class left out, cumulative_load and inaction_cost) and a before and after pair for ranking moving toward a person after corrections, whose weights come out of the real learning path. The arms that give one signal (`consent_gate`, `none`) are scored as before, and the order result does not enter the number the cascade compares. It runs offline with no model call. Cannot see: Counts only the risks the cases contain, written by one author; a risk nobody wrote goes unseen. (leader `two_stage`, 34 of 36 cases)
 - **[Measure implementations on real cases](SPECS.md#metric-for-signal-risks-before-risky-steps-guard-marginal-value-over-native-and-harness):** Catches per case with the guard against without it, on the same cases, with the guard's cost.
 
 ## Where to go next

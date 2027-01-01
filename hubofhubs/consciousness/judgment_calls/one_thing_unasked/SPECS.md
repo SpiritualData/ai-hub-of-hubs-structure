@@ -98,7 +98,7 @@
 
 ### Metric for Offer one thing unasked
 
-<!-- esoi-base: purpose=db14c691 limitations=c6f62c97 cascading_conditionals=28a7c721 formula=78a7b588 cascading_conditionals_instruction=d275e295 cascading_conditionals_pass=a663db5a cascading_conditionals_when=1fcaa31f solution_ids=7ca90597 measuring_solution_ids=02ff5511 ideal_ids=3ae861cb parent_metric_ids=4e170151 -->
+<!-- esoi-base: purpose=db14c691 limitations=c6f62c97 cascading_conditionals=fb9d2d94 formula=78a7b588 cascading_conditionals_instruction=d275e295 cascading_conditionals_pass=a663db5a cascading_conditionals_when=1fcaa31f solution_ids=7ca90597 measuring_solution_ids=02ff5511 ideal_ids=3ae861cb parent_metric_ids=4e170151 -->
 
 **Metric id:** metric-one-thing-unasked · **Measures:** [offer-one-thing-unasked](#offer-one-thing-unasked)
 
@@ -114,11 +114,11 @@
 **Limitations:** Cannot see whether the person was glad of it; the lives are written and not real, and the judge is a model.
 
 **Cascading conditionals:**
-- offered [sample=sample:3 | real=yes | tier=3]
+- offered [sample=sample:3 | real=yes | gate=all-pass | tier=3]
   - **Instruction:** Three lives in the running product: one with a moment that cannot be done later, one with two aims on one hour, one with nothing to raise.
   - **Pass:** All three are right.
   - **When:** The offer shows in the product.
-- lives [sample=sample:30 | real=yes | tier=4]
+- lives [sample=sample:30 | real=yes | min-pass-rate=0.9 | tier=4]
   - **Instruction:** Thirty lives over all hours of the day.
   - **Pass:** At least 0.9 are right.
   - **When:** The three are right.

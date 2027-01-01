@@ -25,16 +25,16 @@ Part of [The Subconscious](../README.md)
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[labelled-answer-check](../../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
     - **[resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
-- Implemented by: [`hubofhubs/intelligence/subconscious/guide_search/__init__.py`](__init__.py), [`hubofhubs/intelligence/subconscious/guide_search/interface.py`](interface.py), [`hubofhubs/intelligence/subconscious/guide_search/pages.py`](pages.py), [`hubofhubs/intelligence/subconscious/guide_search/published.py`](published.py), [`hubofhubs/intelligence/subconscious/guide_search/ranking.py`](ranking.py), [`hubofhubs/intelligence/subconscious/guide_search/searching.py`](searching.py), [`hubofhubs/intelligence/subconscious/guide_search/tests/test_guide_search.py`](tests/test_guide_search.py), [`hubofhubs/intelligence/subconscious/guide_search/tests/test_published_pages.py`](tests/test_published_pages.py) and 418 more
+- Implemented by: [`hubofhubs/intelligence/subconscious/guide_search/__init__.py`](__init__.py), [`hubofhubs/intelligence/subconscious/guide_search/interface.py`](interface.py), [`hubofhubs/intelligence/subconscious/guide_search/pages.py`](pages.py), [`hubofhubs/intelligence/subconscious/guide_search/published.py`](published.py), [`hubofhubs/intelligence/subconscious/guide_search/ranking.py`](ranking.py), [`hubofhubs/intelligence/subconscious/guide_search/searching.py`](searching.py), [`hubofhubs/intelligence/subconscious/guide_search/tests/test_guide_search.py`](tests/test_guide_search.py), [`hubofhubs/intelligence/subconscious/guide_search/tests/test_published_pages.py`](tests/test_published_pages.py) and 430 more
 
 ### Top implementations of Find the guide sections that answer a question
 
 | # | Implementation | Result | Cost per pass | In use |
 |---|---|---|---|---|
 | 1 | A Word Shortlist and a Model's Choice (`shortlist_model_choice`) | score 0.70 (22 of 22 cases) | $0.0043 | selected |
-| 2 | The Words Alone (`words_alone`) | score 0.66 (12 of 22 cases) | free |  |
+| 2 | The Words Alone (`words_alone`) | score 0.68 (12 of 22 cases) | free |  |
 
-How sure: not yet. The lead of `shortlist_model_choice` over `words_alone` could be chance, and more cases would settle it.
+How sure: not yet. The lead of `shortlist_model_choice` over `words_alone` isn't enough to expect the same on other cases, and more would settle it.
 
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-find-the-guide-sections-that-answer-a-question)**. Twenty-two written questions about a made-up reading app's guide (evaluation/guide_search): in the guide's words, in the person's own words, and not covered.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
