@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- A reply that asks for more than a limit the person gave is caught by its own question in the check, with its own correction, which also takes back an earlier suggestion past that limit.
+- A short tip asked for in passing is its own kind of message: it is answered at once, with no search and no change nobody asked for.
+- `esoi check` finds this package by itself where it is not installed.
 - A reply that the check sends back to be written again no longer disagrees with the change that waits beside it: the writer can put the waiting change up anew where the system can still take it off (`unshown` and `set_aside` beside `hold`), and is told that it stays as it is where not.
 - README for a reader with a few seconds: A headline, the diagram of the being and the comparison tables come first, with one heading per area. The "in use" line under a table is one plain sentence instead of the tracker's statistics. Per-part descriptions are linked instead of repeated.
 
