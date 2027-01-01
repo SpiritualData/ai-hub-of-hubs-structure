@@ -68,6 +68,20 @@ def test_records_supplied_as_rows_form_the_same_network():
     assert "Publish one video each week." in made["text"] and made["knowledge"][0]["claim"].startswith("Short titles")
 
 
+def test_every_brief_names_the_top_intent_in_one_line_however_far_above_it_stands():
+    from hubofhubs.intelligence.subconscious.relevant_solutions.network import SolutionNetwork
+    levels = ["life", "health", "sleep", "evenings", "screens"]
+    tables = {"intents": [{"intent_id": name, "name": name.title(), "vision_statement": f"I have good {name}.", "implements": f"s-{above}:way" if above else ""}
+                          for above, name in zip([""] + levels, levels)],
+              "solutions": [{"solution_id": f"s-{name}", "intent_id": name, "name": f"Improve {name}", "purpose": f"Better {name}."} for name in levels]}
+    network = SolutionNetwork.from_rows(tables)
+    found = [{"solution_id": "s-screens", "chain": network.chain("s-screens"), "dependents": {}}]
+    assert "s-life" not in found[0]["chain"]        # farther than a request's passes go
+    made = briefs(network, found, "fewer screens", "none")
+    prompts = [made["solutions"][0]["prompt"], *(a["prompt"] for a in made["ancestors"].values())]
+    assert len(prompts) == 4 and all(p.count("Top intent, behind everything: Life: I have good life.") == 1 for p in prompts)
+
+
 def test_the_gate_keeps_only_solutions_at_or_above_the_threshold_fixed_from_the_relevance_cases():
     import json
     from hubofhubs.intelligence.subconscious.relevant_solutions.gate import DEFAULT_MIN_SCORE, selected, threshold_from_cases

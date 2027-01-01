@@ -23,7 +23,8 @@ def brief_of(network: Any, sid: str, request: str, role: str, knowledge: str, re
         keep(cards)
     items = active(cards)
     chosen = [] if knowledge == NONE else (items if knowledge == ALL else pick(request, items, retriever, offered, solution_name=network.name(sid)))
-    extra = section(chosen)
+    top = network.top_line(sid) if hasattr(network, "top_line") else ""      # a pass considers one level; this is what every level is for
+    extra = "\n\n".join(part for part in (top, section(chosen)) if part)
     interface = {"interface": interface_of(network.row(sid))} if role == "solution" else {}      # what the solution takes, for the flow to ask for what a request leaves out
     return {**interface, "solution_id": sid, "name": network.name(sid), "role": role, "prompt": made["text"] + (("\n\n" + extra) if extra else ""),
             "digest": made.get("digest", ""), "knowledge_total": len(items), "knowledge_picked": [c.id for c in chosen],
