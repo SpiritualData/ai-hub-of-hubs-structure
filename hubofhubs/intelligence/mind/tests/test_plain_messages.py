@@ -32,7 +32,9 @@ def test_a_question_how_things_stand_gets_its_own_short_brief_and_only_the_check
     assert "how things of theirs stand" in shown(model, 0) and "Answer as a wise friend would" not in shown(model, 0)
     assert set(asked_of_the_whole("On course.", brief=True, plain=True, kind=(HOW_IT_STANDS,))) == set(OF_A_PLAIN_ONE)
     assert OVERLOOKED in asked_of_the_whole("I hear you.", brief=True, plain=True, kind=("to_be_met",))
-    assert BEYOND_THE_LIMIT in asked_of_the_whole("Walk indoors.", brief=True, plain=True, kind=("to_be_met",))
+    for kind in ("to_be_met", "quick_tip"):
+        assert BEYOND_THE_LIMIT in asked_of_the_whole("Walk indoors.", brief=True, plain=True, kind=(kind,))
+    assert OVERLOOKED not in asked_of_the_whole("Walk indoors.", brief=True, plain=True, kind=("quick_tip",))
 
 
 def test_a_plain_orders_reply_comes_with_the_change_or_is_its_receipt_and_is_written_when_the_change_failed_or_more_was_said():
