@@ -10,13 +10,19 @@ investigation carries a source. Before ``[rules.L1] fail_from`` the findings are
 Waive as the finding id or the investigation id. Metric revisions are not covered yet: a metric record has no date or investigation column, so there is nothing
 to read (a column needs the owner's approval of the record template).
 """
+import sys
 from datetime import date
+from pathlib import Path
 from typing import List
 
 from esoi import RuleGroup
 from esoi import RuleContext as Context
 
 FINDINGS = "hub_findings.csv"
+
+HERE = str(Path(__file__).resolve().parents[1])
+if HERE not in sys.path:   # the esoi command may run in an environment where this package is not installed, and these rules read it
+    sys.path.insert(0, HERE)
 
 try:   # the esoi command run in this repository finds specifications with the hub's Fused Similarity, as an installed hub does for every importer
     from hubofhubs.intelligence.subconscious.find_applicable_solution.adopt import adopt_finder
