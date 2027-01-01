@@ -6,7 +6,8 @@
      person it acts for unasked there, since what that person says to others is not said to their own AI.
   4. A person alone with AIs is never met with silence: when nothing above chose one, the one that fits answers.
   5. What an AI wrote reaches another AI only by a mention or a reply, so two AIs never set each other off.
-  6. Words from a person an AI is still answering, naming nobody, are for that AI when they bear on what it was asked ("only 3" after "suggest 10"), whatever the setting.
+  6. Words from a person an AI is still answering, or has just answered with nothing said since, naming nobody, are for that AI when they bear on what it was asked or said
+     ("only 3" after "suggest 10", "the later one" after "which Saturday?"), whatever the setting.
 
 What takes judgement is asked of the caller as a ``JudgementNeeded`` and never guessed: no judge, a failing judge or an odd answer means "not relevant" and "no request", and for which one fits, the
 AI the person was talking with, else the first. Nothing here calls a model or reads anything. Standard library only."""

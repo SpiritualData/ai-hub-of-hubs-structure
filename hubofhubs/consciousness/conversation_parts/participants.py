@@ -51,7 +51,7 @@ class Participant:
 class ConversationMessage:
     """One message. ``from_ai``: an AI wrote it, whoever's account it came through. ``mentions`` are the ids it names; ``replied_to`` is whose message it answers, with
     ``replied_to_name`` as quoted and ``replied_to_ai`` when that message was an AI's (an id can be shared by a person and their AI). ``answered_last`` is the AI the sender
-    was last answered by, ``answering`` the ids of the AIs now writing a reply to something the sender asked."""
+    was last answered by, ``answering`` the ids of the AIs writing a reply to something the sender asked, or whose answer to them is the latest message."""
     sender: str
     text: str = ""
     from_ai: bool = False
