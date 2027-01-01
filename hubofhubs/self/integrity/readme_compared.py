@@ -22,24 +22,30 @@ AREAS: List[Tuple[str, str, str, str, str]] = [
      "Hard tasks finished, with their cost and time in the score."),
     ("Terminal UIs", "The screen a person works in: how a session is drawn and steered.", "terminal_presentation", "run-an-ai-session-in-a-terminal",
      "Scripted terminal sessions drawn and steered right, then how readable the screen is."),
-    ("Context management: finding the right files", "The Subconscious picks what a request needs from the files, cards and memory.", "context_retrieval", "retrieve-context-within-a-token-budget",
+    ("Context management: Finding the right files", "The Subconscious picks what a request needs from the files, cards and memory.", "context_retrieval", "retrieve-context-within-a-token-budget",
      "The needed text is among what is shown within a token budget, with little noise."),
-    ("Context management: cards built from files", "The cards that let the Subconscious recall a folder.", "cards_from_files", "propose-cards-from-files",
+    ("Context management: Cards built from files", "The cards that let the Subconscious recall a folder.", "cards_from_files", "propose-cards-from-files",
      "The file a task needs is among the first three a builder's cards show."),
-    ("Models for the tiers: the fast tier", "Which model does the fast roles (classification, choosing files) as well as the tier above.", "fast_roles_pool", "choose-a-model-for-each-tier",
+    ("Models for the tiers: The fast tier", "Which model does the fast roles (classification, choosing files) as well as the tier above.", "fast_roles_pool", "choose-a-model-for-each-tier",
      "The pooled cases of the fast roles, with cost in the score."),
-    ("Models for the tiers: hard reasoning", "How current models do exact-answer competition maths, one prompt for all.", "model_quality_aime", "choose-a-model-for-each-tier",
+    ("Models for the tiers: Hard reasoning", "How current models do exact-answer competition maths, one prompt for all.", "model_quality_aime", "choose-a-model-for-each-tier",
      "Problems with the right final answer."),
 ]
 
 
-def label(registry: Registry, impl: str) -> str:
-    base, _, settings = impl.partition("@")
+def display_name(registry: Registry, impl: str) -> str:
+    """The arm's name in the records, or "" when it has none."""
+    base = impl.partition("@")[0]
     for row in registry.implementations:
         if row.get("implementation_id", "").split(":", 1)[-1] == base and row.get("name", "").strip():
-            name = " ".join(row["name"].split())
-            return f"{name} ({settings.replace(',', ', ')})" if settings else name
-    return f"`{base}`" + (f" ({settings.replace(',', ', ')})" if settings else "")
+            return " ".join(row["name"].split())
+    return ""
+
+
+def label(registry: Registry, impl: str, settings: bool = True) -> str:
+    base, _, given = impl.partition("@")
+    name = display_name(registry, impl) or f"`{base}`"
+    return f"{name} ({given.replace(',', ', ')})" if settings and given else name
 
 
 def table(registry: Registry, rows: Dict[str, Dict[str, str]], picked: str) -> List[str]:
@@ -57,14 +63,17 @@ def table(registry: Registry, rows: Dict[str, Dict[str, str]], picked: str) -> L
             shown, places = shown + [r], places + [place]
             break
     models = any((r.get("model") or "none") not in ("none", "") for r in shown)
-    head = ["#", "Alternative"] + (["Model"] if models else []) + ["Result", "Cost per case", "In use"]
+    named = not models or any(display_name(registry, r["impl"]) for r in shown)   # a model check with unnamed arms: the model is the row
+    settings = len({r["impl"].partition("@")[2] for r in shown}) > 1   # settings every row shares say nothing when the rows are compared
+    head = ["#"] + (["Alternative"] if named else []) + (["Model"] if models else []) + ["Result", "Cost per case", "In use"]
     lines = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
     for place, r in zip(places, shown):
         cases = int(float(r.get("cases") or 0))
         score = f"score {ranking.pass_rate(r):.2f}" if str(r.get("balanced") or "").strip() else f"{round(100 * ranking.pass_rate(r))}%"
         cost = "-" if not ranking.cost_known(r) else "free" if float(r["cost_usd"]) == 0 else f"${float(r['cost_usd']) / max(cases, 1):.4f}"
-        used = "selected" if picked and r["impl"].split("@")[0] == picked.split("@")[0] else ""
-        cells = [str(place), label(registry, r["impl"])] + ([r.get("model") or "-"] if models else []) + [f"{score}, {ranking.passes(r)} of {cases} cases", cost, used]
+        used = "✓" if picked and r["impl"].split("@")[0] == picked.split("@")[0] else ""
+        cells = ([str(place)] + ([label(registry, r["impl"], settings)] if named else []) + ([r.get("model") or "-"] if models else [])
+                 + [f"{score}, {ranking.passes(r)} of {cases} cases", cost, used])
         lines.append("| " + " | ".join(cells) + " |")
     return lines + [f"", f"{len(same)} compared on the same {int(float(same[0].get('cases') or 0))} cases; latest run {max(r.get('date', '') for r in same)}."]
 
@@ -72,13 +81,14 @@ def table(registry: Registry, rows: Dict[str, Dict[str, str]], picked: str) -> L
 def counts_block(registry: Registry) -> str:
     solutions = registry.every_solution()
     chosen = sum(1 for s in solutions if (s.get("selected") or "").strip())
-    return (f"**{len(solutions)} solutions** in the full hierarchy, with **{len(registry.implementations)} alternative implementations** "
-            f"and **{len(registry.metrics)} metrics**; {chosen} of the solutions have an implementation selected, and where rivals have been measured the selection follows the metric.")
+    return (f"**{len(solutions)} solutions** · **{len(registry.implementations)} alternative implementations** · **{len(registry.metrics)} metrics**. "
+            f"{chosen} solutions have an implementation selected; where rivals have been measured, the metric picks it.")
 
 
-#: The tracker's verdict on a solution's selection, in plain words.
-VERDICT_WORDS = {"WIN": "the metric's leader won by a significant margin", "TIE": "kept on a tie: on the cases that decide it, the leader's margin is not significant and this one costs less",
-                 "UNMEASURED": "no rival has been measured on the same cases yet"}
+#: The tracker's verdict on a solution's selection, in plain words. The tracker's own detail (test names, p values) is for the leaderboard, not the README.
+VERDICT_WORDS = {"WIN": "It leads on the metric by a significant margin.",
+                 "TIE": "No rival is significantly better on the runs that decide, so it stays until one wins clearly.",
+                 "UNMEASURED": "No rival has been measured on the same cases yet."}
 
 
 def verdicts(config) -> Dict[str, Tuple[str, str]]:
@@ -91,25 +101,24 @@ def verdicts(config) -> Dict[str, Tuple[str, str]]:
 
 
 def in_use_line(registry: Registry, solution: Dict[str, str], verdict: Tuple[str, str], rows: Dict[str, Dict[str, str]]) -> str:
-    """One sentence that says which alternative is in use and why, only when the top row is not the one in use, so such a table explains itself."""
+    """A short line that says which alternative is in use and why, only when the top row is not the one in use, so such a table explains itself."""
     picked = (solution.get("selected") or "").strip()
     if not picked:
         return ""
     if not any(r["impl"].split("@")[0] == picked.split("@")[0] for r in rows.values()):
         name = " ".join((solution.get("name") or solution.get("solution_id", "")).split())
-        return f"In use: none of these rows directly; {name} picks among them by its own metric, and these rows are the hub's own check of the candidates."
+        return f"None of these rows is selected directly: *{name}* picks among them by its own metric."
     ranked = ranking.rank(rows)
     if ranked and ranked[0]["impl"].split("@")[0] == picked.split("@")[0]:
         return ""   # the top row is the one in use: the table already says so
     status, detail = verdict
-    for impl in sorted({r["impl"] for r in rows.values()}, key=len, reverse=True):   # raw arm ids in the tracker's detail read as their names
-        detail = detail.replace(impl, label(registry, impl))
-    tie = re.search(r"lead (\d+)/(\d+) vs (\d+)/(\d+)", detail) if status == "TIE" else None
+    used = f"**In use: {label(registry, picked, settings=False)}.**"
+    tie = re.search(r"lead ([\d./]+) vs ([\d./]+)", detail) if status == "TIE" else None
     if tie:
-        return (f"In use: {label(registry, picked)}. On the {tie.group(2)} pooled cases that decide it, the leader passed {tie.group(1)} and this one "
-                f"{tie.group(3)}, a gap that is not significant, and this one costs less per case, so it stays until a rival wins clearly.")
-    why = VERDICT_WORDS.get(status, "")
-    return f"In use: {label(registry, picked)}" + (f"; {why} ({detail})." if why and detail else f"; {why}." if why else ".")
+        cheaper = " and this one costs less per case" if "cheaper per case" in detail else ""
+        return (f"{used} A rival leads on the runs that decide ({tie.group(1)} against {tie.group(2)}), but the gap could be chance{cheaper}, "
+                f"so it stays until a rival wins clearly.")
+    return f"{used} {VERDICT_WORDS.get(status, '')}".rstrip()
 
 
 def compared_block(config, registry: Registry) -> str:
@@ -123,5 +132,5 @@ def compared_block(config, registry: Registry) -> str:
             continue
         record = solutions.get(solution, {})
         line = in_use_line(registry, record, decided.get(solution, ("", "")), rows)
-        out += [f"#### {heading}", "", f"{what} Score: {how}", ""] + table(registry, rows, (record.get("selected") or "").strip()) + (["", line] if line else []) + [""]
+        out += [f"### {heading}", "", f"{what} Score: {how}", ""] + table(registry, rows, (record.get("selected") or "").strip()) + (["", line] if line else []) + [""]
     return "\n".join(out).rstrip()
