@@ -221,3 +221,12 @@ def test_the_follow_up_judge_is_told_who_is_here(reply, expected):
     judge = follow_up_judge(lambda prompt: prompts.append(prompt) or reply, here, earlier(("ann", ""), ("ai-cook", "0")))
     assert answered(here, ConversationMessage("ann", "only 3", answering=("ai-cook",)), judge) == expected
     assert "Ben" in prompts[0] and "has just answered" in prompts[0] and "only 3" in prompts[0]
+
+
+def test_what_was_said_long_ago_is_still_read_and_an_ais_older_reply_is_shortened():
+    from hubofhubs.api import EARLIER_MESSAGES_READ, earlier_as_read
+    offer, plan = ("I'll bring the blanket", False), ("Pack the soup and the bread. " * 40, True)
+    read = earlier_as_read([offer, plan, *[("noted", False)] * 20, plan])
+    assert read[0] == (offer[0], False) and read[-1] == (plan[0], True)
+    assert read[1][0].endswith(" [...]") and len(read[1][0]) < 310 and not read[1][1]
+    assert len(earlier_as_read([offer] * 100)) == EARLIER_MESSAGES_READ

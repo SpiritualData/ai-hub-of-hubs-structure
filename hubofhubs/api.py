@@ -334,6 +334,10 @@ NAMES = {
     "hubofhubs.consciousness.conversation_parts.judging": (
         "relation_judge",
     ),
+    "hubofhubs.consciousness.conversation_parts.earlier": (
+        "EARLIER_MESSAGES_READ",
+        "earlier_as_read",
+    ),
     "hubofhubs.consciousness.conversation_parts.follow_up": (
         "EarlierMessage",
         "follow_up_judge",

@@ -181,6 +181,8 @@ The table below is generated from the specifications. Names lead, each part says
 | Report research freshness | Keep recommendations current | 0 | 0 | 0 | none | `report-research-freshness` |
 | Align with the people served | the hub | 0 | 0 | 0 | none | `align-with-the-people-served` |
 | Act as a representative | Align with the people served | 0 | 0 | 0 | none | `act-as-a-representative` |
+| Give each participant a part in a conversation | Align with the people served | 0 | 0 | 0 | none | `give-each-participant-a-part-in-a-conversation` |
+| Coordinate requests that run at the same time | Align with the people served | 0 | 0 | 0 | none | `coordinate-requests-that-run-at-the-same-time` |
 | Simulate people for measurement | Align with the people served | 0 | 0 | 0 | none | `simulate-people-for-measurement` |
 | Decide when to ask a person | Align with the people served | 1 | 1 | 4 | 2026-10-30 | `decide-when-to-ask-a-person` |
 | Learn from feedback | Align with the people served | 0 | 0 | 0 | none | `learn-from-feedback` |

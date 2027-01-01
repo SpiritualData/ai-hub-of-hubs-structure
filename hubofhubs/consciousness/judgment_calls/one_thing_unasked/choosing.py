@@ -38,6 +38,7 @@ def texts_of(got: Mapping[str, Any], key: str, longest: int) -> List[str]:
 @implementation("offer-one-thing-unasked", "one_call_over_their_days")
 class OneCallOverTheirDays:
     """One call with everything in view: which thing has most at stake now is a judgment over all of it at once, which no rule on single items makes."""
+    REQUIRES = ()     # the model call is handed to it
 
     def offer(self, around: str, now: str, ask: Optional[Callable[[str], str]] = None, earlier: Sequence[Mapping[str, Any]] = (), language: str = "") -> Mapping[str, Any]:
         if ask is None or not around.strip():

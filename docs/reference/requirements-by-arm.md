@@ -41,6 +41,7 @@ at the repository root.
 | Call a vendor's model, OpenAI Provider (`call-a-vendors-model:openai`) | `OPENAI_API_KEY` (secret)<br>`OPENAI_BASE_URL` | OpenAI | `openai` via extra `openai` | none | no |
 | Carry an ask to a person and the answer back, As Text (`carry-an-ask-to-a-person-and-the-answer-back:as_text`) | none | none | none | none | no |
 | Carry an ask to a person and the answer back, ESOI Queue (`carry-an-ask-to-a-person-and-the-answer-back:esoi_queue`) | none | none | none | none | no |
+| Carry out dependent tasks in order, Needs Graph (`carry-out-dependent-tasks-in-order:needs_graph`) | none | none | none | none | no |
 | Change a project's code, Rules, Then Rating (`change-a-projects-code:rules_then_rating`) | none | none | none | none | no |
 | Check a decision with independent views, Independent Views, Adjudicated on Disagreement (`check-a-decision-with-independent-views:agreement_check`) | none | none | none | none | no |
 | Check a decision with independent views, Independent Views with Known Mistakes (`check-a-decision-with-independent-views:agreement_with_known_mistakes`) | none | none | none | none | no |
@@ -68,6 +69,7 @@ at the repository root.
 | Connect a frontend to an AI session, Plain JSON Picture of the Session (`connect-a-frontend-to-an-ai-session:json_wire`) | none | none | none | none | no |
 | Continue a path from kept outputs, Outputs Kept by What Fed Them (`continue-a-path-from-kept-outputs:kept_by_digest`) | none | none | none | none | no |
 | Continue a path from kept outputs, Start Over with the Answers (`continue-a-path-from-kept-outputs:start_over`) | none | none | none | none | no |
+| Coordinate requests that run at the same time, One Relation per Request (`coordinate-requests-that-run-at-the-same-time:one_relation_per_request`) | none | none | none | none | no |
 | Decide when to ask a person, Ask about Every Risk (`decide-when-to-ask-a-person:ask_every_time`) | none | none | none | none | no |
 | Decide when to ask a person, Per-Person Severity Policy (`decide-when-to-ask-a-person:severity_policy`) | none | none | none | none | no |
 | Declare and read request sources, Folder of Queued Requests (`declare-and-read-request-sources:folder_queue`) | none | none | none | none | no |
@@ -106,6 +108,7 @@ at the repository root.
 | Gather context for problems, Signals First (`gather-context-for-problems:signals_first`) | none | none | none | none | no |
 | Gather context for problems, Support For What Is Named (`gather-context-for-problems:support_what_is_named`) | none | none | none | none | no |
 | Get the data for named slots, Threaded Suppliers (`get-the-data-for-named-slots:threaded_suppliers`) | none | none | none | none | no |
+| Give each participant a part in a conversation, One Rule for Every Chat (`give-each-participant-a-part-in-a-conversation:one_rule_for_every_chat`) | none | none | none | none | no |
 | Give the AI a system's internal context, Declared Sources, Cards Kept and Built from Files (`give-the-ai-a-systems-internal-context:composition`) | none | none | none | none | no |
 | Ground conversations in structure, No Structure (`ground-conversations-in-structure:none`) | none | none | none | none | no |
 | Ground conversations in structure, Structure Move (`ground-conversations-in-structure:structure_move`) | none | none | none | none | no |

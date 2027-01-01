@@ -5,7 +5,7 @@
 An AI that helps people needs many jobs done well. This hub keeps competing tools, code and models for each job, tests them on the same cases and switches when one wins clearly.
 
 <!-- counts:start -->
-**123 solutions** · **307 alternative implementations** · **135 metrics**. 108 solutions have an implementation selected; where rivals have been measured, the metric picks it.
+**126 solutions** · **310 alternative implementations** · **138 metrics**. 111 solutions have an implementation selected; where rivals have been measured, the metric picks it.
 <!-- counts:end -->
 
 ```mermaid
@@ -55,7 +55,7 @@ The loop that carries out a long task: Claude Code, opencode, the hub's own loop
 
 7 compared on the same 9 cases; latest run 2026-11-11.
 
-**In use: Hub's Frame on the Model's Own Tool Loop.** A rival leads on the runs that decide (0.928 against 0.893), but the gap could be chance and this one costs less per case, so it stays until a rival wins clearly.
+**In use: Hub's Frame on the Model's Own Tool Loop.**
 
 ### Terminal UIs
 
