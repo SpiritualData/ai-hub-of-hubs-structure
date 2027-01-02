@@ -271,7 +271,7 @@ CALLS = [   # how people really call an AI, and the AIs that answer without any 
     ("hi riley's ai and sam's ai, one idea each", ["ai-riley", "ai-sam"]), ("Sam's AI & Riley's AI, help", ["ai-riley", "ai-sam"]), ("thanks Nova, and what about lunch?", ["ai-nova"]), ("nova: lunch?", ["ai-nova"]),
     ("Sam's AI could you check the time?", ["ai-sam"]), ("help us @Nova (AI)", ["ai-nova"])]
 TALK = ["Riley's AI said 3 games", "riley's ai is slow", "I asked Riley's AI yesterday", "AI is changing work", "the ai in my car is odd", "Nova told me to rest", "can Riley's AI tell us?", "both AIs, what do you think?",
-        "what would Nova pick?", "ai que dolor"]
+        "what would Nova pick?", "ai que dolor", "Riley Stone ai que bom"]
 
 
 @pytest.mark.parametrize("text, expected", CALLS)

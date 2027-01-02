@@ -62,7 +62,7 @@ def called_in_opening(conversation: Conversation, text: str) -> List[Group]:
     people = [n for one in conversation.humans for n in names_of(one) + first_names(one)]
     possessive = [n for one in conversation.ais for n in names_with_person(conversation, one)]
     own = [n for one in conversation.ais for n in names_of(one) if not bears(n, people)]
-    forms = [rf"@?(?P<whole>(?i:{either(possessive)}))(?:(?:['\u2019][sS])?\s+(?i:AI){WORD_ENDS}|\s*\((?i:AI)\))"] if possessive else []
+    forms = [rf"@?(?P<whole>(?i:{either(possessive)}))(?:(?:['\u2019][sS]\s+(?i:AI)|\s+AI){WORD_ENDS}|\s*\((?i:AI)\))"] if possessive else []
     forms += [rf"@?(?P<first>(?i:{either(n.split()[0] for n in possessive)})){THEIR_AI}"] if possessive else []
     forms += [rf"(?P<own>(?i:{either(own)})){WORD_ENDS}"] if own else []
     if not forms:
