@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.7.39 (2027-01-02)
+
+- Uses esoi 0.37.0, which settles what is next in a period. Nothing to do.
+
 ## 0.7.38 (2027-01-01)
 
 - An AI named in words is asked as one named by its id: a handle typed after "@" ("@Ann Lee (AI)"), and an opening that calls it by its person's first name ("Ann's AI, ..."). Each AI the opening names answers, so "Ann's AI and Ben's AI, ..." gets two replies. Before, these reached nobody, or only one. "ai" may be in lower case, and an AI named further in ("can Ann's AI tell us?") is asked where a fast judgement says that the words want something from it. Words to a person by name ("Ann can you ...", "Ann bring ice") stay with the person, also where an AI bears the same name.
