@@ -293,7 +293,8 @@ def test_an_ai_named_in_passing_is_asked_about(text, asked):
     assert [who for kind, who in judge.asked if kind == "does-it-follow-up"] == ([asked] if asked else [])
 
 
-@pytest.mark.parametrize("text", ["Sam can you pick up the chocolate on your way?", "sam did you book it?", "Sam please bring ice", "Riley Stone what time is it there?", "hey Sam can you drive?", "Will are you coming?"])
+@pytest.mark.parametrize("text", ["Sam can you pick up the chocolate on your way?", "sam did you book it?", "Sam please bring ice", "Riley Stone what time is it there?", "hey Sam can you drive?", "Will, are you coming?", "Sam bring some extra cups too if you have any",
+                                  "Sam I'll be late", "Sam thanks", "Riley the cups are yours", "sam let's meet at 11", "Sam don't you have a blanket?", "Sam"])
 def test_a_person_spoken_to_by_name_is_never_answered_for_by_the_ai_of_that_name(text):
     here, judge = Conversation((*TWO_AND_THEIRS.participants, Participant("will", "Will"))), Judge(does_it_follow_up=["ai-sam", "ai-riley"])
     assert answered(here, ConversationMessage("ann", text, answering=("ai-riley", "ai-sam")), judge) == {} and not judge.asked
@@ -302,3 +303,9 @@ def test_a_person_spoken_to_by_name_is_never_answered_for_by_the_ai_of_that_name
 def test_a_name_that_is_also_a_word_takes_judgement():
     here, judge = Conversation((*TWO_AND_THEIRS.participants, Participant("will", "Will"))), Judge(does_it_follow_up=["ai-sam"])
     assert answered(here, ConversationMessage("ann", "Will you make it shorter?", answering=("ai-sam",)), judge) == {"ai-sam": "followed-up"}
+
+
+@pytest.mark.parametrize("text", ["Sam can't eat nuts", "Sam is vegan, swap the cheese", "Sam and I want tea", "Sam likes tea better", "Riley said three is enough", "Sam's blanket is small, what now?", "Will it fit in one bag?"])
+def test_words_about_a_person_may_be_for_the_ai_still_answering(text):
+    here, judge = Conversation((*TWO_AND_THEIRS.participants, Participant("will", "Will"))), Judge(does_it_follow_up=["ai-sam"])
+    assert answered(here, ConversationMessage("ann", text, answering=("ai-sam",)), judge) == {"ai-sam": "followed-up"}

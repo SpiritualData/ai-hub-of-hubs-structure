@@ -28,7 +28,10 @@ WHICH_ARE_RELEVANT, WHICH_ONE_FITS, IS_IT_A_REQUEST = "which-are-relevant", "whi
 DOES_IT_FOLLOW_UP = "does-it-follow-up"
 ADDRESSED, CALLED, REQUESTED, ALONE, RELEVANT, EVERY = "addressed", "called", "requested", "alone", "relevant", "always"
 FOLLOWED_UP = "followed-up"
-ASKED = r"\s+(?i:please(?!\w)|(?:what|when|where|how|why)(?!\w)|(?:can|could|would|will|won't|are|aren't|were|do|don't|did|didn't|have|haven't|should|may)\s+you(?!\w))"      # after a name, what makes it an address
+ALSO_WORDS = frozenset("will mark may grace hope joy faith bill rob sue pat art drew chase grant frank rich jack dawn rose summer june april august sunny star sky ray gene dean miles max an so my see ai".split())
+# After a person's name, a word that speaks about them: "Sam is late", "Sam and I", "Sam likes tea", "Sam can't eat nuts" (but "Sam can you ..." is said to them).
+NOT_ABOUT_THEM = (NOT_TALKED_ABOUT + r"(?!\s+(?i:and|or|also|just|(?:can|could|would|will|should|may|might|must|do|does|did|won|don|doesn|cannot)(?:n?['\u2019]?t)?(?!\s+(?:you|u)(?!\w))"
+                  r"|(?!thanks|yes|this|as|perhaps|always|sometimes|its)[a-z]+s)(?![\w'\u2019]))")
 UNASKED = frozenset({RELEVANT, EVERY})
 
 
@@ -121,9 +124,12 @@ def opens_with(text: str, who: str) -> bool:
 
 
 def speaks_to_a_person(conversation: Conversation, message: ConversationMessage) -> bool:
-    """Whether the text opens by speaking to another person here by name ("Marcus, could you ...", "Marcus can you ..."). A name followed by "you" alone can be a word ("Will you"), which takes judgement."""
+    """Whether the text opens by speaking to another person here by name ("Marcus, could you ...", "Marcus bring some cups"). It takes judgement where the next word speaks about them
+    ("Marcus can't eat nuts" may be said to an AI), and where the name is also an ordinary word ("Will you ...") with no comma after it."""
     others = [n for one in conversation.humans if one.id != message.sender for name in names_of(one) for n in (name, name.split()[0])]
-    return bool(others) and bool(re.match(rf"\s*(?:{GREETING}(?i:{either(others)})(?![\w'\u2019-]){NOT_TALKED_ABOUT}|(?i:{either(others)})(?:\s*[,:]|{ASKED}))", message.text))
+    clear = [n for n in others if n.lower() not in ALSO_WORDS]
+    return bool(others) and bool(re.match(rf"\s*(?:{GREETING}(?i:{either(others)}){WORD_ENDS}{NOT_TALKED_ABOUT}|(?i:{either(others)})\s*[,:]|{GREETING}?(?i:{either(clear) or '(?!)'}){WORD_ENDS}{NOT_ABOUT_THEM})",
+                                          message.text))
 
 
 def calls_any(conversation: Conversation, text: str) -> bool:
