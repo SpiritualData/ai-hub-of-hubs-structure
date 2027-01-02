@@ -32,7 +32,7 @@ flowchart TB
 **The hub is organised as a being.** A request flows from Consciousness (who is asking, with what authority) to Intelligence (understand, plan, act, check), drawing data from Body and tools from World.
 
 ```bash
-pip install "hubofhubs[web,gemini,bm25] @ git+https://github.com/SpiritualData/ai-hub-of-hubs-structure.git@v0.7.35"
+pip install "hubofhubs[web,gemini,bm25] @ git+https://github.com/SpiritualData/ai-hub-of-hubs-structure.git@v0.7.36"
 ```
 
 Vision: **AI builders have consistent interfaces for whatever the current best AI solutions are, to adapt only what is unique to their project.** Built for and used by [Quest AI Runner](https://github.com/SpiritualData/quest-ai-runner).

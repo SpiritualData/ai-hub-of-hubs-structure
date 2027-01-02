@@ -105,6 +105,14 @@ class SolutionNetwork:
             out.append(current)
         return out
 
+    def top_line(self, sid: str) -> str:
+        """The intent ``sid`` serves in the end, as one line (its name and vision), however far above it stands; empty when the records name none."""
+        top = (self.chain(sid, len(self.net.solutions)) or [sid])[-1]
+        intent_id = self.row(top).get("intent_id")
+        row = next((i.row for i in self.net.intents if i.intent_id == intent_id), {})
+        said = ": ".join(part for part in (str(row.get("name") or "").strip(), " ".join(str(row.get("vision_statement") or "").split())) if part)
+        return f"Top intent, behind everything: {said}" if said else ""
+
     def children(self, sid: str) -> List[str]:
         return list(self.prompts.children_of(self.net, sid))
 

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.7.38 (2027-01-01)
+
 - An AI named in words is asked as one named by its id: a handle typed after "@" ("@Ann Lee (AI)"), and an opening that calls it by its person's first name ("Ann's AI, ..."). Each AI the opening names answers, so "Ann's AI and Ben's AI, ..." gets two replies. Before, these reached nobody, or only one. "ai" may be in lower case, and an AI named further in ("can Ann's AI tell us?") is asked where a fast judgement says that the words want something from it. Words to a person by name ("Ann can you ...", "Ann bring ice") stay with the person, also where an AI bears the same name.
 - The check of a reply looks for a counterexample to each sentence that says nothing, nobody, none or only.
 - `earlier_as_read` says how much of a conversation's earlier messages an AI reads: 40, the newest 12 whole, an AI's older replies shortened.
@@ -11,8 +13,18 @@
 - A short tip asked for in passing is its own kind of message: it is answered at once, with no search and no change nobody asked for.
 - In a chat others read, a request whose records are private is still carried out, from what was said in the chat.
 - `esoi check` finds this package by itself where it is not installed.
-- A reply that the check sends back to be written again no longer disagrees with the change that waits beside it: the writer can put the waiting change up anew where the system can still take it off (`unshown` and `set_aside` beside `hold`), and is told that it stays as it is where not.
 - README for a reader with a few seconds: A headline, the diagram of the being and the comparison tables come first, with one heading per area. The "in use" line under a table is one plain sentence instead of the tracker's statistics. Per-part descriptions are linked instead of repeated.
+
+## 0.7.37 (2027-01-01)
+
+- Chats with several people and AIs: new words join, replace, wait for or run beside a reply being written, a stopped reply posts nothing, and who may answer and see what follows one rule.
+- A reply that the check sends back to be written again no longer disagrees with the change that waits beside it: the writer can put the waiting change up anew where the system can still take it off (`unshown` and `set_aside` beside `hold`), and is told that it stays as it is where not.
+
+## 0.7.36 (2026-12-31)
+
+- Pins esoi v0.23.0.
+
+- Every solution's brief names the top intent in one line (its name and vision), however many levels above the solution it stands.
 
 ## 0.7.35 (2026-12-29)
 
