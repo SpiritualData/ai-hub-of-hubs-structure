@@ -51,9 +51,12 @@ def prompt_for(question: JudgementNeeded, conversation: Conversation, earlier: S
     writer = conversation.human(question.message.sender)
     people = [one.name for one in conversation.humans if one.id != question.message.sender]
     ais, said = [], []
+    newest = next((one.sender for one in reversed(earlier) if one.from_ai), "")
     named = named_anywhere(conversation, question.message.text)
     for number, one in enumerate(question.candidates, 1):
         state = {"is_writing_a_reply_to": writing[one.id][:TEXT_CHARS]} if one.id in writing else {"has_just_answered_them": True} if one.id in question.message.answering else {}
+        if len(question.candidates) > 1 and newest in (one.id, *one.also_ids):
+            state["gave_the_newest_answer"] = True
         if one in named:
             state["named_in_the_message"] = True
         ais.append(f"{number}. {json.dumps({'ai': speaker_label(one.name, True), **state}, ensure_ascii=False)}")

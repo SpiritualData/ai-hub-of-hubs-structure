@@ -2,8 +2,9 @@
 expects a list. It calls a
 model, so it is run by hand only:
 
-    python3 hubofhubs/consciousness/conversation_parts/tests/run_follow_up_cases.py"""
+    python3 hubofhubs/consciousness/conversation_parts/tests/run_follow_up_cases.py [words of a case's name, to run it alone]"""
 import json
+import sys
 from pathlib import Path
 
 CASES = Path(__file__).with_name("follow_up_cases.json")
@@ -18,7 +19,7 @@ def main() -> int:
     ask = fast_ask(role_tiers.tier_for(ROLE))
     people = (Participant("ann", "Ann"), Participant("ben", "Ben"), Participant("dana", "Dana"))
     cook, scout = Participant("cook", "Cook", kind="AI"), Participant("scout", "Scout", kind="AI")
-    cases = json.loads(CASES.read_text(encoding="utf-8"))
+    cases = [one for one in json.loads(CASES.read_text(encoding="utf-8")) if " ".join(sys.argv[1:]) in one["name"]]
     right = 0
     for case in cases:
         several = isinstance(case["expected"], list)      # the ids of the AIs it is said to, in a chat with both; else "ai" or "people" in a chat with Cook
