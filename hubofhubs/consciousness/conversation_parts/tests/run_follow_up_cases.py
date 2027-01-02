@@ -19,12 +19,14 @@ def main() -> int:
     ask = fast_ask(role_tiers.tier_for(ROLE))
     people = (Participant("ann", "Ann"), Participant("ben", "Ben"), Participant("dana", "Dana"))
     cook, scout = Participant("cook", "Cook", kind="AI"), Participant("scout", "Scout", kind="AI")
+    theirs = tuple(Participant(f"ai-{one.id}", one.name, kind="AI", acts_for=one.id) for one in people[1:])
     cases = [one for one in json.loads(CASES.read_text(encoding="utf-8")) if " ".join(sys.argv[1:]) in one["name"]]
     right = 0
     for case in cases:
         several = isinstance(case["expected"], list)      # the ids of the AIs it is said to, in a chat with both; else "ai" or "people" in a chat with Cook
-        here = Conversation((*people, cook, scout) if several else (*people, cook))
-        earlier = [EarlierMessage(id=str(i), sender=who, text=text, from_ai=who in ("cook", "scout"), name=who.title(), replied_to_id=str(i - 1) if who in ("cook", "scout") else "",
+        here = Conversation((*people, *theirs) if case.get("ais_of_people") else (*people, cook, scout) if several else (*people, cook))
+        ais = {one.id for one in here.ais}
+        earlier = [EarlierMessage(id=str(i), sender=who, text=text, from_ai=who in ais, name=who.removeprefix("ai-").title(), replied_to_id=str(i - 1) if who in ais else "",
                                   minutes_ago=1 + 60 * case["hours_later"]) for i, (who, text) in enumerate(case["earlier"])]
         writing = {"cook": case["earlier"][-1][1]} if case["state"] == "writing" else {}
         answering = just_answered(earlier, "ann") if several else ("cook",)

@@ -291,3 +291,14 @@ def test_an_ai_named_in_passing_is_asked_about(text, asked):
     judge = Judge(does_it_follow_up=list(asked or ()))
     assert answered(TWO_AND_THEIRS, ConversationMessage("ann", text, answering=()), judge) == ({one: "called" for one in asked} if asked else {"ai-riley": "called"} if "hey" in text else {})
     assert [who for kind, who in judge.asked if kind == "does-it-follow-up"] == ([asked] if asked else [])
+
+
+@pytest.mark.parametrize("text", ["Sam can you pick up the chocolate on your way?", "sam did you book it?", "Sam please bring ice", "Riley Stone what time is it there?", "hey Sam can you drive?", "Will are you coming?"])
+def test_a_person_spoken_to_by_name_is_never_answered_for_by_the_ai_of_that_name(text):
+    here, judge = Conversation((*TWO_AND_THEIRS.participants, Participant("will", "Will"))), Judge(does_it_follow_up=["ai-sam", "ai-riley"])
+    assert answered(here, ConversationMessage("ann", text, answering=("ai-riley", "ai-sam")), judge) == {} and not judge.asked
+
+
+def test_a_name_that_is_also_a_word_takes_judgement():
+    here, judge = Conversation((*TWO_AND_THEIRS.participants, Participant("will", "Will"))), Judge(does_it_follow_up=["ai-sam"])
+    assert answered(here, ConversationMessage("ann", "Will you make it shorter?", answering=("ai-sam",)), judge) == {"ai-sam": "followed-up"}

@@ -28,6 +28,7 @@ WHICH_ARE_RELEVANT, WHICH_ONE_FITS, IS_IT_A_REQUEST = "which-are-relevant", "whi
 DOES_IT_FOLLOW_UP = "does-it-follow-up"
 ADDRESSED, CALLED, REQUESTED, ALONE, RELEVANT, EVERY = "addressed", "called", "requested", "alone", "relevant", "always"
 FOLLOWED_UP = "followed-up"
+ASKED = r"\s+(?i:please(?!\w)|(?:what|when|where|how|why)(?!\w)|(?:can|could|would|will|won't|are|aren't|were|do|don't|did|didn't|have|haven't|should|may)\s+you(?!\w))"      # after a name, what makes it an address
 UNASKED = frozenset({RELEVANT, EVERY})
 
 
@@ -120,9 +121,9 @@ def opens_with(text: str, who: str) -> bool:
 
 
 def speaks_to_a_person(conversation: Conversation, message: ConversationMessage) -> bool:
-    """Whether the text opens by speaking to another person here by name ("Marcus, could you ..."). Without the comma a name can be a word ("Will you"), which takes judgement."""
+    """Whether the text opens by speaking to another person here by name ("Marcus, could you ...", "Marcus can you ..."). A name followed by "you" alone can be a word ("Will you"), which takes judgement."""
     others = [n for one in conversation.humans if one.id != message.sender for name in names_of(one) for n in (name, name.split()[0])]
-    return bool(others) and bool(re.match(rf"\s*(?:{GREETING}(?i:{either(others)})(?![\w'\u2019-]){NOT_TALKED_ABOUT}|(?i:{either(others)})\s*[,:])", message.text))
+    return bool(others) and bool(re.match(rf"\s*(?:{GREETING}(?i:{either(others)})(?![\w'\u2019-]){NOT_TALKED_ABOUT}|(?i:{either(others)})(?:\s*[,:]|{ASKED}))", message.text))
 
 
 def calls_any(conversation: Conversation, text: str) -> bool:

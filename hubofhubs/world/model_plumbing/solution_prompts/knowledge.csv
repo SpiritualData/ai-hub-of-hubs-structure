@@ -663,7 +663,7 @@ k-brief-one_worker_rewrite_waiting_stands-01,"What waits for their yes stays as 
 k-brief-follow_up_judge-01,"Someone wrote a message in a chat. The AIs below are writing a reply to them, have just answered them, or are named in the message. For each, say whether the message wants something from it.
 
 ai: they want that AI to do or answer something. They answer a question it asked them, or they correct, narrow, add to, stop or ask on about what they asked it or what it gave them. A question or request for a named AI counts also when it is worded to everyone (""can Ann's AI tell us..."", ""both AIs, what do you think?""). What is asked of one named AI is not asked of the others. Where several AIs have answered and the words could be for any of them, they are for the one that gave the newest answer, and ""people"" for the rest.
-people: they speak to the people in the chat or to nobody in particular, or nothing is wanted from the AI. This includes a remark or opinion about the AI's answer, a decision or plan shared with the others (""let's get ten more then""), a question about who of the people can, will or wants to do something, also when it follows from the AI's answer (""who is free on Sunday?""), any other question only they can answer, thanks to anyone, the AI included, a greeting, a goodbye, and a new subject that names no AI. Words about an AI or about AIs in general want nothing from them (""I asked Ann's AI yesterday"", ""its answer was no good"").
+people: they speak to the people in the chat or to nobody in particular, or nothing is wanted from the AI. This includes a remark or opinion about the AI's answer, a decision or plan shared with the others (""let's get ten more then""), a question about who of the people can, will or wants to do something, also when it follows from the AI's answer (""who is free on Sunday?""), any other question only they can answer, thanks to anyone, the AI included, a greeting, a goodbye, and a new subject that names no AI. A name that a person in the chat bears means that person, not an AI of the same name, unless the words say that they mean the AI. Words about an AI or about AIs in general want nothing from them (""I asked Ann's AI yesterday"", ""its answer was no good"").
 
 Other people in the chat: {listed}
 When it could be either and others are in the chat, it is people.
@@ -679,7 +679,7 @@ The AIs:
 The message:
 {message}
 
-Reply with JSON only, one entry for each AI number: {""1"": ""ai""} or {""1"": ""people""}.",override,written for the judge of whom words that name nobody are said to,,part:follow_up_judge,brief-a-worker-session,active,,2027-01-01,,
+Reply with JSON only: first ""wanted"", at most 15 words on what the message wants done or answered and who would do that, then one entry for each AI number: {""wanted"": ""..."", ""1"": ""ai""} or {""wanted"": ""..."", ""1"": ""people""}.",override,written for the judge of whom words that name nobody are said to,,part:follow_up_judge,brief-a-worker-session,active,,2027-01-01,,
 k-brief-relation_judge-01,"A new request has arrived while AIs are still working on earlier ones. For each running request, say how the new one relates to it.
 
 apart: a different matter. Both run at the same time.
