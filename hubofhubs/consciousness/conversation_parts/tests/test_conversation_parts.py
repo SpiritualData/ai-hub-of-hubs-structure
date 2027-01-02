@@ -221,7 +221,7 @@ def test_the_follow_up_judge_is_told_who_is_here(reply, expected):
     here, prompts = Conversation((ANN, BEN, COOK)), []
     judge = follow_up_judge(lambda prompt: prompts.append(prompt) or reply, here, earlier(("ann", ""), ("ai-cook", "0")))
     assert answered(here, ConversationMessage("ann", "only 3", answering=("ai-cook",)), judge) == expected
-    assert "Ben" in prompts[0] and "has just answered" in prompts[0] and "only 3" in prompts[0]
+    assert "Ben" in prompts[0] and "has_just_answered_them" in prompts[0] and "only 3" in prompts[0]
 
 
 def test_what_was_said_long_ago_is_still_read_and_an_ais_older_reply_is_shortened():
@@ -264,3 +264,30 @@ def test_a_person_mentioned_in_words_alone_is_named_and_an_ais_words_need_the_id
 
 def test_someone_alone_who_calls_two_ais_is_answered_by_both():
     assert answered(Conversation((ANN, NOVA, RILEYS)), ConversationMessage("ann", "Nova and Riley's AI, one idea each")) == {"ai-nova": "called", "ai-riley": "called"}
+
+
+CALLS = [   # how people really call an AI, and the AIs that answer without any judgement
+    ("riley's ai, who brings it?", ["ai-riley"]), ("hey riley's ai what if it rains?", ["ai-riley"]), ("Rileys AI, help", ["ai-riley"]), ("RILEY'S AI: help", ["ai-riley"]), ("@riley stone (ai) help", ["ai-riley"]),
+    ("hi riley's ai and sam's ai, one idea each", ["ai-riley", "ai-sam"]), ("Sam's AI & Riley's AI, help", ["ai-riley", "ai-sam"]), ("thanks Nova, and what about lunch?", ["ai-nova"]), ("nova: lunch?", ["ai-nova"]),
+    ("Sam's AI could you check the time?", ["ai-sam"]), ("help us @Nova (AI)", ["ai-nova"])]
+TALK = ["Riley's AI said 3 games", "riley's ai is slow", "I asked Riley's AI yesterday", "AI is changing work", "the ai in my car is odd", "Nova told me to rest", "can Riley's AI tell us?", "both AIs, what do you think?",
+        "what would Nova pick?", "ai que dolor"]
+
+
+@pytest.mark.parametrize("text, expected", CALLS)
+def test_a_call_needs_no_judgement(text, expected):
+    judge = Judge()
+    assert sorted(answered(TWO_AND_THEIRS, ConversationMessage("ann", text), judge)) == expected and not judge.asked
+
+
+@pytest.mark.parametrize("text", TALK)
+def test_words_that_only_name_an_ai_wake_none_without_a_judgement(text):
+    assert answered(TWO_AND_THEIRS, ConversationMessage("ann", text)) == {}
+
+
+@pytest.mark.parametrize("text, asked", [("can riley's ai tell us?", ("ai-riley",)), ("what would Nova pick?", ("ai-nova",)), ("Both AIs, what do you think?", ("ai-riley", "ai-sam", "ai-nova")), ("lunch at noon?", None),
+                                         ("hey ai, plan lunch", None), ("Sam, can Riley's AI tell us?", None), ("ai que dolor", None)])
+def test_an_ai_named_in_passing_is_asked_about(text, asked):
+    judge = Judge(does_it_follow_up=list(asked or ()))
+    assert answered(TWO_AND_THEIRS, ConversationMessage("ann", text, answering=()), judge) == ({one: "called" for one in asked} if asked else {"ai-riley": "called"} if "hey" in text else {})
+    assert [who for kind, who in judge.asked if kind == "does-it-follow-up"] == ([asked] if asked else [])

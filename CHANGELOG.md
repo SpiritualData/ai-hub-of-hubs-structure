@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- An AI named in words is asked as one named by its id: a handle typed after "@" ("@Ann Lee (AI)"), and an opening that calls it by its person's first name ("Ann's AI, ..."). Each AI the opening names answers, so "Ann's AI and Ben's AI, ..." gets two replies. Before, these reached nobody, or only one.
+- An AI named in words is asked as one named by its id: a handle typed after "@" ("@Ann Lee (AI)"), and an opening that calls it by its person's first name ("Ann's AI, ..."). Each AI the opening names answers, so "Ann's AI and Ben's AI, ..." gets two replies. Before, these reached nobody, or only one. "ai" may be in lower case, and an AI named further in ("can Ann's AI tell us?") is asked where a fast judgement says that the words want something from it.
 - The check of a reply looks for a counterexample to each sentence that says nothing, nobody, none or only.
 - `earlier_as_read` says how much of a conversation's earlier messages an AI reads: 40, the newest 12 whole, an AI's older replies shortened.
 - Several calls sent side by side to an Anthropic model that always thinks all get their answer. Before, the first refusal was learned from and the calls beside it failed, which lost the whole reply.

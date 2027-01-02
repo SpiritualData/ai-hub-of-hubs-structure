@@ -2,6 +2,7 @@
 
   1. An AI the message mentions, or whose message it answers, is addressed and answers. A mention counts by its id or by the name written after the "@".
   2. A message that opens by calling AIs without a mention is answered by each it names ("Ann's AI and Ben's AI, ..."), and by one where it names none ("AI, could you ...").
+     An AI named further in is asked where the words want something from it ("can Ann's AI tell us?") and not where they are about it ("I asked Ann's AI"), which takes judgement.
   3. Where other people are there, the conversation's setting says whether an AI may answer unasked: never, when relevant to its area, or always. An AI does not answer the
      person it acts for unasked there, since what that person says to others is not said to their own AI.
   4. A person alone with AIs is never met with silence: when nothing above chose one, the one that fits answers.
@@ -17,7 +18,7 @@ import re
 from dataclasses import asdict, dataclass, replace
 from typing import Any, Awaitable, Callable, Generator, Iterable, List, Optional, Tuple, Union
 
-from hubofhubs.consciousness.conversation_parts.named_in_text import GREETING, NOT_TALKED_ABOUT, called_in_opening, either, written_mentions
+from hubofhubs.consciousness.conversation_parts.named_in_text import GREETING, NOT_TALKED_ABOUT, WORD_ENDS, called_in_opening, either, named_anywhere, written_mentions
 from hubofhubs.consciousness.conversation_parts.naming import names_of, plain
 from hubofhubs.consciousness.conversation_parts.participants import ALWAYS, WHEN_ADDRESSED, Conversation, ConversationMessage, Participant
 
@@ -129,7 +130,7 @@ def calls_any(conversation: Conversation, text: str) -> bool:
     if not conversation.called:
         return False
     who = either(conversation.called)
-    return opens_with(text, who) or bool(re.match(rf"\s*(?:@[^,.!?\n]{{1,40}}?\s+)?(?i:and)\s+(?:the\s+)?(?:{who})\s+(?i:should|please|can|could|will)(?!\w)", text))
+    return opens_with(text, who) or bool(re.match(rf"\s*(?:{GREETING}(?i:{who}){WORD_ENDS}{NOT_TALKED_ABOUT}|(?i:{who})\s*[,:])", text)) or bool(re.match(rf"\s*(?:@[^,.!?\n]{{1,40}}?\s+)?(?i:and)\s+(?:the\s+)?(?:{who})\s+(?i:should|please|can|could|will)(?!\w)", text))
 
 
 def the_one_that_fits(candidates: List[Participant], message: ConversationMessage) -> Generator[JudgementNeeded, Any, Participant]:
@@ -184,12 +185,15 @@ def settle(conversation: Conversation, message: ConversationMessage) -> Generato
             if called:
                 one = yield from the_one_that_fits(called, message)
                 return Addressing((part_of(conversation, message, one, why),), people)
-        busy = tuple(one for one in ais if one.id in message.answering)
+        named = named_anywhere(conversation, message.text) if message.text else ()
+        if alone and len(named) < 2:      # a person alone is answered anyway
+            named = ()
+        busy = tuple(one for one in ais if (one in named if named else one.id in message.answering))
         if not because and not people and message.text and busy and not (alone and len(ais) == 1) and not speaks_to_a_person(conversation, message):
             said = yield JudgementNeeded(DOES_IT_FOLLOW_UP, message, busy)
             followed = set(said) if isinstance(said, (list, tuple, set, frozenset)) else set()
             if followed:
-                return Addressing(tuple(part_of(conversation, message, one, FOLLOWED_UP) for one in busy if one.id in followed), people)
+                return Addressing(tuple(part_of(conversation, message, one, CALLED if named else FOLLOWED_UP) for one in busy if one.id in followed), people)
         others = [one for one in ais if one.id not in because and (alone or one.acts_for != message.sender)]
         if conversation.answers == ALWAYS:
             because.update({one.id: EVERY for one in others})

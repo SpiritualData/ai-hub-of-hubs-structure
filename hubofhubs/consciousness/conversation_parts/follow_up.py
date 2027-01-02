@@ -1,4 +1,4 @@
-"""Whether words that name nobody are said to an AI that is answering their writer, or to the people in the chat.
+"""Whether words are said to an AI that is answering their writer, or that they name in passing, or to the people in the chat.
 
 ``just_answered`` finds the AIs whose answer the writer may still be speaking to. ``follow_up_judge`` answers the ``does-it-follow-up`` judgement of ``addressing.settle`` with
 one question to a fast model that is shown who is here and what was said. When it can't tell, the words are for the people: an AI that stays quiet can be named, one that butts
@@ -9,6 +9,7 @@ from dataclasses import dataclass
 from typing import Any, Callable, List, Mapping, Sequence, Tuple
 
 from hubofhubs.consciousness.conversation_parts.addressing import JudgementNeeded
+from hubofhubs.consciousness.conversation_parts.named_in_text import named_anywhere
 from hubofhubs.consciousness.conversation_parts.naming import speaker_label
 from hubofhubs.consciousness.conversation_parts.participants import Conversation
 from hubofhubs.world.model_plumbing.solution_prompts.brief import brief_text
@@ -50,8 +51,11 @@ def prompt_for(question: JudgementNeeded, conversation: Conversation, earlier: S
     writer = conversation.human(question.message.sender)
     people = [one.name for one in conversation.humans if one.id != question.message.sender]
     ais, said = [], []
+    named = named_anywhere(conversation, question.message.text)
     for number, one in enumerate(question.candidates, 1):
-        state = {"is_writing_a_reply_to": writing[one.id][:TEXT_CHARS]} if one.id in writing else {"has_just_answered_them": True}
+        state = {"is_writing_a_reply_to": writing[one.id][:TEXT_CHARS]} if one.id in writing else {"has_just_answered_them": True} if one.id in question.message.answering else {}
+        if one in named:
+            state["named_in_the_message"] = True
         ais.append(f"{number}. {json.dumps({'ai': speaker_label(one.name, True), **state}, ensure_ascii=False)}")
     for one in earlier:
         said.append(json.dumps({"from": speaker_label(one.name, one.from_ai), "when": ago(one.minutes_ago), "said": one.text[:TEXT_CHARS]}, ensure_ascii=False))

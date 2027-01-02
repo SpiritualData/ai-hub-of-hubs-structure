@@ -7,9 +7,10 @@ from hubofhubs.consciousness.conversation_parts.naming import names_of
 from hubofhubs.consciousness.conversation_parts.participants import Conversation, Participant
 
 GREETING = r"(?:(?i:hey|hi|hello|ok|okay|yo|dear|thanks|thank you)[\s,]+)"
-NOT_TALKED_ABOUT = r"(?!\s+(?i:is|are|was|were|has|have)(?!\w))"      # "AI is changing work" is about AI, not to it
+NOT_TALKED_ABOUT = r"(?!\s+(?i:is|are|was|were|has|have|had|said|says|told|gave|wrote|thinks|thought|suggested|answered|replied|got|did\s+not|didn['\u2019]t)(?!\w))"      # "AI is changing work" is about AI, not to it
 WORD_ENDS = r"(?![\w'\u2019-])"
-THEIR_AI = r"['\u2019]?s\s+AI" + WORD_ENDS
+THEIR_AI = r"['\u2019]?[sS]\s+(?i:AI)" + WORD_ENDS
+ANY_AI = re.compile(r"(?<![\w'\u2019])(?:AIs?|(?i:(?:the|both|all|any|either|two|you)\s+ais?)|(?i:ais))" + WORD_ENDS)     # bare "ai" is a word in other languages
 BETWEEN = re.compile(r"\s*(?:,\s*(?:and|&)\s+|,\s*|\s(?:and|&)\s+)", re.IGNORECASE)
 Group = Tuple[Participant, ...]                                        # those one name can mean: one, or several who share it
 
@@ -61,7 +62,7 @@ def called_in_opening(conversation: Conversation, text: str) -> List[Group]:
     people = [n for one in conversation.humans for n in names_of(one) + first_names(one)]
     possessive = [n for one in conversation.ais for n in names_with_person(conversation, one)]
     own = [n for one in conversation.ais for n in names_of(one) if not bears(n, people)]
-    forms = [rf"@?(?P<whole>(?i:{either(possessive)}))(?:(?:['\u2019]s)?\s+AI{WORD_ENDS}|\s*\((?i:AI)\))"] if possessive else []
+    forms = [rf"@?(?P<whole>(?i:{either(possessive)}))(?:(?:['\u2019][sS])?\s+(?i:AI){WORD_ENDS}|\s*\((?i:AI)\))"] if possessive else []
     forms += [rf"@?(?P<first>(?i:{either(n.split()[0] for n in possessive)})){THEIR_AI}"] if possessive else []
     forms += [rf"(?P<own>(?i:{either(own)})){WORD_ENDS}"] if own else []
     if not forms:
@@ -93,3 +94,17 @@ def called_in_opening(conversation: Conversation, text: str) -> List[Group]:
     if len(calls) == 1 and calls[0][2] and len(conversation.humans) < 2:      # a person alone is answered anyway
         return []
     return list(dict.fromkeys(group for group, *_ in calls))
+
+
+def named_anywhere(conversation: Conversation, text: str) -> Group:
+    """The AIs the text names in any way, as in "can Ann's AI tell us?": all of them where it speaks of AIs in general. Naming is not yet asking, so whether it is said to them takes judgement."""
+    people = [n for one in conversation.humans for n in names_of(one) + first_names(one)]
+    found = []
+    for one in conversation.ais:
+        whole = names_with_person(conversation, one)
+        own = [n for n in names_of(one) if not bears(n, people)]
+        forms = [rf"(?i:{either(whole + tuple(n.split()[0] for n in whole))}){THEIR_AI}"] if whole else []
+        forms += [rf"(?i:{either(own)}){WORD_ENDS}"] if own else []
+        if forms and re.search(rf"(?<!\w)(?:{'|'.join(forms)})", text):
+            found.append(one)
+    return tuple(found) or (conversation.ais if ANY_AI.search(text) else ())
